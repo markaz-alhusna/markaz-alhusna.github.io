@@ -119,7 +119,7 @@ jobs:
               s["CODE_SIGN_STYLE"] = "Manual"; s["DEVELOPMENT_TEAM"] = ENV["TEAM"]
               s["CODE_SIGN_IDENTITY"] = "Apple Distribution"; s["CODE_SIGN_IDENTITY[sdk=iphoneos*]"] = "Apple Distribution"
               s["PROVISIONING_PROFILE_SPECIFIER"] = ENV["PROFILE_NAME"]; s["PROVISIONING_PROFILE"] = ENV["PROFILE_UUID"]; s["PRODUCT_BUNDLE_IDENTIFIER"] = ENV["BUNDLE_ID"]
-              s["MARKETING_VERSION"] = ENV["VERSION"]; s["CURRENT_PROJECT_VERSION"] = ENV["BUILD_NO"]; s["TARGETED_DEVICE_FAMILY"] = "1"
+              s["IPHONEOS_DEPLOYMENT_TARGET"] = "15.0"; s["MARKETING_VERSION"] = ENV["VERSION"]; s["CURRENT_PROJECT_VERSION"] = ENV["BUILD_NO"]; s["TARGETED_DEVICE_FAMILY"] = "1"
             end
             p.save'
           xcodebuild $SRC -scheme App -configuration Release -destination 'generic/platform=iOS' \
