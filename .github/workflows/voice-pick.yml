@@ -1,0 +1,42 @@
+name: Подбор арабских голосов
+# Только смотрит список голосов ElevenLabs (бесплатно, ничего не озвучивает).
+on:
+  push:
+    branches: [voice-pick]
+permissions: { contents: read }
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Список голосов
+        env:
+          K: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          def get(u):
+              r = urllib.request.Request(u, headers={'xi-api-key': os.environ['K']})
+              return json.load(urllib.request.urlopen(r))
+          out = []
+          seen = set()
+          for g in ('female', 'male'):
+              for sort in ('usage_character_count_1y', 'cloned_by_count'):
+                  d = get(f'https://api.elevenlabs.io/v1/shared-voices?language=ar&gender={g}&page_size=40&sort={sort}')
+                  for v in d.get('voices', []):
+                      if v['voice_id'] in seen: continue
+                      seen.add(v['voice_id'])
+                      out.append(v)
+          rows = []
+          for v in out:
+              langs = ','.join(sorted({(x.get('language') or '')+':'+(x.get('accent') or '') for x in (v.get('verified_languages') or []) if x.get('language')=='ar'}))
+              rows.append(f"{v.get('name','')[:40]} | {v.get('gender')} | {v.get('age')} | акцент {v.get('accent')} | {langs} | {v.get('use_case')} | {(v.get('descriptive') or '')} | клонов {v.get('cloned_by_count')} | {v['voice_id']} | {v.get('preview_url')} | {(v.get('description') or '')[:120].replace(chr(10),' ')}")
+          mine = get('https://api.elevenlabs.io/v2/voices?page_size=100').get('voices', [])
+          rows.append('МОИ ГОЛОСА: ' + ' ; '.join(f"{v['name']} {v['voice_id']}" for v in mine))
+          chunk = []
+          for i, r in enumerate(rows):
+              chunk.append(r)
+              if len(chunk) == 12 or i == len(rows)-1:
+                  msg = '%0A'.join(x.replace('%', '%25') for x in chunk)
+                  print('::notice title=Голоса::' + msg)
+                  chunk = []
+          PY
