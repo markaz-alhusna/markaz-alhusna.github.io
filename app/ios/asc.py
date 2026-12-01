@@ -96,8 +96,10 @@ def prepare():
     # p12 для связки ключей
     from cryptography.hazmat.primitives.serialization import pkcs12
     cert = x509.load_der_x509_certificate(cert_der)
-    p12 = pkcs12.serialize_key_and_certificates(b'al-husna', pk, cert, None,
-                                                serialization.BestAvailableEncryption(b'temp-pass'))
+    # связка ключей macOS понимает только старое шифрование p12 (SHA1 + 3DES)
+    enc = (serialization.PrivateFormat.PKCS12.encryption_builder().kdf_rounds(50000)
+           .key_cert_algorithm(pkcs12.PBES.PBESv1SHA1And3KeyTripleDESCBC).hmac_hash(hashes.SHA1()).build(b'temp-pass'))
+    p12 = pkcs12.serialize_key_and_certificates(b'al-husna', pk, cert, None, enc)
     open(os.path.join(OUT, 'dist.p12'), 'wb').write(p12)
     # 2. профиль App Store
     name = f"AL-HUSNA App Store {int(time.time())}"
