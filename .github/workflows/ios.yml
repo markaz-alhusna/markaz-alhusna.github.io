@@ -71,15 +71,19 @@ jobs:
       - name: Проверка ключа и подпись
         working-directory: app/ios
         run: |
-          pip3 install --break-system-packages -q pyjwt cryptography 2>/dev/null || pip3 install -q pyjwt cryptography
-          python3 asc.py check
-          python3 asc.py prepare
+          set -o pipefail
+          L="$RUNNER_TEMP/log.txt"
+          python3 -m venv "$RUNNER_TEMP/venv" 2>&1 | tee -a "$L"
+          "$RUNNER_TEMP/venv/bin/pip" install -q pyjwt cryptography 2>&1 | tee -a "$L"
+          echo "PY=$RUNNER_TEMP/venv/bin/python" >> $GITHUB_ENV
+          "$RUNNER_TEMP/venv/bin/python" asc.py check 2>&1 | tee -a "$L"
+          "$RUNNER_TEMP/venv/bin/python" asc.py prepare 2>&1 | tee -a "$L"
           S="$RUNNER_TEMP/sign"
           KC="$RUNNER_TEMP/sign.keychain-db"
           security create-keychain -p temp "$KC"
           security set-keychain-settings -lut 3600 "$KC"
           security unlock-keychain -p temp "$KC"
-          security import "$S/dist.p12" -k "$KC" -P temp-pass -T /usr/bin/codesign -T /usr/bin/security
+          security import "$S/dist.p12" -k "$KC" -P temp-pass -T /usr/bin/codesign -T /usr/bin/security 2>&1 | tee -a "$L"
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k temp "$KC" > /dev/null
           security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
           security find-identity -v -p codesigning "$KC"
@@ -137,7 +141,7 @@ jobs:
         if: always()
         working-directory: app/ios
         run: |
-          [ -n "$KEY" ] && python3 asc.py cleanup || true
+          [ -n "$KEY" ] && [ -n "$PY" ] && "$PY" asc.py cleanup || true
           [ -n "$KC" ] && security delete-keychain "$KC" || true
       - name: Что пошло не так
         if: failure()
