@@ -140,9 +140,9 @@ jobs:
           </dict></plist>
           EOF
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/export.plist" \
-            -exportPath "$RUNNER_TEMP/out" 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
+            -exportPath "$RUNNER_TEMP/out" 2>&1 | tee -a "$RUNNER_TEMP/up.txt"
           IPA=$(ls "$RUNNER_TEMP"/out/*.ipa | head -1); ls -la "$RUNNER_TEMP/out"
-          xcrun altool --upload-app --type ios -f "$IPA" --apiKey "$KID" --apiIssuer "$ISS" 2>&1 | tee -a "$RUNNER_TEMP/log.txt"
+          xcrun altool --upload-app --type ios -f "$IPA" --apiKey "$KID" --apiIssuer "$ISS" 2>&1 | tee -a "$RUNNER_TEMP/up.txt"
           echo "::notice::Сборка $VERSION ($BUILD_NO) отправлена в App Store Connect. Через 10–30 минут она появится в TestFlight."
       - name: Убрать временный сертификат
         if: always()
@@ -153,6 +153,8 @@ jobs:
       - name: Что пошло не так
         if: failure()
         run: |
+          if [ -f "$RUNNER_TEMP/up.txt" ]; then grep -v "^\s*$" "$RUNNER_TEMP/up.txt" | tail -40 > "$RUNNER_TEMP/err.txt"
+            MSG=$(cut -c1-400 "$RUNNER_TEMP/err.txt" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}'); echo "::error title=Отправка::$MSG"; exit 0; fi
           [ -f "$RUNNER_TEMP/log.txt" ] || exit 0
           grep -iE "error|fail|denied|not found|invalid|provision|certificate|unauthor|PROFILE|IDENTIT|·|valid identit|\) [0-9A-F]{10}|mobileprovision" "$RUNNER_TEMP/log.txt" | grep -v "^\s*$" | tail -40 > "$RUNNER_TEMP/err.txt" || true
           [ -s "$RUNNER_TEMP/err.txt" ] || tail -40 "$RUNNER_TEMP/log.txt" > "$RUNNER_TEMP/err.txt"
