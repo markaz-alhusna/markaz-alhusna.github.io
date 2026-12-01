@@ -66,8 +66,8 @@ jobs:
           echo "KEY=$KEY" >> $GITHUB_ENV
           echo "KID=$(echo "$KID" | tr -d '[:space:]')" >> $GITHUB_ENV
           echo "ISS=$(echo "$ISS" | tr -d '[:space:]')" >> $GITHUB_ENV
-          echo "TEAM=$(echo "${TEAM:-P3VBRX32KD}" | tr -d '[:space:]')" >> $GITHUB_ENV
-          [ "$(echo "${TEAM}" | tr -d '[:space:]')" = "P3VBRX32KD" ] && echo "Team ID совпадает с P3VBRX32KD" || echo "::warning::Секрет APPLE_TEAM_ID не равен P3VBRX32KD (или пустой)"
+          echo "TEAM=$(echo "${TEAM:-P3V8RX32KD}" | tr -d '[:space:]')" >> $GITHUB_ENV
+          true
       - name: Проверка ключа и подпись
         working-directory: app/ios
         run: |
@@ -96,6 +96,8 @@ jobs:
             /usr/libexec/PlistBuddy -c "Print :TeamIdentifier:0" "$S/profile.plist" | sed 's/./&·/g'; /usr/libexec/PlistBuddy -c "Print :Entitlements:application-identifier" "$S/profile.plist" | sed 's/./&·/g';
             echo "IDENTITIES:"; security find-identity -v -p codesigning "$KC"; ls ~/Library/Developer/Xcode/UserData/Provisioning\ Profiles; } 2>&1 | tee -a "$L"
           echo "PROFILE_UUID=$(/usr/libexec/PlistBuddy -c 'Print :UUID' "$S/profile.plist")" >> $GITHUB_ENV
+          # Team ID берём из профиля Apple: так не зависим от опечатки в секрете
+          echo "TEAM=$(/usr/libexec/PlistBuddy -c 'Print :TeamIdentifier:0' "$S/profile.plist")" >> $GITHUB_ENV
           echo "PROFILE_NAME=$(cat "$S/profile_name")" >> $GITHUB_ENV
           echo "KC=$KC" >> $GITHUB_ENV
       - name: Сборка
