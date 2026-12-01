@@ -667,6 +667,12 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
 .crs-swatches .sw.on,.crs-icons .ic.on{outline:3px solid var(--navy);outline-offset:2px}
 .crs-icons .ic{width:48px;height:48px;border-radius:12px;background:var(--sand);display:grid;place-items:center}
 .crs-icons .ic img{width:76%}
+.st-sec td{background:var(--sand-soft,#F4EBDD);font-size:15px;padding-top:14px}
+.st-cls td{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft,#8a7a66);padding:8px 12px 4px}
+.skc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:12px 0}
+.skc-br{display:grid;gap:6px;padding:14px;border-radius:16px;background:var(--card-2,#fff);box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
+.skc-br small{color:var(--ink-soft,#777)}
+.skc-acc{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12.5px}.skc-acc .lbl{font-weight:700;margin-right:4px}
 .crs-grp{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .crs-grp>div{display:grid;gap:6px;align-content:start}
 .crs-mem{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px;max-height:280px;overflow:auto}
@@ -3134,6 +3140,133 @@ html.side-mini .panel.cab.jm .side:not(:hover):not(:focus-within) .nav button{fo
 .jm-leg i{width:12px;height:12px;border-radius:50%;flex:none}.jm-leg b{margin-left:auto}
 @media (max-width:600px){.jm-att2{grid-template-columns:1fr;justify-items:center}.jm-leg{width:100%}}
 .jm-not .jm-row{background:#F7ECDD;font-size:13.5px}.jm-not .jm-row i{width:12px;height:12px;border-radius:50%;flex:none}.jm-not .jm-row small{margin-left:auto;white-space:nowrap}
+/* ===== Сира для детей ===== */
+.sk-hubcard{display:flex;align-items:flex-end;width:100%;min-height:220px;padding:0;border:0;border-radius:30px;background:center/cover;cursor:pointer;overflow:hidden;box-shadow:0 18px 34px -20px rgba(40,30,10,.7);text-align:left}
+.sk-hubcard span{display:grid;gap:4px;width:100%;padding:26px 28px;background:linear-gradient(0deg,rgba(15,25,45,.85),rgba(15,25,45,0));color:#fff}
+.sk-hubcard b{font-family:"Cormorant Garamond",serif;font-size:32px}.sk-hubcard small{font-size:15px;opacity:.9}.sk-hubcard i{font-style:normal;font-weight:800;margin-top:6px}
+.sk{--bg:#F2ECE3;--card:#FBF8F3;--ink:#1E2B45;--mut:#6B7180;--ac:#23406E;--ac2:#7FA25A;--hi:#F2C14E;--sh:0 14px 30px -18px rgba(70,55,30,.45),0 2px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(255,255,255,.7);
+  min-height:100vh;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;padding:18px;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif}
+.sk-m{--bg:#EEF1EE;--ac:#14605F;--ac2:#C9A45C;--hi:#D7A6A6;--ink:#17323A}
+.sk button,.sk input{font-family:Manrope,system-ui,sans-serif}
+.sk h1,.sk h2,.sk h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;margin:0;color:var(--ink)}
+.sk-s h1,.sk-s h2,.sk-s h3{font-family:Comfortaa,Manrope,sans-serif}
+.sk-rail{position:sticky;top:18px;align-self:start;display:flex;flex-direction:column;gap:10px;padding:12px 10px;border-radius:30px;background:var(--card);box-shadow:var(--sh)}
+.sk-rail button{display:grid;justify-items:center;gap:4px;padding:12px 4px;border-radius:22px;background:none;border:0;color:var(--ink);font:600 12px Manrope,sans-serif;cursor:pointer}
+.sk-rail button svg{width:24px;height:24px}
+.sk-rail button.on,.sk-rail button:hover{background:var(--ac);color:#fff;box-shadow:0 10px 18px -10px var(--ac)}
+.sk-rail .sk-out{margin-top:10px;border-top:1px solid #E6DFD3;border-radius:0 0 22px 22px}
+.sk-main{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}
+.sk-main>*,.sk-row1>*,.sk-row3>*{min-width:0}
+.sk-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sk-head h1{font-size:clamp(28px,3.2vw,42px)}
+.sk-head p{margin:4px 0 0;color:var(--mut);font-size:16px}
+.sk-head-r{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sk-chip{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:999px;background:var(--card);box-shadow:var(--sh);font-weight:700;color:var(--ink);border:0;cursor:pointer;font-family:inherit;font-size:15px}
+.sk-chip svg{width:20px;height:20px;color:#E0A526}
+.sk-chip.dark{background:var(--ac);color:#fff}.sk-chip.dark svg{color:#fff}
+.sk-sw{display:flex;padding:4px;border-radius:999px;background:var(--card);box-shadow:var(--sh)}
+.sk-sw button{border:0;background:none;padding:8px 14px;border-radius:999px;font:700 13px Manrope;cursor:pointer;color:var(--ink)}
+.sk-sw button[aria-pressed="true"]{background:var(--ac);color:#fff}
+.sk-sw{flex-wrap:wrap;gap:2px;max-width:100%}
+.sk-row1{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(260px,1fr);gap:18px}
+.sk-hero{position:relative;min-height:400px;border-radius:44% 56% 48% 52% / 10% 12% 88% 90%;border-radius:46px 70px 46px 90px;overflow:hidden;background:var(--img) center/cover;box-shadow:0 26px 46px -26px rgba(40,30,10,.7),0 0 0 6px var(--card)}
+.sk-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,25,45,.78),rgba(15,25,45,.35) 55%,rgba(15,25,45,0))}
+.sk-hero-in{position:relative;padding:clamp(24px,4vw,44px);max-width:520px;display:flex;flex-direction:column;gap:12px;color:#fff;height:100%}
+.sk-hero small{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;opacity:.9}
+.sk-hero h2{color:#fff;font-size:clamp(34px,4.4vw,56px);line-height:1}
+.sk-hero p{margin:0;font-size:17px;line-height:1.5;color:#EEF0F4}
+.sk-btn{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;min-height:50px;padding:0 24px;border-radius:999px;border:0;background:var(--card);color:var(--ac);font:800 16px Manrope,sans-serif;cursor:pointer;box-shadow:0 10px 20px -10px rgba(0,0,0,.5);transition:transform .15s}
+.sk-btn:hover{transform:translateY(-2px)}.sk-btn svg{width:20px;height:20px}
+.sk-after .sk-btn,.sk-gm .sk-btn,.sk-win .sk-btn,.sk-vform .sk-btn{background:var(--ac);color:#fff}
+.sk-btn.big{min-height:60px;font-size:18px;padding:0 30px}
+.sk-dots{display:flex;gap:10px;margin-top:auto;padding-top:14px}
+.sk-dots button{width:56px;height:56px;border-radius:50%;border:3px solid #fff;background:center/cover;cursor:pointer;box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
+.sk-dots button:disabled{filter:grayscale(.8) brightness(.8);cursor:default}
+.sk-col{display:grid;gap:18px;align-content:start}
+.sk-card{background:var(--card);border-radius:30px;padding:20px 22px;box-shadow:var(--sh);min-width:0}
+.sk-card h3{font-size:22px;margin-bottom:10px}
+.sk-prog{display:flex;align-items:center;gap:18px}
+.sk-ring{flex:none;width:130px;height:130px;border-radius:50%;background:conic-gradient(var(--ac2) calc(var(--p)*1%),#E4DDD0 0);display:grid;place-items:center;position:relative}
+.sk-ring::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--card)}
+.sk-ring span{position:relative;text-align:center}.sk-ring b{font-size:28px;display:block}.sk-ring small{font-size:11.5px;color:var(--mut)}
+.sk-prog ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}.sk-prog li b{font-size:20px;margin-right:4px}
+.sk-nx{display:flex;align-items:center;gap:12px;width:100%;padding:8px;border-radius:22px;border:0;background:#F1EBE0;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.sk-nx img{width:76px;height:76px;border-radius:18px;object-fit:cover}
+.sk-nx span{flex:1;min-width:0}.sk-nx b{display:block;font-size:15.5px}.sk-nx small{color:var(--mut)}
+.sk-nx svg{width:18px;height:18px}.sk-nx:disabled{opacity:.7;cursor:default}
+.sk-sec{background:var(--card);border-radius:34px;padding:20px 22px;box-shadow:var(--sh)}
+.sk-sh{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}.sk-sh h2{font-size:26px}.sk-sh span{margin-left:auto;color:var(--mut);font-size:14px}
+.sk-cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.sk-pc{scroll-snap-align:start;display:grid;gap:6px;text-align:left;padding:8px 8px 12px;border-radius:24px;border:0;background:#fff;box-shadow:0 10px 20px -14px rgba(60,45,20,.5);cursor:pointer;font:inherit;color:var(--ink)}
+.sk-pc .im{position:relative;display:block;height:150px;border-radius:18px;background:center/cover}
+.sk-pc .im i{position:absolute;right:8px;top:8px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:#E0A526;font-style:normal;font-size:13px}
+.sk-pc .im i.lk{color:var(--ink)}.sk-pc .im i.lk svg{width:14px;height:14px}
+.sk-pc b{font-size:14.5px;padding:0 4px}.sk-pc small{color:var(--mut);padding:0 4px;font-size:12.5px}
+.sk-pc:disabled{cursor:default}.sk-pc:disabled .im{filter:grayscale(.7) brightness(.9)}
+.sk-pc.done{box-shadow:0 0 0 2px var(--ac2),0 10px 20px -14px rgba(60,45,20,.5)}
+.sk-row3{display:grid;grid-template-columns:1.1fr 1.2fr .9fr;gap:18px}
+.sk-gt{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.sk-gt button{display:grid;justify-items:center;gap:6px;padding:14px 8px;border-radius:22px;border:0;background:#fff;cursor:pointer;font:700 14px Manrope;color:var(--ink);box-shadow:0 8px 16px -12px rgba(60,45,20,.6)}
+.gi{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font:800 15px Manrope;color:#fff}
+.gi-quiz{background:#E39C5B}.gi-order{background:var(--ac)}.gi-memory{background:var(--ac2)}.gi-puzzle{background:#C77D8E}
+.sk-hint{margin:10px 0 0;color:var(--mut);font-size:13.5px}
+.sk-map{position:relative;height:260px;border-radius:22px;background:center/cover}
+.sk-pin{position:absolute;transform:translate(-50%,-100%);display:grid;justify-items:center}
+.sk-pin i{width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--ac);box-shadow:0 4px 8px rgba(0,0,0,.4)}
+.sk-pin.ok i{background:var(--ac2)}
+.sk-pin b{font-size:11.5px;background:rgba(255,255,255,.92);padding:2px 7px;border-radius:999px;margin-top:3px;white-space:nowrap}
+.sk-st{display:grid;gap:10px}
+.sk-st div{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px}
+.sk-st .a{background:#DDE6F2}.sk-st .b{background:#E3ECD8}.sk-st .c{background:#F7E7C9}
+.sk-st svg{width:28px;height:28px}.sk-st b{font-size:26px}.sk-st span{color:var(--mut)}
+/* урок */
+.sk-back{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--card);box-shadow:var(--sh);font:700 15px Manrope;color:var(--ink);cursor:pointer}
+.sk-back svg{width:18px;height:18px}
+.sk-steps{margin-left:auto;display:flex;gap:8px;padding:5px;border-radius:999px;background:var(--card);box-shadow:var(--sh)}
+.sk-steps button{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:8px 16px;border-radius:999px;font:700 14px Manrope;color:var(--ink);cursor:pointer}
+.sk-steps i{width:22px;height:22px;border-radius:50%;background:#E6DFD3;display:grid;place-items:center;font-style:normal;font-size:12px}
+.sk-steps button[aria-pressed="true"]{background:var(--ac);color:#fff}.sk-steps button[aria-pressed="true"] i{background:rgba(255,255,255,.25)}
+.sk-lw{display:grid;gap:18px;max-width:1040px;width:100%;justify-self:center}
+.sk-lt small{color:var(--mut);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}.sk-lt h1{font-size:clamp(30px,3.6vw,46px)}
+.sk-vid{position:relative;aspect-ratio:16/9;border-radius:34px;overflow:hidden;background:#000;box-shadow:0 26px 46px -26px rgba(40,30,10,.7),0 0 0 6px var(--card)}
+.sk-vid iframe,.sk-vid video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sk-vph{background:center/cover;display:grid;place-items:center}
+.sk-vph>div{display:grid;justify-items:center;gap:6px;padding:22px 30px;border-radius:28px;background:rgba(255,255,255,.88);text-align:center}
+.sk-vph span{width:64px;height:64px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center}.sk-vph span svg{width:30px;height:30px}
+.sk-vph b{font-size:18px}.sk-vph small{color:var(--mut)}
+.sk-after{display:grid;grid-template-columns:1fr 1fr auto;gap:18px;align-items:center}
+.sk-after p{margin:0;font-size:16px;line-height:1.55}
+.sk-vform label{display:block;margin-bottom:8px}.sk-vform small{color:var(--mut)}
+.sk-vform div{display:flex;gap:10px}.sk-vform input{flex:1;min-width:0}
+.sk-gm{background:var(--card);border-radius:34px;padding:clamp(20px,3vw,34px);box-shadow:var(--sh);display:grid;gap:18px;justify-items:center;text-align:center}
+.sk-gm h3{font-size:clamp(22px,2.6vw,30px);max-width:720px}
+.sk-opts{display:grid;gap:12px;width:min(560px,100%)}
+.sk-opts button,.sk-mem .nm{min-height:60px;padding:10px 18px;border-radius:22px;border:0;background:#fff;font:700 17px Manrope;color:var(--ink);cursor:pointer;box-shadow:0 8px 16px -12px rgba(60,45,20,.6)}
+.sk-opts button.ok,.sk-mem .ok,.sk-ord .ok{background:#DDEBCF;box-shadow:0 0 0 2px var(--ac2)}
+.sk-opts button.no,.sk-mem .no,.sk-ord .no{background:#F6D9D2;animation:skShake .35s}
+@keyframes skShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.sk-why{margin:0;font-size:16px;color:#9A4A3A}.sk-why.ok{color:#3F6B2A}
+.sk-ord{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%}
+.sk-ord button{display:grid;gap:8px;padding:8px 8px 14px;border-radius:24px;border:0;background:#fff;cursor:pointer;font:700 15px Manrope;color:var(--ink);box-shadow:0 8px 16px -12px rgba(60,45,20,.6)}
+.sk-ord span{display:grid;place-items:center;height:140px;border-radius:18px;background:center/cover;font:800 44px Manrope;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.sk-mem{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%}
+.sk-mem>div{display:grid;gap:12px}
+.sk-mem .pic{height:120px;border-radius:22px;border:0;background:center/cover;cursor:pointer;box-shadow:0 8px 16px -10px rgba(0,0,0,.5)}
+.sk-mem .pic.sel{box-shadow:0 0 0 4px var(--hi)}.sk-mem .pic.ok{opacity:.55;box-shadow:0 0 0 3px var(--ac2)}
+.sk-mem .nm{display:grid;align-content:center;height:120px}.sk-mem .nm small{font-weight:500;color:var(--mut);font-size:13px}
+.sk-pz{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;width:min(460px,100%);aspect-ratio:9/12;padding:6px;border-radius:24px;background:#fff;box-shadow:0 10px 20px -12px rgba(60,45,20,.6)}
+.sk-pz button{border:0;border-radius:12px;cursor:pointer;background-repeat:no-repeat}
+.sk-pz button.sel{outline:4px solid var(--hi);outline-offset:-4px}
+.sk-win{display:grid;justify-items:center;gap:8px;padding:18px 26px;border-radius:26px;background:#FFF6DF;animation:skPop .4s}
+.sk-win b{font-size:22px}.sk-win span{font-size:34px;color:#E0A526;letter-spacing:4px}
+@keyframes skPop{from{transform:scale(.85);opacity:0}}
+@media (max-width:1100px){.sk-row1,.sk-row3{grid-template-columns:1fr}.sk-after{grid-template-columns:1fr}}
+@media (max-width:760px){.sk{grid-template-columns:1fr;padding:12px 12px 96px}
+  .sk-rail{position:fixed;left:10px;right:10px;bottom:10px;top:auto;flex-direction:row;justify-content:space-around;z-index:40;padding:6px;border-radius:26px}
+  .sk-rail button{padding:8px 2px;font-size:10.5px;flex:1}.sk-rail .sk-out{margin:0;border:0;border-radius:22px}
+  .sk-hero{min-height:440px;border-radius:34px}.sk-hero::before{background:linear-gradient(0deg,rgba(15,25,45,.85),rgba(15,25,45,.2) 75%)}.sk-hero-in{justify-content:flex-end}
+  .sk-head-r{margin-left:0}.sk-chip.dark span{display:none}
+  .sk-ord{grid-template-columns:1fr}.sk-ord span{height:110px}.sk-steps{margin-left:0;width:100%}.sk-steps button{flex:1;justify-content:center;padding:8px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -5758,7 +5891,9 @@ CONTENT['s1-5'] = {
 /* =========================================================================
    DATA — примерные ученицы, учителя и админы
    ========================================================================= */
-const DEPS = { m:'Мадраса', s:'Садик' };
+const DEPS = { m:'Мадраса', s:'Садик', b:'Мадраса (мальчики)' };
+/* 01.12: «b» — мадраса для мальчиков. Материалы (игры) берём из мадрасы того же класса */
+const depC = d => d==='b' ? 'm' : d;
 const DB = {
   classes:[
     {id:'m1',dep:'m',n:1,g:'1 группа'},{id:'m1b',dep:'m',n:1,g:'2 группа'},{id:'m1c',dep:'m',n:1,g:'3 группа'},
@@ -5766,7 +5901,8 @@ const DB = {
     {id:'m3',dep:'m',n:3,g:''},
     {id:'s1',dep:'s',n:1,g:'утро М'},{id:'s1b',dep:'s',n:1,g:'утро Д'},{id:'s1c',dep:'s',n:1,g:'утро Д (1/2)'},{id:'s1d',dep:'s',n:1,g:'вечер М'},{id:'s1e',dep:'s',n:1,g:'вечер Д'},
     {id:'s2',dep:'s',n:2,g:'утро Д'},{id:'s2b',dep:'s',n:2,g:'вечер М'},
-    {id:'s3',dep:'s',n:3,g:'Д'},
+    {id:'s3',dep:'s',n:3,g:'Д'},{id:'s3b',dep:'s',n:3,g:'М'},
+    {id:'b1',dep:'b',n:1,g:''},{id:'b2',dep:'b',n:2,g:''},{id:'b3',dep:'b',n:3,g:''},
   ],
   users:[
     {id:'a0',role:'owner',name:'AL-HUSNA (почта школы)',email:'alhusna0001@gmail.com',active:true},
@@ -5793,6 +5929,14 @@ const DB = {
     {id:'u12',role:'student',name:'Камила Шамилова',email:'shamilovy@yandex.ru',classId:'s2',active:true,last:daysAgo(2)},
     {id:'u13',role:'student',name:'Лейла Омарова',email:'omarovy@mail.ru',classId:'s3',active:true,last:daysAgo(7)},
     {id:'u14',role:'student',name:'Абдуллах Исаев',email:'isaevy@mail.ru',classId:'s1',active:true,last:daysAgo(1)},
+    /* мадраса мальчиков — примерные ученики (01.12) */
+    {id:'u15',role:'student',g:'b',name:'Юсуф Ахмедов',email:'ahmedovy@mail.ru',classId:'b1',active:true,last:daysAgo(0)},
+    {id:'u16',role:'student',g:'b',name:'Ибрахим Каримов',email:'karimovy@mail.ru',classId:'b2',active:true,last:daysAgo(2)},
+    {id:'u17',role:'student',g:'b',name:'Умар Саидов',email:'saidovy.u@mail.ru',classId:'b3',active:true,last:null},
+    {id:'u18',role:'student',name:'Билял Мусаев',email:'musaevy@mail.ru',classId:'s2b',active:true,last:daysAgo(3)},
+    {id:'u20',role:'student',name:'Мухаммад Гаджиев',email:'gadzhievy@mail.ru',classId:'s3b',active:true,last:daysAgo(2)},
+    /* только отдельный курс (Марказ), без группы */
+    {id:'u19',role:'student',name:'Марьям Нурова',email:'nurova.m@mail.ru',active:true,last:daysAgo(1)},
   ],
   progress:{
     u1:{L1:3,L2:3,L3:2},
@@ -5803,11 +5947,13 @@ const DB = {
   },
   quarters:{}
 };
+/* демо: сколько минут дети были на платформе в последний раз */
+if(!LIVE) DB.users.forEach((u,i)=>{ if(u.role==='student' && u.last && u.lastMin==null) u.lastMin=[12,25,7,40,18,3,31][i%7]; });
 const Q_DATES = ['2026-09-01','2026-11-10','2027-01-12','2027-03-09','2027-05-04'];
 DB.classes.forEach(c => {
   DB.quarters[c.id] = [1,2,3,4,5].map(n => ({
     n, open: n===1, date: Q_DATES[n-1],
-    title: (CONTENT[c.dep+c.n+'-'+n]||{}).title || (n===1 ? 'Материал загружается' : 'Четверть '+n)
+    title: (CONTENT[depC(c.dep)+c.n+'-'+n]||{}).title || (n===1 ? 'Материал загружается' : 'Четверть '+n)
   }));
 });
 const Q_STYLE = [
@@ -5822,12 +5968,19 @@ const Q_STYLE = [
 const user = id => DB.users.find(u => u.id===id);
 const cls = id => DB.classes.find(c => c.id===id);
 /* группа: «утро М» → «утро, мальчики»; М/Д в садике — мальчики/девочки */
-const groupSex = c => c && c.dep==='s' ? (/(^|\s)М(\s|\(|$)/.test(c.g||'') ? 'b' : /(^|\s)Д(\s|\(|$)/.test(c.g||'') ? 'g' : '') : 'g';
+const groupSex = c => c && c.dep==='b' ? 'b' : c && c.dep==='s' ? (/(^|\s)М(\s|\(|$)/.test(c.g||'') ? 'b' : /(^|\s)Д(\s|\(|$)/.test(c.g||'') ? 'g' : '') : 'g';
 const groupLabel = c => { if(!c||!c.g) return ''; let g=c.g.replace(/(^|\s)М(?=\s|\(|$)/,'$1мальчики').replace(/(^|\s)Д(?=\s|\(|$)/,'$1девочки').trim();
   g=g.replace(/^(утро|вечер)\s+/,'$1, '); return g.charAt(0).toUpperCase()+g.slice(1); };
 const className = c => c ? `${DEPS[c.dep]} · ${c.n} класс${c.g?' · '+groupLabel(c):''}` : '—';
 const genderOf = u => u && (u.g || groupSex(cls(u.classId)) || 'g');
-const sortGroups = L => L.slice().sort((a,b)=> a.dep!==b.dep ? (a.dep==='s'?-1:1) : a.n!==b.n ? a.n-b.n : ((/вечер/.test(a.g||'')?1:0)-(/вечер/.test(b.g||'')?1:0)) || String(a.g).localeCompare(String(b.g),'ru'));
+const DEP_ORDER = {s:0,m:1,b:2};
+/* 01.12 (Меля): везде одинаково — 4 раздела, в каждом 1, 2, 3 класс */
+const KID_SECTIONS = [['s','g','Садик · девочки'],['s','b','Садик · мальчики'],['m','g','Мадраса · девочки'],['b','b','Мадраса · мальчики']];
+const secClasses = (d, sx, n) => DB.classes.filter(c=>c.dep===d && groupSex(c)===sx && (n==null || c.n===n));
+const groupShort = c => groupLabel(c).replace(/^(Утро|Вечер), (мальчики|девочки)/,'$1').replace(/^(Мальчики|Девочки)$/,'') || 'одна группа';
+/* галочки групп по 4 разделам; mk(x) — html одной галочки */
+const secChecks = mk => `<div class="crs-grp">${KID_SECTIONS.map(([d,sx,t])=>`<div><b>${t}</b>${[1,2,3].map(n=>{ const L=sortGroups(secClasses(d,sx,n)); return L.length?`<small class="hint" style="display:block;margin-top:6px">${n} класс</small>`+L.map(mk).join(''):''; }).join('')}</div>`).join('')}</div>`;
+const sortGroups = L => L.slice().sort((a,b)=> a.dep!==b.dep ? (DEP_ORDER[a.dep]??9)-(DEP_ORDER[b.dep]??9) : a.n!==b.n ? a.n-b.n : ((/вечер/.test(a.g||'')?1:0)-(/вечер/.test(b.g||'')?1:0)) || String(a.g).localeCompare(String(b.g),'ru'));
 const lvlKey = classId => { const c=cls(classId); return c ? c.dep+c.n : classId; };
 const students = () => DB.users.filter(u => u.role==='student');
 const teachers = () => DB.users.filter(u => u.role==='teacher');
@@ -5988,9 +6141,16 @@ const PROGRAM = {
       ['Мужская одежда','Практика: мужская одежда','الْمَطَارُ — Аэропорт','Практика: аэропорт','Люди в аэропорту','Практика: люди в аэропорту','Общее повторение','Итоговая разговорная практика'] ]},
   ],
 };
+/* 01.12 (Меля): мадраса для мальчиков — свои предметы по классам.
+   Основы религии — те же уроки, что в мадрасе того же класса. */
+{ const sb = (k,id) => PROGRAM[k].find(x=>x.id===id);
+  PROGRAM.b1 = [ sb('m1','osn'), sb('m1','adab') ];
+  PROGRAM.b2 = [ sb('m2','osn'), sb('m2','fiqh') ];
+  PROGRAM.b3 = [ sb('m3','osn'), { id:'sahaba', name:'Истории сподвижников', fmt:'1 раз в неделю, онлайн', q:[] } ]; }
 const subjectsFor = classId => PROGRAM[lvlKey(classId)] || [{ id:'osn', name:'Основы религии', ic:'@book', q:[] }];
 const curSubj = classId => { const L=subjectsFor(classId); return L.find(x=>x.id===S.subj) || L[0]; };
-const contentFor = (classId, qi, subjId) => CONTENT[lvlKey(classId) + (subjId && subjId!=='osn' ? '-'+subjId : '') + '-' + (qi+1)];
+const lvlC = classId => String(lvlKey(classId)||'').replace(/^b/,'m');
+const contentFor = (classId, qi, subjId) => CONTENT[lvlC(classId) + (subjId && subjId!=='osn' ? '-'+subjId : '') + '-' + (qi+1)];
 function subjTabs(c, mz){
   const L = subjectsFor(c.id); if(L.length<2) return '';
   const cur = curSubj(c.id);
@@ -6055,16 +6215,28 @@ function accessPanel(cid, subjList, sid){
     </div>`; }).join('')}</div>
     <p class="hint" style="margin-top:12px">${ro?'Просмотр: менять доступ к этому предмету может его учитель или администратор.':'Изменения сразу видят ученицы этой группы. В рабочей версии четверть будет открываться сама в указанную дату.'}</p>`;
 }
-const levelsFor = classId => (CONTENT[lvlKey(classId)+'-1']||{}).levels || [];
+const levelsFor = classId => (CONTENT[lvlC(classId)+'-1']||{}).levels || [];
 const starsOf = sid => Object.values(DB.progress[sid]||{}).reduce((a,b)=>a+b,0);
 const doneCount = sid => Object.keys(DB.progress[sid]||{}).filter(k=>!k.startsWith('C:')).length;
+/* 01.12 (Меля): когда ребёнок заходил и сколько был на платформе в последний раз */
+function visitInfo(s){
+  if(!s.last) return 'входа ещё не было';
+  const d=new Date(s.last), days=Math.floor((new Date(TODAY).setHours(0,0,0,0)-new Date(d).setHours(0,0,0,0))/864e5);
+  const hm=d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+  const when = days<=0 ? 'сегодня в '+hm : days===1 ? 'вчера в '+hm : d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+' в '+hm;
+  const m=s.lastMin; const dur = m==null ? '' : m<1 ? ' · меньше минуты' : ' · '+m+' '+plural(m,'минута','минуты','минут');
+  return 'был(а) '+when+dur; }
+(function trackVisit(){ let t0=Date.now(), me0=null;
+  setInterval(()=>{ try{ const me = S && !S.viewAs && S.me ? user(S.me) : null; if(!me || me.role!=='student' || document.hidden) return;
+    if(me0!==me.id){ me0=me.id; t0=Date.now(); } me.last=new Date().toISOString(); me.lastMin=Math.round((Date.now()-t0)/60000);
+    /* на сайте время пока не сохраняем: нужна колонка в базе (сделаем отдельно) */ }catch(_){} }, 60000); })();
 function statusOf(s){
   const total = levelsFor(s.classId).length;
   if(!s.active) return ['bad','Доступ закрыт'];
   if(!total) return ['mute','Ждёт материал'];
   const d = doneCount(s.id);
   if(d>=total) return ['good','Четверть пройдена'];
-  if(!s.last && d===0) return ['mute','Не начинала'];
+  if(!s.last && d===0) return ['mute','Ещё не было входа'];
   const days = s.last ? Math.round((TODAY-new Date(s.last))/864e5) : 99;
   if(days>=5) return ['warn','Нужна помощь'];
   return ['info','В процессе'];
@@ -6207,7 +6379,7 @@ function holidaysBox(){
       <div class="field"><label for="hol-t">Название</label><input class="input" id="hol-t" maxlength="60" placeholder="Например, Зимние каникулы"></div>
       <div class="field"><label for="hol-f">С</label><input class="input" id="hol-f" type="date"></div>
       <div class="field"><label for="hol-to">По</label><input class="input" id="hol-to" type="date"></div>
-      <div class="field"><label for="hol-d">Для кого</label><select class="input" id="hol-d"><option value="all">Вся школа</option><option value="m">Мадраса</option><option value="s">Садик</option></select></div>
+      <div class="field"><label for="hol-d">Для кого</label><select class="input" id="hol-d"><option value="all">Вся школа</option><option value="m">Мадраса</option><option value="b">Мадраса (мальчики)</option><option value="s">Садик</option></select></div>
       <button class="btn btn-primary" type="submit">${ICON.plus} Добавить</button>
       <div class="err" id="hol-err" role="alert"></div>
     </form>
@@ -6284,7 +6456,7 @@ function journalView(entries, editable){
       ${S.viewAs ? (sandboxTeacher() ? '<span class="pill warn">Пробный режим: отметки не сохраняются</span>' : '<span class="pill mute">Только просмотр</span>') : ''}</div>
     ${!lessons.length ? '<div class="box empty">Уроков по этому предмету ещё не было.</div>' : !studs.length ? '<div class="box empty">В классе пока нет учениц.</div>' : `
     <div class="table-wrap jr-wrap"><table class="jr">
-      <thead><tr><th class="stick">Ученица</th><th class="tot">Был</th><th class="tot">Пропуски</th><th class="tot">ДЗ ✓</th><th class="tot">ДЗ ✗</th>${lessons.map(l=>{ const d=new Date(l.date+'T12:00:00');
+      <thead><tr><th class="stick">Ученик</th><th class="tot">Был</th><th class="tot">Пропуски</th><th class="tot">ДЗ ✓</th><th class="tot">ДЗ ✗</th>${lessons.map(l=>{ const d=new Date(l.date+'T12:00:00');
         return `<th class="jd ${l.date===TODAY_ISO?'today':''}"><button data-act="j-all" data-key="${l.key}" ${canEdit?'':'disabled'} title="Отметить всех"><span>${DAYS[l.e.day]}</span><b class="tnum">${d.getDate()} ${MON3[d.getMonth()]}</b></button></th>`; }).join('')}</tr></thead>
       <tbody>${studs.map(s=>{ const r={p:0,n:0,hy:0,hn:0}; lessons.forEach(l=>{ const m=markOf(l.key,s.id); if(m.a==='p')r.p++; if(m.a==='n')r.n++; if(m.hw==='y')r.hy++; if(m.hw==='n')r.hn++; });
         return `<tr><td class="stick"><div class="who">${avatar(s)}<b>${esc(s.name)}</b></div></td>
@@ -6380,6 +6552,8 @@ function render(){
     else if(S.hubFor !== a.id){ S.hubFor = a.id; S.route='hub'; app.innerHTML = viewHub(); mountHub(); }
     else app.innerHTML = a.classId ? viewKid() : viewCourses();
   }
+  else if(r==='sira'){ if(!actor()){ go('login'); return; } app.innerHTML = viewSiraKids(); }
+  else if(r==='sira-les'){ if(!actor()){ go('login'); return; } app.innerHTML = viewSiraLesson(); }
   else if(r==='hub'){ const a=actor(); if(!a){ go('login'); return; } if(a.role!=='student'){ S.route='home'; return render(); } S.hubFor=a.id; app.innerHTML = viewHub(); mountHub(); }
   else if(r==='courses') app.innerHTML = viewCourses();
   else if(r==='chest') app.innerHTML = courseById(S.courseId) ? viewChest(courseById(S.courseId)) : viewCourses();
@@ -6409,7 +6583,7 @@ function sandboxExit(){
 function viewAsBar(){
   if(!S.viewAs) return '';
   const a = actor();
-  const roleName = a.role==='teacher' ? 'учитель' : 'ученица';
+  const roleName = a.role==='teacher' ? 'учитель' : 'ученик';
   return `<div class="viewas" role="status">${ICON.eye}<span>Вы смотрите как <b>${esc(a.name)}</b> (${roleName}). ${a.role==='student'?'Для проверки открыты все четверти, уроки и задания. ':'Можно отмечать журнал и пробовать всё, как учитель. '}Ничего не сохраняется.</span>
   <button class="btn btn-sm" data-act="exit-viewas">Вернуться в админку</button></div>`;
 }
@@ -6506,7 +6680,7 @@ function worldDecoBase(q){
 const NODE_POS = [[50,9],[74,28],[30,48],[70,68],[46,89]];
 function viewKid(){
   const me = actor(); const c = cls(me.classId);
-  if(c.dep==='m') return viewMz(me, c);
+  if(c.dep==='m'||c.dep==='b') return viewMz(me, c);
   const qs = qsFor(c.id, curSubj(c.id).id); const q = qs[S.tq];
   const content = contentFor(c.id, S.tq, curSubj(c.id).id);
   const prog = DB.progress[me.id] || {};
@@ -6571,7 +6745,7 @@ const txt = t => isAr(t) ? `<span class="ar" lang="ar">${esc(t)}</span>` : esc(t
 const mix = t => esc(t).replace(/[\u0600-\u06FF\uFDFA][\u0600-\u06FF\uFDFA\s]*/g, m => { const t=m.trimEnd(); return `<span class="ar" lang="ar">${t}</span>`+m.slice(t.length); });
 function curContent(){ if(S.courseCtx) return courseContent(S.courseCtx.cid); const me=actor(); return contentFor(me.classId, S.tq, curSubj(me.classId).id); }
 function curLevel(){ return curContent().levels[S.level.i]; }
-const isMz = () => !!S.courseCtx || (cls(actor().classId)||{}).dep==='m';
+const isMz = () => !!S.courseCtx || ['m','b'].includes((cls(actor().classId)||{}).dep);
 
 function viewLevel(){
   const lv = curLevel(); const mz = isMz();
@@ -6608,7 +6782,7 @@ function nextStep(){
 }
 function head(g){ return `<div class="game-head"><h2>${esc(g.title)}</h2>${g.hint?`<p>${esc(g.hint)}</p>`:''}</div>`; }
 function fb(el, ok, text){ el.className='feedback '+(ok?'good':'bad'); el.textContent=text; }
-const PRAISE = ['Ма ша Аллах! Пусть Аллах благословит тебя!','Верно! Баракаллаху фики!','Пусть Аллах увеличит твои знания!','Верно! Пусть Аллах будет доволен тобой!','Ма ша Аллах! Пусть Аллах облегчит тебе учёбу!','Верно! Пусть Аллах сделает твоё знание полезным!'];
+const PRAISE = ['Ма ша Аллах! Пусть Аллах благословит тебя!','Баракаллаху фики!','Ма ша Аллах, табарака-Ллах!','Пусть Аллах будет доволен тобой!','Ма ша Аллах! Пусть Аллах облегчит тебе учёбу!','Пусть Аллах сделает твоё знание полезным!'];   /* 01.12: без «Верно!» — похвала на арабском */
 const praise = () => PRAISE[Math.floor(Math.random()*PRAISE.length)];
 const nextBtn = (label='Дальше') => `<div class="step-foot"><button class="btn btn-primary btn-big" data-go>${label}</button></div>`;
 const RUG = c => `<svg class="rug-ic" viewBox="0 0 48 64" aria-hidden="true"><rect x="6" y="4" width="36" height="54" rx="3" fill="${c?c[0]:'#1B8A92'}"/><rect x="10" y="8" width="28" height="46" rx="2" fill="none" stroke="${c?c[1]:'#E3BE6C'}" stroke-width="2"/><path d="M15 50V26c0-6 4-10 9-13 5 3 9 7 9 13v24z" fill="${c?c[1]:'#E3BE6C'}" opacity="${c?1:.9}"/><path d="M19 50V28c0-4 2.5-7 5-9 2.5 2 5 5 5 9v22z" fill="${c?c[0]:'#146E75'}"/>${[10,16,22,28,34,40].map(x=>`<path d="M${x-1} 58v5M${x-1} -1v5" stroke="${c?c[0]:'#C99A4A'}" stroke-width="1.6"/>`).join('')}</svg>`;
@@ -7119,6 +7293,7 @@ function arSplit(t){ if(typeof t!=='string' || t.startsWith('ar:') || !/[\u0600-
 function say(text, onDone){
   if(!text) return;
   let list = (Array.isArray(text) ? text.flat(3) : [text]).filter(Boolean);
+  list = okTrim(list);
   if(praiseOn){ praiseNext = { text:list, onDone }; return; }      // похвалу не обрываем: следующая фраза подождёт
   let n = 0; while(n<list.length && PRAISE_SET.has(list[n])) n++;
   if(n){ const rest = list.slice(n); stopSay(); playPraise(list.slice(0,n), rest.length ? null : onDone); if(rest.length) praiseNext = { text:rest, onDone }; return; }
@@ -7132,16 +7307,27 @@ function say(text, onDone){
     else tts(t); }
   nextPart();
 }
+/* после арабской похвалы не повторяем «Верно! / Правильно!» в начале пояснения.
+   Если для короткой фразы нет записи, а для полной есть — играем полную (переозвучим позже). */
+const OK_LEAD = /^(Верно|Правильно|Молодец|Умница)[!.]\s+(?=\S)/;
+function okTrim(list){ const out=list.slice(); for(let i=0;i<out.length;i++){
+    if(PRAISE_SET.has(out[i]) && PRAISE_SET.has(out[i+1])){ out.splice(i+1,1); i--; continue; }   // две похвалы подряд — оставляем одну
+    const nx=out[i+1]; if(!PRAISE_SET.has(out[i]) || typeof nx!=='string' || !OK_LEAD.test(nx)) continue;
+    const t=nx.replace(OK_LEAD,''); const hasT=VOICE.files[t]||VOICE.parts[t], hasN=VOICE.files[nx]||VOICE.parts[nx];
+    if(hasT || !hasN) out[i+1]=t; }
+  return out; }
 function sayArPart(t, done){ if(NO_ROBOT){ console.warn('Нет записи:', t); return false; } if(!arVoice) pickAr(); if(!arVoice) return false;
   try{ const u=new SpeechSynthesisUtterance(t); u.lang=arVoice.lang; u.voice=arVoice; u.rate=.7; u.onend=done; u.onerror=done; speechSynthesis.speak(u); return true; }catch(e){ return false; } }
 const K_SHORT = ['Умница!','Молодец!','Правильно!','Верно!'];
+/* 01.12 (Меля): после верного ответа — одна похвала на арабском, без «Верно / Правильно» */
+const K_AR_OK = ['Ма ша Аллах!','Ма ша Аллах, табарака-Ллах!'];
 const K_DUA = ['Пусть Аллах благословит тебя!','Пусть Аллах увеличит твои знания!','Пусть Аллах будет доволен тобой!','Пусть Аллах сделает тебя из людей Корана!','Ма ша Аллах!','Баракаллаху фик!'];
-const K_PRAISE = K_SHORT.concat(K_DUA);
+const K_PRAISE = K_SHORT.concat(K_DUA, K_AR_OK);
 const PRAISE_SET = new Set(K_PRAISE);
 const K_TRY = ['Попробуй ещё раз','Подумай ещё','Почти! Попробуй ещё'];
 /* похвала: «Умница!» и иногда дуа — чтобы было понятно, за что дуа */
 const pick = a => a[Math.floor(Math.random()*a.length)];
-const kPraise = () => [pick(K_SHORT)];   // после ответа — только короткая похвала, дуа звучит в конце урока
+const kPraise = () => [pick(K_AR_OK)];   // после ответа — только короткая похвала, дуа звучит в конце урока
 const K_END_DUA = ['Пусть Аллах благословит тебя!','Пусть Аллах увеличит твои знания!','Пусть Аллах будет доволен тобой!','Пусть Аллах сделает тебя из людей Корана!'];
 /* неверный ответ в играх с буквами: другая огласовка или другая буква */
 const HARAKAT_RE = /[\u064B-\u0652]/;
@@ -7180,7 +7366,7 @@ function pointAt(el, delay=0, sweep=false){
 }
 document.addEventListener('pointerdown', e=>{ if(!e.target.closest('.k-hand')) hideHand(); }, true);
 
-const kImg = n => `<img src="${n}.webp" alt="" draggable="false">`;
+const kImg = n => `<img src="img/${n}.webp" alt="" draggable="false">`;
 const kPic = p => String(p).split(' ').map(t => t.startsWith('^') ? `<span class="k-txt">${esc(t.slice(1).replace(/\u00A0/g,' '))}</span>` : t==='#rug' ? RUG() : t.startsWith('%') ? letTile(t.slice(1)) : /^#(halq|lisan|shafa)/.test(t) ? housePic(t) : t.startsWith('@') ? kImg(t.slice(1)) : /^&[aiu]$/.test(t) ? lipsPic(t[1]) : t.startsWith('~') ? `<span class="sil">${t.slice(1)}</span>` : `<span>${t}</span>`).join('');
 const kAsk = text => `<div class="k-ask"><button class="k-spk" data-say aria-label="Послушать ещё раз">${ICON.spk}</button><p>${mix(text)}</p></div>`;
 const kNext = (label='Дальше') => `<div class="k-foot"><button class="k-go" data-go aria-label="${esc(label)}">${ICON.play}<span>${esc(label)}</span></button></div>`;
@@ -9840,7 +10026,7 @@ function progressTable(list, cid){
   const L = levelsFor(cid);
   if(!list.length) return `<div class="table-wrap"><div class="empty">В этом классе пока нет учениц.</div></div>`;
   return `<div class="table-wrap"><table>
-    <thead><tr><th>Ученица</th><th>Уровни 1 четверти</th><th>Звёзды</th><th>Заходила</th><th>Статус</th></tr></thead>
+    <thead><tr><th>Ученик</th><th>Уровни 1 четверти</th><th>Звёзды</th><th>Заходила</th><th>Статус</th></tr></thead>
     <tbody>${list.map(s=>{ const p=DB.progress[s.id]||{}; const [k,t]=statusOf(s);
       return `<tr><td><div class="who">${avatar(s)}<div><b>${esc(s.name)}</b><span>${esc(s.email)}</span></div></div></td>
       <td>${L.length?`<div class="lvl-dots">${L.map((l,i)=>`<span class="lvl-dot s${p[l.id]||0}" title="${esc(l.name)}: ${p[l.id]||0} из 3">${p[l.id]?p[l.id]+'★':i+1}</span>`).join('')}</div>`:'<span class="hint">Материал ещё не загружен</span>'}</td>
@@ -9891,7 +10077,7 @@ function viewTeacher(){
     body = `<div class="main-head"><div class="t"><small>Задания</small><h1>Как ученицы проходят уровни</h1><p>Видно только ваш класс: кто сколько прошёл и кому нужна помощь.</p></div></div>
       ${my.length?`<div class="toolbar"><div class="seg" role="group" aria-label="Класс">${tabs}</div></div>
       <div class="stats">
-        <div class="stat"><b class="tnum">${list.length}</b><span>${plural(list.length,'ученица','ученицы','учениц')} в классе</span></div>
+        <div class="stat"><b class="tnum">${list.length}</b><span>${plural(list.length,'ученик','ученика','учеников')} в классе</span></div>
         <div class="stat"><b class="tnum">${done}</b><span>прошли четверть</span></div>
         <div class="stat"><b class="tnum">${needHelp}</b><span>нужна помощь</span></div>
         <div class="stat"><b class="tnum">${list.reduce((a,s)=>a+starsOf(s.id),0)}</b><span>звёзд у класса</span></div>
@@ -10032,10 +10218,13 @@ const SIRA_DAYS = [
     [{kind:'tf',s:'После открытия Мекки Каабу очистили от идолов.',a:true,why:'Верно! Кааба снова стала домом поклонения только Аллаху.'}]],
 ];
 DB.courses = LIVE ? [] : [
-  { id:'c_sira', kind:'journey', title:'Сира в Рамадан', subtitle:'Путешествие по жизни Пророка ﷺ: 30 дней — 30 историй', color:'sand', icon:'kaaba', published:true, order:'all', start:'',
-    access:{ all:true, classes:[], members:[] },
-    lessons: SIRA_DAYS.map(([t,place,f,sunna,amb,check],i)=>({ id:'d'+(i+1), title:t, place, find:{ ic:f[0], n:f[1], note:f[2] }, sunna, ambient:amb, diary:'',
-      video:null, notes: i===0 ? 'Здесь будет конспект урока: устаза добавит его вместе с видео.\n\n- Главная мысль дня\n- Что запомнить' : '', slides:null, check })) },
+  /* 01.12 (Меля): «Сиру в Рамадан» отсюда убрали — Сира для детей живёт отдельно. Здесь пустые шаблоны отдельных курсов. */
+  { id:'c_adult', title:'Курс для взрослых (шаблон)', subtitle:'Отдельный курс Марказа: название, уроки и доступ заполните сами', color:'navy', icon:'book', published:false, order:'seq',
+    access:{ all:false, classes:[], members:['u19'] },
+    lessons:[ { id:'l1', title:'Урок 1', video:null, notes:'', slides:null, check:[] } ] },
+  { id:'c_kids', title:'Курс для детей (шаблон)', subtitle:'Отдельный курс для детей: название, уроки и доступ заполните сами', color:'sage', icon:'star', published:false, order:'seq',
+    access:{ all:false, classes:[], members:[] },
+    lessons:[ { id:'l1', title:'Урок 1', video:null, notes:'', slides:null, check:[] } ] },
 ];
 
 const COURSE_COLORS = { sky:['#DDF0F7','#7DB5CF'], sand:['#FBEFD8','#D9B46A'], sage:['#E5F1E2','#86BC97'], rose:['#FBE6E1','#E39C94'], navy:['#E2E8F3','#1F3A5F'] };
@@ -10187,7 +10376,7 @@ const FIND_SVG = {
 };
 const findPic = ic => FIND_SVG[ic] ? `<span class="fd-svg">${FIND_SVG[ic]}</span>` : kImg(ic||'star');
 const isJourney = c => c && c.kind==='journey';
-const viewerDep = me => (cls((me||{}).classId)||{}).dep || 's';
+const viewerDep = me => depC((cls((me||{}).classId)||{}).dep || 's');
 const pKey = (c,l,x) => cKey(c,l)+':'+x;
 function journeyOpen(c, i){
   if(adminPrev()) return true;
@@ -10461,20 +10650,51 @@ document.addEventListener('click', e=>{
 function adCourses(){
   if(S.editCourse && courseById(S.editCourse)) return courseEditor(courseById(S.editCourse));
   const L=DB.courses||[];
-  return headBlock('Учёба','Курсы','Отдельные курсы вне садика и мадрасы: видеоурок, конспект, презентация и проверка.', `<button class="btn btn-primary" data-act="crs-new">${ICON.plus} Новый курс</button>`)
+  return headBlock('Учёба','Курсы','Сира для детей и отдельные курсы. Каждый видят только те группы и ученики, кому вы поставили галочку.', `<button class="btn btn-primary" data-act="crs-new">${ICON.plus} Новый курс</button>`)
+    + skAdminBox()
+    + `<h3 class="dep-title">Отдельные курсы</h3>`
     + (L.length?`<div class="crs-adm">${L.map(c=>`<section class="box crs-adm-card"><div class="crs-adm-h"><span class="crs-ic" style="--cb:${(COURSE_COLORS[c.color]||COURSE_COLORS.sand)[0]}">${kImg(c.icon||'book')}</span>
         <div><b>${esc(c.title)}</b><span>${c.lessons.length} ${plural(c.lessons.length,'урок','урока','уроков')} · ${courseAudience(c)}</span></div>
         ${c.published?'<span class="pill good">Открыт</span>':'<span class="pill mute">Черновик</span>'}</div>
         <div class="row"><button class="btn btn-soft btn-sm" data-act="crs-edit" data-id="${c.id}">${ICON.edit} Редактировать</button><button class="btn btn-soft btn-sm" data-act="crs-preview" data-id="${c.id}">${ICON.eye} Посмотреть</button></div></section>`).join('')}</div>`
       : '<div class="box empty">Курсов пока нет. Нажмите «Новый курс».</div>');
 }
+/* 01.12: Сира для детей в админке — 4 ветки и доступ галочками */
+function skAdminBox(){
+  const A=DB.siraKids.access; const open=S.skAcc;
+  const who = b => students().filter(u=>skBranchFor(u)===b);
+  const ex = b => who(b)[0];
+  const brOf = c => c.dep==='s' ? (groupSex(c)==='b'?'s-b':'s-g') : c.dep==='b' ? 'm-b' : 'm-g';
+  const branches = Object.keys(SK_KIDS).map(b=>{ const n=who(b).length, e=ex(b); const B=SK_BR[b[0]];
+    const G=(A.classes||[]).map(cls).filter(c=>c && brOf(c)===b); const M=(A.members||[]).map(user).filter(u=>u && skBranchFor(u)===b && !(A.classes||[]).includes(u.classId));
+    const nv=Object.values(((DB.siraKids[b]||{}).videos)||{}).filter(Boolean).length;
+    return `<div class="skc-br"><b>${SK_KIDS[b]}</b><small>${B.pick.length} ${plural(B.pick.length,'урок','урока','уроков')} · мультиков загружено: ${nv} из ${B.pick.length}</small>
+      <div class="skc-acc"><span class="lbl">Доступ (${n} ${plural(n,'ребёнок','ребёнка','детей')}):</span>${G.length||M.length ? G.map(c=>`<span class="pill info">${esc(className(c).replace(DEPS[c.dep]+' · ',''))}</span>`).join('')+M.map(u=>`<span class="pill rose">${esc(u.name)}</span>`).join('') : '<span class="hint">никому не выдан</span>'}</div>
+      <div class="row"><button class="btn btn-soft btn-sm" data-act="skc-open" data-id="${b}">${ICON.edit} Открыть ветку</button>${e?`<button class="btn btn-soft btn-sm" data-act="viewas" data-id="${e.id}" title="${esc(e.name)}">${ICON.eye} Глазами ребёнка</button>`:''}</div></div>`; }).join('');
+  const grp = d => [1,2,3].map(n=>sortGroups(DB.classes.filter(x=>x.dep===d && x.n===n)).map(x=>`<label class="chk"><input type="checkbox" data-act="skc-cls" data-id="${x.id}" ${(A.classes||[]).includes(x.id)?'checked':''}><span>${esc(className(x))}</span></label>`).join('')).join('');
+  const others = students().filter(u=>u.classId && !(A.classes||[]).includes(u.classId)).sort((x,y)=>x.name.localeCompare(y.name));
+  const nCls=(A.classes||[]).length, nMem=(A.members||[]).length;
+  return `<section class="box crs-ed skc"><div class="box-h"><h3>Сира для детей</h3><span class="pill ${nCls||nMem?'good':'mute'}">${nCls||nMem?[nCls?nCls+' '+plural(nCls,'группа','группы','групп'):'', nMem?nMem+' '+plural(nMem,'ребёнок','ребёнка','детей'):''].filter(Boolean).join(' и '):'доступ никому не выдан'}</span></div>
+    <p class="hint">Мультики и игры о жизни Пророка ﷺ. У мальчиков и девочек свои ветки: свой прогресс и свои мультики. Мультик загружается внутри урока: «Открыть ветку» → урок.</p>
+    <div class="skc-grid">${branches}</div>
+    <button class="btn btn-soft btn-sm" data-act="skc-acc">${open?'Скрыть доступ':'Кому доступна — выбрать галочками'}</button>
+    ${open?`<div style="margin-top:12px">${secChecks(x=>`<label class="chk"><input type="checkbox" data-act="skc-cls" data-id="${x.id}" ${(A.classes||[]).includes(x.id)?'checked':''}><span>${esc(groupShort(x))}</span></label>`)}</div>
+      <p class="hint">И отдельных детей из других групп:</p>
+      <div class="crs-mem">${others.map(u=>`<label class="chk"><input type="checkbox" data-act="skc-mem" data-id="${u.id}" ${(A.members||[]).includes(u.id)?'checked':''}><span>${esc(u.name)} <small>${esc(className(cls(u.classId)))}</small></span></label>`).join('')}</div>`:''}
+  </section>`;
+}
+document.addEventListener('click', e=>{ const el=e.target.closest && e.target.closest('[data-act^="skc-"]'); if(!el) return; const act=el.dataset.act, A=DB.siraKids.access;
+  if(act==='skc-open'){ S.skBr=el.dataset.id; S.route='sira'; render(); window.scrollTo(0,0); return; }
+  if(act==='skc-acc'){ S.skAcc=!S.skAcc; render(); return; }
+  if(act==='skc-cls' || act==='skc-mem'){ const k=act==='skc-cls'?'classes':'members'; const set=new Set(A[k]||[]); el.checked?set.add(el.dataset.id):set.delete(el.dataset.id); A[k]=[...set]; render(); }
+});
 function courseAudience(c){ const a=c.access||{}; if(a.all) return 'для всех учеников';
   const n=(a.classes||[]).length, m=(a.members||[]).length; if(!n && !m) return 'доступ никому не выдан';
   return [n?`${n} ${plural(n,'группа','группы','групп')}`:'', m?`${m} ${plural(m,'ученик','ученика','учеников')}`:''].filter(Boolean).join(' и '); }
 const courseRoster = c => students().filter(s=>{ const a=c.access||{}; return a.all || (a.classes||[]).includes(s.classId) || (a.members||[]).includes(s.id); }).sort((x,y)=>x.name.localeCompare(y.name));
 function rosterTable(c){
   const who=courseRoster(c); if(!who.length) return '<p class="hint">Пока никого. Выберите выше всех учеников, группы или отдельных учеников.</p>';
-  return `<div class="table-wrap"><table class="tbl"><thead><tr><th>Ученица</th><th>Группа</th><th>Пройдено</th>${journeyHead(c)}<th>Последний вход</th></tr></thead>
+  return `<div class="table-wrap"><table class="tbl"><thead><tr><th>Ученик</th><th>Группа</th><th>Пройдено</th>${journeyHead(c)}<th>Последний вход</th></tr></thead>
     <tbody>${who.map(s=>`<tr><td><b>${esc(s.name)}</b><div class="hint">${esc(s.email||'')}</div></td><td>${s.classId?esc(className(cls(s.classId))):'<span class="pill rose">только курс</span>'}</td>
       <td class="tnum"><b>${courseDone(s.id,c)}</b> из ${c.lessons.length}</td>${journeyCells(c,s)}<td>${esc(ago(s.last))}</td></tr>`).join('')}</tbody></table></div>`;
 }
@@ -10499,12 +10719,12 @@ function courseEditor(c){
     </section>
     <section class="box crs-ed"><h3>Кому доступен</h3>
       <label class="chk big"><input type="checkbox" data-act="crs-all" ${a.all?'checked':''}><span>Всем ученикам платформы</span></label>
-      ${a.all?'':`<p class="hint">Или выберите группы:</p><div class="crs-grp"><div><b>Садик</b>${grp('s')}</div><div><b>Мадраса</b>${grp('m')}</div></div>
+      ${a.all?'':`<p class="hint">Или выберите группы:</p>${secChecks(x=>`<label class="chk"><input type="checkbox" data-act="crs-cls" data-id="${x.id}" ${a.classes.includes(x.id)?'checked':''} ${a.all?'disabled':''}><span>${esc(groupShort(x))}</span></label>`)}
       <p class="hint">И отдельных учеников (например, кто купил только этот курс):</p>
       <div class="crs-mem">${others.length?others.map(s=>`<label class="chk"><input type="checkbox" data-act="crs-mem" data-id="${s.id}" ${a.members.includes(s.id)?'checked':''}><span>${esc(s.name)}${s.classId?` <small>${esc(className(cls(s.classId)))}</small>`:' <small>только курсы</small>'}</span></label>`).join(''):'<p class="hint">Все ученики уже в выбранных группах.</p>'}</div>`}
       <p class="hint">Ученика «только для курса» можно добавить в разделе «Ученицы» без группы.</p>
     </section>
-    <section class="box crs-ed"><div class="box-h"><h3>Ученицы курса</h3><span class="pill info">${courseRoster(c).length}</span></div>${rosterTable(c)}</section>
+    <section class="box crs-ed"><div class="box-h"><h3>Ученики курса</h3><span class="pill info">${courseRoster(c).length}</span></div>${rosterTable(c)}</section>
     <section class="box crs-ed"><div class="box-h"><h3>Уроки</h3><button class="btn btn-primary btn-sm" data-act="crs-ladd">${ICON.plus} Добавить урок</button></div>
       ${c.lessons.length?`<ol class="crs-ed-list">${les}</ol>`:'<p class="hint">Уроков пока нет.</p>'}</section>
     <div class="row"><button class="btn btn-soft" data-act="crs-del" data-id="${c.id}" style="color:var(--bad)">${ICON.trash} Удалить курс</button></div>`;
@@ -10622,6 +10842,8 @@ const DEP_INFO = {
       text:'Первые знания об Аллахе, буквы Корана и красивые манеры — через истории, игры и задания. Читать уметь не нужно: всё озвучено.' },
   m:{ name:'Мадраса', ar:'مَدْرَسَةُ الْحُسْنَى', age:'8–14 лет', pic:'rahle', tone:'m',
       text:'Основы веры, таджвид, арабский язык, фикх и истории праведных женщин. Уроки с учителем онлайн и задания на платформе.' },
+  b:{ name:'Мадраса', ar:'مَدْرَسَةُ الْحُسْنَى', age:'мальчики от 8 лет', pic:'rahle', tone:'m',
+      text:'Основы религии, адаб, фикх и истории сподвижников. Уроки с учителем онлайн и задания на платформе.' },
 };
 const SUBJ_INFO = {
   osn:'Таухид, имена Аллаха, пророки и столпы ислама.',
@@ -10635,8 +10857,9 @@ const SUBJ_INFO = {
   fiqh:'Чистота, вуду и намаз: как правильно.',
   tashih:'Исправляем чтение коротких сур.',
   mothers:'Жизнь ‘Аиши и других матерей правоверных.',
+  sahaba:'Жизнь сподвижников Пророка ﷺ: чему мы у них учимся.',
 };
-const SUBJ_IC = { osn:'book', tajweed:'notebook', adab:'flower', obzh:'house', army:'cloud', hadith:'star2', arabic:'palette', prophets:'star', fiqh:'drop', tashih:'rahle', mothers:'moon' };
+const SUBJ_IC = { osn:'book', tajweed:'notebook', adab:'flower', obzh:'house', army:'cloud', hadith:'star2', arabic:'palette', prophets:'star', fiqh:'drop', tashih:'rahle', mothers:'moon', sahaba:'star' };
 function depSubjects(dep){
   const seen = {}, out = [];
   Object.keys(PROGRAM).filter(k=>k[0]===dep).sort().forEach(k=>PROGRAM[k].forEach(x=>{ if(!seen[x.id]){ seen[x.id]=1; out.push(x); } }));
@@ -10683,7 +10906,7 @@ function viewHub(){
       <button class="cab-btn sm ${x.n?'dark':'off'}" data-act="hub-subj" data-id="${x.id}" ${x.n?'':'disabled'}>${x.d?'Продолжить':'Начать'} <span aria-hidden="true">→</span></button></article>`).join('');
   const lib = [['book','Конспекты','Короткие записи к каждому уроку'],['palette','Презентации','Слайды с уроков учителя'],['star2','Аудио','Дуа, суры и буквы — слушать и повторять'],['notebook','Записи уроков','Видео прошедших занятий']]
     .map(([ic,t,d],i)=>`<div class="cab-libi" style="--i:${i}"><span class="cl-ic">${kImg(ic)}</span><b>${t}</b><small>${d}</small><span class="cl-soon">скоро</span></div>`).join('');
-  const deps = ['s','m'].map((d,i)=>{ const D=DEP_INFO[d], mine=d===myDep;
+  const deps = ['s', myDep==='b'?'b':'m'].map((d,i)=>{ const D=DEP_INFO[d], mine=d===myDep;
     return `<div class="cab-dep${mine?' mine':''}" style="--i:${i}"><span class="cd-pic">${kImg(D.pic)}</span><div><b>${D.name}</b><small>${D.age}</small></div>${mine?'<span class="cd-tag">Ты здесь</span>':''}<span class="cd-ar" lang="ar">${D.ar}</span></div>`; }).join('');
   return `${viewAsBar()}<div class="cab-hub v2">
    <aside class="cab-side">${SIDE_TOG()}
@@ -10710,6 +10933,7 @@ function viewHub(){
       ${subs.length?`<section class="cab-sec" id="ch-subj"><div class="cab-h"><small>Учёба</small><h2>Мой маршрут</h2><span>Каждый предмет — свой путь. Иди по шагам, звёзды копятся.</span></div><div class="cab-tracks">${subjCards}</div></section>`:''}
       ${sched.length?`<section class="cab-sec" id="ch-week"><div class="cab-h"><small>Неделя</small><h2>Расписание</h2><span>Живые уроки с учителем онлайн. Время — по Мекке (как в Москве).</span></div>
         <div class="cab-week">${sched.map((e,i)=>{ const t=user(e.teacherId); return `<div class="cw" style="--i:${i}"><b>${DAYS[e.day]}</b><span class="tnum">${e.time}</span><em>${esc((subj(e.subjectId)||{}).name||'')}</em><small>${t?esc(t.name):''}</small></div>`; }).join('')}</div></section>`:''}
+      ${skBranchFor(me)?`<section class="cab-sec" id="ch-sira"><div class="cab-h"><small>Мультики и игры</small><h2>${SK_BR[skBranchFor(me)[0]].title}</h2></div><button type="button" class="sk-hubcard" data-act="sk-open" style="background-image:url('sira/mecca.jpg')"><span><b>${SK_BR[skBranchFor(me)[0]].title}</b><small>${SK_BR[skBranchFor(me)[0]].sub}</small><i>Отправиться в путь →</i></span></button></section>`:''}
       ${crs.length?`<section class="cab-sec" id="ch-crs"><div class="cab-h"><small>Дополнительно</small><h2>Курсы</h2></div><div class="cab-tracks">${crs.map((k,i)=>{ const d=courseDone(me.id,k), n=k.lessons.length, pc=n?Math.round(d/n*100):0; return `<article class="cab-track" style="--i:${i};--p:${pc}"><div class="ct-top"><span class="ct-ic">${kImg('star')}</span><span class="ct-badge">Курс</span></div><h3>${esc(k.title)}</h3><div class="ct-meta"><span>${n} ${plural(n,'урок','урока','уроков')}</span><span>${d} пройдено</span></div><div class="ct-bar"><i></i></div><button class="cab-btn sm dark" data-act="hub-crs">Открыть <span aria-hidden="true">→</span></button></article>`; }).join('')}</div></section>`:''}
       <section class="cab-sec" id="ch-lib"><div class="cab-h"><small>Материалы</small><h2>Библиотека</h2><span>Всё для повторения дома — в одном месте.</span></div><div class="cab-lib">${lib}</div></section>
       <section class="cab-sec" id="ch-news"><div class="cab-h"><small>Новости</small><h2>Объявления</h2></div><div class="cab-feed hub-feed">${hubNotices(me)}</div></section>
@@ -10749,8 +10973,8 @@ document.addEventListener('click', e=>{
 
 /* --- админка: объявления --- */
 function adNews(){
-  const opts = `<option value="all">Вся школа</option><option value="s">Садик</option><option value="m">Мадраса</option>${DB.classes.map(c=>`<option value="${c.id}">${esc(className(c))}</option>`).join('')}`;
-  const toName = t => t==='all'?'Вся школа':t==='s'?'Садик':t==='m'?'Мадраса':className(cls(t)||{name:'?'});
+  const opts = `<option value="all">Вся школа</option><option value="s">Садик</option><option value="m">Мадраса</option><option value="b">Мадраса (мальчики)</option>${DB.classes.map(c=>`<option value="${c.id}">${esc(className(c))}</option>`).join('')}`;
+  const toName = t => t==='all'?'Вся школа':t==='s'?'Садик':t==='m'?'Мадраса':t==='b'?'Мадраса (мальчики)':className(cls(t)||{name:'?'});
   const L = (DB.news||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   return headBlock('Связь','Объявления','Ученицы видят объявления на главной странице сразу после входа.') + `
     <section class="box"><div class="box-h"><h3>Новое объявление</h3></div>
@@ -10831,7 +11055,7 @@ document.addEventListener('submit', e=>{
    ADMIN
    ========================================================================= */
 const ADMIN_TABS_ALL = [
-  ['overview','Обзор','home'],['students','Ученицы','kids'],['teachers','Учителя','teacher'],
+  ['overview','Обзор','home'],['students','Ученики','kids'],['teachers','Учителя','teacher'],
   ['classes','Классы','arch'],['schedule','Расписание','layers'],['journal','Журнал','edit'],['quarters','Доступ','lock'],['news','Объявления','mail'],['courses','Курсы','trophy'],['admins','Админы','shield']
 ];
 function viewAdmin(){
@@ -10873,16 +11097,16 @@ function adOverview(){
   const recent = st.filter(s=>s.last).sort((a,b)=>new Date(b.last)-new Date(a.last)).slice(0,5);
   const week = st.filter(s=>s.last && (Date.now()-new Date(s.last))<7*864e5).length;
   const dep = d => { const C=DB.classes.filter(c=>c.dep===d); const n=st.filter(s=>(cls(s.classId)||{}).dep===d).length;
-    return `<button class="ov-dep" data-act="atab" data-tab="classes"><span class="ov-dep-n tnum">${n}</span><span><b>${DEPS[d]}</b><small>${plural(n,'ученица','ученицы','учениц')} · ${C.length} ${plural(C.length,'группа','группы','групп')}</small></span><span class="ov-arrow">→</span></button>`; };
+    return `<button class="ov-dep" data-act="atab" data-tab="classes"><span class="ov-dep-n tnum">${n}</span><span><b>${DEPS[d]}</b><small>${plural(n,'ученик','ученика','учеников')} · ${C.length} ${plural(C.length,'группа','группы','групп')}</small></span><span class="ov-arrow">→</span></button>`; };
   return headBlock('Обзор','Ас-саляму алейкум!','Вся школа на одном экране. Успехи по предметам — внутри каждого класса.',
-      `<button class="btn btn-primary" data-act="student-new">${ICON.plus} Добавить ученицу</button>`) + `
+      `<button class="btn btn-primary" data-act="student-new">${ICON.plus} Добавить ученика</button>`) + `
     <div class="stats">
-      <div class="stat"><b class="tnum">${active.length}</b><span>${plural(active.length,'ученица','ученицы','учениц')} с доступом</span></div>
+      <div class="stat"><b class="tnum">${active.length}</b><span>${plural(active.length,'ученик','ученика','учеников')} с доступом</span></div>
       <div class="stat"><b class="tnum">${teachers().length}</b><span>${plural(teachers().length,'учитель','учителя','учителей')}</span></div>
       <div class="stat"><b class="tnum">${week}</b><span>заходили за неделю</span></div>
       <div class="stat"><b class="tnum">${help.length}</b><span>нужна помощь</span></div>
     </div>
-    <div class="ov-deps">${['s','m'].map(dep).join('')}</div>
+    <div class="ov-deps">${['s','m','b'].map(dep).join('')}</div>
     <div class="grid-2">
       <section class="box"><div class="box-h"><h3>Кому нужна помощь</h3><button class="btn btn-soft btn-sm more" data-act="atab" data-tab="students">Все ученицы</button></div>
         ${help.length?`<div class="list">${help.map(s=>`<div class="list-row">${avatar(s)}<div class="grow"><b>${esc(s.name)}</b><span>${esc(className(cls(s.classId)))} · заходила ${ago(s.last)}</span></div><span class="pill warn">${doneCount(s.id)} из ${levelsFor(s.classId).length}</span></div>`).join('')}</div>`:'<p class="hint">Все справляются.</p>'}
@@ -10901,37 +11125,47 @@ function adOverview(){
 }
 
 /* --- students --- */
+const secKeyOf = c => c.dep==='s' ? 's-'+(groupSex(c)||'g') : c.dep==='b' ? 'b-b' : 'm-g';
+/* строки учеников: заголовок раздела, внутри по классам */
+function stRows(list, row){
+  const parts=[]; const groups=[...KID_SECTIONS.map(([d,sx,t])=>[d+'-'+sx,t]),['none','Только отдельные курсы']];
+  groups.forEach(([k,t])=>{ const L=list.filter(s=>{ const c=cls(s.classId); return k==='none' ? !c : c && secKeyOf(c)===k; }); if(!L.length) return;
+    parts.push(`<tr class="st-sec"><td colspan="7"><b>${t}</b> <span class="hint">· ${L.length} ${plural(L.length,'ученик','ученика','учеников')}</span></td></tr>`);
+    [1,2,3,0].forEach(n=>{ const M=L.filter(s=>((cls(s.classId)||{}).n||0)===n).sort((a,b)=>a.name.localeCompare(b.name)); if(!M.length) return;
+      if(n) parts.push(`<tr class="st-cls"><td colspan="7">${n} класс</td></tr>`); M.forEach(s=>parts.push(row(s))); }); });
+  return parts.join(''); }
 function adStudents(){
   const f = S.filters;
   let list = students();
-  if(f.dep!=='all') list = list.filter(s=>(cls(s.classId)||{}).dep===f.dep);
+  if(f.dep==='none') list = list.filter(s=>!s.classId);
+  else if(f.dep!=='all') list = list.filter(s=>{ const c=cls(s.classId); return c && (secKeyOf(c)===f.dep || c.dep===f.dep); });
   if(f.cls!=='all') list = list.filter(s=>s.classId===f.cls);
   if(f.q) { const q=f.q.toLowerCase(); list = list.filter(s=>s.name.toLowerCase().includes(q)||s.email.includes(q)); }
-  const clsOpts = DB.classes.filter(c=>f.dep==='all'||c.dep===f.dep).map(c=>`<option value="${c.id}" ${f.cls===c.id?'selected':''}>${esc(className(c))}</option>`).join('');
-  return headBlock('Журнал','Ученицы','Ученица и родитель входят по одной почте. Здесь вы добавляете учениц, переводите их в другой класс и закрываете доступ.',
-      `<button class="btn btn-soft" data-act="student-bulk">${ICON.upload} Добавить списком</button><button class="btn btn-primary" data-act="student-new">${ICON.plus} Добавить ученицу</button>`) + `
+  const clsOpts = sortGroups(DB.classes.filter(c=>f.dep==='all'||secKeyOf(c)===f.dep||c.dep===f.dep)).map(c=>`<option value="${c.id}" ${f.cls===c.id?'selected':''}>${esc(className(c))}</option>`).join('');
+  return headBlock('Журнал','Ученики','Ученик и родитель входят по одной почте. Здесь вы добавляете учеников, переводите их в другой класс и закрываете доступ.',
+      `<button class="btn btn-soft" data-act="student-bulk">${ICON.upload} Добавить списком</button><button class="btn btn-primary" data-act="student-new">${ICON.plus} Добавить ученика</button>`) + `
     <div class="toolbar">
       <div class="seg" role="group" aria-label="Отдел">
-        ${[['all','Все'],['m','Мадраса'],['s','Садик']].map(([v,n])=>`<button data-act="f-dep" data-v="${v}" aria-pressed="${f.dep===v}">${n}</button>`).join('')}
+        ${[['all','Все'],...KID_SECTIONS.map(([d,sx,t])=>[d+'-'+sx,t]),['none','Только курсы']].map(([v,n])=>`<button data-act="f-dep" data-v="${v}" aria-pressed="${f.dep===v}">${n}</button>`).join('')}
       </div>
       <select class="input" id="f-cls" aria-label="Класс"><option value="all">Все классы</option>${clsOpts}</select>
       <label class="search"><span class="sr">Поиск</span>${ICON.search}<input class="input" id="f-q" placeholder="Имя или почта" value="${esc(f.q)}"></label>
     </div>
     <div class="table-wrap"><table>
-      <thead><tr><th>Ученица</th><th>Класс</th><th>Учителя</th><th>Прогресс</th><th>Посещаемость</th><th>Статус</th><th></th></tr></thead>
-      <tbody>${list.length? list.map(s=>{ const c=cls(s.classId); const tt=groupTeachers(s.classId); const tot=levelsFor(s.classId).length; const d=doneCount(s.id); const [k,tx]=statusOf(s);
+      <thead><tr><th>Ученик</th><th>Класс</th><th>Учителя</th><th>Прогресс</th><th>Посещаемость</th><th>Статус</th><th></th></tr></thead>
+      <tbody>${list.length? stRows(list, s=>{ const c=cls(s.classId); const tt=groupTeachers(s.classId); const tot=levelsFor(s.classId).length; const d=doneCount(s.id); const [k,tx]=statusOf(s);
         return `<tr><td><div class="who">${avatar(s)}<div><b>${esc(s.name)}</b><span>${esc(s.email)}</span></div></div></td>
-        <td><span class="tag">${esc(className(c))}</span></td>
+        <td><span class="tag">${c?esc(c.n+' класс · '+groupShort(c)):'только курсы'}</span></td>
         <td>${tt.length?tt.map(x=>esc(x.name)).join(', '):'<span class="hint">нет уроков</span>'}</td>
         <td>${tot?`<div class="prog-cell"><div class="bar"><i style="width:${d/tot*100}%"></i></div><span class="tnum">${d}/${tot}</span></div>`:'<span class="hint">нет материала</span>'}</td>
         <td>${(()=>{ const r=attStats(s.id); const p=attPct(r); return p==null?'<span class="hint">нет отметок</span>':`<span class="tnum" style="font-weight:700;color:${p<80?'var(--bad)':'var(--good)'}">${p}%</span> <span class="hint">· ${r.n} ${plural(r.n,'пропуск','пропуска','пропусков')}</span>`; })()}</td>
-        <td><span class="pill ${k}">${tx}</span></td>
+        <td><span class="pill ${k}">${tx}</span>${s.last?`<div class="hint" style="margin-top:4px;white-space:nowrap">${esc(visitInfo(s))}</div>`:''}</td>
         <td><div class="row-actions">
-          <button class="icon-btn" data-act="viewas" data-id="${s.id}" title="Посмотреть как она" aria-label="Посмотреть как ${esc(s.name)}">${ICON.eye}</button>
+          <button class="icon-btn" data-act="viewas" data-id="${s.id}" title="Посмотреть его глазами" aria-label="Посмотреть как ${esc(s.name)}">${ICON.eye}</button>
           <button class="icon-btn" data-act="student-edit" data-id="${s.id}" title="Изменить или перевести" aria-label="Изменить">${ICON.edit}</button>
           <button class="icon-btn" data-act="student-toggle" data-id="${s.id}" title="${s.active?'Закрыть доступ':'Открыть доступ'}" aria-label="${s.active?'Закрыть доступ':'Открыть доступ'}">${s.active?ICON.ban:ICON.unlock}</button>
           <button class="icon-btn" data-act="student-del" data-id="${s.id}" title="Удалить" aria-label="Удалить">${ICON.trash}</button>
-        </div></td></tr>`; }).join('') : `<tr><td colspan="7"><div class="empty">Никого не нашли. Измените фильтр или добавьте ученицу.</div></td></tr>`}</tbody>
+        </div></td></tr>`; }) : `<tr><td colspan="7"><div class="empty">Никого не нашли. Измените фильтр или добавьте ученика.</div></td></tr>`}</tbody>
     </table></div>`;
 }
 function classSelect(id, val){
@@ -10994,17 +11228,17 @@ function teacherModal(t){
 function adClasses(){
   const card = c => { const list=classStudents(c.id); const tt=groupTeachers(c.id); const n=DB.schedule.filter(e=>e.classId===c.id).length; const sx=groupSex(c);
     return `<article class="class-card grp"><div class="top"><div style="min-width:0"><h3>${esc(groupLabel(c)||'Одна группа')}</h3>
-        ${c.dep==='s'&&sx?`<span class="pill ${sx==='b'?'info':'rose'}">${sx==='b'?'Мальчики':'Девочки'}</span>`:''}</div></div>
+        ${(c.dep==='s'||c.dep==='b')&&sx?`<span class="pill ${sx==='b'?'info':'rose'}">${sx==='b'?'Мальчики':'Девочки'}</span>`:''}</div></div>
       <div class="meta"><div><b class="tnum">${list.length}</b>${sx==='b'?'учеников':'учениц'}</div><div><b class="tnum">${n}</b>уроков в неделю</div></div>
       <p class="hint" style="margin:0">Учителя: ${tt.length?tt.map(x=>esc(x.name)).join(', '):'нет уроков'}</p>
       ${list.length?`<div class="cls-subj">${subjProgress(c.id).map(p=>`<div class="cs-row"><span>${esc(p.name)}</span>${p.pct==null?'<i class="hint">нет уроков</i>':`<div class="bar"><i style="width:${p.pct}%"></i></div><b class="tnum">${p.pct}%</b>`}</div>`).join('')}</div>`:''}
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-soft btn-sm" data-act="class-open" data-id="${c.id}">${sx==='b'?'Ученики':'Ученицы'}</button><button class="btn btn-soft btn-sm" data-act="class-sched" data-id="${c.id}">Расписание</button><button class="btn btn-soft btn-sm" data-act="class-quarters" data-id="${c.id}">Доступ</button></div></article>`; };
-  const block = d => [1,2,3].map(n=>{ const L=sortGroups(DB.classes.filter(c=>c.dep===d && c.n===n)); if(!L.length) return '';
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-soft btn-sm" data-act="class-open" data-id="${c.id}">Ученики</button><button class="btn btn-soft btn-sm" data-act="class-sched" data-id="${c.id}">Расписание</button><button class="btn btn-soft btn-sm" data-act="class-quarters" data-id="${c.id}">Доступ</button>${list.length?`<button class="btn btn-soft btn-sm" data-act="viewas" data-id="${list[0].id}" title="${esc(list[0].name)}">${ICON.eye} Посмотреть</button>`:''}</div></article>`; };
+  const block = (d,sx) => [1,2,3].map(n=>{ const L=sortGroups(secClasses(d,sx,n)); if(!L.length) return '';
       const tot=L.reduce((a,c)=>a+classStudents(c.id).length,0); const bg=['var(--sky)','var(--sun-soft)','var(--sage)'][n-1];
       return `<section class="cls-block"><div class="cls-head"><span class="arch-ic" style="background:${bg}">${n}</span><div><h3>${n} класс</h3><span class="hint">${L.length} ${plural(L.length,'группа','группы','групп')} · ${tot} ${plural(tot,'ребёнок','ребёнка','детей')}</span></div></div>
         <div class="class-grid">${L.map(card).join('')}</div></section>`; }).join('');
-  return headBlock('Структура','Классы и группы','Сначала садик, потом мадраса. Внутри — классы по порядку, в классе его группы: утренние, потом вечерние.') +
-    ['s','m'].map(d=>`<div class="dep-title">${DEPS[d]}</div>${block(d)}`).join('');
+  return headBlock('Структура','Классы и группы','Четыре раздела: садик девочки и мальчики, мадраса девочки и мальчики. В каждом 1, 2 и 3 класс, в классе — его группы.') +
+    KID_SECTIONS.map(([d,sx,t])=>`<div class="dep-title">${t}</div>${block(d,sx)||'<p class="hint">Групп пока нет.</p>'}`).join('');
 }
 
 /* --- quarters --- */
@@ -11043,12 +11277,27 @@ function adminModal(){
 }
 
 /* --- view-as picker --- */
+/* 01.12: по одному примеру на каждый класс и пол + по одному на каждый отдельный курс */
+function vaKids(){
+  const SX = {b:'мальчики', g:'девочки'};
+  const item = (u, t, sub) => u ? `<button class="va-item" data-act="viewas" data-id="${u.id}">${avatar(u)}<div><b>${esc(t)}</b><span>${esc(sub)}</span></div>${ICON.chev}</button>`
+    : `<div class="va-item" style="opacity:.55;cursor:default"><div><b>${esc(t)}</b><span>${esc(sub)}</span></div></div>`;
+  const part = (title, d, sexes) => { const out=[];
+    [1,2,3].forEach(n=>sexes.forEach(sx=>{ const G=DB.classes.filter(c=>c.dep===d && c.n===n && groupSex(c)===sx); if(!G.length) return;
+      const u=students().find(s=>G.some(c=>c.id===s.classId));
+      out.push(item(u, `${n} класс`, u ? 'пример: '+u.name : 'пока нет учеников')); }));
+    return out.length ? `<div class="field"><label>${title}</label><div class="va-list">${out.join('')}</div></div>` : ''; };
+  const crs = (DB.courses||[]).map(c=>{ const R=courseRoster(c); const u=R.find(s=>!s.classId)||R[0];
+    return item(u, c.title, u ? 'пример: '+u.name+(u.classId?' · '+className(cls(u.classId)):' · только курс') : 'доступ никому не выдан'); }).join('');
+  return KID_SECTIONS.map(([d,sx,t])=>part(t,d,[sx])).join('')
+    + (crs ? `<div class="field"><label>Отдельные курсы (Марказ)</label><div class="va-list">${crs}</div></div>` : '');
+}
 function viewAsModal(){
   const row = (u, sub) => `<button class="va-item" data-act="viewas" data-id="${u.id}">${avatar(u)}<div><b>${esc(u.name)}</b><span>${esc(sub)}</span></div>${ICON.chev}</button>`;
   openModal(`<div class="modal" role="dialog" aria-label="Посмотреть как">
-    <div><h2>Посмотреть как…</h2><p class="sub">Откроется кабинет глазами учителя или ученицы. Ничего не изменится и не сохранится.</p></div>
-    <div class="field"><label>Учителя</label><div class="va-list">${teachers().map(t=>row(t, teacherClasses(t.id).map(className).join(', ')||'без класса')).join('')}</div></div>
-    ${['m','s'].map(d=>`<div class="field"><label>Ученицы: ${DEPS[d]}</label><div class="va-list">${students().filter(s=>(cls(s.classId)||{}).dep===d).map(s=>row(s, className(cls(s.classId)).replace(DEPS[d]+' · ',''))).join('')}</div></div>`).join('')}
+    <div><h2>Посмотреть как…</h2><p class="sub">Откроется кабинет глазами учителя или ребёнка. Для детей — по одному примеру на каждый класс и пол. Ничего не изменится и не сохранится.</p></div>
+    <div class="field"><label>Учителя</label><div class="va-list">${teachers().map(t=>{ const n=teacherClasses(t.id).length; return row(t, n?n+' '+plural(n,'группа','группы','групп'):'без групп'); }).join('')}</div></div>
+    ${vaKids()}
     <div class="modal-foot"><button class="btn btn-soft" data-act="modal-close">Закрыть</button></div></div>`);
 }
 
@@ -11138,12 +11387,12 @@ document.addEventListener('click', e=>{
       if(s.active) confirmBox('Закрыть доступ?', `${esc(s.name)} не сможет войти, пока вы не откроете доступ снова. Её звёзды сохранятся.`, 'Закрыть доступ', ()=>{ s.active=false; render(); toast('Доступ закрыт'); });
       else { s.active=true; render(); toast('Доступ открыт'); } break; }
     case 'student-del': { if(!guardAdmin()) return; const s=user(id);
-      confirmBox('Удалить ученицу?', `${esc(s.name)} и все её звёзды будут удалены. Это нельзя отменить.`, 'Удалить', ()=>{ DB.users=DB.users.filter(u=>u.id!==id); delete DB.progress[id]; render(); toast('Ученица удалена'); }); break; }
+      confirmBox('Удалить ученика?', `${esc(s.name)} и все звёзды будут удалены. Это нельзя отменить.`, 'Удалить', ()=>{ DB.users=DB.users.filter(u=>u.id!==id); delete DB.progress[id]; render(); toast('Ученик удалён'); }); break; }
     case 'teacher-new': teacherModal(null); break;
     case 'teacher-edit': teacherModal(user(id)); break;
     case 'teacher-del': { if(!guardAdmin()) return; const t=user(id);
       confirmBox('Удалить учителя?', `${esc(t.name)} потеряет доступ. Её уроки в расписании останутся без учителя, ученицы и их звёзды сохранятся.`, 'Удалить', ()=>{ DB.schedule.forEach(e=>{ if(e.teacherId===id) e.teacherId=null; }); DB.users=DB.users.filter(u=>u.id!==id); render(); toast('Учитель удалён'); }); break; }
-    case 'class-open': { const c=cls(id); S.filters={dep:c.dep,cls:c.id,q:''}; S.adminTab='students'; render(); break; }
+    case 'class-open': { const c=cls(id); S.filters={dep:secKeyOf(c),cls:c.id,q:''}; S.adminTab='students'; render(); break; }
     case 'class-sched': S.scFilter={t:'all',c:id}; S.adminTab='schedule'; render(); window.scrollTo(0,0); break;
     case 'class-quarters': S.quarterSel=id; S.adminTab='quarters'; render(); break;
     case 'admin-new': if(realMe().role!=='owner') return; adminModal(); break;
@@ -11204,7 +11453,7 @@ document.addEventListener('submit', e=>{
     if(name.length<2) return err.textContent='Введите имя ученицы.';
     if(!EMAIL_RE.test(email)) return err.textContent='Проверьте почту: похоже, в ней ошибка.';
     if(emailTaken(email,id)) return err.textContent='Эта почта уже есть в журнале.';
-    if(id){ const s=user(id); const moved=s.classId!==cid; Object.assign(s,{name,email,classId:cid}); toast(moved?'Ученица переведена в '+className(cls(cid)):'Изменения сохранены'); }
+    if(id){ const s=user(id); const moved=s.classId!==cid; Object.assign(s,{name,email,classId:cid}); toast(moved?'Ученик переведён в '+className(cls(cid)):'Изменения сохранены'); }
     else { DB.users.push({id:uid('u'),role:'student',name,email,classId:cid,active:true,last:null}); toast('Добавлено'); }
     closeModal(); render();
   }
@@ -11318,7 +11567,7 @@ function takeState(){
 }
 function defaultQuarters(c){
   return [1,2,3,4,5].map(n => ({ n, open: n===1, date: Q_DATES[n-1],
-    title: (CONTENT[c.dep+c.n+'-'+n]||{}).title || (n===1 ? 'Материал загружается' : 'Четверть '+n) }));
+    title: (CONTENT[depC(c.dep)+c.n+'-'+n]||{}).title || (n===1 ? 'Материал загружается' : 'Четверть '+n) }));
 }
 async function loadAll(){
   const email = SB.sess.email;
@@ -12030,15 +12279,15 @@ function weekLine(entries){
   </svg>`;
 }
 const DAYS_SHORT = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
-const DEP_FULL = { s:['Рауда AL-Husna','Дошкольный возраст','leaf'], m:['Мадраса AL-Husna','От 8 лет','cap'] };
+const DEP_FULL = { s:['Рауда AL-Husna','Дошкольный возраст','leaf'], m:['Мадраса AL-Husna','От 8 лет','cap'], b:['Мадраса мальчиков','От 8 лет','cap'] };
 const depOfClass = id => (cls(id)||{}).dep;
-const shortDep = d => d==='s' ? 'Рауда' : d==='m' ? 'Мадраса' : '';
+const shortDep = d => d==='s' ? 'Рауда' : d==='m' ? 'Мадраса' : d==='b' ? 'Мадраса (м)' : '';
 function jmTop(kicker, title, sub, me, opts={}){
   const hasNews = (DB.news||[]).some(n=>n.date && n.date>=daysAgoISO(7));
   return `<div class="jm-top">${opts.pen?`<img class="jm-pen" src="${JM}pen-top.webp" alt="" aria-hidden="true">`:''}
     <div class="jm-hello"><small>${kicker}</small><h1>${title}</h1>${sub?`<p class="${opts.pen?'u':''}">${sub}</p>`:''}</div>
     <div class="jm-tools">
-      ${opts.wide?`<button type="button" class="jm-search" data-cs-open>${JI.search}<span>Поиск: ученица, учитель, группа…</span></button>`:`<button type="button" class="jm-ib" data-cs-open aria-label="Поиск">${JI.search}</button>`}
+      ${opts.wide?`<button type="button" class="jm-search" data-cs-open>${JI.search}<span>Поиск: ученик, учитель, группа…</span></button>`:`<button type="button" class="jm-ib" data-cs-open aria-label="Поиск">${JI.search}</button>`}
       <button type="button" class="jm-ib" data-act="${opts.bellAct||'atab'}" data-tab="${opts.bellTab||'news'}" aria-label="Объявления">${JI.bell}${hasNews?'<i></i>':''}</button>
       ${opts.wide?`<span class="jm-ib dark" aria-hidden="true">${JI.user}</span>`:`<span class="jm-me"><span class="jm-ib">${JI.user}</span>${esc(me.name)}</span>`}
     </div></div>`;
@@ -12046,19 +12295,19 @@ function jmTop(kicker, title, sub, me, opts={}){
 /* ---------- админ: главная ---------- */
 function adOverviewJM(){
   const me = actor(); const st = students(); const active = st.filter(s=>s.active);
-  const deps = ['s','m'].filter(d=>DB.classes.some(c=>c.dep===d));
+  const deps = ['s','m','b'].filter(d=>DB.classes.some(c=>c.dep===d));
   const since = daysAgoISO(14);
   const all = attAgg(DB.schedule, since);
   const attAll = pctOf(all.p, all.n);
   const depCard = d => { const E=DB.schedule.filter(e=>depOfClass(e.classId)===d); const r=attAgg(E, since); const p=pctOf(r.p,r.n); const n=st.filter(s=>depOfClass(s.classId)===d).length; const [nm,age,ic]=DEP_FULL[d];
-    return `<button type="button" class="jm-dep" data-act="atab" data-tab="classes"><span class="ic">${JI[ic]}</span><span><b>${nm}</b><small>${age}</small><span class="n">${n} ${plural(n,'ученица','ученицы','учениц')}</span></span><span class="jm-ring" style="--p:${p||0}" title="Посещаемость за 2 недели"><span>${p==null?'—':p+'%'}</span></span><span class="go">${jmArrow}</span></button>`; };
+    return `<button type="button" class="jm-dep" data-act="atab" data-tab="classes"><span class="ic">${JI[ic]}</span><span><b>${nm}</b><small>${age}</small><span class="n">${n} ${d==='b'?plural(n,'ученик','ученика','учеников'):plural(n,'ученик','ученика','учеников')}</span></span><span class="jm-ring" style="--p:${p||0}" title="Посещаемость за 2 недели"><span>${p==null?'—':p+'%'}</span></span><span class="go">${jmArrow}</span></button>`; };
   const unf = all.unfilled; const unfCls = new Set(unf.map(u=>u.e.classId)).size; const unfT = new Set(unf.map(u=>u.e.teacherId)).size;
   const hwBad = st.filter(s=>{ let bad=false; DB.schedule.filter(e=>e.classId===s.classId).forEach(e=>lessonDates(e).forEach(d=>{ if(d>=since && markOf(e.id+'|'+d,s.id).hw==='n') bad=true; })); return bad; });
   const noSched = DB.classes.filter(c=>!DB.schedule.some(e=>e.classId===c.id));
   const help = st.filter(s=>statusOf(s)[1]==='Нужна помощь');
   const ctrl = [
     [unf.length, 'Не заполнены журналы уроков', `${unfCls} ${plural(unfCls,'класс','класса','классов')} · ${unfT} ${plural(unfT,'преподаватель','преподавателя','преподавателей')}`, 'journal'],
-    [hwBad.length, 'Не сданы домашние задания', `${hwBad.length} ${plural(hwBad.length,'ученица','ученицы','учениц')} · за 2 недели`, 'students'],
+    [hwBad.length, 'Не сданы домашние задания', `${hwBad.length} ${plural(hwBad.length,'ученик','ученика','учеников')} · за 2 недели`, 'students'],
     [noSched.length, 'Не заполнено расписание', `${noSched.length} ${plural(noSched.length,'группа','группы','групп')}`, 'schedule'],
     [help.length, 'Нужна помощь ученицам', 'не заходили 5 дней и больше', 'students']
   ];
@@ -12074,13 +12323,13 @@ function adOverviewJM(){
   const hwPct = pctOf(all.hy, all.hn); const fillPct = all.held ? Math.round(all.filled/all.held*100) : null;
   return jmTop('Добро пожаловать,', me.role==='owner'?'Главный администратор':'Администратор', 'Полный контроль и управление школой', me, {wide:true}) + `
     <div class="jm-stats">
-      <div class="jm-card jm-stat">${JI.users}<div><b class="tnum">${active.length}</b><span>${plural(active.length,'ученица','ученицы','учениц')}</span></div></div>
+      <div class="jm-card jm-stat">${JI.users}<div><b class="tnum">${active.length}</b><span>${plural(active.length,'ученик','ученика','учеников')}</span></div></div>
       <div class="jm-card jm-stat">${JI.cap}<div><b class="tnum">${teachers().length}</b><span>${plural(teachers().length,'преподаватель','преподавателя','преподавателей')}</span></div></div>
       <div class="jm-card jm-stat">${JI.grid}<div><b class="tnum">${DB.classes.length}</b><span>${plural(DB.classes.length,'группа','группы','групп')}</span></div></div>
       <div class="jm-card jm-stat">${JI.layers}<div><b class="tnum">${deps.length+1}</b><span>${plural(deps.length+1,'подразделение','подразделения','подразделений')}</span></div></div>
     </div>
     <section class="jm-card"><div class="jm-h">${JI.layers}<h3>Подразделения школы</h3></div><div class="jm-deps">${(()=>{ const mk=[...new Set((DB.courses||[]).flatMap(c=>(c.access&&c.access.members)||[]))].length;
-      return `<button type="button" class="jm-dep" data-act="atab" data-tab="courses"><span class="ic">${JI.book}</span><span><b>Марказ AL-Husna</b><small>Взрослые · отдельные курсы</small><span class="n">${mk} ${plural(mk,'ученица','ученицы','учениц')}</span></span><span class="jm-ring" style="--p:0"><span>—</span></span><span class="go">${jmArrow}</span></button>`; })()}${deps.map(depCard).join('')}</div></section>
+      return `<button type="button" class="jm-dep" data-act="atab" data-tab="courses"><span class="ic">${JI.book}</span><span><b>Марказ AL-Husna</b><small>Взрослые · отдельные курсы</small><span class="n">${mk} ${plural(mk,'ученик','ученика','учеников')}</span></span><span class="jm-ring" style="--p:0"><span>—</span></span><span class="go">${jmArrow}</span></button>`; })()}${deps.map(depCard).join('')}</div></section>
     <div class="jm-grid3">
       <section class="jm-card jm-att"><div class="jm-h">${JI.chart}<h3>Общая посещаемость по школе</h3><span class="sel">За 2 недели</span></div>
         <div class="jm-att-in"><div class="jm-donut" style="--p:${attAll||0}"><div><b>${attAll==null?'—':attAll+'%'}</b><small>Средняя<br>посещаемость</small></div></div><div class="jm-line">${weekLine(DB.schedule)}</div></div></section>
@@ -12133,10 +12382,10 @@ function tHomeJM(me, my, myLessons){
   return jmTop('Добро пожаловать,', esc(me.name), 'Ваш учебный процесс сегодня', me, {pen:true, bellAct:'ttab', bellTab:'journal'}) + `
     <div class="jm-t2"><div class="jm-col">
       <section class="jm-card jm-prof"><img src="${JM}book-photo.webp" alt=""><div><h3>${esc(me.name)}</h3><p>${subjNames.length?'Ведёт: '+esc(subjNames.join(', ')):'Учитель'}</p>
-        <ul><li>${JI.cap}${my.length} ${plural(my.length,'класс','класса','классов')}</li><li>${JI.users}${studs} ${plural(studs,'ученица','ученицы','учениц')}</li><li>${JI.book}${courses.length} ${plural(courses.length,'курс','курса','курсов')}</li></ul></div></section>
+        <ul><li>${JI.cap}${my.length} ${plural(my.length,'класс','класса','классов')}</li><li>${JI.users}${studs} ${plural(studs,'ученик','ученика','учеников')}</li><li>${JI.book}${courses.length} ${plural(courses.length,'курс','курса','курсов')}</li></ul></div></section>
       <section class="jm-card"><div class="jm-h">${JI.users}<h3>Мои классы</h3><button type="button" class="jm-more" data-act="ttab" data-tab="games">Все классы ${jmArrow}</button></div>
         ${my.length?`<div class="jm-classes">${my.map((c,i)=>{ const sn=[...new Set(myLessons.filter(e=>e.classId===c.id).map(e=>(subj(e.subjectId)||{}).name))].join(', '); const n=classStudents(c.id).length;
-          return `<button type="button" class="jm-cl ${i===0?'on':''}" data-act="tcls" data-id="${c.id}" data-go="games"><span class="b">${badge(c)}</span><b>${esc(className(c))}</b><small>${esc(sn)} · ${n} ${plural(n,'ученица','ученицы','учениц')}</small></button>`; }).join('')}</div>`:'<p class="hint" style="margin:0">У вас пока нет групп в расписании.</p>'}</section>
+          return `<button type="button" class="jm-cl ${i===0?'on':''}" data-act="tcls" data-id="${c.id}" data-go="games"><span class="b">${badge(c)}</span><b>${esc(className(c))}</b><small>${esc(sn)} · ${n} ${plural(n,'ученик','ученика','учеников')}</small></button>`; }).join('')}</div>`:'<p class="hint" style="margin:0">У вас пока нет групп в расписании.</p>'}</section>
       <section class="jm-card"><div class="jm-h">${JI.note}<h3>Учебные материалы</h3><button type="button" class="jm-more" data-act="ttab" data-tab="materials">Все материалы ${jmArrow}</button></div>
         <div class="jm-mats">${MAT_TYPES.map(([k,t,ic])=>{ const n=tm.filter(m=>m.type===k).length; return `<button type="button" class="jm-mat" data-act="mat-go" data-id="${k}"><img src="${JM}${ic}.webp" alt=""><b>${t}</b><small>${n} ${plural(n,'файл','файла','файлов')}</small></button>`; }).join('')}</div></section>
       <section class="jm-card"><div class="jm-h">${JI.check}<h3>Посещаемость</h3><span class="jm-more" style="cursor:default">за месяц</span></div>
@@ -12190,7 +12439,7 @@ function tClassTabs(my, cur){ return `<div class="toolbar"><div class="seg" role
 function tClassesView(me, my, myLessons){
   return `<div class="main-head"><div class="t"><small>Мои группы</small><h1>Классы и ученики</h1><p>Ваши группы и ученицы в них. Нажмите на ученицу, чтобы открыть её задания.</p></div></div>
   ${my.length ? `<div class="jm-cls-list">${my.map(c=>{ const L=classStudents(c.id); const sn=[...new Set(myLessons.filter(e=>e.classId===c.id).map(e=>(subj(e.subjectId)||{}).name))];
-    return `<section class="jm-card jm-clsbox"><div class="jm-h">${JI.users}<h3>${esc(className(c))}</h3><span class="pill mute">${L.length} ${plural(L.length,'ученица','ученицы','учениц')}</span></div>
+    return `<section class="jm-card jm-clsbox"><div class="jm-h">${JI.users}<h3>${esc(className(c))}</h3><span class="pill mute">${L.length} ${plural(L.length,'ученик','ученика','учеников')}</span></div>
       <p class="hint" style="margin:-4px 0 12px">Вы ведёте: ${esc(sn.join(', ')||'—')}</p>
       ${L.length?`<div class="jm-studs">${L.map(s=>{ const st=statusOf(s); const a=attPct(attStats(s.id));
         return `<button type="button" class="jm-stud" data-act="tcls" data-id="${c.id}" data-go="games">${avatar(s)}<span class="grow"><b>${esc(s.name)}</b><small>${esc(s.email||'')} · заходила ${s.last?ago(s.last):'—'}</small></span><span class="tnum v">${a==null?'—':a+'%'}</span><span class="pill ${st[0]}">${st[1]}</span></button>`; }).join('')}</div>`:'<p class="hint" style="margin:0">В группе пока нет учениц.</p>'}
@@ -12207,7 +12456,7 @@ function tGradesView(me, my){
   return `<div class="main-head"><div class="t"><small>Итоги</small><h1>Оценки и успеваемость</h1><p>Посещаемость, домашние задания и пройденные уровни по каждой ученице вашей группы.</p></div></div>
   ${my.length?tClassTabs(my, S.teacherCls)+`
     <div class="stats"><div class="stat"><b class="tnum">${aA==null?'—':aA+'%'}</b><span>посещаемость</span></div><div class="stat"><b class="tnum">${aH==null?'—':aH+'%'}</b><span>домашних заданий сдано</span></div><div class="stat"><b class="tnum">${aL==null?'—':aL+'%'}</b><span>уровней пройдено</span></div><div class="stat"><b class="tnum">${L.reduce((a,s)=>a+starsOf(s.id),0)}</b><span>звёзд у группы</span></div></div>
-    ${L.length?`<div class="table-wrap"><table class="jm-grades"><thead><tr><th>Ученица</th><th>Посещаемость</th><th>ДЗ сдано</th><th>Уровни</th><th>Звёзды</th><th>Статус</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="box empty">В группе пока нет учениц.</div>'}`
+    ${L.length?`<div class="table-wrap"><table class="jm-grades"><thead><tr><th>Ученик</th><th>Посещаемость</th><th>ДЗ сдано</th><th>Уровни</th><th>Звёзды</th><th>Статус</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="box empty">В группе пока нет учениц.</div>'}`
   :'<div class="box empty">У вас пока нет групп в расписании.</div>'}`;
 }
 function tMaterialsView(me, my){
@@ -12234,7 +12483,7 @@ function tProfileView(me, my, myLessons){
   const studs = my.reduce((a,c)=>a+classStudents(c.id).length,0);
   return `<div class="main-head"><div class="t"><small>Обо мне</small><h1>Профиль</h1><p>Эти данные видит администратор. Раздел «О себе» и образование попадут на сайт школы после проверки администратора.</p></div></div>
     <div class="jm-t2"><section class="jm-card jm-prof"><img src="${JM}book-photo.webp" alt=""><div><h3>${esc(me.name)}</h3><p>${esc(me.email||'')}</p>
-      <ul><li>${JI.book}${esc(subjNames.join(', ')||'Предметов пока нет')}</li><li>${JI.cap}${my.length} ${plural(my.length,'группа','группы','групп')}</li><li>${JI.users}${studs} ${plural(studs,'ученица','ученицы','учениц')}</li></ul></div></section>
+      <ul><li>${JI.book}${esc(subjNames.join(', ')||'Предметов пока нет')}</li><li>${JI.cap}${my.length} ${plural(my.length,'группа','группы','групп')}</li><li>${JI.users}${studs} ${plural(studs,'ученик','ученика','учеников')}</li></ul></div></section>
     <section class="jm-card"><div class="jm-h">${JI.edit||ICON.edit}<h3>О себе</h3></div>
       <form data-form="tprof" novalidate class="jm-form1">
         <div class="field"><label for="tp-a">Коротко о себе</label><textarea class="input" id="tp-a" rows="4" maxlength="600" placeholder="Что вы преподаёте и как строите уроки">${esc(me.about||'')}</textarea></div>
@@ -12276,9 +12525,156 @@ document.addEventListener('click', e=>{ const el=e.target.closest && e.target.cl
   confirmBox('Удалить материал?', esc(m.title), 'Удалить', ()=>{ DB.tmaterials=DB.tmaterials.filter(x=>x.id!==m.id); tSave(actor()); render(); toast('Материал удалён'); });
 });
 
+/* ===== Сира для детей: Рауда и Мадраса (черновик 30.11.2026) ===== */
+const SK_BR = {
+  s: { name:'Рауда', title:'История Пророка ﷺ', sub:'Путешествие для малышей: смотрим мультик и играем', pick:[0,1,2,3,4,7,8,16,17,20,22,23], grid:2 },
+  m: { name:'Мадраса', title:'Сира Пророка ﷺ', sub:'Жизнь Пророка ﷺ от Мекки до Медины: мультики, игры, задания', pick:SIRA_DAYS.map((_,i)=>i), grid:3 }
+};
+const SK_PLACE = { mecca:'Мекка', desert:'Пустыня', hira:'Гора Хира', habasha:'Абиссиния', taif:'Таиф', sky:'Ночное небо', aqaba:'Акаба', thawr:'Гора Саур', road:'Дорога в Медину', quba:'Куба', medina:'Медина', badr:'Бадр', uhud:'Ухуд', khandaq:'Медина', hudaybiya:'Худайбия' };
+/* 01.12 (Меля): у мальчиков и девочек — свои ветки Сиры (свой прогресс и свои мультики).
+   Содержание пока общее: Рауда — SK_BR.s, Мадраса — SK_BR.m. Дизайн ветки можно менять по классу .sk-s-b / .sk-m-g и т.д. */
+const SK_KIDS = { 's-g':'Рауда · девочки', 's-b':'Рауда · мальчики', 'm-g':'Мадраса · девочки', 'm-b':'Мадраса · мальчики' };
+DB.siraKids = DB.siraKids || {}; Object.keys(SK_KIDS).forEach(k=>{ DB.siraKids[k] = DB.siraKids[k] || {videos:{}}; });
+/* доступ: Сира видна только отмеченным группам и ученикам (в демо — по одной группе на ветку) */
+DB.siraKids.access = DB.siraKids.access || { classes: LIVE ? [] : ['s1','s1b','m1','b1'], members:[] };
+const skAllowed = u => { const A=DB.siraKids.access||{}; return (A.classes||[]).includes(u.classId) || (A.members||[]).includes(u.id); };
+const skImg = k => `sira/${k}.jpg`;
+function skLessons(b){ return SK_BR[b[0]].pick.map(i=>{ const d=SIRA_DAYS[i]; return { t:d[0], place:d[1], find:{ic:d[2][0], n:d[2][1], note:d[2][2]}, sunna:d[3], check:d[5]||[] }; }); }
+const skKey = (b,i) => `SK:${b}:${i}`;
+const skStars = (uid,b,i) => ((DB.progress[uid]||{})[skKey(b,i)])||0;
+function skBranchFor(u){ if(!u) return null; if(u.role!=='student') return SK_KIDS[S.skBr] ? S.skBr : 's-g'; const c=cls(u.classId); if(!c || !skAllowed(u)) return null;
+  if(c.dep==='s') return genderOf(u)==='b' ? 's-b' : 's-g'; return c.dep==='b' ? 'm-b' : 'm-g'; }
+function skGameKind(L,i){ if(L[i].check.length && i%2===0) return 'quiz'; return ['order','memory','puzzle'][i%3]; }
+const SK_GAME_NAME = { quiz:'Викторина', order:'По порядку', memory:'Найди пару', puzzle:'Собери картинку' };
+const SKI = {
+  home: jsv('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>'),
+  path: jsv('<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8 17c6 0 2-9 8-10"/>'),
+  map: jsv('<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>'),
+  game: jsv('<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15.5 11.5h.01M18 13.5h.01"/>'),
+  star: jsv('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'),
+  back: jsv('<path d="M15 5l-7 7 7 7"/>'),
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
+  film: jsv('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>')
+};
+function skRail(b, cur){
+  const it=[['home','Главная','sk-top'],['path','Путь','sk-path'],['game','Игры','sk-games'],['map','Карта','sk-map'],['star','Награды','sk-stats']];
+  return `<nav class="sk-rail" aria-label="Сира">${it.map(([ic,t,id])=>`<button type="button" data-sk-scroll="${id}" class="${cur===id?'on':''}">${SKI[ic]}<span>${t}</span></button>`).join('')}
+    <button type="button" class="sk-out" data-act="sk-exit">${SKI.back}<span>Кабинет</span></button></nav>`;
+}
+function viewSiraKids(){
+  const me=actor(); const b=skBranchFor(me); if(!b){ S.route='hub'; return viewHub(); }
+  const B=SK_BR[b[0]], L=skLessons(b);
+  const done=L.map((_,i)=>skStars(me.id,b,i)); const nDone=done.filter(Boolean).length; const stars=done.reduce((a,x)=>a+x,0);
+  const cur=Math.min(done.findIndex(x=>!x)<0?L.length-1:done.findIndex(x=>!x), L.length-1); const l=L[cur];
+  const nxt=L.slice(cur+1,cur+4).map((x,k)=>[x,cur+1+k]);
+  const pc=Math.round(nDone/L.length*100);
+  const staff = me.role!=='student';
+  return `<div class="sk sk-${b[0]} sk-${b}">${skRail(b,'sk-top')}<main class="sk-main">
+    <header class="sk-head" id="sk-top"><div><h1>Ас-саляму алейкум${me.role==='student'?', '+esc(me.name.split(' ')[0]):''}!</h1><p>${B.sub}</p></div>
+      <div class="sk-head-r">${staff?`<div class="sk-sw" role="group" aria-label="Ветка">${Object.keys(SK_KIDS).map(x=>`<button type="button" data-act="sk-br" data-id="${x}" aria-pressed="${x===b}">${SK_KIDS[x]}</button>`).join('')}</div>`:''}<span class="sk-chip">${SKI.star}<b class="tnum">${stars}</b></span><button type="button" class="sk-chip dark" data-act="sk-exit">${JI.user}<span>Мой кабинет</span></button></div></header>
+    <section class="sk-row1">
+      <article class="sk-hero" style="--img:url('${skImg(l.place)}')"><div class="sk-hero-in">
+        <small>${B.title} · урок ${cur+1}</small><h2>${esc(l.t)}</h2><p>${esc(l.find.note)}</p>
+        <button type="button" class="sk-btn" data-act="sk-les" data-i="${cur}">${SKI.play} ${done[cur]?'Посмотреть ещё раз':'Смотреть мультик'}</button>
+        <div class="sk-dots">${nxt.map(([x,i])=>`<button type="button" data-act="sk-les" data-i="${i}" style="background-image:url('${skImg(x.place)}')" aria-label="${esc(x.t)}" ${i>cur+0&&!done[i-1]?'disabled':''}></button>`).join('')}</div>
+      </div></article>
+      <div class="sk-col">
+        <article class="sk-card sk-prog"><div class="sk-ring" style="--p:${pc}"><span><b class="tnum">${pc}%</b><small>пути пройдено</small></span></div>
+          <ul><li><b class="tnum">${nDone}</b> из ${L.length} ${plural(L.length,'урока','уроков','уроков')}</li><li><b class="tnum">${stars}</b> ${plural(stars,'звезда','звезды','звёзд')}</li><li><b class="tnum">${L.length-nDone}</b> впереди</li></ul></article>
+        ${nxt[0]?`<article class="sk-card sk-next"><h3>Следующая остановка</h3><button type="button" class="sk-nx" data-act="sk-les" data-i="${nxt[0][1]}" ${done[cur]?'':'disabled'}><img src="${skImg(nxt[0][0].place)}" alt=""><span><b>${esc(nxt[0][0].t)}</b><small>${SK_PLACE[nxt[0][0].place]||''} · ${SK_GAME_NAME[skGameKind(L,nxt[0][1])]}</small></span>${done[cur]?'›':ICON.lock}</button></article>`:''}
+      </div>
+    </section>
+    <section class="sk-sec" id="sk-path"><div class="sk-sh"><h2>Путь Пророка ﷺ</h2><span>${L.length} ${plural(L.length,'остановка','остановки','остановок')}</span></div>
+      <div class="sk-cards">${L.map((x,i)=>{ const open = i===0 || done[i-1] || staff; return `<button type="button" class="sk-pc ${done[i]?'done':''}" data-act="sk-les" data-i="${i}" ${open?'':'disabled'}><span class="im" style="background-image:url('${skImg(x.place)}')">${done[i]?`<i>${'★'.repeat(done[i])}</i>`:open?'':`<i class="lk">${ICON.lock}</i>`}</span><b>${i+1}. ${esc(x.t)}</b><small>${SK_PLACE[x.place]||''}</small></button>`; }).join('')}</div></section>
+    <section class="sk-row3">
+      <article class="sk-card" id="sk-games"><div class="sk-sh"><h2>Игры</h2></div><div class="sk-gt">${['quiz','order','memory','puzzle'].map(g=>{ const i=L.findIndex((_,k)=>skGameKind(L,k)===g); return `<button type="button" data-act="sk-les" data-i="${i}" data-part="game" ${i<0?'disabled':''}><span class="gi gi-${g}">${g==='quiz'?'?':g==='order'?'1·2·3':g==='memory'?'◧◨':'▦'}</span><b>${SK_GAME_NAME[g]}</b></button>`; }).join('')}</div>
+        <p class="sk-hint">Игра открывается после мультика в каждом уроке.</p></article>
+      <article class="sk-card sk-mapc" id="sk-map"><div class="sk-sh"><h2>Карта путешествия</h2></div><div class="sk-map" style="background-image:url('sira-map.jpg')">
+        ${[['mecca',62,78],['hira',66,72],['taif',86,84],['thawr',58,84],['quba',52,30],['medina',50,22],['badr',30,46],['habasha',6,94]].filter(([p])=>L.some(x=>x.place===p)).map(([p,x,y])=>{ const i=L.findIndex(z=>z.place===p); return `<span class="sk-pin ${done[i]?'ok':''}" style="left:${x}%;top:${y}%"><i></i><b>${SK_PLACE[p]}</b></span>`; }).join('')}</div></article>
+      <article class="sk-card sk-stats" id="sk-stats"><div class="sk-sh"><h2>Мои награды</h2></div>
+        <div class="sk-st"><div class="a">${SKI.film}<b class="tnum">${nDone}</b><span>мультиков</span></div><div class="b">${SKI.game}<b class="tnum">${nDone}</b><span>игр</span></div><div class="c">${SKI.star}<b class="tnum">${stars}</b><span>звёзд</span></div></div></article>
+    </section>
+  </main></div>`;
+}
+/* ---- урок ---- */
+function skVideo(b,i,l){
+  const v=((DB.siraKids[b]||{}).videos||{})[i];
+  if(!v) return `<div class="sk-vid sk-vph" style="background-image:url('${skImg(l.place)}')"><div><span>${SKI.film}</span><b>Мультик скоро появится</b><small>Пока можно сразу перейти к игре</small></div></div>`;
+  return /mediadelivery\.net|bunny|youtube|youtu\.be|vimeo/i.test(v)
+    ? `<div class="sk-vid"><iframe src="${esc(/youtu/.test(v)?toEmbed(v):v)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="Мультик"></iframe></div>`
+    : `<div class="sk-vid"><video src="${esc(v)}" controls playsinline preload="metadata"></video></div>`;
+}
+function skShuffle(a, seed){ const r=a.slice(); let s=seed||7; for(let i=r.length-1;i>0;i--){ s=(s*9301+49297)%233280; const j=Math.floor(s/233280*(i+1)); [r[i],r[j]]=[r[j],r[i]]; } return r; }
+function skGame(b,i,L){
+  const g=skGameKind(L,i), G=S.skG||{}, l=L[i];
+  if(g==='quiz'){ const q=l.check[G.k||0]; if(!q) return skWin(b,i);
+    const opts = q.kind==='tf' ? ['Верно','Неверно'] : q.o; const right = q.kind==='tf' ? (q.a?0:1) : q.a;
+    return `<div class="sk-gm"><h3>${esc(q.kind==='tf'?q.s:q.q)}</h3><div class="sk-opts">${opts.map((o,k)=>`<button type="button" data-act="sk-ans" data-k="${k}" data-r="${right}" class="${G.pick===k?(k===right?'ok':'no'):''}" ${G.pick===right?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+      ${G.pick!=null?`<p class="sk-why ${G.pick===right?'ok':''}">${G.pick===right?esc(q.why||'Верно!'):'Подумай ещё. Попробуй другой ответ.'}</p>`:''}
+      ${G.pick===right?`<button type="button" class="sk-btn" data-act="sk-qnext">Дальше</button>`:''}</div>`; }
+  if(g==='order'){ const s=Math.max(0,Math.min(i-1,L.length-3)); const seq=[s,s+1,s+2]; const mix=G.mix||(G.mix=skShuffle(seq,i+3)); const got=G.got||(G.got=[]);
+    return `<div class="sk-gm"><h3>Нажми по порядку: что было сначала, а что потом?</h3><div class="sk-ord">${mix.map(k=>{ const n=got.indexOf(k); return `<button type="button" data-act="sk-ord" data-k="${k}" class="${n>=0?'ok':''} ${G.bad===k?'no':''}" ${n>=0?'disabled':''}><span style="background-image:url('${skImg(L[k].place)}')">${n>=0?n+1:''}</span><b>${esc(L[k].t)}</b></button>`; }).join('')}</div>
+      ${G.bad!=null?'<p class="sk-why">Не то событие. Вспомни, что было раньше.</p>':''}${got.length===3?skWin(b,i):''}</div>`; }
+  if(g==='memory'){ const pool=[i,...[1,2,3,4,5,6].map(d=>(i+d)%L.length)].filter((k,n,A)=>A.findIndex(z=>L[z].place===L[k].place)===n).slice(0,3);
+    const pics=G.pics||(G.pics=skShuffle(pool,i+5)), names=G.names||(G.names=skShuffle(pool,i+11)), ok=G.ok||(G.ok=[]);
+    return `<div class="sk-gm"><h3>Соедини картинку с названием места</h3><div class="sk-mem"><div>${pics.map(k=>`<button type="button" class="pic ${ok.includes(k)?'ok':''} ${G.sel===k?'sel':''}" data-act="sk-mp" data-k="${k}" ${ok.includes(k)?'disabled':''} style="background-image:url('${skImg(L[k].place)}')" aria-label="Картинка"></button>`).join('')}</div>
+      <div>${names.map(k=>`<button type="button" class="nm ${ok.includes(k)?'ok':''} ${G.bad===k?'no':''}" data-act="sk-mn" data-k="${k}" ${ok.includes(k)?'disabled':''}>${SK_PLACE[L[k].place]}<small>${esc(L[k].t)}</small></button>`).join('')}</div></div>
+      ${G.sel==null&&ok.length<pool.length?'<p class="sk-hint">Сначала нажми на картинку, потом на название.</p>':''}${ok.length===pool.length?skWin(b,i):''}</div>`; }
+  const n=SK_BR[b[0]].grid, N=n*n; const t=G.t||(G.t=(()=>{ let a=skShuffle([...Array(N).keys()],i+2); if(a.every((x,k)=>x===k)) a=[...a.slice(1),a[0]]; return a; })());
+  const solved=t.every((x,k)=>x===k);
+  return `<div class="sk-gm"><h3>Собери картинку: нажми на два кусочка, чтобы поменять их местами</h3>
+    <div class="sk-pz" style="--n:${n}">${t.map((x,k)=>`<button type="button" data-act="sk-pz" data-k="${k}" class="${G.sel===k?'sel':''}" ${solved?'disabled':''} style="background-image:url('${skImg(l.place)}');background-size:${n*100}% ${n*100}%;background-position:${(x%n)/(n-1)*100}% ${Math.floor(x/n)/(n-1)*100}%"></button>`).join('')}</div>
+    ${solved?skWin(b,i):''}</div>`;
+}
+function skWin(b,i){ return `<div class="sk-win"><b>Ма ша Аллах!</b><span>${'★'.repeat(3)}</span><button type="button" class="sk-btn" data-act="sk-done" data-i="${i}">Забрать звёзды</button></div>`; }
+function viewSiraLesson(){
+  const me=actor(); const b=skBranchFor(me); const L=skLessons(b); const i=Math.min(S.skI||0,L.length-1); const l=L[i]; const part=S.skPart||'film';
+  const staff=me.role!=='student'; const g=skGameKind(L,i);
+  return `<div class="sk sk-${b[0]} sk-${b} sk-les">${skRail(b,'')}<main class="sk-main">
+    <header class="sk-head"><button type="button" class="sk-back" data-act="sk-home">${SKI.back} К пути</button><div class="sk-steps">${[['film','Мультик'],['game',SK_GAME_NAME[g]]].map(([k,t],n)=>`<button type="button" data-act="sk-part" data-id="${k}" aria-pressed="${part===k}"><i>${n+1}</i>${t}</button>`).join('')}</div></header>
+    <section class="sk-lw"><div class="sk-lt"><small>Урок ${i+1} · ${SK_PLACE[l.place]||''}</small><h1>${esc(l.t)}</h1></div>
+    ${part==='film' ? `${skVideo(b,i,l)}
+      <div class="sk-after"><article class="sk-card"><h3>Что мы узнали</h3><p>${esc(l.find.note)}</p></article>
+        ${b[0]==='m'?`<article class="sk-card"><h3>Задание дня</h3><p>${esc(l.sunna)}</p></article>`:''}
+        <button type="button" class="sk-btn big" data-act="sk-part" data-id="game">${SKI.game} Играть: ${SK_GAME_NAME[g]}</button></div>
+      ${staff?`<div class="sk-card sk-vform"><b>Мультик для ветки «${SK_KIDS[b]}», урок ${i+1}</b>
+        <div class="row" style="align-items:center;gap:10px;flex-wrap:wrap"><label class="sk-btn">${ICON.upload||''} ${((DB.siraKids[b]||{}).videos||{})[i]?'Заменить мультик':'Загрузить мультик'}<input type="file" accept="video/*" hidden data-sk-up="${i}"></label>
+        ${((DB.siraKids[b]||{}).videos||{})[i]?`<span class="hint">${esc(((DB.siraKids[b]||{}).names||{})[i]||'мультик загружен')}</span><button type="button" class="btn btn-soft btn-sm" data-act="sk-vdel">Убрать</button>`:'<span class="hint">Видеофайл с компьютера или телефона</span>'}</div>
+        <p class="hint" style="margin:6px 0 0">${LIVE?'Файл уходит в Bunny Stream.':'В демо видео видно только у вас до обновления страницы. На сайте файл будет уходить в Bunny Stream.'}</p></div>`:''}`
+      : skGame(b,i,L)}
+    </section></main></div>`;
+}
+document.addEventListener('click', e=>{
+  const t=e.target.closest && e.target.closest('[data-sk-scroll]'); if(t){ if(S.route!=='sira'){ S.route='sira'; render(); } const el=document.getElementById(t.dataset.skScroll); el && el.scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  const a=e.target.closest && e.target.closest('[data-act^="sk-"]'); if(!a) return; const act=a.dataset.act, me=actor(); const b=skBranchFor(me); const L=b?skLessons(b):[];
+  const rr=()=>{ render(); };
+  switch(act){
+    case 'sk-open': S.route='sira'; render(); window.scrollTo(0,0); return;
+    case 'sk-exit': S.route='hub'; S.hubFor=null; go(me && me.role==='student'?'hub':'home'); return;
+    case 'sk-home': S.route='sira'; render(); window.scrollTo(0,0); return;
+    case 'sk-br': S.skBr=a.dataset.id; rr(); return;
+    case 'sk-les': S.skI=+a.dataset.i; S.skPart=a.dataset.part||'film'; S.skG={}; S.route='sira-les'; render(); window.scrollTo(0,0); return;
+    case 'sk-part': S.skPart=a.dataset.id; S.skG={}; rr(); return;
+    case 'sk-ans': S.skG.pick=+a.dataset.k; rr(); return;
+    case 'sk-qnext': { const q=L[S.skI].check; const k=(S.skG.k||0)+1; S.skG={k}; if(k>=q.length) S.skG.fin=1; rr(); return; }
+    case 'sk-ord': { const k=+a.dataset.k, G=S.skG; const s=Math.max(0,Math.min(S.skI-1,L.length-3)); const need=s+G.got.length; if(k===need){ G.got.push(k); G.bad=null; } else G.bad=k; rr(); return; }
+    case 'sk-mp': S.skG.sel=+a.dataset.k; S.skG.bad=null; rr(); return;
+    case 'sk-mn': { const k=+a.dataset.k, G=S.skG; if(G.sel==null) return; if(L[k].place===L[G.sel].place){ G.ok.push(G.sel); if(k!==G.sel) G.ok.push(k); G.sel=null; G.bad=null; } else G.bad=k; rr(); return; }
+    case 'sk-pz': { const k=+a.dataset.k, G=S.skG; if(G.sel==null) G.sel=k; else { [G.t[G.sel],G.t[k]]=[G.t[k],G.t[G.sel]]; G.sel=null; } rr(); return; }
+    case 'sk-done': { const i=+a.dataset.i; if(me.role==='student' && !S.viewAs){ DB.progress[me.id]=DB.progress[me.id]||{}; DB.progress[me.id][skKey(b,i)]=3; me.last=new Date().toISOString(); } toast('Ма ша Аллах! Остановка пройдена'); S.route='sira'; render(); window.scrollTo(0,0); return; }
+  }
+});
+document.addEventListener('change', e=>{ const inp=e.target; if(!inp.dataset || inp.dataset.skUp==null) return; const f=inp.files&&inp.files[0]; if(!f) return;
+  const b=skBranchFor(actor()); const i=+inp.dataset.skUp; const V=(DB.siraKids[b]=DB.siraKids[b]||{videos:{}}); V.names=V.names||{};
+  V.videos[i]=URL.createObjectURL(f); V.names[i]=f.name; toast('Мультик загружен: '+f.name); render(); });
+document.addEventListener('click', e=>{ const el=e.target.closest&&e.target.closest('[data-act="sk-vdel"]'); if(!el) return; const b=skBranchFor(actor()); const V=DB.siraKids[b]; if(V){ delete V.videos[S.skI]; V.names && delete V.names[S.skI]; } toast('Мультик убран'); render(); });
+document.addEventListener('submit', e=>{ const f=e.target; if(!f.dataset || f.dataset.form!=='sk-video') return; e.preventDefault(); const b=skBranchFor(actor()); const v=$('#sk-v').value.trim();
+  if(v && !/^https:\/\//i.test(v)){ toast('Ссылка должна начинаться с https://'); return; }
+  (DB.siraKids[b]=DB.siraKids[b]||{videos:{}}).videos[S.skI]=v; toast(v?'Мультик добавлен':'Ссылка убрана'); render(); });
+
 /*SITE-JS-END*/
 /* ===== Кабинеты: поиск по правам и переключение ролей (23.11) ===== */
-const ROLE_NAME = {owner:'Главный администратор', admin:'Администратор', teacher:'Преподаватель', student:'Ученица'};
+const ROLE_NAME = {owner:'Главный администратор', admin:'Администратор', teacher:'Преподаватель', student:'Ученик'};
 function cabSearchIndex(){
   const a = actor(); if(!a) return [];
   const I = []; const push = (k,t,s,act) => I.push({k,t,s:s||'',act});
@@ -13967,3 +14363,4 @@ CONTENT['s1-adab-1'] = { title:'Адаб с Кораном', ar:'آدَابُ ا
 /* ОБЖ 1 четверти — в 3D (решение 04.11.2026): книжный вариант убран, работает 3D-версия выше */
 
 </script>
+
