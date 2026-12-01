@@ -1,0 +1,11 @@
+{
+  "name": "al-husna-ios",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Приложение AL-HUSNA для iPhone: открывает сайт школы",
+  "dependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  }
+}
