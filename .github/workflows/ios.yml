@@ -91,6 +91,11 @@ jobs:
           cp "$S/profile.mobileprovision" ~/Library/MobileDevice/Provisioning\ Profiles/$(cat "$S/profile_uuid").mobileprovision
           mkdir -p ~/Library/Developer/Xcode/UserData/Provisioning\ Profiles
           cp "$S/profile.mobileprovision" ~/Library/Developer/Xcode/UserData/Provisioning\ Profiles/$(cat "$S/profile_uuid").mobileprovision
+          security cms -D -i "$S/profile.mobileprovision" > "$S/profile.plist"
+          { echo "PROFILE:"; /usr/libexec/PlistBuddy -c "Print :Name" "$S/profile.plist"; /usr/libexec/PlistBuddy -c "Print :UUID" "$S/profile.plist";
+            /usr/libexec/PlistBuddy -c "Print :TeamIdentifier:0" "$S/profile.plist" | sed 's/./&·/g'; /usr/libexec/PlistBuddy -c "Print :Entitlements:application-identifier" "$S/profile.plist" | sed 's/./&·/g';
+            echo "IDENTITIES:"; security find-identity -v -p codesigning "$KC"; ls ~/Library/Developer/Xcode/UserData/Provisioning\ Profiles; } 2>&1 | tee -a "$L"
+          echo "PROFILE_UUID=$(/usr/libexec/PlistBuddy -c 'Print :UUID' "$S/profile.plist")" >> $GITHUB_ENV
           echo "PROFILE_NAME=$(cat "$S/profile_name")" >> $GITHUB_ENV
           echo "KC=$KC" >> $GITHUB_ENV
       - name: Сборка
@@ -106,7 +111,7 @@ jobs:
               s = c.build_settings
               s["CODE_SIGN_STYLE"] = "Manual"; s["DEVELOPMENT_TEAM"] = ENV["TEAM"]
               s["CODE_SIGN_IDENTITY"] = "Apple Distribution"; s["CODE_SIGN_IDENTITY[sdk=iphoneos*]"] = "Apple Distribution"
-              s["PROVISIONING_PROFILE_SPECIFIER"] = ENV["PROFILE_NAME"]; s["PRODUCT_BUNDLE_IDENTIFIER"] = ENV["BUNDLE_ID"]
+              s["PROVISIONING_PROFILE_SPECIFIER"] = ENV["PROFILE_NAME"]; s["PROVISIONING_PROFILE"] = ENV["PROFILE_UUID"]; s["PRODUCT_BUNDLE_IDENTIFIER"] = ENV["BUNDLE_ID"]
               s["MARKETING_VERSION"] = ENV["VERSION"]; s["CURRENT_PROJECT_VERSION"] = ENV["BUILD_NO"]; s["TARGETED_DEVICE_FAMILY"] = "1"
             end
             p.save'
@@ -147,7 +152,7 @@ jobs:
         if: failure()
         run: |
           [ -f "$RUNNER_TEMP/log.txt" ] || exit 0
-          grep -iE "error|fail|denied|not found|invalid|provision|certificate|unauthor" "$RUNNER_TEMP/log.txt" | grep -v "^\s*$" | tail -40 > "$RUNNER_TEMP/err.txt" || true
+          grep -iE "error|fail|denied|not found|invalid|provision|certificate|unauthor|PROFILE|IDENTIT|·|valid identit|\) [0-9A-F]{10}|mobileprovision" "$RUNNER_TEMP/log.txt" | grep -v "^\s*$" | tail -40 > "$RUNNER_TEMP/err.txt" || true
           [ -s "$RUNNER_TEMP/err.txt" ] || tail -40 "$RUNNER_TEMP/log.txt" > "$RUNNER_TEMP/err.txt"
           MSG=$(cut -c1-300 "$RUNNER_TEMP/err.txt" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
           echo "::error title=Журнал сборки::$MSG"
