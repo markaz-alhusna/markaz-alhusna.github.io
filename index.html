@@ -836,6 +836,66 @@ html[data-cab^="rd"] .lvl[data-skin] .k-tile,html[data-cab^="rd"] .lvl[data-skin
 .r2-news-ic{width:60px;height:56px;flex:none}.r2-news b{font:900 16px Nunito,sans-serif}.r2-news p{margin:4px 0;font:600 14px/1.45 Nunito,sans-serif}.r2-news small{font:700 12px Nunito,sans-serif;color:var(--mut)}
 .r2-acts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.r2-btn2{background:var(--card)}
 .rd2 .rd-sec .rd-h span{color:var(--mut)}
+/* ===== 02.12 (2): игры полностью в стиле кабинета ===== */
+html[data-cab^="rd"] [data-skin]{--sk-h1:#FED771;--sk-h2:#A6C9DD;--sk-h3:#AED5BB;--sk-ok:#B2D9BD;--sk-no:#F4B5B5}
+html[data-cab="rd-g"] [data-skin]{--sk-h1:#FCE39A;--sk-h2:#F6D7DF;--sk-h3:#D6E6C8;--sk-ok:#CFE3BE;--sk-no:#F6C2CE}
+html[data-cab="rd-b"] [data-skin]{--sk-h1:#FCD9A8;--sk-h2:#CFE4F2;--sk-h3:#D6E6C8;--sk-ok:#CFE3BE;--sk-no:#F8C3AB}
+html[data-cab="rd2-g"] [data-skin]{--sk-h1:#FDD576;--sk-h2:#F5B0C3;--sk-h3:#A6CFC2;--sk-ok:#A6CFC2;--sk-no:#F5B0C3}
+html[data-cab^="rd"] [data-skin] *{font-family:Nunito,system-ui,sans-serif}
+html[data-cab^="rd"] [data-skin] .ar,html[data-cab^="rd"] [data-skin] [lang="ar"],html[data-cab^="rd"] [data-skin] .k-let{font-family:var(--f-ar,"Amiri"),serif}
+.kd-hero{position:fixed;left:max(8px,calc(50% - 640px));bottom:0;width:190px;height:auto;z-index:1;pointer-events:none;filter:drop-shadow(0 10px 12px rgba(40,20,20,.22))}
+.kid .kd-hero{width:210px}
+@media (max-width:900px){.kd-hero{width:110px;opacity:.95}}@media (max-width:560px){.kd-hero{display:none}}
+/* карта: заголовок мира — карточка с цветной шапкой */
+html[data-cab^="rd"] .kid[data-skin] .world-title{background:var(--sk-card);border-radius:26px;max-width:440px;margin:6px auto 14px;padding:0 18px 14px;overflow:hidden;box-shadow:0 12px 18px -14px rgba(60,30,40,.6),0 0 0 2px rgba(255,255,255,.5) inset}
+html[data-cab^="rd"] .kid[data-skin] .world-title small{display:block;margin:0 -18px 10px;padding:9px 18px;background:var(--sk-h1);color:var(--sk-ink)!important;opacity:1!important;font-weight:900;letter-spacing:.04em}
+html[data-cab^="rd"] .kid[data-skin] .world-title h2{color:var(--sk-ink)}html[data-cab^="rd"] .kid[data-skin] .world-title .ar{color:var(--sk-ink)!important}
+/* вкладки предметов — плитки с иконками Джамили */
+html[data-cab^="rd"] .kid[data-skin] .k-subj{gap:10px;padding-top:6px}
+html[data-cab^="rd"] .kid[data-skin] .k-subj button{display:flex;align-items:center;gap:8px;padding:6px 16px 6px 8px;border-radius:20px;min-height:58px}
+html[data-cab^="rd"] .kid[data-skin] .k-subj .k-pic img.sk-si{width:44px;height:44px;object-fit:contain}
+html[data-cab^="rd"] .kid[data-skin] .k-subj b{font-weight:900;font-size:15px}
+html[data-cab^="rd"] .kid[data-skin] .q-tab{border:0}
+html[data-cab^="rd"] .kid[data-skin] .att-plaques span,html[data-cab^="rd"] .kid[data-skin] [class*="plaque"]{border-radius:999px}
+html[data-cab^="rd"] .kid[data-skin] .notice,html[data-cab^="rd"] .kid[data-skin] [class*="notices"]{background:var(--sk-card);border-radius:20px;border:0;box-shadow:0 10px 16px -12px rgba(60,30,40,.55)}
+/* узлы пути — круглые «кнопки» как в кабинете */
+html[data-cab^="rd"] .kid[data-skin] .node-btn{border:0;box-shadow:0 7px 0 rgba(60,30,40,.12),0 14px 20px -10px rgba(60,30,40,.45),0 0 0 3px rgba(255,255,255,.7) inset}
+html[data-cab^="rd"] .kid[data-skin] .node-type{background:var(--sk-h2);color:var(--sk-ink)!important;border-radius:999px;padding:1px 10px;font-weight:900}
+html[data-cab^="rd"] .kid[data-skin] .grow-fab,html[data-cab^="rd"] .kid[data-skin] [class*="grow"]{font-family:Nunito,sans-serif}
+/* урок: карточка с цветной шапкой шага */
+html[data-cab^="rd"] .lvl[data-skin] .level-body .k-card{border-radius:28px;padding:0 22px 22px;overflow:hidden}
+html[data-cab^="rd"] .lvl[data-skin] .level-body .k-card.k-story,html[data-cab^="rd"] .lvl[data-skin] .level-body .k-card.k-train{padding:0 14px 14px}
+html[data-cab^="rd"] .lvl[data-skin] .level-body .k-card::before{content:var(--sk-h,"");display:block;justify-self:stretch;align-self:start;margin:0 -22px 16px;padding:11px 22px;background:var(--sk-h1);font:900 18px Nunito,sans-serif;color:var(--sk-ink);text-align:left}
+html[data-cab^="rd"] .lvl[data-skin] .level-body .k-card.k-story::before,html[data-cab^="rd"] .lvl[data-skin] .level-body .k-card.k-train::before{margin:0 -14px 12px}
+html[data-cab^="rd"] .lvl[data-skin] .level-body .k-card .k-card::before{display:none}
+html[data-cab^="rd"] .lvl[data-skin] .k-stage,html[data-cab^="rd"] .lvl[data-skin] [class*="k-scene"]{border-radius:20px}
+/* кнопки урока — как в кабинете, иконки Джамили */
+html[data-cab^="rd"] .lvl[data-skin] .k-go{height:64px;padding:0 30px 0 12px;border-radius:999px;font-size:20px}
+html[data-cab^="rd"] [data-skin][style*="--sk-go"] .k-go>svg{display:none}
+html[data-cab^="rd"] [data-skin][style*="--sk-go"] .k-go::before{content:"";width:46px;height:46px;background:var(--sk-go) center/contain no-repeat;flex:none}
+html[data-cab^="rd"] .lvl[data-skin] .k-spk{width:62px;height:62px;background:var(--sk-card);box-shadow:0 7px 0 rgba(60,30,40,.12),0 14px 20px -10px rgba(60,30,40,.45)}
+html[data-cab^="rd"] [data-skin][style*="--sk-spk"] .k-spk>svg{display:none}
+html[data-cab^="rd"] [data-skin][style*="--sk-spk"] .k-spk::before{content:"";width:42px;height:42px;background:var(--sk-spk) center/contain no-repeat}
+html[data-cab^="rd"] .lvl[data-skin] .k-ask{border-radius:22px;padding:8px 18px 8px 8px;box-shadow:0 10px 16px -12px rgba(60,30,40,.55);border:0}
+html[data-cab^="rd"] .lvl[data-skin] .k-ask p{font-weight:800;color:var(--sk-ink)}
+html[data-cab^="rd"] .lvl[data-skin] .k-tile,html[data-cab^="rd"] .lvl[data-skin] .k-item,html[data-cab^="rd"] .lvl[data-skin] .k-col button{border-radius:22px;background:var(--sk-card);box-shadow:0 7px 0 rgba(60,30,40,.1),0 14px 20px -12px rgba(60,30,40,.45),0 0 0 2px rgba(255,255,255,.6) inset}
+html[data-cab^="rd"] .lvl[data-skin] .k-bin{border-radius:24px;box-shadow:0 7px 0 rgba(60,30,40,.1)}
+html[data-cab^="rd"] .lvl[data-skin] .k-bin:nth-child(1){background:var(--sk-h3)}html[data-cab^="rd"] .lvl[data-skin] .k-bin:nth-child(2){background:var(--sk-h2)}
+html[data-cab^="rd"] .lvl[data-skin] .k-yes{background:var(--sk-ok);box-shadow:0 7px 0 rgba(60,30,40,.18),0 16px 22px -12px rgba(60,30,40,.5);color:var(--sk-ink)}
+html[data-cab^="rd"] .lvl[data-skin] .k-no{background:var(--sk-no);box-shadow:0 7px 0 rgba(60,30,40,.18),0 16px 22px -12px rgba(60,30,40,.5);color:var(--sk-ink)}
+html[data-cab^="rd"] .lvl[data-skin] .k-why{background:var(--sk-ok);color:var(--sk-ink);border-radius:20px;font-weight:800}
+html[data-cab^="rd"] .lvl[data-skin] .k-basket{background:var(--sk-h1)}
+html[data-cab^="rd"] .lvl[data-skin] .st{border-radius:999px;font-weight:900}
+html[data-cab^="rd"] .lvl[data-skin] .progress-bar{height:14px;border-radius:9px}
+/* итог урока — карточка с медалью Джамили */
+html[data-cab^="rd"] .lvl[data-skin] .result{background:var(--sk-card);border-radius:30px;padding:0 24px 26px;overflow:hidden;box-shadow:0 14px 22px -14px rgba(60,30,40,.6),0 0 0 2px rgba(255,255,255,.5) inset;color:var(--sk-ink)}
+html[data-cab^="rd"] .lvl[data-skin] .result::before{content:"Урок пройден";display:block;justify-self:stretch;margin:0 -24px 14px;padding:12px 24px;background:var(--sk-h1);font:900 19px Nunito,sans-serif;text-align:left}
+html[data-cab^="rd"] [data-skin][style*="--sk-medal"] .result .big-stars::before{content:"";display:block;width:110px;height:120px;margin:0 auto 6px;background:var(--sk-medal) center/contain no-repeat}
+html[data-cab^="rd"] .lvl[data-skin] .result .big-stars svg{color:#F4C64E}
+html[data-cab^="rd"] .lvl[data-skin] .result h2{font-weight:900;color:var(--sk-ink)}
+html[data-cab^="rd"] .lvl[data-skin] .result .btn-primary{background:linear-gradient(180deg,var(--sk-b1),var(--sk-b2));color:var(--sk-b-ink);border-radius:999px;box-shadow:0 7px 0 var(--sk-bsh);font-weight:900}
+html[data-cab^="rd"] .lvl[data-skin] .result .btn-soft{background:var(--sk-bar);color:var(--sk-ink);border-radius:999px;font-weight:900}
+html[data-cab^="rd"] .lvl[data-skin] .feedback{border-radius:18px;font-weight:800}
 /* имя из букв Джамили */
 .rd-letters{display:flex;align-items:flex-end;height:clamp(78px,8vw,112px);padding-bottom:4px}
 .rd-letters img{display:block;height:100%;width:auto;margin-right:-1.5%;filter:drop-shadow(0 4px 4px rgba(0,0,0,.12))}
@@ -6546,7 +6606,8 @@ const contentFor = (classId, qi, subjId) => CONTENT[lvlC(classId) + (subjId && s
 function subjTabs(c, mz){
   const L = subjectsFor(c.id); if(L.length<2) return '';
   const cur = curSubj(c.id);
-  return `<nav class="${mz?'mz-subj':'k-subj'}" aria-label="Предметы">${L.map(x=>`<button data-act="subj" data-id="${x.id}" aria-pressed="${x.id===cur.id}">${mz?'':`<span class="k-pic">${kPic(x.ic)}</span>`}<b>${esc(x.name)}</b></button>`).join('')}</nav>`;
+  const sk = mz ? '' : kidSkin(actor());
+  return `<nav class="${mz?'mz-subj':'k-subj'}" aria-label="Предметы">${L.map(x=>`<button data-act="subj" data-id="${x.id}" aria-pressed="${x.id===cur.id}">${mz?'':`<span class="k-pic">${sk?`<img class="sk-si" src="${skinSubjImg(sk,x.name)}" alt="" draggable="false">`:kPic(x.ic)}</span>`}<b>${esc(x.name)}</b></button>`).join('')}</nav>`;
 }
 function programList(c, qi, mz){
   const sb = curSubj(c.id); const L = (sb.q||[])[qi] || [];
@@ -7110,7 +7171,8 @@ function viewKid(){
         <path d="${d}" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="26" stroke-linecap="round"/>
         <path d="${d}" fill="none" stroke="${S.tq===4?'rgba(251,231,166,.7)':'#E7C98F'}" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/></svg>${nodes}</div>`;
   }
-  return `${viewAsBar()}<div class="kid"${kidSkin(me)?` data-skin="${kidSkin(me)}"`:''}>
+  const ksk = kidSkin(me);
+  return `${viewAsBar()}<div class="kid"${ksk?` data-skin="${ksk}"${skinVars(ksk)}`:''}>${ksk?`<img class="kd-hero" src="${skinImg(ksk,'hero')}" alt="" draggable="false">`:''}
     <div class="world ${S.tq===4?'on-night':''}" style="flex:1;display:flex;flex-direction:column">
       <div class="world-bg ${Q_STYLE[S.tq].cls}">${worldDeco(S.tq)}</div>
       <header class="kid-top">
@@ -7142,11 +7204,17 @@ function curLevel(){ return curContent().levels[S.level.i]; }
 const isMz = () => !!S.courseCtx || ['m','b'].includes((cls(actor().classId)||{}).dep);
 
 /* 02.12: оформление игр по кабинету класса и пола (садик 1 и 2 класс) */
+function skinImg(sk, key){ if(!sk) return ''; const two=sk.startsWith('rd2'), g=sk.slice(-1), base= two?`img/rd2/${g}/`:`img/rd/${g}/`;
+  const M = two ? {hero:'hero',go:'i-go',spk:'i-mega',medal:'i-medal'} : {hero:'hero',spk:'news',medal:'a-star'}; return M[key] ? base+M[key]+'.webp' : ''; }
+function skinSubjImg(sk, name){ if(!sk) return ''; const two=sk.startsWith('rd2'), g=sk.slice(-1);
+  if(two){ const f = /таджвид/i.test(name)?'r-tajweed':/адаб/i.test(name)?'r-adab':/обж|войск/i.test(name)?'r-obzh':/хадис/i.test(name)?'i-book':'r-osn'; return `img/rd2/${g}/${f}.webp`; }
+  const f = /таджвид/i.test(name)?'tajweed':/адаб/i.test(name)?'adab':/обж/i.test(name)?'obzh':'osn'; return `img/rd/${g}/${f}.webp`; }
+function skinVars(sk){ if(!sk) return ''; const v=[['go','--sk-go'],['spk','--sk-spk'],['medal','--sk-medal']].map(([k,n])=>{ const u=skinImg(sk,k); return u?`${n}:url('${u}')`:''; }).filter(Boolean).join(';'); return v?` style="${v}"`:''; }
 function kidSkin(me){ try{ const c=me&&cls(me.classId); if(!c||c.dep!=='s'||!RD_ON||![1,2].includes(c.n)) return ''; return (c.n===2?'rd2-':'rd-')+(genderOf(me)==='b'?'b':'g'); }catch(_){ return ''; } }
 function viewLevel(){
   const lv = curLevel(); const mz = isMz();
   const sk = mz ? '' : kidSkin(actor());
-  return `${viewAsBar()}<div class="lvl ${mz?'mzl mzl-'+lv.bg:'level kdl kdl-'+lv.bg}"${sk?` data-skin="${sk}"`:''}>
+  return `${viewAsBar()}<div class="lvl ${mz?'mzl mzl-'+lv.bg:'level kdl kdl-'+lv.bg}"${sk?` data-skin="${sk}"${skinVars(sk)}`:''}>${sk?`<img class="kd-hero" src="${skinImg(sk,'hero')}" alt="" draggable="false">`:''}
     <div class="lvl-bg" aria-hidden="true">${mz?mzLevelDeco(lv.bg):kidLevelDeco(lv.bg)}</div>
     <header class="level-top">
       <button class="round-btn" data-act="to-map" aria-label="Назад к карте">${ICON.back}</button>
@@ -7170,7 +7238,8 @@ function freshBody(){ const old=$('#lbody'); const root=old.cloneNode(false); ol
 function runStep(){
   drawSteps(); stepProg(0);
   const st=curLevel().steps[S.level.step];
-  STEPS[st.t](freshBody(), st, nextStep);
+  const root=freshBody(); try{ root.style.setProperty('--sk-h', JSON.stringify(STEP_LABEL[st.t]||'Задание')); }catch(_){}
+  STEPS[st.t](root, st, nextStep);
 }
 function nextStep(){
   S.level.step++;
@@ -10572,7 +10641,7 @@ document.addEventListener('click', e=>{
    Урок = видео → конспект → презентация → проверка. Админ создаёт, учитель видит прогресс.
    Хранится в DB.courses (ключ school.courses), файлы — в хранилище course-files.
    ========================================================================= */
-const COURSES_ON = !LIVE;   // на рабочем сайте курсы включим позже
+const COURSES_ON = true;   // 02.12: курсы и Сира для детей включены и на сайте (видят только те, кому дан доступ)
 /* Пример курса-путешествия для демо: 30 дней Рамадана. Видео, конспекты и вопросы добавит устаза. */
 const SIRA_DAYS = [
   ['Мекка и Кааба','mecca',['kaaba','Кааба','Дом Аллаха, который построили пророк Ибрахим и его сын Исмаил.'],'Скажи «Бисмиллях» перед едой.','wind',
