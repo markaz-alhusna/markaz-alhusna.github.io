@@ -1,0 +1,50 @@
+{
+ "voice_id": "GN4wbsbejSnGSa1AzjH5",
+ "model": "eleven_v3",
+ "out": "sira/assets/fix/l01b",
+ "snippets": [
+  {
+   "id": "p00new",
+   "text": "Ассаляму алейкум ва рахматуллахи ва баракятух."
+  },
+  {
+   "id": "dua_new",
+   "text": "[calmly] О Аллах, сделай эти уроки полезными для нас. Вложи в наши сердца любовь к Твоему Пророку, саллаллаху алейхи ва саллям. Помоги нам следовать за ним в словах и в делах. И собери нас вместе с ним в раю Фирдаус. Амин."
+  },
+  {
+   "id": "isa0",
+   "text": "в которых пророки Ибрахим и И́са, мир им, говорят"
+  },
+  {
+   "id": "isa1",
+   "text": "Пророк И́са, мир ему, был последним"
+  },
+  {
+   "id": "isa2",
+   "text": "после пророка И́сы над миром сгустилась тьма."
+  }
+ ],
+ "align": [
+  {
+   "audio": "sira/assets/voice/l01_girls/part5.mp3",
+   "text_from": [
+    "sira/l01_girls.json",
+    5
+   ]
+  },
+  {
+   "audio": "sira/assets/voice/l01_girls/part22.mp3",
+   "text_from": [
+    "sira/l01_girls.json",
+    22
+   ]
+  },
+  {
+   "audio": "sira/assets/voice/l01_girls/part33.mp3",
+   "text_from": [
+    "sira/l01_girls.json",
+    33
+   ]
+  }
+ ]
+}
