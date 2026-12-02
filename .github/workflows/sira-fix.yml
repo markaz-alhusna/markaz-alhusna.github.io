@@ -25,12 +25,14 @@ jobs:
             n=$(jq '(.snippets // [])|length' $F)
             for i in $(seq 0 $((n-1))); do
               id=$(jq -r ".snippets[$i].id" $F); f=$OUT/$id.mp3; [ -f $f ] && continue
-              jq -c --argjson i $i --arg m "$MODEL" '{text: .snippets[$i].text, model_id: (.snippets[$i].model // $m), voice_settings: {stability: 0.5, similarity_boost: 0.8}}' $F > /tmp/b.json
+              jq -c --argjson i $i --arg m "$MODEL" '{text: .snippets[$i].text, model_id: (.snippets[$i].model // $m), voice_settings: {stability: 0.5, similarity_boost: 0.8}} + (if .snippets[$i].prev then {previous_text: .snippets[$i].prev} else {} end) + (if .snippets[$i].next then {next_text: .snippets[$i].next} else {} end)' $F > /tmp/b.json
               code=$(curl -s -o $f -w '%{http_code}' -X POST "https://api.elevenlabs.io/v1/text-to-speech/$VID?output_format=mp3_44100_128" -H "xi-api-key: $KEY" -H "Content-Type: application/json" --data @/tmp/b.json)
               echo "$id $code"; [ "$code" = 200 ] || { cat $f; rm -f $f; exit 1; }
               t=$(jq -r ".snippets[$i].text" $F | sed 's/\xcc\x81//g')
               curl -s -X POST https://api.elevenlabs.io/v1/forced-alignment -H "xi-api-key: $KEY" -F "file=@$f" -F "text=$t" > $OUT/$id.align.json
               head -c 200 $OUT/$id.align.json; echo
+              curl -s -X POST https://api.elevenlabs.io/v1/speech-to-text -H "xi-api-key: $KEY" -F "file=@$f" -F "model_id=scribe_v1" -F "language_code=rus" > $OUT/$id.stt.json
+              echo "STT $id: $(jq -r '.text' $OUT/$id.stt.json | head -c 200)"
             done
             m=$(jq '(.align // [])|length' $F)
             for i in $(seq 0 $((m-1))); do
