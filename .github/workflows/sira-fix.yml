@@ -42,6 +42,11 @@ jobs:
               curl -s -X POST https://api.elevenlabs.io/v1/forced-alignment -H "xi-api-key: $KEY" -F "file=@$a" -F "text=$t" > $o
               echo "align part$k: $(head -c 120 $o)"
             done
+            for a in $(jq -r '.stt[]?' $F); do
+              o=$OUT/$(basename $a .mp3).stt.json; [ -f $o ] && continue
+              curl -s -X POST https://api.elevenlabs.io/v1/speech-to-text -H "xi-api-key: $KEY" -F "file=@$a" -F "model_id=scribe_v1" -F "language_code=rus" > $o
+              echo "STT $a: $(jq -r '.text' $o)"
+            done
           done
           curl -s -H "xi-api-key: $KEY" https://api.elevenlabs.io/v1/user/subscription | jq '{character_count, character_limit}' | tee sira/assets/subscription-after.json
       - name: Сохраняем
