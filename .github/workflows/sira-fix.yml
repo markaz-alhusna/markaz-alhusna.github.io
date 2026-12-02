@@ -17,8 +17,12 @@ jobs:
         run: |
           for F in sira/fix_*.json; do
             OUT=$(jq -r '.out' $F); mkdir -p $OUT
+            for V in $(jq -r '.voice_info[]?' $F); do
+              curl -s -H "xi-api-key: $KEY" https://api.elevenlabs.io/v1/voices/$V > $OUT/voice_$V.json
+              jq '{name, category, labels, description, preview_url, fine_tuning: .fine_tuning.state, sharing: .sharing.status}' $OUT/voice_$V.json || head -c 300 $OUT/voice_$V.json
+            done
             VID=$(jq -r '.voice_id' $F); MODEL=$(jq -r '.model' $F)
-            n=$(jq '.snippets|length' $F)
+            n=$(jq '(.snippets // [])|length' $F)
             for i in $(seq 0 $((n-1))); do
               id=$(jq -r ".snippets[$i].id" $F); f=$OUT/$id.mp3; [ -f $f ] && continue
               jq -c --argjson i $i --arg m "$MODEL" '{text: .snippets[$i].text, model_id: $m, voice_settings: {stability: 0.5, similarity_boost: 0.8}}' $F > /tmp/b.json
@@ -28,7 +32,7 @@ jobs:
               curl -s -X POST https://api.elevenlabs.io/v1/forced-alignment -H "xi-api-key: $KEY" -F "file=@$f" -F "text=$t" > $OUT/$id.align.json
               head -c 200 $OUT/$id.align.json; echo
             done
-            m=$(jq '.align|length' $F)
+            m=$(jq '(.align // [])|length' $F)
             for i in $(seq 0 $((m-1))); do
               a=$(jq -r ".align[$i].audio" $F); src=$(jq -r ".align[$i].text_from[0]" $F); k=$(jq -r ".align[$i].text_from[1]" $F)
               t=$(jq -r ".parts[$k].text" $src | sed -E 's/\[[a-z]+\] ?//g')
