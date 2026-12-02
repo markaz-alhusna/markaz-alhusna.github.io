@@ -15,7 +15,7 @@ jobs:
       - name: Фрагменты и выравнивание
         env: { KEY: '${{ secrets.ELEVENLABS_API_KEY }}' }
         run: |
-          for F in $(git diff --name-only HEAD~1 HEAD -- 'sira/fix_*.json'); do
+          for F in sira/fix_*.json; do
             OUT=$(jq -r '.out' $F); mkdir -p $OUT
             VID=$(jq -r '.voice_id' $F); MODEL=$(jq -r '.model' $F)
             n=$(jq '.snippets|length' $F)
