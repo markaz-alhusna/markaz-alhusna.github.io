@@ -1,0 +1,98 @@
+{
+ "voice_id": "GN4wbsbejSnGSa1AzjH5",
+ "model": "eleven_v3",
+ "out": "sira/assets/fix/l01",
+ "snippets": [
+  {
+   "id": "s0",
+   "text": "называется си́рой."
+  },
+  {
+   "id": "s1",
+   "text": "Мы будем изучать си́ру по книге"
+  },
+  {
+   "id": "s2",
+   "text": "из трудов других книг по си́ре."
+  },
+  {
+   "id": "s3",
+   "text": "Его си́ра не похожа ни на одну другую"
+  },
+  {
+   "id": "s4",
+   "text": "Поэтому си́ру изучают и учёные"
+  },
+  {
+   "id": "s5",
+   "text": "Достоверная си́ра помогает отличить правду"
+  },
+  {
+   "id": "s6",
+   "text": "он найдёт в си́ре пример для себя."
+  },
+  {
+   "id": "s7",
+   "text": "Пятое. Си́ра — ясное доказательство"
+  },
+  {
+   "id": "s8",
+   "text": "Первое. Мы изучаем си́ру, чтобы любить"
+  },
+  {
+   "id": "s9",
+   "text": "что такое си́ра и чем она особенна."
+  }
+ ],
+ "align": [
+  {
+   "audio": "sira/assets/voice/l01_girls/part7.mp3",
+   "text_from": [
+    "sira/l01_girls.json",
+    7
+   ]
+  },
+  {
+   "audio": "sira/assets/voice/l01_girls/part10.mp3",
+   "text_from": [
+    "sira/l01_girls.json",
+    10
+   ]
+  },
+  {
+   "audio": "sira/assets/voice/l01_girls/part13.mp3",
+   "text_from": [
+    "sira/l01_girls.json",
+    13
+   ]
+  },
+  {
+   "audio": "sira/assets/voice/l01_girls/part16.mp3",
+   "text_from": [
+    "sira/l01_girls.json",
+    16
+   ]
+  },
+  {
+   "audio": "sira/assets/voice/l01_girls/part17.mp3",
+   "text_from": [
+    "sira/l01_girls.json",
+    17
+   ]
+  },
+  {
+   "audio": "sira/assets/voice/l01_girls/part30.mp3",
+   "text_from": [
+    "sira/l01_girls.json",
+    30
+   ]
+  },
+  {
+   "audio": "sira/assets/voice/l01_girls/part33.mp3",
+   "text_from": [
+    "sira/l01_girls.json",
+    33
+   ]
+  }
+ ]
+}

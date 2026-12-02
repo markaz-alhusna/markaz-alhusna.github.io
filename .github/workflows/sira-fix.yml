@@ -1,0 +1,45 @@
+name: Сира — точечные правки озвучки
+on:
+  push:
+    branches: [sira-video]
+    paths: ['sira/fix_*.json']
+permissions:
+  contents: write
+concurrency: { group: sira-fix, cancel-in-progress: false }
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Фрагменты и выравнивание
+        env: { KEY: '${{ secrets.ELEVENLABS_API_KEY }}' }
+        run: |
+          for F in $(git diff --name-only HEAD~1 HEAD -- 'sira/fix_*.json'); do
+            OUT=$(jq -r '.out' $F); mkdir -p $OUT
+            VID=$(jq -r '.voice_id' $F); MODEL=$(jq -r '.model' $F)
+            n=$(jq '.snippets|length' $F)
+            for i in $(seq 0 $((n-1))); do
+              id=$(jq -r ".snippets[$i].id" $F); f=$OUT/$id.mp3; [ -f $f ] && continue
+              jq -c --argjson i $i --arg m "$MODEL" '{text: .snippets[$i].text, model_id: $m, voice_settings: {stability: 0.5, similarity_boost: 0.8}}' $F > /tmp/b.json
+              code=$(curl -s -o $f -w '%{http_code}' -X POST "https://api.elevenlabs.io/v1/text-to-speech/$VID?output_format=mp3_44100_128" -H "xi-api-key: $KEY" -H "Content-Type: application/json" --data @/tmp/b.json)
+              echo "$id $code"; [ "$code" = 200 ] || { cat $f; rm -f $f; exit 1; }
+              t=$(jq -r ".snippets[$i].text" $F | sed 's/\xcc\x81//g')
+              curl -s -X POST https://api.elevenlabs.io/v1/forced-alignment -H "xi-api-key: $KEY" -F "file=@$f" -F "text=$t" > $OUT/$id.align.json
+              head -c 200 $OUT/$id.align.json; echo
+            done
+            m=$(jq '.align|length' $F)
+            for i in $(seq 0 $((m-1))); do
+              a=$(jq -r ".align[$i].audio" $F); src=$(jq -r ".align[$i].text_from[0]" $F); k=$(jq -r ".align[$i].text_from[1]" $F)
+              t=$(jq -r ".parts[$k].text" $src | sed -E 's/\[[a-z]+\] ?//g')
+              o=$OUT/align_part$k.json; [ -f $o ] && continue
+              curl -s -X POST https://api.elevenlabs.io/v1/forced-alignment -H "xi-api-key: $KEY" -F "file=@$a" -F "text=$t" > $o
+              echo "align part$k: $(head -c 120 $o)"
+            done
+          done
+          curl -s -H "xi-api-key: $KEY" https://api.elevenlabs.io/v1/user/subscription | jq '{character_count, character_limit}' | tee sira/assets/subscription-after.json
+      - name: Сохраняем
+        if: always()
+        run: |
+          git config user.name "al-husna-bot"; git config user.email "actions@users.noreply.github.com"
+          git add sira/assets; git diff --cached --quiet || (git commit -m "Сира: правки озвучки" && git push origin HEAD:sira-video)
