@@ -25,7 +25,7 @@ jobs:
             n=$(jq '(.snippets // [])|length' $F)
             for i in $(seq 0 $((n-1))); do
               id=$(jq -r ".snippets[$i].id" $F); f=$OUT/$id.mp3; [ -f $f ] && continue
-              jq -c --argjson i $i --arg m "$MODEL" '{text: .snippets[$i].text, model_id: $m, voice_settings: {stability: 0.5, similarity_boost: 0.8}}' $F > /tmp/b.json
+              jq -c --argjson i $i --arg m "$MODEL" '{text: .snippets[$i].text, model_id: (.snippets[$i].model // $m), voice_settings: {stability: 0.5, similarity_boost: 0.8}}' $F > /tmp/b.json
               code=$(curl -s -o $f -w '%{http_code}' -X POST "https://api.elevenlabs.io/v1/text-to-speech/$VID?output_format=mp3_44100_128" -H "xi-api-key: $KEY" -H "Content-Type: application/json" --data @/tmp/b.json)
               echo "$id $code"; [ "$code" = 200 ] || { cat $f; rm -f $f; exit 1; }
               t=$(jq -r ".snippets[$i].text" $F | sed 's/\xcc\x81//g')
