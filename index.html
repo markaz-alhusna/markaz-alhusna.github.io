@@ -11373,7 +11373,7 @@ function viewHub(){
   const crs = COURSES_ON ? myCourses(me) : [];
   const nextS = subs.filter(x=>x.n && x.d<x.n).sort((a,b)=>a.p-b.p)[0];
   const sched = c ? (DB.schedule||[]).filter(e=>e.classId===c.id).sort((a,b)=>a.day-b.day||a.time.localeCompare(b.time)) : [];
-  const nav = [['top','Главная','home'],(subs.length||crs.length||skBranchFor(me))&&['subj','Мой маршрут','layers'],sched.length&&['week','Расписание','teacher'],['lib','Библиотека','bulb'],['news','Объявления','mail'],['school','Наша школа','globe']].filter(Boolean);
+  const nav = [['top','Главная','home'],(subs.length||crs.length||skBranchFor(me))&&['subj','Мой маршрут','layers'],sched.length&&['week','Расписание','teacher'],['lib','Библиотека','bulb'],['news','Объявления','mail']].filter(Boolean);
   const chip = t => `<span class="cab-chip">${t}</span>`;
   const subjCards = subs.map((x,i)=>`<article class="cab-track" style="--i:${i};--p:${x.p}">
       <div class="ct-top"><span class="ct-ic">${kImg(SUBJ_IC[x.id]||'star')}</span><span class="ct-badge">${x.n?(x.d>=x.n?'Пройдено':x.d?'Идёт':'Новое'):'Скоро'}</span></div>
@@ -11521,7 +11521,7 @@ function viewHubRauda(me, c){
      </div></div>`;
   const sec = (id, kick, title, sub, body) => `<section class="rd-sec" id="ch-${id}"><small class="rd-kick">${kick}</small><div class="rd-h"><h2>${title}</h2>${sub?`<span>${sub}</span>`:''}</div>${body}</section>`;
   const tab = S.rdTab || 'home';
-  const tabNav = [['home','Главная','n-home'],['crs','Курсы','n-crs'],['task','Задания','n-task'],['cal','Календарь','n-cal'],['lib','Библиотека','n-lib'],['msg','Сообщения','n-msg'],['ach','Достижения','n-ach'],['school','Наша школа','logo'],['set','Настройки','n-set']];
+  const tabNav = [['home','Главная','n-home'],['crs','Курсы','n-crs'],['task','Задания','n-task'],['cal','Календарь','n-cal'],['lib','Библиотека','n-lib'],['msg','Сообщения','n-msg'],['ach','Достижения','n-ach'],['set','Настройки','n-set']];
   const hero02 = `<section class="rd-hero rd-hero02">
        <div class="rd-hero-in">
          <div class="rd-hello">Ас-саляму алейкум,</div>
@@ -11553,7 +11553,7 @@ function viewHubRauda(me, c){
     const go = nextS?`data-act="hub-subj" data-id="${nextS.id}"`:'data-act="hub-go"';
     const DOT = th==='b' ? ['#B6C4BD','#E9A3A9','#F4D27A','#B6C4BD'] : ['#AFBDB6','#E39AAE','#F4D27A','#C9CCC7'];
     const nav2 = [['task','Мои задания','i-tasks'],['crs','Мои занятия','i-play'],['prog','Мой прогресс','i-bars'],['msg','Сообщения','i-chat']];
-    const tabs2 = [['home','Главная','i-book'],['task','Мои задания','i-tasks'],['crs','Мои занятия','i-play'],['prog','Мой прогресс','i-bars'],['cal','Расписание','i-clock'],['grp','Моя группа','i-group'],['ach','Мои достижения','i-medal'],['lib','Библиотека','i-books'],['msg','Сообщения','i-chat'],['school','Наша школа','logo'],['set','Мой профиль','i-user']];
+    const tabs2 = [['home','Главная','i-book'],['task','Мои задания','i-tasks'],['crs','Мои занятия','i-play'],['prog','Мой прогресс','i-bars'],['cal','Расписание','i-clock'],['grp','Моя группа','i-group'],['ach','Мои достижения','i-medal'],['lib','Библиотека','i-books'],['msg','Сообщения','i-chat'],['set','Мой профиль','i-user']];
     const stats2 = [['i-book',total,plural(total,'урок','урока','уроков')],['i-cap',subs.length+nCrs,plural(subs.length+nCrs,'курс','курса','курсов')],['i-medal',stars,plural(stars,'звезда','звезды','звёзд')],['i-clock',totMin>=60?Math.round(totMin/60)+' ч':totMin+' мин','обучения']];
     const hello = `<div class="r2-hello"><span>Ас-саляму алейкум,</span><h1 class="r2-name">${esc(first)}!</h1></div>`;
     const hero = `<section class="r2-hero">${i2('hero-bg','r2-hero-bg')}${hello}${i2('hero','r2-kid')}
