@@ -2,11 +2,11 @@
  "try": 2,
  "jobs": [
   {
-   "name": "vo-elephant",
+   "name": "vo-kaaba",
    "models": [
     "google/gemini-2.5-flash-image"
    ],
-   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, pastel colours, rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a big friendly grey elephant standing, side view, with a small red and gold saddle blanket. Single object centred, fully visible, plain pure white background (#FFFFFF), no ground shadow, no text, no letters, square image. IMPORTANT: the animal has NO eyes, NO mouth, NO nose, NO face at all - its head is a smooth simple shape without any facial features.",
+   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, pastel colours, rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: the Kaaba in Mecca: a simple cube building covered with black cloth (kiswa) with a horizontal gold embroidered band near the top and a golden door, standing on a small round light marble base, three-quarter view, no people, no other buildings. Single object centred, fully visible, plain pure white background (#FFFFFF) all the way to every edge and corner, no frame, no border, no vignette, no ground shadow, no text, no letters, square image.",
    "ref": [
     "img/rd2/b/i-medal.webp",
     "img/rd2/g/i-quran.webp",
@@ -14,179 +14,11 @@
    ]
   },
   {
-   "name": "vo-elephant-sit",
+   "name": "vo-tents2",
    "models": [
     "google/gemini-2.5-flash-image"
    ],
-   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, pastel colours, rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: the same big grey elephant SITTING DOWN on the ground stubbornly, side view, with a small red and gold saddle blanket. Single object centred, fully visible, plain pure white background (#FFFFFF), no ground shadow, no text, no letters, square image. IMPORTANT: the animal has NO eyes, NO mouth, NO nose, NO face at all - its head is a smooth simple shape without any facial features.",
-   "ref": [
-    "img/rd2/b/i-medal.webp",
-    "img/rd2/g/i-quran.webp",
-    "img/rd2/b/r-tajweed.webp"
-   ]
-  },
-  {
-   "name": "vo-bird",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
-   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, pastel colours, rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a small brown swallow-like bird flying, holding one tiny round pebble in its beak. Single object centred, fully visible, plain pure white background (#FFFFFF), no ground shadow, no text, no letters, square image. IMPORTANT: the animal has NO eyes, NO mouth, NO nose, NO face at all - its head is a smooth simple shape without any facial features.",
-   "ref": [
-    "img/rd2/b/i-medal.webp",
-    "img/rd2/g/i-quran.webp",
-    "img/rd2/b/r-tajweed.webp"
-   ]
-  },
-  {
-   "name": "vo-birds",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
-   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, pastel colours, rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a flock of five small brown birds flying together, each holding a tiny pebble. Single object centred, fully visible, plain pure white background (#FFFFFF), no ground shadow, no text, no letters, square image. IMPORTANT: the animal has NO eyes, NO mouth, NO nose, NO face at all - its head is a smooth simple shape without any facial features.",
-   "ref": [
-    "img/rd2/b/i-medal.webp",
-    "img/rd2/g/i-quran.webp",
-    "img/rd2/b/r-tajweed.webp"
-   ]
-  },
-  {
-   "name": "vo-pebbles",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
-   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, pastel colours, rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a small pile of round reddish baked clay pebbles. Single object centred, fully visible, plain pure white background (#FFFFFF), no ground shadow, no text, no letters, square image.",
-   "ref": [
-    "img/rd2/b/i-medal.webp",
-    "img/rd2/g/i-quran.webp",
-    "img/rd2/b/r-tajweed.webp"
-   ]
-  },
-  {
-   "name": "vo-dove",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
-   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, pastel colours, rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a white dove sitting on a small twig nest with two white eggs. Single object centred, fully visible, plain pure white background (#FFFFFF), no ground shadow, no text, no letters, square image. IMPORTANT: the animal has NO eyes, NO mouth, NO nose, NO face at all - its head is a smooth simple shape without any facial features.",
-   "ref": [
-    "img/rd2/b/i-medal.webp",
-    "img/rd2/g/i-quran.webp",
-    "img/rd2/b/r-tajweed.webp"
-   ]
-  },
-  {
-   "name": "vo-spider",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
-   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, pastel colours, rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a small cute round dark-purple spider with eight short legs. Single object centred, fully visible, plain pure white background (#FFFFFF), no ground shadow, no text, no letters, square image. IMPORTANT: the animal has NO eyes, NO mouth, NO nose, NO face at all - its head is a smooth simple shape without any facial features.",
-   "ref": [
-    "img/rd2/b/i-medal.webp",
-    "img/rd2/g/i-quran.webp",
-    "img/rd2/b/r-tajweed.webp"
-   ]
-  },
-  {
-   "name": "vo-web",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
-   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, pastel colours, rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a delicate round silver spider web, no spider. Single object centred, fully visible, plain pure white background (#FFFFFF), no ground shadow, no text, no letters, square image.",
-   "ref": [
-    "img/rd2/b/i-medal.webp",
-    "img/rd2/g/i-quran.webp",
-    "img/rd2/b/r-tajweed.webp"
-   ]
-  },
-  {
-   "name": "vo-cave",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
-   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, pastel colours, rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a cave entrance in a rounded sandy-brown rocky mountain, dark opening, no people. Single object centred, fully visible, plain pure white background (#FFFFFF), no ground shadow, no text, no letters, square image.",
-   "ref": [
-    "img/rd2/b/i-medal.webp",
-    "img/rd2/g/i-quran.webp",
-    "img/rd2/b/r-tajweed.webp"
-   ]
-  },
-  {
-   "name": "vo-mosquito",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
-   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, pastel colours, rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a tiny cute mosquito with thin legs and transparent wings. Single object centred, fully visible, plain pure white background (#FFFFFF), no ground shadow, no text, no letters, square image. IMPORTANT: the animal has NO eyes, NO mouth, NO nose, NO face at all - its head is a smooth simple shape without any facial features.",
-   "ref": [
-    "img/rd2/b/i-medal.webp",
-    "img/rd2/g/i-quran.webp",
-    "img/rd2/b/r-tajweed.webp"
-   ]
-  },
-  {
-   "name": "vo-palace",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
-   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, pastel colours, rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a grand pastel palace with towers and domes, no people. Single object centred, fully visible, plain pure white background (#FFFFFF), no ground shadow, no text, no letters, square image.",
-   "ref": [
-    "img/rd2/b/i-medal.webp",
-    "img/rd2/g/i-quran.webp",
-    "img/rd2/b/r-tajweed.webp"
-   ]
-  },
-  {
-   "name": "vo-crown",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
-   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, pastel colours, rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a golden royal crown with small red gems. Single object centred, fully visible, plain pure white background (#FFFFFF), no ground shadow, no text, no letters, square image.",
-   "ref": [
-    "img/rd2/b/i-medal.webp",
-    "img/rd2/g/i-quran.webp",
-    "img/rd2/b/r-tajweed.webp"
-   ]
-  },
-  {
-   "name": "vo-scale",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
-   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, pastel colours, rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: an old golden balance scale with two empty pans, perfectly level. Single object centred, fully visible, plain pure white background (#FFFFFF), no ground shadow, no text, no letters, square image.",
-   "ref": [
-    "img/rd2/b/i-medal.webp",
-    "img/rd2/g/i-quran.webp",
-    "img/rd2/b/r-tajweed.webp"
-   ]
-  },
-  {
-   "name": "vo-tents",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
-   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, pastel colours, rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a group of three desert army tents with small flags, no people. Single object centred, fully visible, plain pure white background (#FFFFFF), no ground shadow, no text, no letters, square image.",
-   "ref": [
-    "img/rd2/b/i-medal.webp",
-    "img/rd2/g/i-quran.webp",
-    "img/rd2/b/r-tajweed.webp"
-   ]
-  },
-  {
-   "name": "vo-houses",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
-   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, pastel colours, rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a small row of three old clay houses of an ancient town, no people. Single object centred, fully visible, plain pure white background (#FFFFFF), no ground shadow, no text, no letters, square image.",
-   "ref": [
-    "img/rd2/b/i-medal.webp",
-    "img/rd2/g/i-quran.webp",
-    "img/rd2/b/r-tajweed.webp"
-   ]
-  },
-  {
-   "name": "vo-nest",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
-   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, pastel colours, rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: an empty small twig bird nest. Single object centred, fully visible, plain pure white background (#FFFFFF), no ground shadow, no text, no letters, square image.",
+   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, pastel colours, rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a group of three desert army tents with small flags, beige, terracotta and olive colours, no people. Single object centred, fully visible, plain pure white background (#FFFFFF) all the way to every edge and corner, no frame, no border, no vignette, no ground shadow, no text, no letters, square image.",
    "ref": [
     "img/rd2/b/i-medal.webp",
     "img/rd2/g/i-quran.webp",
