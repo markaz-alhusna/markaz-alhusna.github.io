@@ -896,14 +896,20 @@ html[data-cab^="rd"] .lvl[data-skin] .result h2{font-weight:900;color:var(--sk-i
 html[data-cab^="rd"] .lvl[data-skin] .result .btn-primary{background:linear-gradient(180deg,var(--sk-b1),var(--sk-b2));color:var(--sk-b-ink);border-radius:999px;box-shadow:0 7px 0 var(--sk-bsh);font-weight:900}
 html[data-cab^="rd"] .lvl[data-skin] .result .btn-soft{background:var(--sk-bar);color:var(--sk-ink);border-radius:999px;font-weight:900}
 html[data-cab^="rd"] .lvl[data-skin] .feedback{border-radius:18px;font-weight:800}
+
+/* 02.12: отделы школы — кнопки на страницы сайта */
+button.cab-dep,button.rd-dep,button.r2-dep{font:inherit;color:inherit;text-align:left;border:0;cursor:pointer;width:100%}
+button.cab-dep:hover,button.rd-dep:hover,button.r2-dep:hover{transform:translateY(-2px);transition:transform .2s}
+.cd-more,.rd-more{display:block;font-style:normal;font-weight:800;font-size:13px;margin-top:4px;color:#B4583F}
+.cab-dep.mine .cd-more{color:#F2C879}
+.r2-dep .r2-cb{align-items:flex-start}.r2-dep .r2-ar{font:22px/1.2 var(--f-ar,"Amiri"),serif}.r2-dep .r2-btn{margin-top:auto}
 /* имя из букв Джамили */
-.rd-letters{display:flex;align-items:flex-end;height:clamp(78px,8vw,112px);padding-bottom:4px}
-.rd-letters img{display:block;height:100%;width:auto;margin-right:-1.5%;filter:drop-shadow(0 4px 4px rgba(0,0,0,.12))}
-.rd-letters img.lo{height:76%}.rd-letters img.lo.tl{height:98%}
-.rd-letters img.dsc{margin-bottom:-12%}.rd-letters img.lo.dsc{height:92%}.rd-letters img.lo.tl.dsc{height:112%}
-.rd-letters img.up.dsc{height:114%}
-.rd-letters img.cm{height:34%;margin-bottom:-8%;margin-left:2%}
-.rd-hero-home .rd-letters{height:84px}
+/* 03.12: полный алфавит Джамили — все буквы на одной полосе (верх заглавных … хвосты), высоту не подбираем по буквам */
+.rd-letters{display:flex;align-items:flex-end;height:clamp(92px,9.4vw,132px)}
+.rd-letters img{display:block;height:100%;width:auto;margin-right:-1.2%;filter:drop-shadow(0 4px 4px rgba(0,0,0,.12))}
+.rd-letters i{display:block;flex:none;width:.28em}.rd-letters i.hy{width:.42em;height:.11em;margin:0 .04em 2.1em;border-radius:9px;background:currentColor;font-size:inherit}
+.rd-letters{font-size:clamp(92px,9.4vw,132px)}.rd-letters i{font-size:inherit}.rd-g .rd-letters{color:#F27AA2}.rd-b .rd-letters{color:#8ACCA8}
+.rd-hero-home .rd-letters{height:98px;font-size:98px}
 /* ===== Мобильная версия кабинета садика — макет Джамили (02.12) ===== */
 .rd-mtop,.rd-drawer{display:none}
 @media (max-width:760px){
@@ -924,7 +930,7 @@ html[data-cab^="rd"] .lvl[data-skin] .feedback{border-radius:18px;font-weight:80
   .rd-row1{display:flex!important;flex-direction:column;gap:12px}
   .rd-hero-home{height:auto!important;min-height:230px;padding:16px 18px!important}
   .rd-hero-home .rd-hello{font-size:22px}
-  .rd-hero-home .rd-letters,.rd-hero-home .rd-name-svg{height:78px!important;max-width:82%}
+  .rd-hero-home .rd-letters,.rd-hero-home .rd-name-svg{height:88px!important;font-size:88px!important;max-width:86%}
   .rd-hero-home .rd-hero-art{width:62%!important;right:-6px;bottom:-4px;position:absolute!important}
   .rd-hero-home .rd-btn.main{min-width:0;height:44px!important;padding:0 24px!important;font-size:17px}
   .rd-tiles{height:auto!important;grid-template-columns:1fr 1fr!important;gap:12px}
@@ -6604,10 +6610,14 @@ const curSubj = classId => { const L=subjectsFor(classId); return L.find(x=>x.id
 const lvlC = classId => String(lvlKey(classId)||'').replace(/^b/,'m');
 const contentFor = (classId, qi, subjId) => CONTENT[lvlC(classId) + (subjId && subjId!=='osn' ? '-'+subjId : '') + '-' + (qi+1)];
 function subjTabs(c, mz){
-  const L = subjectsFor(c.id); if(L.length<2) return '';
+  const L = subjectsFor(c.id); const me=actor();
+  const skb = skBranchFor(me), crs = COURSES_ON ? myCourses(me) : [];
+  if(L.length<2 && !skb && !crs.length) return '';
   const cur = curSubj(c.id);
+  const ext = (skb?[`<button data-act="sk-open" class="k-ext">${mz?'':`<span class="k-pic">${kPic('@moon')}</span>`}<b>${esc(SK_BR[skb[0]].title)}</b></button>`]:[])
+    .concat(crs.map(k=>`<button data-act="crs-open" data-id="${k.id}" class="k-ext">${mz?'':`<span class="k-pic">${kPic('@'+(k.icon||'star'))}</span>`}<b>${esc(k.title)}</b></button>`)).join('');
   const sk = mz ? '' : kidSkin(actor());
-  return `<nav class="${mz?'mz-subj':'k-subj'}" aria-label="Предметы">${L.map(x=>`<button data-act="subj" data-id="${x.id}" aria-pressed="${x.id===cur.id}">${mz?'':`<span class="k-pic">${sk?`<img class="sk-si" src="${skinSubjImg(sk,x.name)}" alt="" draggable="false">`:kPic(x.ic)}</span>`}<b>${esc(x.name)}</b></button>`).join('')}</nav>`;
+  return `<nav class="${mz?'mz-subj':'k-subj'}" aria-label="Предметы">${L.map(x=>`<button data-act="subj" data-id="${x.id}" aria-pressed="${x.id===cur.id}">${mz?'':`<span class="k-pic">${sk?`<img class="sk-si" src="${skinSubjImg(sk,x.name)}" alt="" draggable="false">`:kPic(x.ic)}</span>`}<b>${esc(x.name)}</b></button>`).join('')}${ext}</nav>`;
 }
 function programList(c, qi, mz){
   const sb = curSubj(c.id); const L = (sb.q||[])[qi] || [];
@@ -7181,7 +7191,6 @@ function viewKid(){
         <span class="spacer"></span>
         
         <button class="round-btn" style="color:var(--navy)" data-act="hub" aria-label="Главная">${ICON.home}</button>
-        ${myCourses(me).length ? `<button class="course-chip" data-act="crs-mine">${kImg('book')}<span>Курсы</span></button>` : ''}
         <span class="star-count tnum" style="color:var(--navy)">${ICON.star}${starsOf(me.id)}</span>
         ${S.viewAs ? '' : `<button class="round-btn" data-act="logout" aria-label="Выйти" style="color:var(--navy)">${ICON.logout}</button>`}
       </header>
@@ -7659,7 +7668,6 @@ function viewMz(me, c){
       <div class="mz-hello"><b>Ас-саляму алейкум, ${esc(first)}!</b><span>${esc(className(c))}</span></div>
       <span class="spacer"></span>
       <button class="round-btn" data-act="hub" aria-label="Главная">${ICON.home}</button>
-      ${myCourses(me).length ? `<button class="course-chip" data-act="crs-mine">${kImg('book')}<span>Курсы</span></button>` : ''}
       <span class="mz-stars tnum">${ICON.star}${starsOf(me.id)}</span>
       ${S.viewAs ? '' : `<button class="round-btn" data-act="logout" aria-label="Выйти">${ICON.logout}</button>`}
     </header>
@@ -11303,7 +11311,9 @@ DB.news = LIVE ? [] : [
   { id:'n1', title:'Скоро курс «Сира для детей»', text:'К Рамадану откроем курс о жизни Пророка ﷺ: видеоуроки, конспекты и интересные проверки. Следите за объявлениями!', to:'all', date:isoD(TODAY-2*864e5) },
   { id:'n2', title:'Новые игры по таджвиду', text:'В таджвиде появились поезд огласовок, «тянем звук» и чтение вслух для учителя.', to:'s', date:TODAY_ISO },
 ];
+const DEP_SITE = { s:'sadik', m:'madrasa', b:'madrasa', z:'markaz' };   // 02.12: из любого кабинета — на страницу отдела на сайте
 const DEP_INFO = {
+  z:{ name:'Марказ', ar:'مَرْكَزُ الْحُسْنَى', age:'курсы для сестёр', pic:'book', tone:'m', text:'' },
   s:{ name:'Садик', ar:'رَوْضَةُ الْحُسْنَى', age:'4–7 лет', pic:'flower', tone:'s',
       text:'Первые знания об Аллахе, буквы Корана и красивые манеры — через истории, игры и задания. Читать уметь не нужно: всё озвучено.' },
   m:{ name:'Мадраса', ar:'مَدْرَسَةُ الْحُسْنَى', age:'8–14 лет', pic:'rahle', tone:'m',
@@ -11363,7 +11373,7 @@ function viewHub(){
   const crs = COURSES_ON ? myCourses(me) : [];
   const nextS = subs.filter(x=>x.n && x.d<x.n).sort((a,b)=>a.p-b.p)[0];
   const sched = c ? (DB.schedule||[]).filter(e=>e.classId===c.id).sort((a,b)=>a.day-b.day||a.time.localeCompare(b.time)) : [];
-  const nav = [['top','Главная','home'],subs.length&&['subj','Мой маршрут','layers'],sched.length&&['week','Расписание','teacher'],crs.length&&['crs','Курсы','trophy'],['lib','Библиотека','bulb'],['news','Объявления','mail'],['school','Наша школа','globe']].filter(Boolean);
+  const nav = [['top','Главная','home'],(subs.length||crs.length||skBranchFor(me))&&['subj','Мой маршрут','layers'],sched.length&&['week','Расписание','teacher'],['lib','Библиотека','bulb'],['news','Объявления','mail'],['school','Наша школа','globe']].filter(Boolean);
   const chip = t => `<span class="cab-chip">${t}</span>`;
   const subjCards = subs.map((x,i)=>`<article class="cab-track" style="--i:${i};--p:${x.p}">
       <div class="ct-top"><span class="ct-ic">${kImg(SUBJ_IC[x.id]||'star')}</span><span class="ct-badge">${x.n?(x.d>=x.n?'Пройдено':x.d?'Идёт':'Новое'):'Скоро'}</span></div>
@@ -11371,10 +11381,18 @@ function viewHub(){
       <div class="ct-meta"><span>${x.n} ${plural(x.n,'урок','урока','уроков')}</span><span>${x.d} пройдено</span></div>
       <div class="ct-bar"><i></i></div>
       <button class="cab-btn sm ${x.n?'dark':'off'}" data-act="hub-subj" data-id="${x.id}" ${x.n?'':'disabled'}>${x.d?'Продолжить':'Начать'} <span aria-hidden="true">→</span></button></article>`).join('');
+  /* 02.12: Сира и курсы — такие же окошки рядом с предметами, не отдельным разделом */
+  const skb0 = skBranchFor(me);
+  const extraCards = (skb0?[`<article class="cab-track" style="--i:${subs.length};--p:0"><div class="ct-top"><span class="ct-ic">${kImg('moon')}</span><span class="ct-badge">Мультики</span></div>
+      <h3>${esc(SK_BR[skb0[0]].title)}</h3><p>${esc(SK_BR[skb0[0]].sub)}</p><div class="ct-meta"><span>${SK_BR[skb0[0]].pick.length} уроков</span></div><div class="ct-bar"><i></i></div>
+      <button class="cab-btn sm dark" data-act="sk-open">Открыть <span aria-hidden="true">→</span></button></article>`]:[])
+    .concat(crs.map((k,i)=>{ const d=courseDone(me.id,k), n=k.lessons.length, pc=n?Math.round(d/n*100):0; return `<article class="cab-track" style="--i:${subs.length+1+i};--p:${pc}"><div class="ct-top"><span class="ct-ic">${kImg(k.icon||'star')}</span><span class="ct-badge">${d>=n&&n?'Пройдено':d?'Идёт':'Новое'}</span></div>
+      <h3>${esc(k.title)}</h3>${k.subtitle?`<p>${esc(k.subtitle)}</p>`:''}<div class="ct-meta"><span>${n} ${plural(n,'урок','урока','уроков')}</span><span>${d} пройдено</span></div><div class="ct-bar"><i></i></div>
+      <button class="cab-btn sm dark" data-act="crs-open" data-id="${k.id}">${d?'Продолжить':'Начать'} <span aria-hidden="true">→</span></button></article>`; })).join('');
   const lib = [['book','Конспекты','Короткие записи к каждому уроку'],['palette','Презентации','Слайды с уроков учителя'],['star2','Аудио','Дуа, суры и буквы — слушать и повторять'],['notebook','Записи уроков','Видео прошедших занятий']]
     .map(([ic,t,d],i)=>`<div class="cab-libi" style="--i:${i}"><span class="cl-ic">${kImg(ic)}</span><b>${t}</b><small>${d}</small><span class="cl-soon">скоро</span></div>`).join('');
-  const deps = ['s', myDep==='b'?'b':'m'].map((d,i)=>{ const D=DEP_INFO[d], mine=d===myDep;
-    return `<div class="cab-dep${mine?' mine':''}" style="--i:${i}"><span class="cd-pic">${kImg(D.pic)}</span><div><b>${D.name}</b><small>${D.age}</small></div>${mine?'<span class="cd-tag">Ты здесь</span>':''}<span class="cd-ar" lang="ar">${D.ar}</span></div>`; }).join('');
+  const deps = ['s', myDep==='b'?'b':'m', 'z'].map((d,i)=>{ const D=DEP_INFO[d], mine=d===myDep;
+    return `<button type="button" class="cab-dep${mine?' mine':''}" style="--i:${i}" data-site="${DEP_SITE[d]}"><span class="cd-pic">${kImg(D.pic)}</span><div><b>${D.name}</b><small>${D.age}</small><em class="cd-more">Прочитать о разделе →</em></div>${mine?'<span class="cd-tag">Ты здесь</span>':''}<span class="cd-ar" lang="ar">${D.ar}</span></button>`; }).join('');
   return `${viewAsBar()}<div class="cab-hub v2">
    <aside class="cab-side">${SIDE_TOG()}
      ${cabLogo('light','side')}
@@ -11388,20 +11406,17 @@ function viewHub(){
       <div class="cab-hero-in">
         <div class="cab-hello"><small>Ас-саляму алейкум</small>
           <h1>${esc(first)}, <em>с возвращением</em></h1>
-          <div class="cab-chips">${[c&&chip(esc(className(c))), c&&chip(`★ ${starsOf(me.id)} ${plural(starsOf(me.id),'звезда','звезды','звёзд')}`), total&&chip(`${done} из ${total} уроков`), crs.length&&chip(`${crs.length} ${plural(crs.length,'курс','курса','курсов')}`)].filter(Boolean).join('')}</div>
-          <div class="cab-cta">${nextS?`<button class="cab-btn gold" data-act="hub-subj" data-id="${nextS.id}">Продолжить: ${esc(nextS.name)} <span aria-hidden="true">→</span></button>`:`<button class="cab-btn gold" data-act="hub-go">${c?'Мои уроки':'Открыть курсы'} <span aria-hidden="true">→</span></button>`}
-            ${c&&crs.length?`<button class="cab-btn line" data-act="hub-crs">Курсы</button>`:''}</div>
+          <div class="cab-chips">${[c&&chip(esc(className(c))), c&&chip(`★ ${starsOf(me.id)} ${plural(starsOf(me.id),'звезда','звезды','звёзд')}`), total&&chip(`${done} из ${total} уроков`)].filter(Boolean).join('')}</div>
+          <div class="cab-cta">${nextS?`<button class="cab-btn gold" data-act="hub-subj" data-id="${nextS.id}">Продолжить: ${esc(nextS.name)} <span aria-hidden="true">→</span></button>`:`<button class="cab-btn gold" data-act="hub-go">${c?'Мои уроки':'Открыть курсы'} <span aria-hidden="true">→</span></button>`}</div>
         </div>
         <div class="cab-arch" aria-hidden="true">${CAB_STAR}${cabLogo('light','big')}</div>
       </div>
     </section>
     <div class="cab-body">
       ${installCard()}
-      ${subs.length?`<section class="cab-sec" id="ch-subj"><div class="cab-h"><small>Учёба</small><h2>Мой маршрут</h2><span>Каждый предмет — свой путь. Иди по шагам, звёзды копятся.</span></div><div class="cab-tracks">${subjCards}</div></section>`:''}
+      ${subs.length||extraCards?`<section class="cab-sec" id="ch-subj"><div class="cab-h"><small>Учёба</small><h2>Мой маршрут</h2><span>Каждый предмет — свой путь. Иди по шагам, звёзды копятся.</span></div><div class="cab-tracks">${subjCards}${extraCards}</div></section>`:''}
       ${sched.length?`<section class="cab-sec" id="ch-week"><div class="cab-h"><small>Неделя</small><h2>Расписание</h2><span>Живые уроки с учителем онлайн. Время — по Мекке (как в Москве).</span></div>
         <div class="cab-week">${sched.map((e,i)=>{ const t=user(e.teacherId); return `<div class="cw" style="--i:${i}"><b>${DAYS[e.day]}</b><span class="tnum">${e.time}</span><em>${esc((subj(e.subjectId)||{}).name||'')}</em><small>${t?esc(t.name):''}</small></div>`; }).join('')}</div></section>`:''}
-      ${skBranchFor(me)?`<section class="cab-sec" id="ch-sira"><div class="cab-h"><small>Мультики и игры</small><h2>${SK_BR[skBranchFor(me)[0]].title}</h2></div><button type="button" class="sk-hubcard" data-act="sk-open" style="background-image:url('sira/mecca.jpg')"><span><b>${SK_BR[skBranchFor(me)[0]].title}</b><small>${SK_BR[skBranchFor(me)[0]].sub}</small><i>Отправиться в путь →</i></span></button></section>`:''}
-      ${crs.length?`<section class="cab-sec" id="ch-crs"><div class="cab-h"><small>Дополнительно</small><h2>Курсы</h2></div><div class="cab-tracks">${crs.map((k,i)=>{ const d=courseDone(me.id,k), n=k.lessons.length, pc=n?Math.round(d/n*100):0; return `<article class="cab-track" style="--i:${i};--p:${pc}"><div class="ct-top"><span class="ct-ic">${kImg('star')}</span><span class="ct-badge">Курс</span></div><h3>${esc(k.title)}</h3><div class="ct-meta"><span>${n} ${plural(n,'урок','урока','уроков')}</span><span>${d} пройдено</span></div><div class="ct-bar"><i></i></div><button class="cab-btn sm dark" data-act="hub-crs">Открыть <span aria-hidden="true">→</span></button></article>`; }).join('')}</div></section>`:''}
       <section class="cab-sec" id="ch-lib"><div class="cab-h"><small>Материалы</small><h2>Библиотека</h2><span>Всё для повторения дома — в одном месте.</span></div><div class="cab-lib">${lib}</div></section>
       <section class="cab-sec" id="ch-news"><div class="cab-h"><small>Новости</small><h2>Объявления</h2></div><div class="cab-feed hub-feed">${hubNotices(me)}</div></section>
       <section class="cab-sec" id="ch-school"><div class="cab-h"><small>AL-HUSNA</small><h2>Наша школа</h2><button class="cab-link" data-act="to-site">Подробнее на сайте →</button></div><div class="cab-deps">${deps}</div></section>
@@ -11412,16 +11427,14 @@ function viewHub(){
 
 /* ===== Кабинет садика (Рауда) — дизайн Джамили, 01.12.2026: девочки (розовый, бабочка) и мальчики (оранжево-зелёный, ракета) ===== */
 /* на сайте кабинет садика включим, когда придут буквы имени от Джамили и Меля скажет «да» */
-const RD_ON = !LIVE;
+const RD_ON = true;   // 03.12: кабинеты садика в дизайне Джамили — и на сайте (буквы имени получены)
 const RD_IC = { 'Основы религии':'osn', 'Таджвид':'tajweed', 'Адаб':'adab', 'ОБЖ':'obzh' };
 /* имя ребёнка объёмными буквами, как в макете Джамили (для любого имени) */
 /* 02.12: буквы Джамили (img/rd/let). Пока прислана часть алфавита — если в имени есть буква, которой нет, имя рисуется запасным способом */
-const RD_LET = ',ЁАБВГДЕЖЗФХЧШЪЫЬЭЮЯабвгдежфхчшщъыьэюяё';
-const RD_LO_TALL = 'бёйф', RD_LO_DESC = 'дцщуфр', RD_UP_DESC = 'ДЦЩ';
+const RD_LET = ',ЁАБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмнопрстуфхцчшщъыьэюяё';   // 03.12: полный алфавит Джамили
 function rdNameLetters(t, th){
-  const ch=[...t]; if(!ch.every(x=>RD_LET.includes(x))) return '';
-  return `<span class="rd-letters" role="img" aria-label="${esc(t)}">${ch.map(x=>{ const c = x===',' ? 'cm' : x===x.toUpperCase() ? (RD_UP_DESC.includes(x)?'up dsc':'up') : (RD_LO_TALL.includes(x)&&RD_LO_DESC.includes(x)?'lo tl dsc':RD_LO_TALL.includes(x)?'lo tl':RD_LO_DESC.includes(x)?'lo dsc':'lo');
-    return `<img class="${c}" src="img/rd/let/${th}/c${x.codePointAt(0).toString(16)}.webp" alt="" draggable="false">`; }).join('')}</span>`;
+  const ch=[...t]; if(!ch.every(x=>RD_LET.includes(x)||x===' '||x==='-')) return '';
+  return `<span class="rd-letters" role="img" aria-label="${esc(t)}">${ch.map(x=> x===' ' ? '<i></i>' : x==='-' ? '<i class="hy"></i>' : `<img src="img/rd/let/${th}/c${x.codePointAt(0).toString(16)}.webp" alt="" draggable="false">`).join('')}</span>`;
 }
 function rdName(t, th){
   const L=rdNameLetters(t, th); if(L) return L;
@@ -11466,13 +11479,13 @@ function viewHubRauda(me, c){
   const week = sched.map((e,i)=>{ const t=user(e.teacherId); const nm=(subj(e.subjectId)||{}).name||''; return `<div class="rd-card rd-wk" style="--i:${i}">
       <div><span class="rd-day">${DS[e.day]||''}</span><b class="tnum">${e.time}</b><em>${esc(nm)}</em><small>${t?esc(t.name):''}</small></div>${im(RD_IC[nm]||'osn','rd-wk-ic')}</div>`; }).join('');
   const crsCards = (skb?[`<div class="rd-card rd-crs">${im('crs','rd-crs-ic')}<div><b>${esc(SK_BR.s.title)}</b><span>${SK_BR.s.pick.length} ${plural(SK_BR.s.pick.length,'урок','урока','уроков')}</span><span>${SK_BR.s.sub}</span><button class="rd-go" data-act="sk-open">Открыть <span aria-hidden="true">→</span></button></div></div>`]:[])
-    .concat(crs.map(k=>{ const d=courseDone(me.id,k), n=k.lessons.length; return `<div class="rd-card rd-crs">${im('crs','rd-crs-ic')}<div><b>${esc(k.title)}</b><span>${n} ${plural(n,'урок','урока','уроков')}</span><span>${d} пройдено</span><button class="rd-go" data-act="hub-crs">Открыть <span aria-hidden="true">→</span></button></div></div>`; })).join('');
+    .concat(crs.map(k=>{ const d=courseDone(me.id,k), n=k.lessons.length; return `<div class="rd-card rd-crs">${im('crs','rd-crs-ic')}<div><b>${esc(k.title)}</b><span>${n} ${plural(n,'урок','урока','уроков')}</span><span>${d} пройдено</span><button class="rd-go" data-act="crs-open" data-id="${k.id}">Открыть <span aria-hidden="true">→</span></button></div></div>`; })).join('');
   const lib = [['l-notes','Конспекты','Короткие записи к каждому уроку'],['l-slides','Презентации','Слайды с уроков учителя'],['l-audio','Аудио','Дуа, суры и буквы — слушать и повторять'],['l-video','Записи уроков','Видео прошедших занятий']]
     .map(([ic,t,d])=>`<div class="rd-card rd-lib">${im(ic,'rd-lib-ic')}<span class="rd-badge">Скоро</span><b>${t}</b><small>${d}</small></div>`).join('');
   const news = newsFor(me).map(n=>`<article class="rd-card rd-news">${im('news','rd-news-ic')}<div><b>${esc(n.title)}</b>${n.text?`<p>${esc(n.text)}</p>`:''}<small>${n.date?newsDate(n.date):''}</small></div></article>`).join('');
   const own = noticesFor(me.id);
-  const deps = [['s','dep-s2','dep-s'],['m','dep-m2','dep-m']].map(([d,ig,ib])=>{ const D=DEP_INFO[d], mine=d==='s';
-    return `<div class="rd-card rd-dep${mine?' mine':''}">${im(th==='g'?ig:ib,'rd-dep-ic')}<div><b>${D.name}</b><small>${D.age}</small>${mine?'<span class="rd-here">Ты здесь</span>':''}</div><span class="rd-ar" lang="ar">${D.ar}</span></div>`; }).join('');
+  const deps = [['s','dep-s2','dep-s'],['m','dep-m2','dep-m'],['z','crs','crs']].map(([d,ig,ib])=>{ const D=DEP_INFO[d], mine=d==='s';
+    return `<button type="button" class="rd-card rd-dep${mine?' mine':''}" data-site="${DEP_SITE[d]}">${im(th==='g'?ig:ib,'rd-dep-ic')}<div><b>${D.name}</b><small>${D.age}</small>${mine?'<span class="rd-here">Ты здесь</span>':''}<em class="rd-more">Прочитать о разделе →</em></div><span class="rd-ar" lang="ar">${D.ar}</span></button>`; }).join('');
   /* дашборд по макету «Главная» */
   const totMin = me.totalMin||0; const hrs = totMin>=60 ? Math.round(totMin/60)+' ч' : totMin+' мин';
   const pct = total ? Math.round(done/total*100) : 0;
@@ -11508,7 +11521,7 @@ function viewHubRauda(me, c){
      </div></div>`;
   const sec = (id, kick, title, sub, body) => `<section class="rd-sec" id="ch-${id}"><small class="rd-kick">${kick}</small><div class="rd-h"><h2>${title}</h2>${sub?`<span>${sub}</span>`:''}</div>${body}</section>`;
   const tab = S.rdTab || 'home';
-  const tabNav = [['home','Главная','n-home'],['crs','Курсы','n-crs'],['task','Задания','n-task'],['cal','Календарь','n-cal'],['lib','Библиотека','n-lib'],['msg','Сообщения','n-msg'],['ach','Достижения','n-ach'],['set','Настройки','n-set']];
+  const tabNav = [['home','Главная','n-home'],['crs','Курсы','n-crs'],['task','Задания','n-task'],['cal','Календарь','n-cal'],['lib','Библиотека','n-lib'],['msg','Сообщения','n-msg'],['ach','Достижения','n-ach'],['school','Наша школа','logo'],['set','Настройки','n-set']];
   const hero02 = `<section class="rd-hero rd-hero02">
        <div class="rd-hero-in">
          <div class="rd-hello">Ас-саляму алейкум,</div>
@@ -11523,13 +11536,14 @@ function viewHubRauda(me, c){
   const tasksBig = `<div class="rd-card rd-mini rd-tasks-big">${tasks.map(([t,ok])=>`<button class="rd-li" data-act="${nextS?'hub-subj':'hub-go'}" data-id="${nextS?nextS.id:''}">${im(ok?'chk-on':'chk-off','rd-chk')}<b>${t}</b><span class="rd-ar2">→</span></button>`).join('')}</div>`;
   const achBig = `<div class="rd-grid4">${ach.map(([ic,t,ok])=>`<div class="rd-card rd-achc${ok?'':' off'}">${im(ic)}<b>${t}</b><small>${ok?'Получено':'Ещё впереди'}</small></div>`).join('')}</div>`;
   const pages = {
-    crs: (subs.length?sec('subj','Учёба','Мой маршрут','Каждый предмет — свой путь. Иди по шагам, звёзды копятся.',`<div class="rd-grid4">${subjCards}</div>`):'') + (nCrs?sec('crs','Дополнительно','Курсы','',`<div class="rd-grid3">${crsCards}</div>`):''),
+    crs: (subs.length||nCrs?sec('subj','Учёба','Мой маршрут','Каждый предмет — свой путь. Иди по шагам, звёзды копятся.',`<div class="rd-grid4">${subjCards}${crsCards}</div>`):''),
     task: sec('task','Учёба','Мои задания','',tasksBig) + (subs.length?sec('subj','Учёба','Мой маршрут','',`<div class="rd-grid4">${subjCards}</div>`):''),
     cal: sched.length?sec('week','Неделя','Расписание','Живые уроки с учителем онлайн. Время — по Мекке (как в Москве).',`<div class="rd-grid4">${week}</div>`):sec('week','Неделя','Расписание','','<p class="rd-empty">Уроков в расписании пока нет.</p>'),
     lib: sec('lib','Материалы','Библиотека','Всё для повторения дома — в одном месте.',`<div class="rd-grid4">${lib}</div>`),
     msg: sec('news','Новости','Объявления','',`<div class="rd-feed">${news}${own?`<div class="rd-own">${own}</div>`:''}${!news&&!own?'<p class="rd-empty">Пока новых объявлений нет.</p>':''}</div>`),
     ach: sec('ach','Успехи','Мои достижения','',achBig),
-    set: sec('school','AL-HUSNA','Наша школа','',`<div class="rd-grid2">${deps}</div>`) + `<section class="rd-sec rd-set">${S.viewAs?'':`<button class="rd-btn line" data-act="to-site">${ICON.globe} Сайт школы</button><button class="rd-btn line" data-act="logout">${ICON.logout} Выйти</button>`}</section>`
+    school: sec('school','AL-HUSNA','Наша школа','Нажми на отдел, чтобы прочитать о нём на сайте школы.',`<div class="rd-grid3">${deps}</div>`),
+    set: sec('school','AL-HUSNA','Наша школа','',`<div class="rd-grid3">${deps}</div>`) + `<section class="rd-sec rd-set">${S.viewAs?'':`<button class="rd-btn line" data-act="to-site">${ICON.globe} Сайт школы</button><button class="rd-btn line" data-act="logout">${ICON.logout} Выйти</button>`}</section>`
   };
   /* ===== 02.12: садик 2 класс — свой кабинет по макетам Джамили (Desktop + Mobile) ===== */
   if(c.n===2){
@@ -11539,7 +11553,7 @@ function viewHubRauda(me, c){
     const go = nextS?`data-act="hub-subj" data-id="${nextS.id}"`:'data-act="hub-go"';
     const DOT = th==='b' ? ['#B6C4BD','#E9A3A9','#F4D27A','#B6C4BD'] : ['#AFBDB6','#E39AAE','#F4D27A','#C9CCC7'];
     const nav2 = [['task','Мои задания','i-tasks'],['crs','Мои занятия','i-play'],['prog','Мой прогресс','i-bars'],['msg','Сообщения','i-chat']];
-    const tabs2 = [['home','Главная','i-book'],['task','Мои задания','i-tasks'],['crs','Мои занятия','i-play'],['prog','Мой прогресс','i-bars'],['cal','Расписание','i-clock'],['grp','Моя группа','i-group'],['ach','Мои достижения','i-medal'],['lib','Библиотека','i-books'],['msg','Сообщения','i-chat'],['set','Мой профиль','i-user']];
+    const tabs2 = [['home','Главная','i-book'],['task','Мои задания','i-tasks'],['crs','Мои занятия','i-play'],['prog','Мой прогресс','i-bars'],['cal','Расписание','i-clock'],['grp','Моя группа','i-group'],['ach','Мои достижения','i-medal'],['lib','Библиотека','i-books'],['msg','Сообщения','i-chat'],['school','Наша школа','logo'],['set','Мой профиль','i-user']];
     const stats2 = [['i-book',total,plural(total,'урок','урока','уроков')],['i-cap',subs.length+nCrs,plural(subs.length+nCrs,'курс','курса','курсов')],['i-medal',stars,plural(stars,'звезда','звезды','звёзд')],['i-clock',totMin>=60?Math.round(totMin/60)+' ч':totMin+' мин','обучения']];
     const hello = `<div class="r2-hello"><span>Ас-саляму алейкум,</span><h1 class="r2-name">${esc(first)}!</h1></div>`;
     const hero = `<section class="r2-hero">${i2('hero-bg','r2-hero-bg')}${hello}${i2('hero','r2-kid')}
@@ -11582,20 +11596,24 @@ function viewHubRauda(me, c){
         <p class="r2-sc-p">${esc(SUBJ_INFO[x.id]||'')}</p><small class="r2-sm">${x.n} ${plural(x.n,'урок','урока','уроков')} · ${x.d} пройдено</small>
         <div class="r2-pbar"><i style="width:${x.p}%;background:${DOT[i%4]}"></i></div><button class="r2-btn" data-act="hub-subj" data-id="${x.id}" ${x.n?'':'disabled'}>${x.d?'Дальше':'Начать'}</button>`)).join('');
     const crsCards2 = (skb?[card('r2-sc r2-h1',esc(SK_BR.s.title),`${i2('i-cap','r2-sc-ic')}<small class="r2-sm">${SK_BR.s.pick.length} ${plural(SK_BR.s.pick.length,'урок','урока','уроков')}</small><button class="r2-btn" data-act="sk-open">Открыть</button>`)]:[])
-      .concat(crs.map(k=>{ const d=courseDone(me.id,k), n=k.lessons.length; return card('r2-sc r2-h1',esc(k.title),`${i2('i-cap','r2-sc-ic')}<small class="r2-sm">${n} ${plural(n,'урок','урока','уроков')} · ${d} пройдено</small><button class="r2-btn" data-act="hub-crs">Открыть</button>`); })).join('');
+      .concat(crs.map(k=>{ const d=courseDone(me.id,k), n=k.lessons.length; return card('r2-sc r2-h1',esc(k.title),`${i2('i-cap','r2-sc-ic')}<small class="r2-sm">${n} ${plural(n,'урок','урока','уроков')} · ${d} пройдено</small><button class="r2-btn" data-act="crs-open" data-id="${k.id}">Открыть</button>`); })).join('');
     const weekCards = sched.map(e=>{ const t=user(e.teacherId); const nm=(subj(e.subjectId)||{}).name||''; return `<a class="r2-card r2-wk" href="#" data-rd="cal"><div class="r2-cb"><span class="r2-day">${DS3[e.day]||''}</span><b class="tnum">${e.time}</b><strong>${esc(nm)}</strong><small>${t?esc(t.name):''}</small>${i2(sIc2(nm),'r2-wk-ic')}</div></a>`; }).join('');
     const libCards = [['l-notes','Конспекты','Короткие записи к каждому уроку'],['l-slides','Презентации','Слайды с уроков учителя'],['l-audio','Аудио','Дуа, суры и буквы — слушать и повторять'],['l-video','Записи уроков','Видео прошедших занятий']]
       .map(([ic,t,d],i)=>card('r2-sc r2-h'+i,t,`<img class="r2-lib-ic" src="img/rd/${th}/${ic}.webp" alt="" draggable="false"><span class="r2-tag">Скоро</span><small class="r2-sm">${d}</small>`)).join('');
     const newsCards = newsFor(me).map(n=>`<article class="r2-card r2-news"><div class="r2-cb">${i2('i-mega','r2-news-ic')}<div><b>${esc(n.title)}</b>${n.text?`<p>${esc(n.text)}</p>`:''}<small>${n.date?newsDate(n.date):''}</small></div></div></article>`).join('');
     const achCards = ach.map(([,t,ok],i)=>card('r2-sc r2-h'+(i%4)+(ok?'':' r2-off'),t,`${i2('i-medal','r2-ach-big')}<small class="r2-sm">${ok?'Получено':'Ещё впереди'}</small>`)).join('');
+    const depCards2 = [['s','r-osn'],['m','i-books'],['z','i-cap']].map(([d,ic],i)=>{ const D=DEP_INFO[d], mine=d==='s';
+      return `<button type="button" class="r2-card r2-sc r2-h${i+1} r2-dep" data-site="${DEP_SITE[d]}"><span class="r2-ch">${D.name}</span><span class="r2-cb">${i2(ic,'r2-sc-ic')}<small class="r2-sm">${D.age}</small><span class="r2-ar" lang="ar">${D.ar}</span>${mine?'<span class="r2-tag">Ты здесь</span>':''}<span class="r2-btn">Прочитать о разделе</span></span></button>`; }).join('');
+    const schoolSec2 = sec('school','AL-HUSNA','Наша школа','Нажми на отдел, чтобы прочитать о нём на сайте школы.',`<div class="r2-pg">${depCards2}</div>`);
     const tabs2map = {
-      crs: (subs.length?sec('subj','Учёба','Мои занятия','Каждый предмет — свой путь. Иди по шагам, звёзды копятся.',`<div class="r2-pg">${subjCards2}</div>`):'') + (nCrs?sec('crs','Дополнительно','Курсы','',`<div class="r2-pg">${crsCards2}</div>`):''),
+      school: schoolSec2,
+      crs: (subs.length||nCrs?sec('subj','Учёба','Мои занятия','Каждый предмет — свой путь. Иди по шагам, звёзды копятся.',`<div class="r2-pg">${subjCards2}${crsCards2}</div>`):''),
       task: sec('task','Учёба','Мои задания','',`<div class="r2-pg">${card('r2-task','Задачи на сегодня',taskRows)}${subjCards2}</div>`),
       cal: sec('week','Неделя','Расписание','Живые уроки с учителем онлайн. Время — по Мекке (как в Москве).', sched.length?`<div class="r2-pg">${weekCards}</div>`:'<p class="r2-empty">Уроков в расписании пока нет.</p>'),
       lib: sec('lib','Материалы','Библиотека','Всё для повторения дома — в одном месте.',`<div class="r2-pg">${libCards}</div>`),
       msg: sec('news','Новости','Объявления','',`<div class="r2-feed">${newsCards}${own?`<div class="rd-own">${own}</div>`:''}${!newsCards&&!own?'<p class="r2-empty">Пока новых объявлений нет.</p>':''}</div>`),
       ach: sec('ach','Успехи','Мои достижения','',`<div class="r2-pg">${achCards}</div>`),
-      set: sec('me','Профиль','Мой профиль','',`<div class="r2-pg">${card('r2-sc r2-h1','Ребёнок',`${i2('i-user','r2-sc-ic')}<b class="r2-big">${esc(me.name||'')}</b><small class="r2-sm">${esc(className(c))}</small>`)}${card('r2-sc r2-h2','Школа',`${i2('logo','r2-sc-ic')}<b class="r2-big">Rauda al-Husna</b><small class="r2-sm">${esc(DEP_INFO.s.name)} · ${esc(DEP_INFO.s.age)}</small>`)}</div>${S.viewAs?'':`<div class="r2-acts"><button class="r2-btn" data-act="to-site">Сайт школы</button><button class="r2-btn r2-btn2" data-act="logout">Выйти</button></div>`}`)
+      set: sec('me','Профиль','Мой профиль','',`<div class="r2-pg">${card('r2-sc r2-h1','Ребёнок',`${i2('i-user','r2-sc-ic')}<b class="r2-big">${esc(me.name||'')}</b><small class="r2-sm">${esc(className(c))}</small>`)}${card('r2-sc r2-h2','Школа',`${i2('logo','r2-sc-ic')}<b class="r2-big">Rauda al-Husna</b><small class="r2-sm">${esc(DEP_INFO.s.name)} · ${esc(DEP_INFO.s.age)}</small>`)}</div>${schoolSec2}${S.viewAs?'':`<div class="r2-acts"><button class="r2-btn" data-act="to-site">Сайт школы</button><button class="r2-btn r2-btn2" data-act="logout">Выйти</button></div>`}`)
     };
     const pages2 = Object.assign({}, pages, tabs2map, {
       prog: sec('prog','Учёба','Мой прогресс','',`<div class="r2-pg">${card('r2-prog','Всего<small>все предметы</small>',ring)}${subs.map((x,i)=>card('r2-ps','<span>'+esc(x.name)+'</span>',`<div class="r2-pbar"><i style="width:${x.p}%;background:${DOT[i%4]}"></i></div><small>${x.d} из ${x.n} ${plural(x.n,'урока','уроков','уроков')} · ${x.p}%</small>`)).join('')}</div>`),
@@ -11649,6 +11667,7 @@ function installCard(){
   return '';
 }
 document.addEventListener('click', e=>{ if(e.target.closest('[data-act="to-site"]')){ e.preventDefault(); go('site'); try{ scrollTo(0,0); }catch(_){} } });
+document.addEventListener('click', e=>{ const d=e.target.closest && e.target.closest('[data-site]'); if(!d) return; e.preventDefault(); S.sitePage=d.dataset.site; S.siteYear=0; go('site'); try{ scrollTo(0,0); }catch(_){} });
 document.addEventListener('click', e=>{
   const el=e.target.closest('[data-act^="hub"]'); if(!el) return;
   const a=el.dataset.act;
@@ -13219,7 +13238,7 @@ document.addEventListener('click', e=>{ const el=e.target.closest && e.target.cl
 
 /* ===== Сира для детей: Рауда и Мадраса (черновик 30.11.2026) ===== */
 const SK_BR = {
-  s: { name:'Рауда', title:'История Пророка ﷺ', sub:'Путешествие для малышей: смотрим мультик и играем', pick:[0,1,2,3,4,7,8,16,17,20,22,23], grid:2 },
+  s: { name:'Рауда', title:'История Пророка ﷺ', sub:'Путешествие для малышей: смотрим мультик и играем', pick:SIRA_DAYS.map((_,i)=>i), grid:2 },
   m: { name:'Мадраса', title:'Сира Пророка ﷺ', sub:'Жизнь Пророка ﷺ от Мекки до Медины: мультики, игры, задания', pick:SIRA_DAYS.map((_,i)=>i), grid:3 }
 };
 const SK_PLACE = { mecca:'Мекка', desert:'Пустыня', hira:'Гора Хира', habasha:'Абиссиния', taif:'Таиф', sky:'Ночное небо', aqaba:'Акаба', thawr:'Гора Саур', road:'Дорога в Медину', quba:'Куба', medina:'Медина', badr:'Бадр', uhud:'Ухуд', khandaq:'Медина', hudaybiya:'Худайбия' };
