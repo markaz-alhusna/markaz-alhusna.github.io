@@ -11,8 +11,15 @@ except Exception as e:
     print('баланс: ошибка', e)
 for job in cfg['jobs']:
     for model in job.get('models', [cfg.get('model')]):
+        content = job['prompt']
+        if job.get('ref'):
+            content = [{'type': 'text', 'text': job['prompt']}]
+            for rp in job['ref']:
+                b = base64.b64encode(open(rp, 'rb').read()).decode()
+                mt = 'image/webp' if rp.endswith('.webp') else 'image/png'
+                content.append({'type': 'image_url', 'image_url': {'url': f'data:{mt};base64,{b}'}})
         body = {'model': model, 'modalities': ['image', 'text'],
-                'messages': [{'role': 'user', 'content': job['prompt']}]}
+                'messages': [{'role': 'user', 'content': content}]}
         req = urllib.request.Request('https://openrouter.ai/api/v1/chat/completions', data=json.dumps(body).encode(),
                                      headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
         name = job['name'] + '__' + model.replace('/', '_')
