@@ -905,11 +905,11 @@ button.cab-dep:hover,button.rd-dep:hover,button.r2-dep:hover{transform:translate
 .r2-dep .r2-cb{align-items:flex-start}.r2-dep .r2-ar{font:22px/1.2 var(--f-ar,"Amiri"),serif}.r2-dep .r2-btn{margin-top:auto}
 /* имя из букв Джамили */
 /* 03.12: полный алфавит Джамили — все буквы на одной полосе (верх заглавных … хвосты), высоту не подбираем по буквам */
-.rd-letters{display:flex;align-items:flex-end;height:clamp(92px,9.4vw,132px)}
-.rd-letters img{display:block;height:100%;width:auto;margin-right:-1.2%;filter:drop-shadow(0 4px 4px rgba(0,0,0,.12))}
+.rd-letters{display:flex;align-items:flex-end;gap:.035em;height:clamp(74px,5.6vw,90px);margin:2px 0 calc(-.09em + 6px)}
+.rd-letters img{display:block;height:100%;width:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.10))}
 .rd-letters i{display:block;flex:none;width:.28em}.rd-letters i.hy{width:.42em;height:.11em;margin:0 .04em 2.1em;border-radius:9px;background:currentColor;font-size:inherit}
-.rd-letters{font-size:clamp(92px,9.4vw,132px)}.rd-letters i{font-size:inherit}.rd-g .rd-letters{color:#F27AA2}.rd-b .rd-letters{color:#8ACCA8}
-.rd-hero-home .rd-letters{height:98px;font-size:98px}
+.rd-letters{font-size:clamp(74px,5.6vw,90px)}.rd-letters i{font-size:inherit}.rd-g .rd-letters{color:#F27AA2}.rd-b .rd-letters{color:#8ACCA8}
+.rd-hero-home .rd-letters{height:72px;font-size:72px}
 /* ===== Мобильная версия кабинета садика — макет Джамили (02.12) ===== */
 .rd-mtop,.rd-drawer{display:none}
 @media (max-width:760px){
@@ -930,7 +930,7 @@ button.cab-dep:hover,button.rd-dep:hover,button.r2-dep:hover{transform:translate
   .rd-row1{display:flex!important;flex-direction:column;gap:12px}
   .rd-hero-home{height:auto!important;min-height:230px;padding:16px 18px!important}
   .rd-hero-home .rd-hello{font-size:22px}
-  .rd-hero-home .rd-letters,.rd-hero-home .rd-name-svg{height:88px!important;font-size:88px!important;max-width:86%}
+  .rd-hero-home .rd-letters,.rd-hero-home .rd-name-svg{height:72px!important;font-size:72px!important;max-width:86%}
   .rd-hero-home .rd-hero-art{width:62%!important;right:-6px;bottom:-4px;position:absolute!important}
   .rd-hero-home .rd-btn.main{min-width:0;height:44px!important;padding:0 24px!important;font-size:17px}
   .rd-tiles{height:auto!important;grid-template-columns:1fr 1fr!important;gap:12px}
