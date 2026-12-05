@@ -890,7 +890,11 @@ html[data-cab^="rd"] .lvl[data-skin] .progress-bar{height:14px;border-radius:9px
 /* итог урока — карточка с медалью Джамили */
 html[data-cab^="rd"] .lvl[data-skin] .result{background:var(--sk-card);border-radius:30px;padding:0 24px 26px;overflow:hidden;box-shadow:0 14px 22px -14px rgba(60,30,40,.6),0 0 0 2px rgba(255,255,255,.5) inset;color:var(--sk-ink)}
 html[data-cab^="rd"] .lvl[data-skin] .result::before{content:"Урок пройден";display:block;justify-self:stretch;margin:0 -24px 14px;padding:12px 24px;background:var(--sk-h1);font:900 19px Nunito,sans-serif;text-align:left}
-html[data-cab^="rd"] [data-skin][style*="--sk-medal"] .result .big-stars::before{content:"";display:block;width:110px;height:120px;margin:0 auto 6px;background:var(--sk-medal) center/contain no-repeat}
+html[data-cab^="rd"] [data-skin][style*="--sk-medal"] .result .big-stars{flex-wrap:wrap;justify-content:center;align-items:center;height:auto;gap:0 10px;width:100%}
+html[data-cab^="rd"] [data-skin][style*="--sk-medal"] .result .big-stars::before{content:"";display:block;flex:0 0 100%;height:118px;margin:0 0 2px;background:var(--sk-medal) center/contain no-repeat}
+html[data-cab^="rd"] .lvl[data-skin] .result .big-stars svg{width:44px;height:44px}
+html[data-cab^="rd"] .lvl[data-skin] .result .big-stars svg:nth-child(2){width:58px;height:58px;margin-top:4px}
+html[data-cab^="rd"] [data-skin][style*="--sk-medal"] .result .big-stars svg{margin-top:12px}
 html[data-cab^="rd"] .lvl[data-skin] .result .big-stars svg{color:#F4C64E}
 html[data-cab^="rd"] .lvl[data-skin] .result h2{font-weight:900;color:var(--sk-ink)}
 html[data-cab^="rd"] .lvl[data-skin] .result .btn-primary{background:linear-gradient(180deg,var(--sk-b1),var(--sk-b2));color:var(--sk-b-ink);border-radius:999px;box-shadow:0 7px 0 var(--sk-bsh);font-weight:900}
@@ -933,12 +937,12 @@ button.cab-dep:hover,button.rd-dep:hover,button.r2-dep:hover{transform:translate
   .rd-hero-home .rd-letters,.rd-hero-home .rd-name-svg{height:72px!important;font-size:72px!important;max-width:86%}
   .rd-hero-home .rd-hero-art{width:62%!important;right:-6px;bottom:-4px;position:absolute!important}
   .rd-hero-home .rd-btn.main{min-width:0;height:44px!important;padding:0 24px!important;font-size:17px}
-  .rd-tiles{height:auto!important;grid-template-columns:1fr 1fr!important;gap:12px}
+  .rd-tiles{height:auto!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px}.rd-tile{min-width:0}
   .rd-tile{flex-direction:row!important;justify-content:flex-start;gap:8px;padding:12px 12px!important;text-align:center;min-height:96px;font-size:18px!important}
   .rd-tile img{width:64px!important;height:64px!important}.rd-tile b{flex:1}
   .rd-dash{display:flex!important;flex-direction:column;gap:12px!important}
   .rd-dash .rd-row2{display:contents!important}
-  .rd-stats{order:1;grid-template-columns:1fr 1fr!important;gap:12px}.rd-stat-wave{display:none}
+  .rd-stats{order:1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px}.rd-stat{min-width:0}.rd-stat-wave{display:none}
   .rd-stat{padding:10px 12px!important}.rd-stat img{width:42px!important;height:42px!important}.rd-stat b{font-size:18px!important}
   .rd-prog{order:2}.rd-sched{order:3}.rd-route{order:4}.rd-tasks{order:5}.rd-ann{order:6}.rd-ach{order:7}
   .rd-prog-in{flex-direction:row!important;gap:12px}.rd-sep{display:block!important}
@@ -1766,6 +1770,7 @@ button.st:hover{box-shadow:inset 0 0 0 2px var(--navy-soft)}
 .k-got{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:30px}
 .k-got .k-pic,.k-got span{font-size:24px}
 .k-got .k-pop{animation:respop .5s cubic-bezier(.2,1.6,.4,1) both}
+.k-got .k-pop{display:inline-grid;place-items:center;width:34px;height:34px}.k-got .k-pop img{width:100%;height:100%;object-fit:contain}
 
 .k-match{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,5vw,40px);max-width:560px;width:100%;margin:0 auto}
 .k-col{display:grid;gap:12px}
@@ -3725,6 +3730,351 @@ html.side-mini .panel.cab.jm .side:not(:hover):not(:focus-within) .nav button{fo
   .sk-hero{min-height:440px;border-radius:34px}.sk-hero::before{background:linear-gradient(0deg,rgba(15,25,45,.85),rgba(15,25,45,.2) 75%)}.sk-hero-in{justify-content:flex-end}
   .sk-head-r{margin-left:0}.sk-chip.dark span{display:none}
   .sk-ord{grid-template-columns:1fr}.sk-ord span{height:110px}.sk-steps{margin-left:0;width:100%}.sk-steps button{flex:1;justify-content:center;padding:8px}}
+.vo-scene{position:relative;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;overflow:clip;background:linear-gradient(180deg,#BFE3F5 0%,#E4F3F8 55%,#FFF4E2 100%)}
+.vo-ground{position:absolute;left:-5%;right:-5%;bottom:-8%;height:30%;border-radius:50% 50% 0 0/40% 40% 0 0;background:linear-gradient(180deg,#F3D9A8,#E8C38A)}
+.vo-cl{position:absolute;height:16%;border-radius:99px;background:#fff;opacity:.85;animation:voCl 26s linear infinite}
+.vo-cl::before,.vo-cl::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.vo-cl::before{width:45%;height:150%;left:15%;bottom:20%}.vo-cl::after{width:35%;height:120%;left:48%;bottom:25%}
+.vo-cl.a{width:18%;top:12%;left:8%}.vo-cl.b{width:13%;top:26%;left:58%;animation-duration:34s;opacity:.7}.vo-cl.c{width:10%;top:8%;left:80%;animation-duration:40s;opacity:.6}
+@keyframes voCl{0%{transform:translateX(0)}50%{transform:translateX(40px)}100%{transform:translateX(0)}}
+.vo-scene img{display:block;width:100%;height:auto;pointer-events:none}
+.vo-why{max-width:640px;margin:12px auto 0;text-align:center}
+/* слон */
+.k-eleph .el-goal{position:absolute;right:6%;bottom:14%;width:26%;filter:drop-shadow(0 10px 8px rgba(80,50,20,.2))}
+.k-eleph .el-beast{position:absolute;left:6%;bottom:12%;width:34%;transition:transform 1s ease-in-out;filter:drop-shadow(0 10px 8px rgba(80,50,20,.18))}
+.k-eleph .el-beast.walk{transform:translateX(30%);animation:elBob .25s ease-in-out 4}
+.k-eleph .el-beast.sat{transform:translateX(30%);transition:none}
+.k-eleph .el-beast.away{transform:translateX(-160%);transition:transform 2.4s ease-in;animation:elBob .25s ease-in-out 9}
+.k-eleph .el-beast.away img{transform:scaleX(-1)}
+@keyframes elBob{50%{margin-bottom:6px}}
+.k-eleph .el-dust{position:absolute;left:22%;bottom:10%;width:22%;height:10%;border-radius:50%;background:radial-gradient(#fff8,transparent 70%);opacity:0}
+.k-eleph .el-dust.puff{animation:elPuff .9s ease-out}
+@keyframes elPuff{0%{opacity:0;transform:scale(.4)}30%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+.k-eleph .el-btns{display:flex;justify-content:center;min-height:62px}
+/* птички */
+.k-flock .fl-sky{position:absolute;inset:0;z-index:2}
+.k-flock .fl-target{position:absolute;left:50%;bottom:8%;width:38%;transform:translateX(-50%);transition:all 1s;filter:drop-shadow(0 10px 8px rgba(80,50,20,.2))}
+.k-flock .fl-target.hitme{animation:flHit .35s}
+.k-flock .fl-target.gone{opacity:0;transform:translateX(-50%) scale(.3) translateY(40%)}
+@keyframes flHit{30%{transform:translateX(-50%) scale(.95) rotate(-2deg)}70%{transform:translateX(-50%) rotate(2deg)}}
+.k-flock .fl-bird{position:absolute;left:100%;width:clamp(52px,12%,90px);padding:6px;border:0;background:none;cursor:pointer;animation:flFly linear forwards}
+.k-flock .fl-bird img{animation:flFlap .3s ease-in-out infinite alternate}
+.k-flock .fl-bird.hit{filter:brightness(1.15)}
+.k-flock .fl-bird.leave{animation-duration:1.2s!important}
+@keyframes flFly{to{left:-20%}}
+@keyframes flFlap{to{transform:translateY(-5px) rotate(-4deg)}}
+.k-flock .fl-peb{position:absolute;width:40px;z-index:3}
+/* пещера */
+.k-cave .cv-cave{position:absolute;left:50%;bottom:6%;width:58%;transform:translateX(-50%)}
+.k-cave .cv-web{position:absolute;left:31%;top:30%;width:38%;opacity:0;transform:scale(.2) rotate(-90deg);transition:all 1.2s cubic-bezier(.3,1.4,.5,1)}
+.k-cave .cv-web.on{opacity:.95;transform:none}
+.k-cave .cv-spider{position:absolute;left:58%;top:-60%;width:12%;opacity:0;transition:top 1.1s ease-out,opacity .3s;z-index:2}
+.k-cave .cv-spider i{position:absolute;left:50%;bottom:60%;width:2px;height:400%;background:#bfb6cc}
+.k-cave .cv-spider.down{top:22%;opacity:1}
+.k-cave .cv-nest{position:absolute;left:4%;top:56%;width:24%;opacity:0;transform:translate(260%,-260%) scale(.5)}
+.k-cave .cv-nest.on{animation:cvFly 1.6s cubic-bezier(.4,.1,.3,1) forwards}
+@keyframes cvFly{0%{opacity:1;transform:translate(260%,-260%) scale(.5)}60%{transform:translate(60%,-90%) scale(.8)}100%{opacity:1;transform:none}}
+.k-cave .cv-shade{position:absolute;inset:0;background:radial-gradient(circle at 50% 70%,transparent 25%,rgba(40,30,60,.55));opacity:0;transition:opacity 1s;pointer-events:none}
+.k-cave .tense .cv-shade{opacity:1;animation:cvBeat 1s ease-in-out infinite}
+@keyframes cvBeat{50%{opacity:.75}}
+.k-cave .cv-stars{position:absolute;inset:0;pointer-events:none}
+.k-cave .cv-stars i{position:absolute;width:14px;height:14px;background:#FFD66B;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0}
+.k-cave .safe .cv-stars i{animation:cvStar 1.6s ease-out forwards}
+.k-cave .cv-stars i:nth-child(1){left:22%;top:30%}.k-cave .cv-stars i:nth-child(2){left:74%;top:24%;animation-delay:.15s}.k-cave .cv-stars i:nth-child(3){left:40%;top:16%;animation-delay:.3s}.k-cave .cv-stars i:nth-child(4){left:62%;top:46%;animation-delay:.45s}.k-cave .cv-stars i:nth-child(5){left:16%;top:56%;animation-delay:.6s}.k-cave .cv-stars i:nth-child(6){left:84%;top:58%;animation-delay:.2s}.k-cave .cv-stars i:nth-child(7){left:50%;top:8%;animation-delay:.5s}
+@keyframes cvStar{0%{opacity:0;transform:scale(.2)}40%{opacity:1;transform:scale(1.3) rotate(30deg)}100%{opacity:0;transform:scale(.8) rotate(60deg)}}
+.k-cave #cvg.dim{opacity:.45;pointer-events:none}
+.mc-front .k-pic img,.mc-front > img{width:72%;height:auto}
+/* знамения */
+.k-signs .sg-base{position:absolute;inset:0}
+.k-signs .sg-palace{position:absolute;left:10%;bottom:16%;width:30%}
+.k-signs .sg-river{position:absolute;right:8%;bottom:12%;width:38%;transition:filter 1s}
+.k-signs .fx-blood .sg-river{filter:hue-rotate(160deg) saturate(2.4) brightness(.85)}
+.k-signs .sg-hail,.k-signs .sg-dark{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s}
+.k-signs .sg-hail .hl{position:absolute;top:-8%;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #d8eef7;animation:vFall linear infinite}
+.k-signs .fx-hail .sg-hail{opacity:1}
+.k-signs .fx-hail{filter:saturate(.7) brightness(.92)}
+.k-signs .sg-dark{background:radial-gradient(circle at 50% 40%,rgba(20,20,45,.82),rgba(10,10,30,.95))}
+.k-signs .fx-dark .sg-dark{opacity:1}
+.k-signs .k-grid.n3{grid-template-columns:repeat(3,minmax(0,1fr))!important}.k-signs .k-grid.n3 .k-tile{grid-column:auto!important}
+.k-signs .k-tile.cur{box-shadow:0 0 0 3px #F4C64E,0 8px 0 var(--line-2)}
+@keyframes vFall{from{transform:translateY(-20px)}to{transform:translateY(420px)}}
+/* ураган */
+.k-wind .wd-row{position:absolute;left:4%;right:4%;bottom:12%;display:flex;align-items:flex-end;justify-content:space-around}
+.k-wind .wd-it{width:22%;transition:transform 1.1s ease-in,opacity 1.1s}
+.k-wind .wd-it.shake{animation:wdShake .18s linear infinite}
+.k-wind .wd-it.gone{transform:translate(160%,-60%) rotate(40deg) scale(.4);opacity:0}
+@keyframes wdShake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.k-wind .wd-streaks{position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none}
+.k-wind .wd-streaks .st{position:absolute;top:auto;width:22%;height:3px;border-radius:3px;background:rgba(255,255,255,.9);animation:wdSt linear infinite}
+.k-wind .wd-streaks .st:nth-child(odd){margin-top:0}
+.k-wind .wd-streaks .st:nth-child(3n){top:15%}.k-wind .wd-streaks .st:nth-child(3n+1){top:38%}.k-wind .wd-streaks .st:nth-child(3n+2){top:60%}
+.k-wind .blow .wd-streaks{opacity:1}
+.k-wind .blow{filter:saturate(.8) brightness(.95)}
+@keyframes wdSt{from{transform:translateX(-120%)}to{transform:translateX(520%)}}
+.k-wind .blow .vo-cl{animation:wdCl .6s linear infinite}
+@keyframes wdCl{to{transform:translateX(30px)}}
+/* Ухуд */
+.k-stay .sy-hill{position:absolute;left:50%;bottom:8%;width:42%;transform:translateX(-50%);border:0;background:none;padding:0;cursor:pointer;display:grid;justify-items:center}
+.k-stay .sy-hill span{white-space:nowrap;font-size:clamp(12px,3.2vw,16px);margin-top:-8px;background:#fff;border-radius:99px;padding:4px 14px;font-weight:800;box-shadow:0 4px 0 var(--line-2)}
+.k-stay .sy-hill.pop{animation:syPop .35s}
+@keyframes syPop{50%{transform:translateX(-50%) scale(1.06)}}
+.k-stay .sy-loot{position:absolute;inset:0;pointer-events:none}
+.k-stay .sy-it{position:absolute;width:13%;border:0;background:none;padding:0;pointer-events:auto;cursor:pointer;animation:syIt 2.2s ease-in-out both}
+.k-stay .sy-it.no{opacity:.3}
+@keyframes syIt{0%{opacity:0;transform:scale(.3)}15%,80%{opacity:1;transform:none}100%{opacity:0;transform:scale(.5)}}
+.k-stay .sy-sand{position:absolute;inset:0;opacity:0;transition:opacity .8s;pointer-events:none;background:rgba(232,190,120,.35)}
+.k-stay .sy-sand .sd{position:absolute;width:6px;height:6px;border-radius:50%;background:#D9A55E;animation:sySd linear infinite}
+.k-stay .sy-sand .sd:nth-child(4n){top:20%}.k-stay .sy-sand .sd:nth-child(4n+1){top:40%}.k-stay .sy-sand .sd:nth-child(4n+2){top:60%}.k-stay .sy-sand .sd:nth-child(4n+3){top:78%}
+.k-stay .storm .sy-sand{opacity:1}
+.k-stay .storm{background:linear-gradient(180deg,#E9C98F,#F1D9AE)}
+@keyframes sySd{from{transform:translateX(-200px)}to{transform:translateX(900px)}}
+/* Бадр */
+.k-badr .bd-cloud{position:absolute;left:50%;top:6%;width:30%;transform:translateX(-50%);border:0;background:none;padding:0;cursor:pointer;z-index:2;filter:drop-shadow(0 6px 6px rgba(60,80,110,.25))}
+.k-badr .bd-cloud:active{transform:translateX(-50%) scale(.95)}
+.k-badr .bd-rain{position:absolute;left:25%;right:25%;top:22%;bottom:20%;overflow:hidden;overflow:clip;opacity:0;transition:opacity .4s;pointer-events:none}
+.k-badr .bd-rain .rn{position:absolute;top:0;width:3px;height:14px;border-radius:3px;background:#6FB7E8;animation:vFall linear infinite}
+.k-badr .raining .bd-rain{opacity:1}
+.k-badr .vo-ground{background:linear-gradient(180deg,color-mix(in srgb,#F6E2B5 calc((1 - var(--wet,0))*100%),#C99A5E),color-mix(in srgb,#EFD29A calc((1 - var(--wet,0))*100%),#B5844A));transition:background 1s}
+.k-badr .bd-sand{position:absolute;left:0;right:0;bottom:4%;height:16%;pointer-events:none}
+.k-badr .bd-sand i{position:absolute;width:20%;height:4px;border-radius:4px;background:rgba(255,255,255,.55);transition:opacity 1s}
+.k-badr .bd-sand i:nth-child(1){left:12%;top:20%}.k-badr .bd-sand i:nth-child(2){left:46%;top:50%}.k-badr .bd-sand i:nth-child(3){left:72%;top:25%}
+.k-badr .firm .bd-sand i{opacity:0}
+/* сцены 3–5 четверти */
+.k-ts .vo-scene>*{position:absolute}.k-ts .vo-scene>*:not(.ts-target){pointer-events:none}
+.k-ts .ts-target{border:0;background:none;padding:0;cursor:pointer;z-index:3}
+.k-ts .ts-btn{left:50%;bottom:6%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#fff;border-radius:99px;padding:8px 18px;font-weight:800;box-shadow:0 5px 0 var(--line-2);white-space:nowrap}
+.k-ts .ts-btn img{width:34px}
+.k-ts .act .ts-btn{transform:translateX(-50%) scale(.95)}
+/* потоп */
+.ts-flood-sc .ts-houses{left:8%;bottom:14%;width:34%}.ts-flood-sc .ts-mtn{right:6%;bottom:12%;width:36%}
+.ts-flood-sc .ts-water{left:0;right:0;bottom:0;height:calc(8% + var(--p)*46%);background:linear-gradient(180deg,rgba(110,190,235,.85),rgba(60,140,200,.95));transition:height 1.3s ease;z-index:2}
+.ts-flood-sc .ts-boat{font-size:clamp(34px,7vw,64px);left:44%;bottom:calc(5% + var(--p)*46%);transition:bottom 1.3s ease;z-index:4;animation:tsBob 2s ease-in-out infinite}
+@keyframes tsBob{50%{transform:translateY(-6px) rotate(-3deg)}}
+.ts-flood-sc .ts-cloud{left:36%;top:4%;width:26%}
+.ts-flood-sc .ts-rain{left:20%;right:20%;top:20%;bottom:0;z-index:1}
+.ts-flood-sc.act .ts-rain,.ts-flood-sc.fin .ts-rain{opacity:1}
+.ts-flood-sc.fin{background:linear-gradient(180deg,#8EA8BF,#C5D6E3)}
+/* землетрясение */
+.ts-quake-sc .ts-row{left:6%;right:6%;bottom:16%;display:flex;justify-content:space-around;align-items:flex-end}
+.ts-quake-sc .ts-row img{width:36%}
+.ts-quake-sc.act .ts-row{animation:tsQuake .12s linear infinite}
+.ts-quake-sc.fin .ts-row img{transform:rotate(-6deg) translateY(10%);filter:grayscale(.6);opacity:.55;transition:all 1s}
+@keyframes tsQuake{25%{transform:translate(-4px,1px)}75%{transform:translate(4px,-1px)}}
+/* барака */
+.ts-baraka-sc .ts-pot{left:50%;top:10%;width:24%;transform:translateX(-50%);filter:drop-shadow(0 8px 6px rgba(80,50,20,.2))}
+.ts-baraka-sc.act .ts-pot{animation:syPop .35s}
+.ts-baraka-sc .ts-plates{left:4%;right:4%;bottom:8%;display:grid;grid-template-columns:repeat(4,1fr);gap:4px 8px;justify-items:center}
+.ts-baraka-sc .ts-plates span{width:56%;opacity:.25;filter:grayscale(1);transition:all .5s}
+.ts-baraka-sc .ts-plates span.on{opacity:1;filter:none;transform:scale(1.08)}
+/* сакина */
+.ts-calm-sc .ts-storm i{position:absolute;width:30%;height:22%;border-radius:99px;background:#7E8A9E;opacity:calc(.9 - var(--p)*.9);transition:opacity 1s,transform 1s;transform:translateX(calc(var(--p)*-40%))}
+.ts-calm-sc .ts-storm i:nth-child(1){left:2%;top:6%}.ts-calm-sc .ts-storm i:nth-child(2){left:38%;top:2%}.ts-calm-sc .ts-storm i:nth-child(3){right:2%;top:10%}.ts-calm-sc .ts-storm i:nth-child(4){left:18%;top:28%}.ts-calm-sc .ts-storm i:nth-child(5){right:16%;top:32%}
+.ts-calm-sc .ts-storm{inset:0;animation:tsQuake .4s linear infinite;animation-play-state:running}
+.ts-calm-sc.fin .ts-storm{animation:none}
+.ts-calm-sc .ts-sunc{left:50%;top:18%;width:22%;transform:translateX(-50%) scale(calc(.4 + var(--p)*.6));opacity:var(--p);transition:all 1.2s}
+.ts-calm-sc{filter:brightness(calc(.7 + var(--p)*.3));transition:filter 1.2s}
+/* вода из камня */
+.ts-spring-sc .ts-sunbig{right:6%;top:6%;width:16%}
+.ts-spring-sc .ts-rock{left:50%;bottom:22%;width:26%;transform:translateX(-50%)}
+.ts-spring-sc.act .ts-rock{animation:syPop .35s}
+.ts-spring-sc .ts-streams{left:30%;right:30%;bottom:10%;height:22%;display:flex;justify-content:space-around;align-items:flex-end}
+.ts-spring-sc .ts-streams i{width:6px;height:0;border-radius:6px;background:linear-gradient(#9BD8F5,#4FA9E0);transition:height .8s}
+.ts-spring-sc .ts-streams i.on{height:100%;animation:tsFlow .6s linear infinite}
+@keyframes tsFlow{50%{opacity:.75}}
+.ts-spring-sc .ts-pool{left:22%;right:22%;bottom:4%;height:calc(var(--p)*12%);border-radius:50%;background:#7EC4EC;transition:height 1s}
+/* камешки */
+.ts-sling-sc .ts-tents{right:6%;bottom:14%;width:38%;transition:all 1s;transform:translateX(calc(var(--p)*30%));opacity:calc(1 - var(--p)*.7)}
+.ts-sling-sc .ts-stones{left:8%;bottom:12%;width:16%}
+.ts-sling-sc .ts-fly{left:14%;bottom:20%;width:7%;opacity:0}
+.ts-sling-sc.act .ts-fly{animation:tsFly 1s ease-out}
+@keyframes tsFly{0%{opacity:1;transform:translate(0,0)}50%{transform:translate(300%,-260%)}100%{opacity:1;transform:translate(620%,0)}}
+/* ров */
+.ts-dig-sc .ts-city{left:50%;bottom:22%;width:36%;transform:translateX(-50%)}
+.ts-dig-sc .ts-trench{left:50%;bottom:12%;height:8%;width:calc(var(--p)*84%);transform:translateX(-50%);border-radius:99px;background:linear-gradient(180deg,#8A5A2C,#A9743F);box-shadow:inset 0 4px 0 rgba(0,0,0,.18);transition:width .7s}
+.ts-dig-sc .ts-btn{bottom:auto;top:6%}
+/* раздор */
+.ts-scatter-sc .ts-row{left:16%;right:16%;bottom:16%;display:flex;justify-content:center;gap:0}
+.ts-scatter-sc .ts-row img{width:44%;transition:transform 1.2s,opacity 1.2s}
+.ts-scatter-sc .ts-row img:first-child{transform:translateX(calc(var(--p)*-70%)) rotate(calc(var(--p)*-8deg))}
+.ts-scatter-sc .ts-row img:last-child{transform:translateX(calc(var(--p)*70%)) rotate(calc(var(--p)*8deg))}
+.ts-scatter-sc.fin .ts-row img{opacity:.25}
+.ts-scatter-sc .ts-bolt{left:47%;top:28%;font-size:clamp(28px,6vw,52px);opacity:0}
+.ts-scatter-sc.act .ts-bolt{animation:tsBolt .9s}
+@keyframes tsBolt{30%,60%{opacity:1}}
+.ts-scatter-sc .ts-btn{bottom:auto;top:6%}
+/* небо */
+.ts-sky-sc{background:linear-gradient(180deg,#9FD3F0 0%,#D9EFF8 70%,#FFF4E2 100%)}
+.ts-sky-sc .ts-skyglow{inset:0;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,calc(var(--p)*.7)),transparent 60%);transition:background 1.2s}
+/* весы */
+.k-scales .sc-bal{position:absolute;left:50%;bottom:14%;width:min(70%,420px);height:72%;transform:translateX(-50%)}
+.k-scales .sc-post{position:absolute;left:50%;bottom:0;width:10px;height:78%;transform:translateX(-50%);background:linear-gradient(#E9C46A,#C99A3A);border-radius:6px}
+.k-scales .sc-post::after{content:"";position:absolute;left:50%;bottom:-6px;width:110px;height:14px;transform:translateX(-50%);background:#D9AE4E;border-radius:10px}
+.k-scales .sc-beam{position:absolute;left:4%;right:4%;top:20%;height:8px;background:#D9AE4E;border-radius:6px;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.k-scales .sc-pan{position:absolute;top:4px;width:34%;height:90px}
+.k-scales .sc-pan.l{left:-4%}.k-scales .sc-pan.r{right:-4%}
+.k-scales .sc-pan::before{content:"";position:absolute;left:50%;top:0;width:2px;height:56px;background:#C99A3A;transform:translateX(-50%)}
+.k-scales .sc-load{position:absolute;left:0;right:0;top:46px;height:42px;display:flex;justify-content:center;align-items:flex-end;gap:2px;border-bottom:10px solid #E8B84E;border-radius:0 0 50% 50%}
+.k-scales .sc-load img{width:26%;max-width:40px}
+.k-scales .sc-wt{width:22px;height:22px;border-radius:6px 6px 4px 4px;background:linear-gradient(#7C7A88,#55535F);box-shadow:inset 0 3px 0 rgba(255,255,255,.25)}
+.k-scales .sc-btns{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px}
+.k-scales .sc-n{font-size:28px;font-weight:900;min-width:34px;text-align:center}
+.att-mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+.att-mini .am{border-radius:16px;padding:10px 8px;text-align:center;display:grid;gap:2px;align-content:center}
+.att-mini .am b{font-size:22px;font-weight:900;line-height:1}
+.att-mini .am small{font-size:11.5px;font-weight:700;line-height:1.2;opacity:.85}
+.att-mini .am-ok{background:#E3F3E6;color:#2F7A47}.att-mini .am-miss{background:#FBE4DE;color:#B4492F}.att-mini .am-hw{background:#E2EFFA;color:#2F6E9E}.att-mini .am-nohw{background:#FFF1C9;color:#93690C}
+.att-mini .am-miss.z,.att-mini .am-nohw.z{background:#F3F1EE;color:#8A8580}
+@media (max-width:520px){.att-mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rd-prog .att-mini{margin-top:12px}
+.r2-att{grid-column:1 / -1}.r2-att .r2-cb{display:block}
+.cab-att{margin-top:12px}.cab-att .att-mini{max-width:560px}.cab-att .am{background:rgba(255,255,255,.14)!important;color:#fff!important}
+.k-scales .sc-b{display:inline-flex;align-items:center;gap:8px;min-width:58px;justify-content:center;height:52px;padding:0 18px;border:0;border-radius:99px;background:#FFE08A;color:#5A3A1A;font:800 20px/1 inherit;box-shadow:0 5px 0 #E3B94F;cursor:pointer}.k-scales .sc-b:active{transform:translateY(3px);box-shadow:0 2px 0 #E3B94F}.k-scales .sc-b.plus{font-size:17px}.k-scales .sc-b .sc-wt{width:16px;height:16px}
+/* ===== 05.12: садик 2 класс — «Главная» по новым макетам Джамили ===== */
+.rd2.r3{--bg:#F7F0F1;--hero:#AB6D92;--chip:#E7B4D3;--chipT:#3B2638;--helloC:#FFF4E8;--clsC:#FDD576;--btn2B:rgba(255,244,232,.85);--btn2T:#FFF4E8;
+  --t0:#F6DBE0;--t1:#F8D29D;--t2:#A6CFC2;--t3:#F0D5D6;--pill:#F6DBE0;--go:#AB6D92;--goT:#FFF8F0;--bdg:#F8D29D;--mine:#F6DBE0;--nbar:#DDAAB8;--card:#FFFDF9;--ink:#3B2638;--mut:#7D6B6E;--kick:#9C8F92;--sh:0 12px 26px -16px rgba(90,50,70,.45),0 2px 6px -3px rgba(90,50,70,.18)}
+.rd2.rd2-b.r3{--bg:#F8E8D8;--hero:#A9CCE0;--chip:#ECDCD2;--helloC:#2B2523;--clsC:#2B2523;--btn2B:#2B2523;--btn2T:#2B2523;
+  --t0:#B36E4E;--t1:#A9CCE0;--t2:#AED5BB;--t3:#FED771;--pill:#F4E2D4;--go:#FED771;--goT:#2B2523;--bdg:#F4E2D4;--mine:#A9CCE0;--nbar:#A9CCE0;--ink:#2B2523;--mut:#7B6A63;--kick:#9C8C84;--sh:0 12px 26px -16px rgba(90,60,40,.45),0 2px 6px -3px rgba(90,60,40,.18)}
+.rd.rd2.rd2-g.r3{--bg:#F7F0F1}.rd.rd2.rd2-b.r3{--bg:#F8E8D8}
+.rd2.r3,.rd2.rd2-g.r3,.rd2.rd2-b.r3{background:var(--bg)!important;color:var(--ink)}
+.r3 img{display:block;object-fit:contain}
+.r3-main{padding:24px 39px 56px 32px;display:flex;flex-direction:column;gap:30px;max-width:1440px}
+.r3-only-m,.r3-mtop{display:none}
+/* герой */
+.r3-hero{position:relative;height:420px;border-radius:32px;background:var(--hero);overflow:hidden;box-shadow:var(--sh)}
+.r3-hero-l{position:relative;z-index:3;padding:86px 0 0 50px;width:min(520px,44%)}
+.r3-chips{display:flex;gap:14px;flex-wrap:wrap}
+.r3-chips span{background:var(--chip);color:var(--chipT);border-radius:999px;padding:5px 22px;font:800 15px/1.4 Nunito,sans-serif;min-width:96px;text-align:center}
+.r3-hello{margin-top:26px;color:var(--helloC);font:800 36px/1.15 Nunito,sans-serif;white-space:nowrap}
+.r3-name{margin:2px 0 0;color:var(--helloC);font:900 62px/1.05 Nunito,sans-serif;text-align:right;text-shadow:0 3px 8px rgba(60,20,40,.18)}
+.r3-cls{margin:10px 0 0 10px;color:var(--clsC);font:700 21px/1.3 Nunito,sans-serif;white-space:nowrap}
+.r3-cta{display:flex;gap:18px;margin-top:10px;align-items:center}
+.r3-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 22px;border-radius:28px;border:0;background:#FDD576;color:#2B2523;font:800 17px Nunito,sans-serif;white-space:nowrap;cursor:pointer;text-decoration:none;box-shadow:0 8px 14px -8px rgba(120,80,20,.7),inset 0 -3px 0 rgba(0,0,0,.06)}
+.r3-btn2{background:transparent;border:1.5px solid var(--btn2B);color:var(--btn2T);box-shadow:none;padding:0 34px}
+.r3-btn:hover{filter:brightness(1.03);transform:translateY(-1px)}
+.r3-blob{position:absolute;left:46.6%;top:31px;width:690px;max-width:none;height:auto;z-index:1;pointer-events:none}
+.r3-hero .r3-kid{position:absolute;left:47%;bottom:8px;width:505px;height:auto;z-index:2;pointer-events:none;filter:drop-shadow(0 10px 12px rgba(60,30,40,.18))}
+.r3-pill{position:absolute;right:106px;top:256px;z-index:4;height:46px;padding:0 20px;border-radius:23px;border:0;background:#FDD576;color:#2B2523;font:800 16px Nunito,sans-serif;cursor:pointer;box-shadow:0 8px 14px -8px rgba(120,80,20,.6)}
+.r3-play{position:absolute;right:30px;bottom:22px;z-index:4;width:118px;height:118px;border:0;background:none;padding:0;cursor:pointer}
+.r3-play img{width:100%;height:100%}
+.r3-hero-s{height:250px}.r3-hero-s .r3-hero-l{padding-top:34px}.r3-hero-s .r3-name{font-size:52px}.r3-hero-s .r3-blob{top:20px;width:560px;left:52%}.r3-hero-s .r3-kid{width:290px;left:58%}
+.r3-hero-s .r3-cta{display:none}
+/* журнал — для родителей, на каждой странице кабинета */
+.r3-att{display:flex;align-items:center;gap:26px;padding:16px 22px;border-left:6px solid var(--t2)}
+.r3-att-h{display:flex;flex-direction:column;min-width:170px}.r3-att-h b{font:900 22px Nunito,sans-serif}.r3-att-h small{font:700 13px Nunito,sans-serif;color:var(--mut)}
+.r3-att .att-mini{flex:1}.r3-att .att-mini .am b{font-size:26px}.r3-att .att-mini .am small{font-size:12.5px}
+.rd-attc{padding:16px 20px;display:flex;flex-direction:column;gap:10px}.rd-attc h3{margin:0}
+/* секции */
+.r3-sec{display:flex;flex-direction:column}
+.r3-kick{color:var(--kick);font:800 13px Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.r3-h{display:flex;align-items:baseline;gap:56px;margin:4px 0 22px}
+.r3-h h2{margin:0;font:900 30px/1.15 Nunito,sans-serif;color:var(--ink);min-width:230px}
+.r3-h span{font:600 17px Nunito,sans-serif;color:var(--mut)}
+.r3-g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.r3-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+.r3-card{position:relative;background:var(--card);border-radius:20px;box-shadow:var(--sh);color:var(--ink);text-align:left}
+.r3-badge{display:inline-flex;align-items:center;background:var(--bdg);color:var(--ink);border-radius:999px;padding:3px 14px;font:800 14px Nunito,sans-serif;white-space:nowrap}
+/* предметы и курсы */
+.r3-subj{padding:20px 22px 20px;border-top:9px solid var(--t0);display:flex;flex-direction:column}
+.r3-t1{border-top-color:var(--t1)}.r3-t2{border-top-color:var(--t2)}.r3-t3{border-top-color:var(--t3)}
+.r3-ct{display:flex;justify-content:space-between;align-items:flex-start}
+.r3-ic{height:78px;width:auto;max-width:96px;filter:drop-shadow(0 6px 6px rgba(60,30,40,.12))}
+.r3-subj h3{margin:14px 0 6px;font:800 19px/1.25 Nunito,sans-serif}
+.r3-subj p{margin:0 0 14px;font:600 14px/1.5 Nunito,sans-serif;color:var(--mut);min-height:42px}
+.r3-pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.r3-pills span{background:var(--pill);border-radius:999px;padding:6px 18px;font:800 12px Nunito,sans-serif}
+.r3-line{height:3px;border-radius:3px;background:var(--pill);margin:10px -6px 12px}.r3-line i{display:block;height:100%;border-radius:3px;background:var(--go);max-width:100%}
+.r3-go{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;height:30px;padding:0 24px;border-radius:15px;border:0;background:var(--go);color:var(--goT);font:800 14px Nunito,sans-serif;cursor:pointer}
+.r3-go:disabled{opacity:.45;cursor:default}
+.r3-crs .r3-ic{height:84px}
+/* расписание */
+.r3-wk{padding:18px 18px 16px;min-height:150px;display:flex;flex-direction:column}
+.r3-day{font:800 12px Nunito,sans-serif;letter-spacing:.03em}
+.r3-wk b{margin-top:10px;font:900 24px/1.1 Nunito,sans-serif}
+.r3-wk strong{margin-top:6px;font:800 24px/1.15 Nunito,sans-serif;padding-right:4px}
+.r3-wk small{margin-top:auto;padding-top:8px;font:600 13px Nunito,sans-serif;color:var(--mut)}
+.r3-wk-ic{position:absolute;right:14px;top:8px;height:64px;width:auto;max-width:78px}
+/* библиотека */
+.r3-lib{padding:20px 22px;min-height:180px;display:flex;flex-direction:column}
+.r3-lib-ic{height:78px;width:auto;max-width:100px;filter:drop-shadow(0 6px 6px rgba(60,30,40,.12))}
+.r3-lib .r3-badge{position:absolute;right:22px;top:22px}
+.r3-lib h3{margin:16px 0 4px;font:800 19px/1.2 Nunito,sans-serif}.r3-lib small{font:600 13px/1.45 Nunito,sans-serif;color:var(--mut)}
+/* объявления */
+.r3-feed{display:flex;flex-direction:column;gap:12px}
+.r3-news{background:var(--card);border-radius:14px;box-shadow:var(--sh);border-left:5px solid var(--nbar);padding:12px 22px 12px}
+.r3-nh{display:flex;align-items:center;gap:40px}.r3-nh b{font:800 15px Nunito,sans-serif}
+.r3-news p{margin:6px 0 2px;font:600 13px/1.5 Nunito,sans-serif;color:var(--mut)}.r3-news small{font:700 10px Nunito,sans-serif;color:var(--mut)}
+.r3-feed .rd-own{display:flex;flex-direction:column;gap:12px}
+/* школа */
+.r3-dep{display:flex;align-items:center;gap:26px;padding:16px 26px;min-height:110px;border:0;cursor:pointer;font-family:Nunito,sans-serif}
+.r3-dep.mine{background:var(--mine)}
+.r3-dep-ic{height:84px;width:auto;max-width:100px}
+.r3-dep-t{display:flex;flex-direction:column;flex:1}.r3-dep-t b{font:800 22px Nunito,sans-serif}.r3-dep-t small{font:600 14px Nunito,sans-serif;color:var(--mut)}
+.r3-more{font:800 13px Nunito,sans-serif;color:var(--ink);white-space:nowrap}
+.r3-empty{margin:0;font:600 15px Nunito,sans-serif;color:var(--mut)}
+.r3-old .rd-sec{background:transparent;padding:0}
+@media (max-width:1250px) and (min-width:761px){
+  .r3-g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .r3-hero-l{width:min(520px,52%)}.r3-hero .r3-kid{left:auto;right:10px;width:420px}.r3-blob{left:auto;right:-140px}
+  .r3-pill,.r3-play{display:none}.r3-hello{font-size:30px}.r3-name{font-size:50px}.r3-cls{white-space:normal}
+}
+/* боковая панель (одна на главной, на карте и в играх) */
+.r3-rail{display:none}
+@media (min-width:761px){
+  html.r3-on:not(.r3-one) .rd2.r3,html.r3-on:not(.r3-one) .kid,html.r3-on:not(.r3-one) .lvl{margin-left:76px}
+  html.r3-on .r3-rail2{display:flex;position:fixed;left:0;top:var(--vab,0px);bottom:0;width:76px;z-index:55;flex-direction:column;align-items:center;gap:28px;padding:22px 0 20px;overflow-y:auto;scrollbar-width:none}
+  .r3-rail-g{background:#A7698E}.r3-rail-b{background:#EBDDD4}
+  .r3-rail2 a{display:grid;place-items:center;width:62px;height:58px;border-radius:18px;transition:background .2s,transform .2s}
+  .r3-rail2 a img{width:52px;height:50px;filter:drop-shadow(0 5px 5px rgba(50,20,30,.18))}
+  .r3-rail2 a.on{background:rgba(255,255,255,.22)}.r3-rail-b a.on{background:rgba(255,255,255,.6)}
+  .r3-rail2 a:not(.r3-rlogo):hover{transform:translateY(-2px)}
+  .r3-rail2 .r3-rlogo{width:auto;height:auto;margin-bottom:46px;border-radius:0}
+  .r3-rail2 .r3-rlogo img{width:34px;height:58px;filter:none}
+  .r3-rail-g .r3-rlogo img{opacity:.75}
+  html.r3-on:not(.r3-one) .kd-hero{left:max(86px,calc(50% - 640px))}
+  html.r3-on:not(.r3-one) .kid-top .logo{display:none}
+}
+@media (min-width:901px){
+  html.r3-on.r3-one .kid,html.r3-on.r3-one .lvl{margin-left:94px}
+  html.r3-on .r3-rail1{display:flex;position:fixed;left:0;top:var(--vab,0px);bottom:0;width:94px;z-index:55;flex-direction:column;gap:10px;padding:22px 12px;overflow:hidden;background:#F7E5EA;border-right:1px solid #F0D8CC}
+  .r3-rail1-b{background:#F7E1D4!important}
+  .r3-rail1 .r3-rlogo{display:block;padding:0 8px 6px}.r3-rail1 .r3-rlogo img{width:54px;height:auto}
+  .r3-rail1 a:not(.r3-rlogo){display:grid;place-items:center;height:50px;border-radius:18px}.r3-rail1 a:not(.r3-rlogo) img{width:38px;height:38px}
+  .r3-rail1 a:not(.r3-rlogo):hover{background:rgba(255,255,255,.6)}
+  .r3-rail1 .r3-rwave{position:absolute;left:0;bottom:0;width:100%;height:auto;pointer-events:none;z-index:-1}
+  html.r3-on.r3-one .kd-hero{left:max(104px,calc(50% - 640px))}
+  html.r3-on.r3-one .kid-top .logo{display:none}
+}
+/* логотип на карте уроков — тот же, что на главной */
+.kid-top .r3-klogo{display:flex;align-items:center;flex:none;height:auto}.kid-top .r3-klogo img{display:block;height:auto}.r3-klogo2 img{width:30px}.r3-klogo1 img{width:28px}
+/* мобильная версия */
+@media (max-width:760px){
+  .rd.rd2.rd2-g.r3{--bg:#FFF5E8}.rd.rd2.rd2-b.r3{--bg:#FAEBDF}
+  .r3-only-d{display:none}.r3-only-m{display:block}
+  .r3-main{padding:10px 14px 36px;gap:26px}
+  .r3-mtop{display:flex;align-items:center;gap:8px;padding:6px 2px 0}
+  .r3-mbrand{display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-decoration:none;color:var(--ink)}
+  .r3-mlogo{width:30px;height:50px}.rd2-g .r3-mlogo{opacity:.8}
+  .r3-mbrand span{display:flex;flex-direction:column;min-width:0}.r3-mbrand b{font:900 21px/1.15 Nunito,sans-serif;white-space:nowrap}.r3-mbrand small{font:700 13px Nunito,sans-serif;color:var(--mut)}
+  .r3-mi{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;padding:0;cursor:pointer}.r3-mi img{width:40px;height:40px}
+  .r3-hero{height:auto;border-radius:28px;padding:30px 26px 28px;overflow:visible}
+  .r3-hello{margin:0;font-size:27px;white-space:normal}
+  .r3-name{font-size:44px}
+  .r3-hero .r3-kid{position:static;width:min(100%,300px);margin:6px auto 18px}
+  .r3-hero .r3-chips{gap:10px;flex-wrap:nowrap}.r3-hero .r3-chips span{flex:1;min-width:0;padding:6px 8px;font-size:13px}
+  .r3-cta{flex-direction:column;align-items:stretch;gap:18px;margin-top:22px}
+  .r3-btn{height:64px;border-radius:32px;font-size:17px}
+  .r3-hero-s .r3-chips{margin-top:16px}
+  .r3-h{flex-direction:column;align-items:flex-start;gap:4px;margin:2px 0 16px}.r3-h h2{font-size:26px;min-width:0}.r3-h span{font-size:13px}
+  .r3-g4,.r3-g2{grid-template-columns:1fr;gap:18px}
+  .r3-gw{grid-template-columns:1fr 1fr;gap:12px}
+  .r3-wk{min-height:150px;padding:14px 14px}.r3-wk b{font-size:22px}.r3-wk strong{font-size:16px}.r3-wk-ic{height:50px;right:10px}
+  .r3-subj{border-radius:22px}
+  .r3-gl .r3-lib{flex-direction:row;align-items:center;gap:16px;min-height:0;padding:16px 18px;border-left:5px solid var(--nbar)}
+  .r3-gl .r3-lib-ic{height:64px;max-width:76px}.r3-lib h3{margin:0 0 2px}.r3-lib .r3-badge{top:10px;right:14px;font-size:12px}
+  .r3-nh{gap:12px;flex-wrap:wrap}
+  .r3-att{flex-direction:column;align-items:stretch;gap:12px;padding:16px 16px;border-left:0;border-top:6px solid var(--t2)}.r3-att .att-mini{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .r3-dep{min-height:120px;gap:18px;padding:16px 18px}.r3-dep-ic{height:76px}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -6876,6 +7226,12 @@ const attPct = r => (r.p+r.n) ? Math.round(r.p/(r.p+r.n)*100) : null;
   }));
 })();
 
+/* 03.12 (Меля): журнал (посещение и ДЗ) всегда на виду в каждом кабинете — особенно для родителей */
+function attMini(sid){
+  const r=attStats(sid);
+  const t=[['ok',r.p,plural(r.p,'урок посещён','урока посещено','уроков посещено')],['miss',r.n,plural(r.n,'пропуск','пропуска','пропусков')],['hw',r.hy,'ДЗ сдано'],['nohw',r.hn,'ДЗ не сдано']];
+  return `<div class="att-mini" aria-label="Журнал: посещение и домашние задания">${t.map(([k,n,l])=>`<div class="am am-${k}${n?'':' z'}"><b class="tnum">${n}</b><small>${l}</small></div>`).join('')}</div>`;
+}
 /* --- плашки ученицы --- */
 function attPlaques(sid){
   const r=attStats(sid);
@@ -7034,6 +7390,7 @@ function afterRender(){
   $$('.jr-wrap').forEach(w=>{ w.scrollLeft = w.scrollWidth; });
   if(S.route==='code'){ const f=$('.code-boxes input'); f && f.focus(); }
   if(S.route==='home' && S.me){ const a=actor(); if(a && a.role==='student' && (cls(a.classId)||{}).dep==='s') pointAt($('.node.current .node-btn'), 900); }
+  r3RailMount();
 }
 const adminPrev = () => !!S.viewAs && isAdmin(realMe()) && !!actor() && actor().role==='student';
 const sandboxTeacher = () => !!S.viewAs && isAdmin(realMe()) && !!actor() && actor().role==='teacher';
@@ -7186,7 +7543,7 @@ function viewKid(){
     <div class="world ${S.tq===4?'on-night':''}" style="flex:1;display:flex;flex-direction:column">
       <div class="world-bg ${Q_STYLE[S.tq].cls}">${worldDeco(S.tq)}</div>
       <header class="kid-top">
-        <span class="logo" style="${S.tq===4?'color:var(--sun-soft)':''}">${LOGO}</span>
+        ${ksk?`<span class="logo r3-klogo r3-klogo${ksk.startsWith('rd2')?2:1}"><img src="${ksk.startsWith('rd2')?`img/rd2/${ksk.slice(-1)}/logo3.webp`:`img/rd/${ksk.slice(-1)}/logo.webp`}" alt="" draggable="false"></span>`:`<span class="logo" style="${S.tq===4?'color:var(--sun-soft)':''}">${LOGO}</span>`}
         <div class="kid-hello"><b>Ас-саляму алейкум, ${esc(first)}!</b><span>${esc(className(c))}</span></div>
         <span class="spacer"></span>
         
@@ -7196,7 +7553,7 @@ function viewKid(){
       </header>
       ${subjTabs(c,false)}
       <nav class="q-tabs" role="tablist" aria-label="Четверти">${tabs}</nav>
-      ${attPlaques(me.id)}${noticesFor(me.id)}${growFab(me)}
+      ${growFab(me)}
       <div class="world-inner" style="flex:1;width:100%">${inner}</div>
     </div></div>`;
 }
@@ -7511,7 +7868,7 @@ function finishLevel(lv){
     me.last = TODAY.toISOString();
   }
   const L = curContent().levels; const isLast = S.level.i===L.length-1;
-  const title = isLast && !inCourse ? 'Четверть пройдена!' : stars===3?(isMz()?'Ма ша Аллах, табарака-Ллах!':'Ма ша Аллах! Баракаллаху фик!'):stars===2?'Баракаллаху фики!':'Пусть Аллах облегчит тебе!';
+  const title = isLast && !inCourse ? 'Четверть пройдена!' : stars===3?(isMz()?'Ма ша Аллах, табарака-Ллах!':'Ма ша Аллах! Баракаллаху '+(genderOf(me)==='b'?'фик!':'фики!')):stars===2?'Баракаллаху '+(genderOf(me)==='b'?'фик!':'фики!'):'Пусть Аллах облегчит тебе!';
   const msg = isLast && !inCourse
     ? (stars===3 ? 'Итоговое испытание пройдено почти без ошибок. Ты собрала все звёзды!' : 'Итоговое испытание пройдено. Пройди его ещё раз, чтобы собрать все звёзды.')
     : (stars===3 ? 'Урок пройден почти без ошибок. Ты собрала все звёзды!' : stars===2 ? 'Хороший результат. Пройди урок ещё раз, чтобы получить третью звезду.' : 'Урок пройден! Повтори его, чтобы собрать больше звёзд.');
@@ -7519,13 +7876,13 @@ function finishLevel(lv){
   const msgK = isLast ? 'Ма ша Аллах! Все уроки четверти пройдены. Пусть Аллах благословит тебя и увеличит твои знания!' : stars===3 ? 'Без ошибок! Все звёздочки твои.' : stars===2 ? 'Хорошо! Пройди ещё раз, чтобы получить третью звёздочку.' : 'Урок пройден! Давай попробуем ещё раз.';
   const msg2 = kid ? msgK : msg;
   const endDua = kid && !isLast ? pick(K_END_DUA) : '';
-  if(kid) setTimeout(()=>say((title==='Ма ша Аллах! Баракаллаху фик!' ? ['Ма ша Аллах!','Баракаллаху фик!', msg2] : [title, msg2]).concat(endDua?[endDua]:[])), 300);
+  if(kid) setTimeout(()=>say((/^Ма ша Аллах! Баракаллаху/.test(title) ? ['Ма ша Аллах!', title.replace('Ма ша Аллах! ',''), msg2] : [title, msg2]).concat(endDua?[endDua]:[])), 300);
   const root = freshBody();
   root.innerHTML = `<div class="result" role="status">
     <div class="big-stars">${[1,2,3].map(()=>ICON.star).join('')}</div>
     <h2>${title}</h2><p>${msg2}</p>${endDua?`<p class="end-dua">${endDua}</p>`:''}
     ${preview?'<span class="preview-note">Режим просмотра: звёзды не сохранены</span>':''}
-    ${inCourse ? '' : growResult(me, g0, preview)}
+    ${inCourse ? '' : growResult(me, g0, preview, isLast)}
     <div class="row">${inCourse?`<button class="btn btn-primary btn-big" data-act="crs-tocourse">К курсу</button>`:!isLast?`<button class="btn btn-primary btn-big" data-act="next-level">Следующий урок</button>`:`<button class="btn btn-primary btn-big" data-act="to-map">К карте</button>`}
     <button class="btn btn-soft btn-big" data-act="retry">Ещё раз</button></div></div>`;
   setProgress(1);
@@ -7673,7 +8030,7 @@ function viewMz(me, c){
     </header>
     ${subjTabs(c,true)}
     <nav class="mz-tabs" role="tablist" aria-label="Четверти">${tabs}</nav>
-    ${attPlaques(me.id)}${noticesFor(me.id)}${growFab(me)}
+    ${growFab(me)}
     <div class="mz-inner">${inner}</div>
   </div>`;
 }
@@ -7768,6 +8125,7 @@ function say(text, onDone){
   if(!text) return;
   let list = (Array.isArray(text) ? text.flat(3) : [text]).filter(Boolean);
   list = okTrim(list);
+  if(!list.length){ onDone && onDone(); return; }
   if(praiseOn){ praiseNext = { text:list, onDone }; return; }      // похвалу не обрываем: следующая фраза подождёт
   let n = 0; while(n<list.length && PRAISE_SET.has(list[n])) n++;
   if(n){ const rest = list.slice(n); stopSay(); playPraise(list.slice(0,n), rest.length ? null : onDone); if(rest.length) praiseNext = { text:rest, onDone }; return; }
@@ -7796,12 +8154,17 @@ const K_SHORT = ['Умница!','Молодец!','Правильно!','Вер
 /* 01.12 (Меля): после верного ответа — одна похвала на арабском, без «Верно / Правильно» */
 const K_AR_OK = ['Ма ша Аллах!','Ма ша Аллах, табарака-Ллах!'];
 const K_DUA = ['Пусть Аллах благословит тебя!','Пусть Аллах увеличит твои знания!','Пусть Аллах будет доволен тобой!','Пусть Аллах сделает тебя из людей Корана!','Ма ша Аллах!','Баракаллаху фик!'];
-const K_PRAISE = K_SHORT.concat(K_DUA, K_AR_OK);
+const K_PRAISE = K_SHORT.concat(K_DUA, K_AR_OK, ['Баракаллаху фик!','Баракаллаху фики!','Джазака-Ллаху хайран!','Джазаки-Ллаху хайран!']);
 const PRAISE_SET = new Set(K_PRAISE);
 const K_TRY = ['Попробуй ещё раз','Подумай ещё','Почти! Попробуй ещё'];
 /* похвала: «Умница!» и иногда дуа — чтобы было понятно, за что дуа */
 const pick = a => a[Math.floor(Math.random()*a.length)];
-const kPraise = () => [pick(K_AR_OK)];   // после ответа — только короткая похвала, дуа звучит в конце урока
+/* 03.12 (Меля): похвала разная и не после каждого ответа */
+let kPraiseLast='', kPraiseN=0;
+const kPraise = () => { kPraiseN++; if(kPraiseN%3!==1 && Math.random()<.75) return [];
+  const g = genderOf(actor())==='b' ? 'фик' : 'фики';
+  const L = ['Ма ша Аллах!', 'Баракаллаху '+g+'!', 'Ма ша Аллах, табарака-Ллах!', 'Джазака-Ллаху хайран!'.replace('Джазака', genderOf(actor())==='b'?'Джазака':'Джазаки')].filter(x=>x!==kPraiseLast);
+  kPraiseLast = pick(L); return [kPraiseLast]; };   // после ответа — только короткая похвала, дуа звучит в конце урока
 const K_END_DUA = ['Пусть Аллах благословит тебя!','Пусть Аллах увеличит твои знания!','Пусть Аллах будет доволен тобой!','Пусть Аллах сделает тебя из людей Корана!'];
 /* неверный ответ в играх с буквами: другая огласовка или другая буква */
 const HARAKAT_RE = /[\u064B-\u0652]/;
@@ -8553,12 +8916,12 @@ function kBalloons(root, s, next){
 /* --- Найди пару: открывай карточки и ищи одинаковые буквы --- */
 function kMemory(root, s, next){
   const cards = shuffle(s.letters.flatMap(([l,n])=>[{l,n},{l,n}])); let open=[], lock=false, found=0;
-  root.innerHTML = kAsk(s.say) + `<div class="k-mem n${cards.length}">${cards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="Карточка"><span class="mc-in"><span class="mc-back">${kImg('star')}</span><span class="mc-front">${letTile(c.l)}</span></span></button>`).join('')}</div><div id="kf"></div>`;
+  root.innerHTML = kAsk(s.say) + `<div class="k-mem n${cards.length}">${cards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="Карточка"><span class="mc-in"><span class="mc-back">${kImg('star')}</span><span class="mc-front">${/^@/.test(c.l)?`<span class="k-pic">${kPic(c.l)}</span>`:letTile(c.l)}</span></span></button>`).join('')}</div><div id="kf"></div>`;
   say(s.say); pointAt($('.mc',root), 2600);
   kBind(root, ()=>s.say, e=>{
     if(e.target.closest('[data-go]')) return next();
     const b=e.target.closest('.mc'); if(!b || lock || b.classList.contains('on')) return;
-    const c=cards[+b.dataset.i]; b.classList.add('on'); open.push(b); if(!hasAr(c.l) || !sayAr(c.l)) say(c.n);
+    const c=cards[+b.dataset.i]; b.classList.add('on'); open.push(b); if(/^@/.test(c.l) || !hasAr(c.l) || !sayAr(c.l)) say(c.n);
     if(open.length===2){ lock=true; const [a,d]=open; const ca=cards[+a.dataset.i], cd=cards[+d.dataset.i];
       if(ca.l===cd.l){ setTimeout(()=>{ a.classList.add('ok'); d.classList.add('ok'); found++; stepProg(found/s.letters.length); say(kPraise()); open=[]; lock=false;
           if(found===s.letters.length){ say(s.done); $('#kf',root).innerHTML=`<p class="k-why">${mix(s.done)}</p>`+kNext(); kGoHint(root); } },500); }
@@ -8568,10 +8931,12 @@ function kMemory(root, s, next){
 }
 /* --- Рост: цветок у девочек, ракета у мальчиков --- */
 function growInfo(me){
-  const subs = subjectsFor(me.classId); let tot=0, done=0; const pr=DB.progress[me.id]||{};
-  subs.forEach(sb=>{ for(let q=0;q<5;q++){ const c=contentFor(me.classId,q,sb.id); if(c) c.levels.forEach(l=>{ tot++; if(pr[l.id]) done++; }); } });
-  const stAt = d => tot ? Math.min(6, Math.floor(d/tot*6 + (d?1:0))) : 0;
-  const st = stAt(done); let need=0; if(st<6){ let d=done; while(d<tot && stAt(d)<=st) d++; need=d-done; }
+  /* 03.12 (Меля): цветок/ракета меняются не после каждого урока, а когда пройдена целая четверть (по всем предметам класса) */
+  const subs = subjectsFor(me.classId); let tot=0, done=0, qDone=0, need=0, cur=-1; const pr=DB.progress[me.id]||{};
+  for(let q=0;q<5;q++){ let qt=0, qd=0;
+    subs.forEach(sb=>{ const c=contentFor(me.classId,q,sb.id); if(c) c.levels.forEach(l=>{ qt++; if(pr[l.id]) qd++; }); });
+    tot+=qt; done+=qd; if(qt && qd===qt) qDone++; else if(qt && cur<0){ cur=q; need=qt-qd; } }
+  const st = Math.min(6, qDone + (tot && done===tot ? 1 : 0));
   return { tot, done, st, need, pct: tot?Math.round(done/tot*100):0 };
 }
 const growStage = me => growInfo(me).st;
@@ -8605,9 +8970,9 @@ function growSVG(g, st, big){
     <g opacity="${on(6)}"><path d="M92 122 q2 -18 0 -26" stroke="#5E9C78" stroke-width="4" fill="none"/>${[0,90,180,270].map(a=>`<ellipse cx="92" cy="86" rx="5" ry="8" fill="#F6D06B" transform="rotate(${a} 92 94)"/>`).join('')}<circle cx="92" cy="94" r="4" fill="#E0A53A"/></g>
   </svg>`;
 }
-function growResult(me, g0, preview){
-  const g=(genderOf(me)==='b' && (cls(me.classId)||{}).dep!=='m')?'b':'g'; const g1 = preview ? Object.assign({}, g0, {st:Math.min(6,g0.st+1)}) : growInfo(me);
-  const up = g1.st>g0.st;
+function growResult(me, g0, preview, isLast){
+  const g=(genderOf(me)==='b' && (cls(me.classId)||{}).dep!=='m')?'b':'g'; const g1 = preview ? Object.assign({}, g0, {st:Math.min(6,g0.st+(isLast?1:0))}) : growInfo(me);
+  const up = g1.st>g0.st; if(!up) return '';   // показываем только когда цветок/ракета реально изменились (пройдена четверть)
   const txt = up ? (g==='b' ? 'Ракета собирается! Новая деталь: '+GROW_NAMES.b[g1.st].toLowerCase()+'.' : 'Твой цветок подрос! Теперь это '+GROW_NAMES.g[g1.st].toLowerCase()+'.')
     : (g1.st>=6 ? (g==='b'?'Ракета готова к взлёту!':'Твой сад распустился!') : (g==='b'?'Ещё ':'Ещё ')+g1.need+' '+plural(g1.need,'урок','урока','уроков')+(g==='b'?' — и у ракеты появится новая деталь.':' — и цветок подрастёт.'));
   if(!isMz()) setTimeout(()=>{ if(up) say(txt); }, 2600);
@@ -8615,7 +8980,7 @@ function growResult(me, g0, preview){
 }
 function growModal(){
   const me=actor(); const g=(genderOf(me)==='b' && (cls(me.classId)||{}).dep!=='m')?'b':'g'; const st=growStage(me);
-  openModal(`<div class="modal grow-modal"><div><h2>${g==='b'?'Моя ракета':'Мой цветок'}</h2><p class="sub">${g==='b'?'С каждым пройденным уроком ракета собирается. Пройди всю программу, и она взлетит!':'С каждым пройденным уроком цветок растёт. Пройди всю программу, и он расцветёт!'}</p></div>
+  openModal(`<div class="modal grow-modal"><div><h2>${g==='b'?'Моя ракета':'Мой цветок'}</h2><p class="sub">${g==='b'?'С каждой пройденной четвертью у ракеты появляется новая деталь. Пройди всю программу, и она взлетит!':'С каждой пройденной четвертью цветок подрастает. Пройди всю программу, и он расцветёт!'}</p></div>
     <div class="grow-now">${growSVG(g,st,true)}<b>${GROW_NAMES[g][st]}</b></div>
     <div class="grow-steps">${GROW_NAMES[g].map((n,i)=>`<div class="${i<=st?'on':''}">${growSVG(g,i)}<small>${n}</small></div>`).join('')}</div>
     <div class="modal-foot"><button class="btn btn-primary" data-act="modal-close">Хорошо</button></div></div>`);
@@ -9498,6 +9863,614 @@ CONTENT['m2-tashih-5'] = { title:'Тасхих: ат-Такасур, аль-Ка
 
 Object.assign(STEPS, { listen:kListen, yesno:kYesNo, tapone:kTapOne, sortkid:kSort, matchkid:kMatch, tapall:kTapAll, collect:kCollect, pencil:kPencil, rain:kRain, repeat:kRepeat, trace:kTrace, archery:kArch, balloons:kBalloons, memory:kMemory, story:kStory, train:kTrain, stretch:kStretch, housesort:kHouseSort, dots:kDots, catch:kCatch, river:kRiver, oddone:kOdd, readaloud:kRead, ayah:kAyah, ayahbuild:kAyahBuild, ayahmiss:kAyahMiss });
 Object.assign(STEP_LABEL, { listen:'Слушай', yesno:'Да или нет', tapone:'Выбери', sortkid:'Разложи', matchkid:'Кто что ест', tapall:'Найди', collect:'Собери', pencil:'Опыт', rain:'Дождик', repeat:'Повтори', trace:'Обведи', archery:'Лук', balloons:'Шарики', memory:'Пары', story:'История', train:'Поезд', stretch:'Тянем звук', housesort:'Где живёт буква', dots:'Точки', catch:'Лови', river:'Переправа', oddone:'Кто лишний', readaloud:'Прочитай', ayah:'Слушай аят', ayahbuild:'Собери аят', ayahmiss:'Какое слово?' });
+/* --- Войско Аллаха: общая сцена (небо, облака, песок) --- */
+const voScene = (inner, cls='') => `<div class="vo-scene ${cls}"><i class="vo-cl a"></i><i class="vo-cl b"></i><i class="vo-cl c"></i><div class="vo-ground"></div>${inner}</div>`;
+const voDone = (root, text) => { say(text); $('#kf',root).innerHTML = `<p class="k-why vo-why">${mix(text)}</p>` + kNext(); kGoHint(root); };
+
+/* --- Слон не идёт к Каабе --- */
+function kElephant(root, s, next){
+  const tries=s.tries||3; let push=0, busy=false, stage='push';
+  root.innerHTML = kAsk(s.say) + `<div class="k-card k-eleph">${voScene(`<div class="el-goal">${kImg('vo-kaaba')}</div><div class="el-beast" id="elb">${kImg('vo-elephant')}</div><div class="el-dust" id="eld"></div>`)}
+      <div class="el-btns" id="elbt"><button class="k-go" data-push>${ICON.play}<span>${esc(s.btn||'Вперёд!')}</span></button></div>
+      <div class="k-dots">${Array.from({length:tries},()=>`<i></i>`).join('')}</div></div><div id="kf"></div>`;
+  say(s.say); pointAt($('[data-push]',root), 2400);
+  const b=$('#elb',root), alive=()=>document.body.contains(root);
+  kBind(root, ()=>s.say, e=>{
+    if(e.target.closest('[data-go]')) return next();
+    if(e.target.closest('[data-turn]') && stage==='turn'){ stage='end'; $('#elbt',root).innerHTML='';
+      b.innerHTML=kImg('vo-elephant'); b.className='el-beast away'; say(s.turnSay); stepProg(1);
+      setTimeout(()=>alive() && voDone(root, s.done), 2600); return; }
+    if(!e.target.closest('[data-push]') || busy || stage!=='push') return;
+    busy=true; push++; $$('.k-eleph .k-dots i',root).forEach((d,i)=>d.classList.toggle('on', i<push));
+    b.className='el-beast walk'; stepProg(push/(tries+1));
+    setTimeout(()=>{ if(!alive()) return; b.innerHTML=kImg('vo-elephant-sit'); b.className='el-beast sat';
+      const d=$('#eld',root); d.classList.remove('puff'); void d.offsetWidth; d.classList.add('puff');
+      say(s.lines[(push-1)%s.lines.length]);
+      setTimeout(()=>{ if(!alive()) return; b.innerHTML=kImg('vo-elephant'); b.className='el-beast'; busy=false;
+        if(push>=tries){ stage='turn'; $('#elbt',root).innerHTML=`<button class="k-go el-turn" data-turn>${ICON.play}<span>${esc(s.turnBtn||'А если в другую сторону?')}</span></button>`; say(s.turnAsk); pointAt($('[data-turn]',root),1800); }
+      }, 1900);
+    }, 1100);
+  });
+}
+
+/* --- Птички бросают камешки: лови птичек пальчиком --- */
+function kFlock(root, s, next){
+  const need=s.need||5; let got=0, done=false, timer=null; const alive=()=>document.body.contains(root);
+  root.innerHTML = kAsk(s.say) + `<div class="k-card k-flock">${voScene(`<div class="fl-sky" id="fls"></div><div class="fl-target" id="flt">${kImg(s.target)}</div>`)}
+      <div class="bl-count">${Array.from({length:need},(_,i)=>`<i data-c="${i}"></i>`).join('')}</div></div><div id="kf"></div>`;
+  say(s.say);
+  const sky=$('#fls',root);
+  const spawn = () => { if(!alive() || done) return;
+    const y = 6 + Math.random()*34, dur = 5200 + Math.random()*1800;
+    sky.insertAdjacentHTML('beforeend', `<button class="fl-bird" style="top:${y}%;animation-duration:${dur}ms" aria-label="Птичка">${kImg('vo-bird')}</button>`);
+    const bd=sky.lastElementChild; setTimeout(()=>bd.remove(), dur+100);
+    timer=setTimeout(spawn, 900+Math.random()*700); };
+  spawn(); setTimeout(()=>{ const bd=$('.fl-bird',root); bd && pointAt(bd,0); }, 1600);
+  kBind(root, ()=>s.say, e=>{
+    if(e.target.closest('[data-go]')) return next();
+    const bd=e.target.closest('.fl-bird'); if(!bd || bd.classList.contains('hit') || done) return;
+    bd.classList.add('hit'); clearTimeout(handTimer); hideHand();
+    const sr=sky.getBoundingClientRect(), br=bd.getBoundingClientRect(), tr=$('#flt',root).getBoundingClientRect();
+    const x=br.left-sr.left+br.width*.1, y=br.top-sr.top+br.height*.45;
+    sky.insertAdjacentHTML('beforeend', `<span class="fl-peb" style="left:${x}px;top:${y}px">${kImg('vo-pebbles')}</span>`);
+    const pb=sky.lastElementChild, tx=(tr.left+tr.width/2)-(sr.left+x)-14, ty=(tr.top+tr.height*.35)-(sr.top+y);
+    pb.animate([{transform:'translate(0,0) scale(.6)'},{transform:`translate(${tx}px,${ty}px) scale(.45)`}],{duration:700,easing:'cubic-bezier(.5,0,1,.6)',fill:'forwards'}).onfinish=()=>{
+      pb.remove(); const t=$('#flt',root); if(!t) return; t.classList.remove('hitme'); void t.offsetWidth; t.classList.add('hitme'); };
+    const c=$(`.bl-count i[data-c="${got}"]`,root); c && c.classList.add('on'); got++; stepProg(got/need);
+    say(kPraise());
+    if(got>=need){ done=true; clearTimeout(timer); setTimeout(()=>{ if(!alive()) return; $('#flt',root).classList.add('gone'); $$('.fl-bird',root).forEach(x=>x.classList.add('leave'));
+      setTimeout(()=>alive() && voDone(root, s.done), 1300); }, 800); }
+  });
+}
+
+/* --- Пещера: паучок и голубь --- */
+function kCave(root, s, next){
+  const got={}; const alive=()=>document.body.contains(root);
+  root.innerHTML = kAsk(s.say) + `<div class="k-card k-cave">${voScene(`<div class="cv-cave">${kImg('vo-cave')}<div class="cv-web" id="cvw">${kImg('vo-web')}</div><div class="cv-spider" id="cvs"><i></i>${kImg('vo-spider')}</div><div class="cv-nest" id="cvn">${kImg('vo-dove')}</div></div><div class="cv-shade"></div><div class="cv-stars">${'<i></i>'.repeat(7)}</div>`,'cv-sc')}
+      <div class="k-grid n2" id="cvg">${s.helpers.map(h=>`<button class="k-tile" data-h="${h.id}"><span class="k-pic">${kPic(h.pic)}</span><small>${esc(h.label)}</small></button>`).join('')}</div></div><div id="kf"></div>`;
+  say(s.say); pointAt($('#cvg',root), 2600, true);
+  kBind(root, ()=>s.say, e=>{
+    if(e.target.closest('[data-go]')) return next();
+    const b=e.target.closest('[data-h]'); if(!b || b.disabled) return;
+    const h=s.helpers.find(x=>x.id===b.dataset.h); got[h.id]=1; b.disabled=true; b.classList.add('ok','pop'); say(h.say);
+    if(h.id==='spider'){ $('#cvs',root).classList.add('down'); setTimeout(()=>alive() && $('#cvw',root).classList.add('on'), 1100); }
+    else $('#cvn',root).classList.add('on');
+    stepProg(Object.keys(got).length/(s.helpers.length+1));
+    if(Object.keys(got).length===s.helpers.length) setTimeout(()=>{ if(!alive()) return; const sc=$('.cv-sc',root);
+      $('#cvg',root).classList.add('dim'); sc.classList.add('tense'); say(s.tense);
+      $('#kf',root).innerHTML = `<p class="k-why vo-why">${mix(s.tense)}</p>`;
+      setTimeout(()=>{ if(!alive()) return; sc.classList.remove('tense'); sc.classList.add('safe'); stepProg(1); voDone(root, s.done); }, 3600);
+    }, 2400);
+  });
+}
+Object.assign(STEPS, { elephant:kElephant, flock:kFlock, cave:kCave });
+Object.assign(STEP_LABEL, { elephant:'Слон', flock:'Птички', cave:'Пещера' });
+
+CONTENT['s2-army-1'] = {
+  title:'Войско Аллаха', ar:'جُنُودُ اللَّه',
+  levels:[
+    { id:'AR1L1', tag:'Урок 1', icon:'@vo-elephant', name:'Слон и птицы абабиль', bg:'sky', steps:[
+      { t:'listen', slides:[
+        { pic:'@vo-crown', say:'Много лет назад жил царь Абраха. Он очень возгордился.' },
+        { pic:'@vo-kaaba', say:'И решил он разрушить Дом Аллаха — Каабу в Мекке. А может ли кто-то победить Аллаха? Нет!' },
+        { pic:'@vo-tents @vo-elephant', say:'Абраха собрал большое войско и взял самого огромного слона. Он думал: такой великан всё сможет!' },
+      ]},
+      { t:'elephant', say:'Войско Абрахи идёт к Каабе. Нажимай «Вперёд!» — пойдёт ли слон?', btn:'Вперёд!', tries:3,
+        lines:['Ой! Слон сел и не идёт!','Опять сел! Не хочет идти к Каабе.','И снова сел! Никак не идёт!'],
+        turnAsk:'А давай повернём слона в другую сторону!', turnBtn:'Повернуть в другую сторону', turnSay:'Смотри: в другую сторону слон пошёл сразу! А к Дому Аллаха — ни шагу.',
+        done:'Каким бы большим ни был слон, он не пошёл против воли Аллаха. Субхана-Ллах!' },
+      { t:'listen', slides:[
+        { pic:'@vo-birds', say:'И тогда Аллах послал Своё войско — маленьких птичек абабиль. У них не было ни копий, ни мечей, ни щитов.' },
+        { pic:'@vo-bird @vo-pebbles', say:'Каждая птичка несла маленький камешек. И маленькие птички, по воле Аллаха, победили огромное войско.' },
+      ]},
+      { t:'flock', target:'vo-tents', need:5, say:'Летят птички абабиль! Нажимай на каждую птичку — пусть бросит свой камешек.',
+        done:'Войско Абрахи не устояло! Сила не в оружии и не в размерах. Настоящая сила — только у Аллаха.' },
+      { t:'tapone', rounds:[
+        { say:'Кого Аллах сделал Своим войском против Абрахи?', opts:[['@vo-birds','Птички абабиль'],['@vo-elephant','Слон'],['@vo-tents','Войско Абрахи']], a:0 },
+        { say:'Какой Дом хотел разрушить Абраха?', opts:[['@vo-kaaba','Кааба'],['@vo-palace','Дворец'],['@vo-houses','Домики']], a:0 },
+      ]},
+      { t:'yesno', rounds:[
+        { pic:'@vo-elephant', say:'Помог ли Абрахе огромный слон?', a:false, why:'Нет! Слон не пошёл против воли Аллаха.' },
+        { pic:'@vo-birds', say:'Маленькие птички победили большое войско?', a:true, why:'Да, по воле Аллаха! Сила не в размерах.' },
+        { pic:'@vo-kaaba', say:'Аллах защищает Свой Дом?', a:true, why:'Верно! Никто не может победить Аллаха.' },
+      ]},
+    ]},
+
+    { id:'AR1L2', tag:'Урок 2', icon:'@vo-pebbles', name:'Камешки из глины', bg:'sky', steps:[
+      { t:'listen', slides:[
+        { pic:'@vo-houses', say:'Давным-давно жил очень непослушный народ. Им говорили: «Бойтесь Аллаха, оставьте грехи!» Но они не слушали и смеялись.' },
+        { pic:'@vo-birds', say:'И Аллах послал к ним Своё войско — птиц.' },
+        { pic:'@vo-bird @vo-pebbles', say:'Каждая птица несла камешек из обожжённой глины. Никто не смог убежать и спрятаться. От решения Аллаха убежать нельзя.' },
+      ]},
+      { t:'flock', target:'vo-houses', need:6, say:'Нажимай на птичек — у каждой свой камешек из глины!',
+        done:'Ни большие дома, ни сила не помогли непослушным. Маленькие камешки по воле Аллаха оказались сильнее.' },
+      { t:'tapall', say:'Найди все камешки из обожжённой глины.',
+        items:[ ['@vo-pebbles','Камешки',true], ['@apple','Яблоко',false], ['@vo-pebbles','Камешки',true], ['@flower','Цветок',false], ['@vo-pebbles','Камешки',true], ['@vo-crown','Корона',false] ],
+        no:'Это не камешки. Поищи ещё!', done:'Молодец! Ты нашёл все камешки.' },
+      { t:'yesno', rounds:[
+        { pic:'@vo-houses', say:'Помогли ли непослушным их большие дома?', a:false, why:'Нет! Ничто не помогает против решения Аллаха.' },
+        { pic:'@vo-bird', say:'Нужно ли слушаться, когда нас учат тому, что велит Аллах?', a:true, why:'Да! Слушаться и оставлять плохие дела.' },
+        { pic:'@vo-pebbles', say:'Можно ли убежать от того, что решил Аллах?', a:false, why:'Нельзя! Аллах всё видит и всё может.' },
+      ]},
+    ]},
+
+    { id:'AR1L3', tag:'Урок 3', icon:'@vo-spider', name:'Голубь и паучок', bg:'meadow', steps:[
+      { t:'listen', slides:[
+        { pic:'@vo-cave', say:'Сегодня мы узнаем о хиджре — переселении из Мекки в Медину. Враги искали Пророка, саллаллаху алейхи ва саллям,, а он укрылся в пещере Саур.' },
+        { pic:'@vo-spider @vo-dove', say:'Враги подошли совсем близко. Но Аллах послал Своё войско. Не льва и не тигра, а маленького паучка и голубя!' },
+      ]},
+      { t:'cave', say:'Помоги войску Аллаха! Нажми на паучка и на голубя.',
+        helpers:[
+          { id:'spider', pic:'@vo-spider', label:'Паучок', say:'Паучок спустился и сплёл паутину у входа.' },
+          { id:'dove', pic:'@vo-dove', label:'Голубь', say:'А голубь прилетел и свил гнездо.' } ],
+        tense:'Тише-тише… Враги подошли к самому входу…',
+        done:'Враги увидели целую паутину и гнездо и сказали: «Сюда никто не входил!» И ушли. Так Аллах защитил Своего Пророка, саллаллаху алейхи ва саллям,.' },
+      { t:'tapone', rounds:[
+        { say:'Что сплёл паучок у входа в пещеру?', opts:[['@vo-web','Паутину'],['@vo-nest','Гнездо'],['@vo-pebbles','Камешки']], a:0 },
+        { say:'Кто свил гнездо у пещеры?', opts:[['@vo-dove','Голубь'],['@vo-spider','Паучок'],['@vo-mosquito','Комарик']], a:0 },
+      ]},
+      { t:'yesno', rounds:[
+        { pic:'@vo-spider', say:'Нужно ли Аллаху большое войско, чтобы защитить?', a:false, why:'Нет! Даже паутинка по воле Аллаха сильнее многих врагов.' },
+        { pic:'@vo-cave', say:'Можем ли мы быть спокойны, когда доверяем Аллаху?', a:true, why:'Да! Если Аллах с нами, никто не навредит.' },
+      ]},
+    ]},
+
+    { id:'AR1L4', tag:'Урок 4', icon:'@vo-mosquito', name:'Комар и гордый царь', bg:'sky', steps:[
+      { t:'listen', slides:[
+        { pic:'@vo-crown @vo-palace', say:'Жил царь Намруд. Он очень гордился и говорил, что он самый сильный. Он даже хотел спорить с Аллахом.' },
+        { pic:'@vo-tents', say:'Его звали к вере, но он отказался. У него было большое войско.' },
+        { pic:'@vo-mosquito', say:'Тогда Аллах послал Своё войско — маленьких комаров. Один крошечный комар, по воле Аллаха, победил гордого царя.' },
+      ]},
+      { t:'sortkid', say:'Кто большой, а кто маленький? Нажми на нужную коробку.',
+        bins:[ {id:'big',pic:'@vo-elephant',label:'Большой'}, {id:'small',pic:'@vo-mosquito',label:'Маленький'} ],
+        items:[ ['@vo-palace','Дворец','big'], ['@vo-spider','Паучок','small'], ['@vo-tents','Войско','big'], ['@vo-bird','Птичка','small'], ['@vo-mosquito','Комарик','small'] ] },
+      { t:'memory', say:'Вспомни всё войско Аллаха из этой четверти! Открывай карточки и находи пары.',
+        letters:[['@vo-bird','Птичка'],['@vo-spider','Паучок'],['@vo-dove','Голубь'],['@vo-mosquito','Комарик']],
+        done:'Ма ша Аллах! Птички, паучок, голубь и комарик — маленькие, но по воле Аллаха сильнее больших войск.' },
+      { t:'tapone', rounds:[
+        { say:'Кем Аллах проучил гордого царя?', opts:[['@vo-mosquito','Комаром'],['@vo-elephant','Слоном'],['@vo-dove','Голубем']], a:0 },
+      ]},
+      { t:'yesno', rounds:[
+        { pic:'@vo-tents', say:'Помогли ли царю его армия и сила?', a:false, why:'Нет! Против воли Аллаха ничто не помогает.' },
+        { pic:'@vo-mosquito', say:'Может ли маленькое стать великим, если пожелает Аллах?', a:true, why:'Да! Сила — только у Аллаха.' },
+      ]},
+    ]},
+  ]};
+/* --- Войско Аллаха, 2 четверть --- */
+const voFx = (cls, n) => Array.from({length:n},(_,i)=>`<i class="${cls}" style="left:${(i*97)%100}%;animation-delay:${((i*37)%100)/50}s;animation-duration:${1+((i*53)%10)/10}s"></i>`).join('');
+/* Знамения: нажми — и увидишь (река, град, тьма …) */
+function kSigns(root, s, next){
+  const got={}; const alive=()=>document.body.contains(root);
+  root.innerHTML = kAsk(s.say) + `<div class="k-card k-signs">${voScene(`<div class="sg-base">${s.base.map(b=>`<span class="sg-${b.cls}">${kImg(b.img)}</span>`).join('')}</div><div class="sg-hail">${voFx('hl',22)}</div><div class="sg-dark"></div><div class="sg-bugs" id="sgb"></div>`,'sg-sc')}
+      <div class="k-grid n${s.signs.length}" id="sgg">${s.signs.map(h=>`<button class="k-tile" data-h="${h.id}"><span class="k-pic">${kPic(h.pic)}</span><small>${esc(h.label)}</small></button>`).join('')}</div></div><div id="kf"></div>`;
+  say(s.say); pointAt($('#sgg',root), 2600, true);
+  const sc=$('.sg-sc',root); let busy=false;
+  kBind(root, ()=>s.say, e=>{
+    if(e.target.closest('[data-go]')) return next();
+    const b=e.target.closest('[data-h]'); if(!b || b.disabled || busy) return;
+    const h=s.signs.find(x=>x.id===b.dataset.h); busy=true; got[h.id]=1; b.disabled=true; b.classList.add('ok','pop');
+    $$('.k-tile',root).forEach(x=>x.classList.remove('cur')); b.classList.add('cur');
+    sc.className = sc.className.replace(/\sfx-\S+/g,'') + ' fx-'+h.id; say(h.say);
+    stepProg(Object.keys(got).length/s.signs.length);
+    setTimeout(()=>{ if(!alive()) return; busy=false; sc.className = sc.className.replace(/\sfx-\S+/g,'');
+      if(Object.keys(got).length===s.signs.length) voDone(root, s.done); }, h.ms||3600);
+  });
+}
+/* Ураган: нажимай — ветер уносит гордые дворцы */
+function kWind(root, s, next){
+  let k=0, busy=false; const alive=()=>document.body.contains(root);
+  root.innerHTML = kAsk(s.say) + `<div class="k-card k-wind">${voScene(`<div class="wd-row">${s.items.map((it,i)=>`<span class="wd-it" data-i="${i}">${kImg(it)}</span>`).join('')}</div><div class="wd-streaks">${voFx('st',12)}</div>`,'wd-sc')}
+      <div class="el-btns"><button class="k-go" data-wind>${ICON.play}<span>${esc(s.btn||'Ветер!')}</span></button></div>
+      <div class="k-dots">${s.items.map(()=>'<i></i>').join('')}</div></div><div id="kf"></div>`;
+  say(s.say); pointAt($('[data-wind]',root), 2400);
+  const sc=$('.wd-sc',root);
+  kBind(root, ()=>s.say, e=>{
+    if(e.target.closest('[data-go]')) return next();
+    if(!e.target.closest('[data-wind]') || busy || k>=s.items.length) return;
+    busy=true; sc.classList.add('blow'); const it=$(`.wd-it[data-i="${k}"]`,root); it.classList.add('shake');
+    say(s.lines[k%s.lines.length]);
+    setTimeout(()=>{ if(!alive()) return; it.classList.remove('shake'); it.classList.add('gone'); }, 900);
+    k++; $$('.k-wind .k-dots i',root).forEach((d,i)=>d.classList.toggle('on', i<k)); stepProg(k/s.items.length);
+    setTimeout(()=>{ if(!alive()) return; sc.classList.remove('blow'); busy=false;
+      if(k>=s.items.length){ $('[data-wind]',root).remove(); voDone(root, s.done); } }, 2000);
+  });
+}
+/* Ухуд: слушайся — оставайся на месте, трофеи не трогай */
+function kStay(root, s, next){
+  const need=s.need||6; let got=0, done=false, timer=null; const alive=()=>document.body.contains(root);
+  root.innerHTML = kAsk(s.say) + `<div class="k-card k-stay">${voScene(`<button class="sy-hill" data-hill aria-label="Остаться на месте">${kImg('mountain')}<span>${esc(s.hill||'Стою на месте')}</span></button><div class="sy-loot" id="syl"></div><div class="sy-sand">${voFx('sd',26)}</div>`,'sy-sc')}
+      <div class="bl-count">${Array.from({length:need},(_,i)=>`<i data-c="${i}"></i>`).join('')}</div></div><div id="kf"></div>`;
+  say(s.say); pointAt($('[data-hill]',root), 2800);
+  const loot=$('#syl',root);
+  const spawn = () => { if(!alive()||done) return;
+    const x=8+Math.random()*80, y=10+Math.random()*55, p=pick(s.loot);
+    loot.insertAdjacentHTML('beforeend', `<button class="sy-it" style="left:${x}%;top:${y}%" aria-label="Трофей">${kImg(p)}</button>`);
+    const el=loot.lastElementChild; setTimeout(()=>el.remove(), 2200); timer=setTimeout(spawn, 1100+Math.random()*600); };
+  setTimeout(spawn, 1500);
+  kBind(root, ()=>s.say, e=>{
+    if(e.target.closest('[data-go]')) return next();
+    if(done) return;
+    const it=e.target.closest('.sy-it'); if(it){ S.level.mistakes+=.5; shakeEl(it); it.classList.add('no'); say(s.no); setTimeout(()=>it.remove(),400); return; }
+    const h=e.target.closest('[data-hill]'); if(!h) return;
+    h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop');
+    const c=$(`.bl-count i[data-c="${got}"]`,root); c && c.classList.add('on'); got++; stepProg(got/(need+1)); if(got%2===1) say(kPraise());
+    if(got>=need){ done=true; clearTimeout(timer); loot.innerHTML=''; const sc=$('.sy-sc',root); sc.classList.add('storm'); say(s.storm);
+      $('#kf',root).innerHTML = `<p class="k-why vo-why">${mix(s.storm)}</p>`;
+      setTimeout(()=>{ if(!alive()) return; sc.classList.remove('storm'); stepProg(1); voDone(root, s.done); }, 4200); }
+  });
+}
+/* Бадр: дождь делает песок твёрдым */
+function kBadr(root, s, next){
+  const need=s.need||4; let k=0, busy=false; const alive=()=>document.body.contains(root);
+  root.innerHTML = kAsk(s.say) + `<div class="k-card k-badr">${voScene(`<button class="bd-cloud" data-cloud aria-label="Туча">${kImg('cloud')}</button><div class="bd-rain">${voFx('rn',30)}</div><div class="bd-sand"><i></i><i></i><i></i></div>`,'bd-sc')}
+      <div class="k-dots">${Array.from({length:need},()=>'<i></i>').join('')}</div></div><div id="kf"></div>`;
+  say(s.say); pointAt($('[data-cloud]',root), 2400);
+  const sc=$('.bd-sc',root);
+  kBind(root, ()=>s.say, e=>{
+    if(e.target.closest('[data-go]')) return next();
+    if(!e.target.closest('[data-cloud]') || busy || k>=need) return;
+    busy=true; k++; sc.classList.add('raining'); sc.style.setProperty('--wet', k/need);
+    $$('.k-badr .k-dots i',root).forEach((d,i)=>d.classList.toggle('on', i<k)); stepProg(k/need);
+    say(s.lines[(k-1)%s.lines.length]);
+    setTimeout(()=>{ if(!alive()) return; sc.classList.remove('raining'); busy=false;
+      if(k>=need){ sc.classList.add('firm'); voDone(root, s.done); } }, 1900);
+  });
+}
+Object.assign(STEPS, { signs:kSigns, wind:kWind, stay:kStay, badr:kBadr });
+Object.assign(STEP_LABEL, { signs:'Знамения', wind:'Ураган', stay:'Слушайся', badr:'Дождь' });
+
+CONTENT['s2-army-2'] = {
+  title:'Войско Аллаха', ar:'جُنُودُ اللَّه',
+  levels:[
+    { id:'AR2L1', tag:'Урок 5', icon:'@wave', name:'Бедствия Египта', bg:'sky', steps:[
+      { t:'listen', slides:[
+        { pic:'@vo-crown @vo-palace', say:'Давным-давно в Египте жил очень гордый и жестокий царь — фараон. Он обижал народ пророка Мусы и не отпускал его.' },
+        { pic:'@cloud', say:'Аллах посылал на Египет Своё войско — разные бедствия, чтобы фараон понял: властелин всего — только Аллах.' },
+        { pic:'@wave', say:'Река Нил стала красной, как кровь. Пить из неё стало нельзя.' },
+        { pic:'@cloud @rock', say:'С неба падал град. А потом на три дня Египет накрыла тьма.' },
+      ]},
+      { t:'signs', say:'Нажимай на картинки и смотри, какое войско Аллах посылал на Египет.',
+        base:[{cls:'palace',img:'vo-palace'},{cls:'river',img:'wave'}],
+        signs:[
+          { id:'blood', pic:'@wave', label:'Река', say:'Река Нил стала красной, как кровь! Воду из неё нельзя было пить.' },
+          { id:'hail', pic:'@cloud', label:'Град', say:'С неба посыпался сильный град. Он побил посевы.' },
+          { id:'dark', pic:'@moon', label:'Тьма', say:'Тьма накрыла Египет на три дня. Ничего не было видно!' } ],
+        done:'Каждый раз фараон обещал послушаться и снова обманывал. Но ни сила, ни армия ему не помогли. Сила — только у Аллаха.' },
+      { t:'tapone', rounds:[
+        { say:'Какой стала река Нил?', opts:[['@wave','Красной, как кровь'],['@milk','Белой, как молоко'],['@jug','Сладкой']], a:0 },
+        { say:'Кто посылал бедствия на Египет?', opts:[['@sky','Аллах'],['@vo-crown','Фараон'],['@vo-palace','Дворец']], a:0 },
+      ]},
+      { t:'yesno', rounds:[
+        { pic:'@vo-crown', say:'Помогли ли фараону его сила и армия?', a:false, why:'Нет! Против Аллаха ничто не помогает.' },
+        { pic:'@vo-palace', say:'Хорошо ли быть гордым и обижать других?', a:false, why:'Нет! Гордыня и несправедливость приводят к беде.' },
+        { pic:'@hand', say:'Нужно ли выполнять обещания?', a:true, why:'Да! Фараон обещал и обманывал, а мусульманин держит слово.' },
+      ]},
+    ]},
+
+    { id:'AR2L2', tag:'Урок 6', icon:'@cloud', name:'Ураган народа ‘ад', bg:'sky', steps:[
+      { t:'listen', slides:[
+        { pic:'@vo-palace @vo-houses', say:'Очень давно жил народ ‘ад. Они были сильными и богатыми, строили высокие дома и дворцы.' },
+        { pic:'@vo-crown', say:'Но они возгордились и не слушали пророка Худа. Они говорили: «Мы самые сильные, нас никто не победит!»' },
+        { pic:'@cloud', say:'Тогда Аллах послал на них Своё войско — сильный, холодный и громкий ураган. Он дул семь ночей и восемь дней!' },
+      ]},
+      { t:'wind', say:'Нажимай «Ветер!» и смотри, помогут ли гордецам их высокие дворцы.', btn:'Ветер!',
+        items:['vo-palace','vo-houses','vo-tents','trees'],
+        lines:['Ураган унёс высокий дворец!','Улетели и дома!','Ветер унёс шатры!','Даже деревья не устояли!'],
+        done:'Ни сила, ни богатство, ни высокие дворцы не помогли гордому народу. Настоящая сила — только у Аллаха.' },
+      { t:'tapone', rounds:[
+        { say:'Какое войско Аллах послал на народ ‘ад?', opts:[['@cloud','Ураган'],['@vo-birds','Птичек'],['@drop','Дождик']], a:0 },
+        { say:'Что унёс ураган?', opts:[['@vo-palace','Высокий дворец'],['@sun','Солнце'],['@moon','Луну']], a:0 },
+      ]},
+      { t:'yesno', rounds:[
+        { pic:'@vo-palace', say:'Помогли ли народу ‘ад их высокие дворцы?', a:false, why:'Нет! Против воли Аллаха ничто не помогает.' },
+        { pic:'@vo-crown', say:'Можно ли быть гордым?', a:false, why:'Нет! Нужно быть скромным и слушаться Аллаха.' },
+        { pic:'@cloud', say:'Ветер тоже может быть войском Аллаха?', a:true, why:'Да! Всё на свете подчиняется Аллаху.' },
+      ]},
+    ]},
+
+    { id:'AR2L3', tag:'Урок 7', icon:'@mountain', name:'Песчаная буря при Ухуде', bg:'sky', steps:[
+      { t:'listen', slides:[
+        { pic:'@mountain', say:'Рядом с горой Ухуд была битва. Мусульман было меньше, чем врагов, но они надеялись на Аллаха.' },
+        { pic:'@mountain @hand', say:'Пророк, саллаллаху алейхи ва саллям, сказал: «Оставайтесь на своих местах и не уходите, даже если увидите трофеи!»' },
+        { pic:'@gift', say:'Но некоторые забыли его слова и побежали собирать трофеи. И тогда пришли трудности.' },
+        { pic:'@dune', say:'Поднялся знойный ветер и песчаная буря. Так Аллах показал Свою силу. Урок для нас: всегда слушаться!' },
+      ]},
+      { t:'stay', say:'Слушайся, как велел Пророк! Нажимай на гору — оставайся на месте. А трофеи не трогай!', need:6,
+        hill:'Стою на месте', loot:['gift','star2','grapes'], no:'Не трогай! Нужно слушаться и стоять на месте.',
+        storm:'Ууу! Поднялась песчаная буря!',
+        done:'Ма ша Аллах, ты послушался до конца! Кто слушается Пророка, саллаллаху алейхи ва саллям, и надеется на Аллаха, тому Аллах помогает.' },
+      { t:'tapone', rounds:[
+        { say:'Что поднялось над полем у горы Ухуд?', opts:[['@dune','Песчаная буря'],['@drop','Дождик'],['@star','Звёзды']], a:0 },
+        { say:'Около какой горы была битва?', opts:[['@mountain','Гора Ухуд'],['@vo-cave','Пещера'],['@wave','Море']], a:0 },
+      ]},
+      { t:'yesno', rounds:[
+        { pic:'@hand', say:'Нужно ли слушаться того, что велел Пророк?', a:true, why:'Да! Послушание приносит помощь от Аллаха.' },
+        { pic:'@gift', say:'Можно ли уходить со своего места ради трофеев, если велели стоять?', a:false, why:'Нет! Нужно слушаться до конца.' },
+      ]},
+    ]},
+
+    { id:'AR2L4', tag:'Урок 8', icon:'@drop', name:'Дождь при Бадре', bg:'sky', steps:[
+      { t:'listen', slides:[
+        { pic:'@dune', say:'Это было у места Бадр. Мусульман было мало, а врагов много. Песок был сыпучим, ноги вязли, и воды не хватало.' },
+        { pic:'@cloud @drop', say:'И тогда Аллах послал Своё войско — дождь!' },
+        { pic:'@dune @drop', say:'У мусульман песок стал плотным, стоять и идти стало легко. А у врагов земля превратилась в грязь.' },
+      ]},
+      { t:'badr', say:'Песок сыпучий, ноги вязнут. Нажимай на тучку — пусть Аллах пошлёт дождь!', need:4,
+        lines:['Кап-кап! Пошёл дождь.','Песок намокает.','Ещё дождик!','Песок стал плотным!'],
+        done:'Ма ша Аллах! Песок стал твёрдым, стоять стало легко. Даже маленькие капли по воле Аллаха — Его войско!' },
+      { t:'sortkid', say:'Что стало от дождя у мусульман, а что у врагов?',
+        bins:[ {id:'good',pic:'@yes',label:'Помощь'}, {id:'bad',pic:'@no',label:'Трудность'} ],
+        items:[ ['@dune','Твёрдый песок','good'], ['@drop','Чистая вода','good'], ['@rock','Грязь, тяжело идти','bad'], ['@hand','Сердце стало спокойным','good'] ] },
+      { t:'yesno', rounds:[
+        { pic:'@drop', say:'Может ли маленькая капля стать войском Аллаха?', a:true, why:'Да, если так пожелает Аллах!' },
+        { pic:'@vo-tents', say:'Победа приходит от большого числа воинов?', a:false, why:'Нет! Победа приходит только от Аллаха.' },
+        { pic:'@cloud', say:'Дождь при Бадре был милостью для верующих?', a:true, why:'Верно! Аллах помогает тем, кто надеется на Него.' },
+      ]},
+    ]},
+  ]};
+/* --- Войско Аллаха, 3–5 четверти: одна «нажимательная» сцена на разные истории --- */
+const TAPSCENES = {
+  flood: s => `<div class="ts-houses">${kImg('vo-houses')}</div><div class="ts-mtn">${kImg('mountain')}</div><div class="ts-water"></div><div class="ts-boat">⛵</div><button class="ts-target ts-cloud" data-tap aria-label="Туча">${kImg('cloud')}</button><div class="bd-rain ts-rain">${voFx('rn',30)}</div>`,
+  quake: s => `<div class="ts-row ts-quake">${kImg('vo-houses')}${kImg('vo-palace')}</div><button class="ts-target ts-btn" data-tap>${kImg('vo-scale')}<span>${esc(s.tapLabel||'Нажми')}</span></button>`,
+  baraka: s => `<button class="ts-target ts-pot" data-tap aria-label="Еда">${kImg(s.food||'bowl')}</button><div class="ts-plates">${Array.from({length:s.need||8},(_,i)=>`<span data-pl="${i}">${kImg(s.food||'bowl')}</span>`).join('')}</div>`,
+  calm: s => `<div class="ts-storm">${'<i></i>'.repeat(5)}</div><div class="ts-sunc">${kImg('sun')}</div><button class="ts-target ts-btn" data-tap><span>${esc(s.tapLabel||'Аллах с нами')}</span></button>`,
+  spring: s => `<div class="ts-sunbig">${kImg('sun')}</div><button class="ts-target ts-rock" data-tap aria-label="Камень">${kImg('rock')}</button><div class="ts-streams">${Array.from({length:s.need||6},(_,i)=>`<i data-st="${i}"></i>`).join('')}</div><div class="ts-pool"></div>`,
+  sling: s => `<div class="ts-tents">${kImg('vo-tents')}</div><button class="ts-target ts-stones" data-tap aria-label="Камешки">${kImg('rock')}</button><span class="ts-fly">${kImg('rock')}</span>`,
+  dig: s => `<div class="ts-city">${kImg('vo-houses')}</div><div class="ts-trench"></div><button class="ts-target ts-btn" data-tap><span>${esc(s.tapLabel||'Копать!')}</span></button>`,
+  scatter: s => `<div class="ts-row ts-sc">${kImg('vo-tents')}${kImg('vo-tents')}</div><div class="ts-bolt">⚡</div><button class="ts-target ts-btn" data-tap><span>${esc(s.tapLabel||'Нажми')}</span></button>`,
+  sky: s => `<div class="ts-skyglow"></div><button class="ts-target ts-btn" data-tap><span>${esc(s.tapLabel||'Посмотри на небо')}</span></button>`,
+};
+function kTapScene(root, s, next){
+  const need=s.need||5; let k=0, busy=false; const alive=()=>document.body.contains(root);
+  root.innerHTML = kAsk(s.say) + `<div class="k-card k-ts">${voScene(TAPSCENES[s.kind](s),'ts-'+s.kind+'-sc')}
+      <div class="k-dots">${Array.from({length:need},()=>'<i></i>').join('')}</div></div><div id="kf"></div>`;
+  say(s.say); pointAt($('[data-tap]',root), 2400);
+  const sc=$('.vo-scene',root); sc.style.setProperty('--p',0);
+  kBind(root, ()=>s.say, e=>{
+    if(e.target.closest('[data-go]')) return next();
+    if(!e.target.closest('[data-tap]') || busy || k>=need) return;
+    busy=true; k++; sc.style.setProperty('--p', k/need); sc.classList.add('act');
+    const pl=$(`[data-pl="${k-1}"]`,root); pl && pl.classList.add('on');
+    const st=$(`[data-st="${k-1}"]`,root); st && st.classList.add('on');
+    $$('.k-ts .k-dots i',root).forEach((d,i)=>d.classList.toggle('on', i<k)); stepProg(k/need);
+    if(s.lines) say(s.lines[(k-1)%s.lines.length]);
+    setTimeout(()=>{ if(!alive()) return; sc.classList.remove('act'); busy=false;
+      if(k>=need){ sc.classList.add('fin'); $('[data-tap]',root).disabled=true; setTimeout(()=>alive() && voDone(root, s.done), 700); } }, s.ms||1500);
+  });
+}
+/* Честные весы: поставь столько гирек, чтобы весы стали ровными */
+function kScales(root, s, next){
+  let r=0, w=0; const R=s.rounds; const alive=()=>document.body.contains(root);
+  const draw=()=>{ const L=R[r];
+    root.innerHTML = kAsk(L.say) + `<div class="k-card k-scales">${voScene(`<div class="sc-bal" id="scb"><div class="sc-post"></div><div class="sc-beam" id="scm"><div class="sc-pan l"><div class="sc-load">${Array.from({length:L.left},()=>kImg('wheat')).join('')}</div></div><div class="sc-pan r"><div class="sc-load" id="scr"></div></div></div></div>`)}
+      <div class="sc-btns"><button class="sc-b" data-w="-1" aria-label="Убрать гирьку">−</button><span class="sc-n" id="scn">0</span><button class="sc-b plus" data-w="1"><i class="sc-wt"></i>+ гирька</button></div></div><div id="kf"></div>`;
+    w=0; upd(); say(L.say); };
+  const upd=()=>{ const L=R[r]; $('#scr',root).innerHTML=Array.from({length:w},()=>'<i class="sc-wt"></i>').join(''); $('#scn',root).textContent=w;
+    const d=Math.max(-3,Math.min(3,w-L.left)); $('#scm',root).style.transform=`rotate(${d*4}deg)`; };
+  draw();
+  kBind(root, ()=>R[r].say, e=>{
+    if(e.target.closest('[data-go]')) return next();
+    const b=e.target.closest('[data-w]'); if(!b || $('#kf',root).innerHTML) return;
+    w=Math.max(0,w+(+b.dataset.w)); upd();
+    if(w===R[r].left){ stepProg((r+1)/R.length); const last=r===R.length-1; say(last?s.done:pick(['Ровно! Это честно.','Весы ровные — справедливо!']));
+      $('#kf',root).innerHTML = last ? `<p class="k-why vo-why">${mix(s.done)}</p>`+kNext() : `<p class="k-why vo-why">${mix('Ровно! Это честно.')}</p>`;
+      if(last) kGoHint(root); else setTimeout(()=>{ if(!alive()) return; r++; draw(); }, 1700); }
+    else if(w>R[r].left) say('Слишком много! Убери лишнюю гирьку.');
+  });
+}
+Object.assign(STEPS, { tapscene:kTapScene, scales:kScales });
+Object.assign(STEP_LABEL, { tapscene:'Нажимай', scales:'Весы' });
+
+CONTENT['s2-army-3'] = { title:'Войско Аллаха', ar:'جُنُودُ اللَّه', levels:[
+  { id:'AR3L1', tag:'Урок 9', icon:'@wave', name:'Потоп', bg:'sky', steps:[
+    { t:'listen', slides:[
+      { pic:'@vo-houses', say:'Пророк Нух, мир ему, очень-очень долго, девятьсот пятьдесят лет, звал свой народ поклоняться только Аллаху. Но люди смеялись над ним.' },
+      { pic:'⛵', say:'Аллах велел Нуху построить большой корабль — ковчег. Люди смеялись: «Зачем корабль? Тут же нет моря!»' },
+      { pic:'@cloud @wave', say:'Когда ковчег был готов, верующие и пары животных вошли в него. И пошёл сильный дождь, а вода хлынула из-под земли. Войском Аллаха стала вода.' },
+    ]},
+    { t:'tapscene', kind:'flood', need:5, say:'Нажимай на тучу и смотри, как поднимается вода.',
+      lines:['Пошёл дождь.','Вода поднимается!','Вода всё выше!','Вода закрыла дома!','Ковчег плывёт по воде!'],
+      done:'Ковчег спокойно плыл по воде. Аллах спас Нуха, мир ему, верующих и животных. Аллах всегда защищает верующих.' },
+    { t:'tapone', rounds:[
+      { say:'Что Аллах велел построить Нуху?', opts:[['⛵','Ковчег'],['@house','Дом'],['@mosque','Мечеть']], a:0 },
+      { say:'Что стало войском Аллаха в этой истории?', opts:[['@wave','Вода'],['@vo-birds','Птицы'],['@vo-mosquito','Комар']], a:0 },
+    ]},
+    { t:'yesno', rounds:[
+      { pic:'@wave', say:'Может ли человек остановить воду, если так решил Аллах?', a:false, why:'Нет! Всё подчиняется только Аллаху.' },
+      { pic:'⛵', say:'Спаслись те, кто был в ковчеге с верой?', a:true, why:'Да! Аллах спас верующих.' },
+    ]},
+  ]},
+  { id:'AR3L2', tag:'Урок 10', icon:'@vo-scale', name:'Честные весы Мадьяна', bg:'sky', steps:[
+    { t:'listen', slides:[
+      { pic:'@vo-houses', say:'В городе Мадьян жил пророк Шуайб, мир ему. Он учил людей поклоняться Аллаху и быть честными.' },
+      { pic:'@vo-scale', say:'Но люди обманывали на весах: продавали и давали меньше, чем нужно. Пророк Шуайб говорил: «Не обманывайте!» А они не слушали и гордились.' },
+      { pic:'@vo-houses', say:'И тогда Аллах послал Своё войско — землетрясение. Сама земля задрожала. А пророк Шуайб и верующие были спасены, потому что были честными.' },
+    ]},
+    { t:'scales', rounds:[
+      { left:2, say:'Будь честным продавцом! Ставь гирьки, пока весы не станут ровными.' },
+      { left:4, say:'Теперь мешочков больше. Сколько нужно гирек?' },
+      { left:3, say:'И ещё раз! Сделай весы ровными.' } ],
+      done:'Ма ша Аллах! Ты честный продавец. Мусульманин никогда не обманывает на весах.' },
+    { t:'tapscene', kind:'quake', need:3, tapLabel:'Смотри', say:'Нажимай и смотри, что случилось с городом обманщиков.',
+      lines:['Земля загудела…','Дома задрожали!','Земля сильно трясётся!'],
+      done:'Обман и гордость приводят к беде. А честность и вера — к спасению.' },
+    { t:'yesno', rounds:[
+      { pic:'@vo-scale', say:'Можно ли обманывать на весах?', a:false, why:'Нельзя! Это несправедливо.' },
+      { pic:'@vo-houses', say:'Земля тоже может быть войском Аллаха?', a:true, why:'Да! Если Аллах прикажет, земля задрожит.' },
+      { pic:'@hand', say:'Спаслись ли честные верующие?', a:true, why:'Да! Пророк Шуайб и верующие были спасены.' },
+    ]},
+  ]},
+  { id:'AR3L3', tag:'Урок 11', icon:'@bowl', name:'Барака — благословение', bg:'meadow', steps:[
+    { t:'listen', slides:[
+      { pic:'@bowl', say:'Барака — это когда Аллах даёт благословение. Еды может быть мало, а её хватает на всех!' },
+      { pic:'@bowl', say:'Однажды у мусульман была всего одна маленькая миска еды. Пришли сотни людей, все ели и ели, а еда не заканчивалась!' },
+      { pic:'@milk', say:'В другой раз все пили молоко досыта, а молоко всё оставалось. Это тоже барака от Аллаха.' },
+    ]},
+    { t:'tapscene', kind:'baraka', food:'bowl', need:8, ms:700, say:'Угости всех! Нажимай на миску и наполняй тарелки.',
+      done:'Все наелись, а миска всё ещё полная! Барака — от Аллаха. Говори «Бисмиллях» перед едой, и в ней будет барака.' },
+    { t:'tapone', rounds:[
+      { say:'Кто даёт бараку?', opts:[['@sky','Аллах'],['@bowl','Горшок'],['@vo-crown','Царь']], a:0 },
+      { say:'Что говорят перед едой, чтобы была барака?', opts:[['@book','Бисмиллях'],['@moon','Спокойной ночи'],['@star2','Ура']], a:0 },
+    ]},
+    { t:'yesno', rounds:[
+      { pic:'@bowl', say:'Может ли малой еды хватить многим, если Аллах даст бараку?', a:true, why:'Да! Всё зависит не от количества, а от благословения Аллаха.' },
+      { pic:'@bread', say:'Барака бывает и во времени, и в делах?', a:true, why:'Верно! Аллах даёт бараку в еде, времени и делах.' },
+    ]},
+  ]},
+  { id:'AR3L4', tag:'Урок 12', icon:'@sun', name:'Сакина — спокойствие', bg:'sky', steps:[
+    { t:'listen', slides:[
+      { pic:'@cloud', say:'Бывает, что мы боимся или волнуемся. Даже взрослым бывает страшно.' },
+      { pic:'@vo-tents', say:'Мусульман часто было мало, а врагов много. Но Аллах посылал в их сердца сакину — спокойствие. И они не боялись.' },
+      { pic:'@sun', say:'Сакина — это тоже войско Аллаха. Не меч и не копьё, а спокойствие в сердце. Его даёт только Аллах.' },
+    ]},
+    { t:'tapscene', kind:'calm', need:4, tapLabel:'Аллах с нами', say:'Вокруг шумно и страшно. Нажимай «Аллах с нами!» — и станет спокойно.',
+      lines:['Аллах с нами!','Тучки уходят…','Становится светлее…','Спокойно и тихо!'],
+      done:'Когда страшно, вспомни: Аллах рядом, Он нас защитит. Так приходит сакина — спокойствие.' },
+    { t:'yesno', rounds:[
+      { pic:'@sun', say:'Спокойствие в сердце даёт Аллах?', a:true, why:'Да! Сакину даёт только Аллах.' },
+      { pic:'@cloud', say:'Если страшно, нужно вспомнить Аллаха?', a:true, why:'Верно! С Аллахом сердце спокойно.' },
+      { pic:'@vo-tents', say:'Побеждает тот, у кого больше оружия?', a:false, why:'Нет! Помощь и победа — от Аллаха.' },
+    ]},
+  ]},
+]};
+
+CONTENT['s2-army-4'] = { title:'Войско Аллаха', ar:'جُنُودُ اللَّه', levels:[
+  { id:'AR4L1', tag:'Урок 13', icon:'@drop', name:'Жажда и вода из камня', bg:'sky', steps:[
+    { t:'listen', slides:[
+      { pic:'@dune @sun', say:'Потомки Исраиля шли по пустыне. Солнце палило, а воды нигде не было. Им очень хотелось пить.' },
+      { pic:'@drop', say:'Жажда — тоже войско Аллаха. Она показывает, что человек слабый и без Аллаха не может.' },
+      { pic:'@rock @drop', say:'Пророк Муса, мир ему, сказал: «Терпите и надейтесь на Аллаха!» И Аллах сделал чудо: из камня потекла свежая вода, и все напились.' },
+    ]},
+    { t:'tapscene', kind:'spring', need:6, ms:900, say:'Нажимай на камень и смотри, как по воле Аллаха течёт вода!',
+      lines:['Кап!','Потекла вода!','Ещё ручеёк!','Сколько воды!','Всем хватит!','Альхамдулиллях!'],
+      done:'Все напились! Вода — милость Аллаха. Когда пьёшь, говори «Бисмиллях», а потом «Альхамдулиллях».' },
+    { t:'tapone', rounds:[
+      { say:'Откуда Аллах дал воду в пустыне?', opts:[['@rock','Из камня'],['@sun','Из солнца'],['@tree','Из дерева']], a:0 },
+      { say:'Что говорят после того, как попил?', opts:[['@drop','Альхамдулиллях'],['@moon','Спокойной ночи'],['@star2','Ура']], a:0 },
+    ]},
+    { t:'yesno', rounds:[
+      { pic:'@drop', say:'Может ли человек долго жить без воды?', a:false, why:'Нет! Без воды человек слабый. Воду даёт Аллах.' },
+      { pic:'@rock', say:'Нужно ли терпеть и надеяться на Аллаха, когда трудно?', a:true, why:'Да! Аллах помогает терпеливым.' },
+    ]},
+  ]},
+  { id:'AR4L2', tag:'Урок 14', icon:'@vo-tents', name:'Раздор у врагов', bg:'sky', steps:[
+    { t:'listen', slides:[
+      { pic:'@vo-houses', say:'Однажды много врагов собрались напасть на город Медину. Мусульмане вырыли ров вокруг города.' },
+      { pic:'@vo-tents', say:'Враги думали, что легко победят. Но Аллах послал Своё войско — раздор. Враги перестали доверять друг другу и поссорились.' },
+      { pic:'@vo-tents @cloud', say:'Их планы разрушились, и они ушли ни с чем. А мусульмане были дружными и надеялись на Аллаха.' },
+    ]},
+    { t:'tapscene', kind:'scatter', need:3, tapLabel:'Смотри', say:'Нажимай и смотри, что случилось с войском врагов.',
+      lines:['Враги заспорили!','Они перестали доверять друг другу!','И ушли ни с чем!'],
+      done:'Ссора делает слабыми, а дружба и вера — сильными. Мусульмане — братья и сёстры, они помогают друг другу.' },
+    { t:'sortkid', say:'Что делает нас дружными, а что ссорит?',
+      bins:[ {id:'good',pic:'@yes',label:'Дружба'}, {id:'bad',pic:'@no',label:'Ссора'} ],
+      items:[ ['@gift','Поделиться','good'], ['@hand','Помочь','good'], ['@no','Кричать и спорить','bad'], ['@rock','Толкаться','bad'], ['@envelope','Сказать «салям»','good'] ] },
+    { t:'yesno', rounds:[
+      { pic:'@vo-tents', say:'Помогла ли врагам их большая армия?', a:false, why:'Нет! Аллах послал раздор, и они ушли.' },
+      { pic:'@hand', say:'Сильны ли верующие, когда они дружные?', a:true, why:'Да! Вместе и с верой в Аллаха.' },
+    ]},
+  ]},
+  { id:'AR4L3', tag:'Урок 15', icon:'@bread', name:'Голод', bg:'meadow', steps:[
+    { t:'listen', slides:[
+      { pic:'@bread', say:'Голод — это когда нет еды. Даже сильные и богатые люди становятся слабыми, если Аллах пожелает.' },
+      { pic:'@basket', say:'Когда люди не слушались Аллаха, к ним приходил голод. Еду даёт только Аллах.' },
+      { pic:'@wheat', say:'Поэтому мы благодарим Аллаха за каждый кусочек и не выбрасываем еду.' },
+    ]},
+    { t:'tapall', say:'Найди всю еду, которую дал нам Аллах.',
+      items:[ ['@bread','Хлеб',true], ['@rock','Камень',false], ['@apple','Яблоко',true], ['@book','Книга',false], ['@milk','Молоко',true], ['@grapes','Виноград',true] ],
+      no:'Это не еда. Поищи ещё!', done:'Ма ша Аллах! Всё это дал нам Аллах. Скажем: «Альхамдулиллях!»' },
+    { t:'yesno', rounds:[
+      { pic:'@bread', say:'Можно ли выбрасывать хлеб?', a:false, why:'Нет! Еду нужно беречь и благодарить за неё Аллаха.' },
+      { pic:'@basket', say:'Еду даёт Аллах?', a:true, why:'Да! Всё, что у нас есть, — от Аллаха.' },
+      { pic:'@wheat', say:'Помогают ли богатство и сила, если Аллах пошлёт голод?', a:false, why:'Нет! Сила — только у Аллаха.' },
+    ]},
+  ]},
+  { id:'AR4L4', tag:'Урок 16', icon:'@rock', name:'Камни — войско Аллаха', bg:'sky', steps:[
+    { t:'listen', slides:[
+      { pic:'@rock', say:'Камни кажутся простыми. Но если Аллах пожелает, и камни станут Его войском.' },
+      { pic:'@vo-tents', say:'Пророк Дауд, мир ему, вышел против огромной армии. У него были только маленькие камешки.' },
+      { pic:'@rock', say:'Он сказал: «О Аллах, помоги мне!» И по воле Аллаха маленькие камешки победили огромное войско.' },
+    ]},
+    { t:'tapscene', kind:'sling', need:3, ms:1300, say:'Нажимай на камешки и скажи: «О Аллах, помоги!»',
+      lines:['О Аллах, помоги!','Камешек полетел!','Войско отступает!'],
+      done:'Маленькие камешки по воле Аллаха победили большую армию. Сила — только у Аллаха!' },
+    { t:'tapone', rounds:[
+      { say:'Что было у пророка Дауда, мир ему?', opts:[['@rock','Маленькие камешки'],['@vo-elephant','Слон'],['@vo-palace','Дворец']], a:0 },
+      { say:'У кого Дауд, мир ему, просил помощи?', opts:[['@sky','У Аллаха'],['@vo-crown','У царя'],['@vo-tents','У войска']], a:0 },
+    ]},
+    { t:'yesno', rounds:[
+      { pic:'@rock', say:'Могут ли маленькие камешки стать войском Аллаха?', a:true, why:'Да, если так пожелает Аллах!' },
+      { pic:'@hand', say:'Нужно ли просить помощи у Аллаха?', a:true, why:'Верно! Он помогает тем, кто просит.' },
+    ]},
+  ]},
+]};
+
+CONTENT['s2-army-5'] = { title:'Войско Аллаха', ar:'جُنُودُ اللَّه', levels:[
+  { id:'AR5L1', tag:'Урок 17', icon:'@sky', name:'Ангелы — войско Аллаха', bg:'sky', steps:[
+    { t:'listen', slides:[
+      { pic:'@sky', say:'Ангелы — создания Аллаха. Мы их не видим, но Аллах рассказал нам о них. Они всегда выполняют Его приказы.' },
+      { pic:'@sky', say:'В битве при Бадре мусульман было мало. Пророк, саллаллаху алейхи ва саллям, попросил помощи у Аллаха, и Аллах послал ангелов на помощь верующим.' },
+      { pic:'@sky', say:'Так мусульмане победили, хотя их было мало. Помощь — от Аллаха.' },
+    ]},
+    { t:'tapscene', kind:'sky', need:3, tapLabel:'Посмотри на небо', say:'Посмотри на небо. Мы не видим ангелов, но знаем о них, потому что так сказал Аллах.',
+      lines:['Небо большое и красивое.','Мы не видим ангелов, но верим в них.','Аллах слышит, когда мы просим о помощи.'],
+      done:'Верить в ангелов — часть нашей веры. Мы их не видим, но знаем: они — войско Аллаха.' },
+    { t:'yesno', rounds:[
+      { pic:'@sky', say:'Видим ли мы ангелов?', a:false, why:'Нет! Но мы верим в них, потому что о них сказал Аллах.' },
+      { pic:'@book', say:'Ангелы выполняют приказы Аллаха?', a:true, why:'Да! Всегда и во всём.' },
+      { pic:'@hand', say:'Нужно ли просить помощи у Аллаха, когда трудно?', a:true, why:'Верно! Аллах помогает верующим.' },
+    ]},
+  ]},
+  { id:'AR5L2', tag:'Урок 18', icon:'@mosque', name:'Верующие — войско Аллаха', bg:'meadow', steps:[
+    { t:'listen', slides:[
+      { pic:'@mosque', say:'Верующие любят Аллаха, слушаются Его и помогают друг другу. Они тоже — войско Аллаха.' },
+      { pic:'@vo-houses', say:'Когда враги шли на Медину, верующие все вместе выкопали большой ров вокруг города. Они трудились дружно и не жаловались.' },
+      { pic:'@hand', say:'Верующих было меньше, но их вера и дружба были сильнее любого оружия.' },
+    ]},
+    { t:'tapscene', kind:'dig', need:6, ms:800, tapLabel:'Копать!', say:'Помоги верующим! Нажимай «Копать!» — вырой ров вокруг города.',
+      lines:['Копаем!','Ров растёт!','Все помогают друг другу!','Ещё немного!','Почти готово!','Ров готов!'],
+      done:'Ма ша Аллах! Ров готов, и город защищён. Когда верующие дружные и трудятся вместе, Аллах им помогает.' },
+    { t:'sortkid', say:'Что делают верующие, а что не делают?',
+      bins:[ {id:'good',pic:'@yes',label:'Делают'}, {id:'bad',pic:'@no',label:'Не делают'} ],
+      items:[ ['@hand','Помогают','good'], ['@mosque','Молятся','good'], ['@gift','Делятся','good'], ['@no','Ленятся','bad'] ] },
+    { t:'yesno', rounds:[
+      { pic:'@hand', say:'Верующие помогают друг другу?', a:true, why:'Да! Мы как одна семья.' },
+      { pic:'@vo-tents', say:'Нужно много оружия, чтобы быть войском Аллаха?', a:false, why:'Нет! Важнее всего вера и послушание Аллаху.' },
+    ]},
+  ]},
+  { id:'AR5L3', tag:'Урок 19', icon:'@house', name:'Всё — по воле Аллаха', bg:'sky', steps:[
+    { t:'listen', slides:[
+      { pic:'@house', say:'Иногда даже люди, которые не верили, по воле Аллаха помогали мусульманам.' },
+      { pic:'@house', say:'Когда мусульманам было очень трудно в Мекке, некоторые неверующие делились с ними едой и защищали их.' },
+      { pic:'@sky', say:'Так Аллах показывает: всё на свете подчиняется Ему. Он может помочь верующим через кого пожелает.' },
+    ]},
+    { t:'yesno', rounds:[
+      { pic:'@sky', say:'Всё на свете подчиняется Аллаху?', a:true, why:'Да! Ничего не происходит без Его воли.' },
+      { pic:'@hand', say:'Может ли Аллах помочь верующим через других людей?', a:true, why:'Верно! Аллах помогает так, как Он пожелает.' },
+      { pic:'@gift', say:'Нужно ли благодарить тех, кто нам помог?', a:true, why:'Да! И благодарить Аллаха.' },
+    ]},
+    { t:'tapone', rounds:[
+      { say:'Кто помогает верующим на самом деле?', opts:[['@sky','Аллах'],['@vo-crown','Царь'],['@vo-tents','Армия']], a:0 },
+    ]},
+  ]},
+  { id:'AR5L4', tag:'Экзамен', icon:'@star2', name:'Экзамен: всё войско Аллаха', bg:'meadow', steps:[
+    { t:'memory', say:'Вспомни войско Аллаха! Открывай карточки и находи пары.',
+      letters:[['@vo-birds','Птицы'],['@vo-spider','Паучок'],['@wave','Вода'],['@rock','Камни'],['@cloud','Ветер'],['@drop','Дождь']],
+      done:'Ма ша Аллах! Ты помнишь всё войско Аллаха.' },
+    { t:'tapone', rounds:[
+      { say:'Кого Аллах послал против Абрахи?', opts:[['@vo-birds','Птиц'],['@wave','Воду'],['@vo-mosquito','Комара']], a:0 },
+      { say:'Кто сплёл паутину у пещеры?', opts:[['@vo-spider','Паучок'],['@vo-dove','Голубь'],['@vo-bird','Птичка']], a:0 },
+      { say:'Чем Аллах помог при Бадре?', opts:[['@drop','Дождём'],['@dune','Песком'],['@rock','Камнями']], a:0 },
+      { say:'Что Аллах велел построить Нуху?', opts:[['⛵','Ковчег'],['@house','Дом'],['@vo-palace','Дворец']], a:0 },
+      { say:'Откуда потекла вода в пустыне?', opts:[['@rock','Из камня'],['@tree','Из дерева'],['@sun','Из солнца']], a:0 },
+    ]},
+    { t:'yesno', rounds:[
+      { pic:'@vo-elephant', say:'Может ли кто-то победить Аллаха?', a:false, why:'Никто! Сила — только у Аллаха.' },
+      { pic:'@vo-mosquito', say:'Маленькое может быть войском Аллаха?', a:true, why:'Да! Комар, паучок, капля — всё по воле Аллаха.' },
+      { pic:'@vo-scale', say:'Аллах любит честных?', a:true, why:'Да! Будем честными и послушными.' },
+    ]},
+  ]},
+]};
 /* =========================================================================
    АДАБ · «Живая сцена» — фоны и предметы (SVG, мягкий объём).
    Люди без лиц. Фон 400×300, предметы — свои viewBox.
@@ -11407,6 +12380,7 @@ function viewHub(){
         <div class="cab-hello"><small>Ас-саляму алейкум</small>
           <h1>${esc(first)}, <em>с возвращением</em></h1>
           <div class="cab-chips">${[c&&chip(esc(className(c))), c&&chip(`★ ${starsOf(me.id)} ${plural(starsOf(me.id),'звезда','звезды','звёзд')}`), total&&chip(`${done} из ${total} уроков`)].filter(Boolean).join('')}</div>
+          ${c?`<div class="cab-att">${attMini(me.id)}</div>`:''}
           <div class="cab-cta">${nextS?`<button class="cab-btn gold" data-act="hub-subj" data-id="${nextS.id}">Продолжить: ${esc(nextS.name)} <span aria-hidden="true">→</span></button>`:`<button class="cab-btn gold" data-act="hub-go">${c?'Мои уроки':'Открыть курсы'} <span aria-hidden="true">→</span></button>`}</div>
         </div>
         <div class="cab-arch" aria-hidden="true">${CAB_STAR}${cabLogo('light','big')}</div>
@@ -11455,6 +12429,92 @@ function rdName(t, th){
    </filter></defs>
    <text x="18" y="124" font-family="Nunito, 'Arial Rounded MT Bold', sans-serif" font-weight="900" font-size="${fs}" letter-spacing="4" fill="url(#${id}g)" stroke="url(#${id}g)" stroke-width="10" stroke-linejoin="round" paint-order="stroke" filter="url(#${id}f)">${esc(t)}</text></svg>`;
 }
+/* ===== 05.12: садик 2 класс — «Главная» по новым макетам Джамили (Desktop + Mobile) ===== */
+function r3View(o){
+  const {me,c,th,first,subs,done,total,stars,crs,skb,sched,nextS,tab,pages2,own} = o;
+  const P=`img/rd2/${th}/`, I=(n,cl='')=>`<img class="${cl}" src="${P}${n}.webp" alt="" draggable="false">`;
+  const go = nextS?`data-act="hub-subj" data-id="${nextS.id}"`:'data-act="hub-go"';
+  const nCrs = crs.length + (skb?1:0);
+  const icOf = nm => /таджвид/i.test(nm)?'r-tajweed':/адаб/i.test(nm)?'r-adab':/обж|войск/i.test(nm)?'r-obzh':/хадис/i.test(nm)?'i-book':'r-osn';
+  const sec = (id,kick,title,sub,body)=>`<section class="r3-sec" id="ch-${id}"><small class="r3-kick">${kick}</small><div class="r3-h"><h2>${title}</h2>${sub?`<span>${sub}</span>`:''}</div>${body}</section>`;
+  const badge = x => x.n?(x.d>=x.n?'Пройдено':x.d?'Идёт':'Новое'):'Скоро';
+  const uN = n => `${n} ${plural(n,'урок','урока','уроков')}`;
+  const subjCards = subs.map((x,i)=>`<article class="r3-card r3-subj r3-t${i%4}">
+      <div class="r3-ct">${I(icOf(x.name),'r3-ic')}<span class="r3-badge">${badge(x)}</span></div>
+      <h3>${esc(x.name)}</h3><p>${esc(SUBJ_INFO[x.id]||'')}</p>
+      <div class="r3-pills"><span>${uN(x.n)}</span><span>${x.d} пройдено</span></div>
+      <div class="r3-line"><i style="width:${x.p}%"></i></div>
+      <button class="r3-go" data-act="hub-subj" data-id="${x.id}" ${x.n?'':'disabled'}>${x.d?'Дальше':'Начать'} <span aria-hidden="true">→</span></button></article>`).join('');
+  const DS=['ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС'];
+  const week = sched.map(e=>{ const t=user(e.teacherId); const nm=(subj(e.subjectId)||{}).name||''; const tn=t?String(t.name||'').split(' ')[0]:'';
+    return `<div class="r3-card r3-wk"><span class="r3-day">${DS[e.day]||''}</span><b class="tnum">${e.time}</b><strong>${esc(nm)}</strong><small>${tn?esc(tn)+' • ':''}онлайн</small>${I(icOf(nm),'r3-wk-ic')}</div>`; }).join('');
+  const crsList = (skb?[[SK_BR.s.title, SK_BR.s.pick.length, 0, 'data-act="sk-open"']]:[])
+    .concat(crs.map(k=>[k.title, k.lessons.length, courseDone(me.id,k), `data-act="crs-open" data-id="${k.id}"`]));
+  const crsCards = crsList.map(([t,n,d,act])=>`<article class="r3-card r3-subj r3-crs r3-t1">
+      <div class="r3-ct">${I('l-crs','r3-ic')}<span class="r3-badge">Курс</span></div><h3>${esc(t)}</h3>
+      <div class="r3-pills"><span>${uN(n)}</span><span>${d} пройдено</span></div>
+      <div class="r3-line"><i style="width:${n?Math.round(d/n*100):0}%"></i></div>
+      <button class="r3-go" ${act}>Открыть <span aria-hidden="true">→</span></button></article>`).join('');
+  const lib = [['l-notes','Конспекты','Короткие записи и ключевые уроки'],['l-slides','Презентации','Слайды с уроков учителя'],['l-video','Аудио','Дуа, суры и буквы — слушать и повторять'],['i-play','Записи уроков','Видео прошедших занятий']]
+    .map(([ic,t,d])=>`<div class="r3-card r3-lib">${I(ic,'r3-lib-ic')}<span class="r3-badge">скоро</span><div class="r3-lib-t"><h3>${t}</h3><small>${d}</small></div></div>`).join('');
+  const fresh = n => n.date && (TODAY - new Date(n.date+'T12:00:00'))/864e5 <= 7;
+  const newsL = newsFor(me).map(n=>`<article class="r3-news"><div class="r3-nh"><b>${esc(n.title)}</b>${fresh(n)?'<span class="r3-badge">новое</span>':''}</div>${n.text?`<p>${esc(n.text)}</p>`:''}${n.date?`<small>${newsDate(n.date)}</small>`:''}</article>`).join('');
+  const deps = [['s','d-sad'],['m','d-mad']].map(([d,ic])=>{ const D=DEP_INFO[d], mine=d==='s';
+    return `<button type="button" class="r3-card r3-dep${mine?' mine':''}" data-site="${DEP_SITE[d]}">${I(ic,'r3-dep-ic')}<span class="r3-dep-t"><b>${D.name}</b><small>${D.age}</small></span>${mine?'<span class="r3-badge">Ты здесь</span>':'<span class="r3-more">Подробнее →</span>'}</button>`; }).join('');
+  const chips = `<div class="r3-chips"><span>✦ ${stars} ${plural(stars,'звезда','звезды','звёзд')}</span><span>${done} из ${total} ${plural(total,'урока','уроков','уроков')}</span>${nCrs?`<span>${nCrs} ${plural(nCrs,'курс','курса','курсов')}</span>`:''}</div>`;
+  const contTxt = nextS ? 'Продолжить: '+esc(nextS.name) : 'Мои уроки';
+  const ctas = `<div class="r3-cta"><button class="r3-btn" ${go}>${contTxt} <span aria-hidden="true">→</span></button>${nCrs?`<a class="r3-btn r3-btn2" href="#" data-rd="crs">Курсы</a>`:''}</div>`;
+  const heroD = `<section class="r3-hero r3-only-d${tab==='home'?'':' r3-hero-s'}">
+      <div class="r3-hero-l">${chips}<div class="r3-hello">Ас-саляму алейкум,</div><h1 class="r3-name">${esc(first)}!</h1><div class="r3-cls">${esc(className(c))}</div>${ctas}</div>
+      ${I('hero-bg','r3-blob')}${I('hero','r3-kid')}
+      ${tab==='home'?`<button class="r3-pill" ${go}>Продолжить урок</button><button class="r3-play" ${go} aria-label="Продолжить урок">${I('i-go')}</button>`:''}</section>`;
+  const heroM = `<section class="r3-hero r3-only-m${tab==='home'?'':' r3-hero-s'}"><div class="r3-hello">Ас-саляму алейкум,</div><h1 class="r3-name">${esc(first)}!</h1>
+      ${tab==='home'?I('hero','r3-kid'):''}${chips}${tab==='home'?ctas:''}</section>`;
+  const S_SUBJ = subs.length?sec('subj','Учёба','Мой маршрут','Каждый предмет — свой путь. Иди по шагам, звёзды копятся.',`<div class="r3-g4">${subjCards}</div>`):'';
+  const S_WEEK = sec('week','Неделя','Расписание','Живые уроки с учителем онлайн. Время — по Мекке (как в Москве).', sched.length?`<div class="r3-g4 r3-gw">${week}</div>`:'<p class="r3-empty">Уроков в расписании пока нет.</p>');
+  const S_CRS = nCrs?sec('crs','Дополнительно','Курсы','Дополнительные занятия и тематические программы.',`<div class="r3-g4">${crsCards}</div>`):'';
+  const S_LIB = sec('lib','Материалы','Библиотека','Всё для повторения дома — в одном месте.',`<div class="r3-g4 r3-gl">${lib}</div>`);
+  const S_NEWS = sec('news','Новости','Объявления','Важные новости школы и напоминания.',`<div class="r3-feed">${newsL||'<p class="r3-empty">Пока новых объявлений нет.</p>'}</div>`);
+  const S_SCH = sec('school','AL-HUSNA','Наша школа','Выбери направление обучения.',`<div class="r3-g2">${deps}</div>`);
+  const pages = {
+    home: S_SUBJ + S_WEEK + S_CRS + S_LIB + S_NEWS + S_SCH,
+    crs: (S_SUBJ + S_CRS) || '<p class="r3-empty">Предметов пока нет.</p>',
+    cal: S_WEEK, lib: S_LIB, news: S_NEWS, school: S_SCH,
+    prog: sec('prog','Учёба','Мой прогресс','Сколько уроков пройдено по каждому предмету.',`<div class="r3-g4">${subs.map((x,i)=>`<article class="r3-card r3-subj r3-t${i%4}"><div class="r3-ct">${I(icOf(x.name),'r3-ic')}<span class="r3-badge">${x.p}%</span></div><h3>${esc(x.name)}</h3><div class="r3-pills"><span>${x.d} из ${x.n} ${plural(x.n,'урока','уроков','уроков')}</span></div><div class="r3-line"><i style="width:${x.p}%"></i></div></article>`).join('')}</div>`),
+    msg: sec('msg','Сообщения','Сообщения','Сообщения от учителя и новости школы.',`<div class="r3-feed">${own?`<div class="rd-own">${own}</div>`:''}${newsL}${!own&&!newsL?'<p class="r3-empty">Пока сообщений нет.</p>':''}</div>`)
+  };
+  const att = `<section class="r3-card r3-att" aria-label="Журнал"><div class="r3-att-h"><b>Журнал</b><small>посещение и домашние задания</small></div>${attMini(me.id)}</section>`;
+  const body = pages[tab] || (pages2[tab] ? `<div class="r3-old">${pages2[tab]}</div>` : pages.home);
+  const mtop = `<header class="r3-mtop"><a class="r3-mbrand" href="#" data-rd="home">${I('logo3','r3-mlogo')}<span><b>Rauda al-Husna</b><small>детский садик · ${c.n} класс</small></span></a>
+      <button type="button" class="r3-mi" data-cs-open aria-label="Поиск">${I('i-search')}</button><a class="r3-mi" href="#" data-rd="set" aria-label="Мой профиль">${I(th==='b'?'i-user2':'i-user')}</a>${S.viewAs?'':`<button type="button" class="r3-mi" data-act="logout" aria-label="Выйти">${I('i-exit')}</button>`}</header>`;
+  return `${viewAsBar()}<div class="rd rd2 rd-${th} rd2-${th} r3 rd-t-${tab}"><main class="r3-main">${mtop}${heroD}${heroM}${att}${body}${tab==='home'?installCard():''}</main></div>`;
+}
+/* Боковая панель с логотипом — одна и та же на главной, на карте уроков и в играх (садик 1 и 2 класс) */
+function r3Rail(sk){
+  const two = sk.startsWith('rd2'), th = sk.slice(-1);
+  const cur = S.route==='hub' ? (S.rdTab||'home') : '';
+  if(two){ const P=`img/rd2/${th}/`, I=n=>`<img src="${P}${n}.webp" alt="" draggable="false">`;
+    const items=[['crs','Мой маршрут','i-book'],['lib','Записи и материалы','i-play'],['prog','Мой прогресс','i-bars'],['msg','Сообщения','i-chat'],['news','Объявления','i-mega']];
+    return `<nav class="r3-rail r3-rail2 r3-rail-${th}" aria-label="Разделы"><a class="r3-rlogo" href="#" data-r3="home" aria-label="Главная" title="Главная">${I('logo3')}</a>${items.map(([id,t,ic])=>`<a href="#" data-r3="${id}"${cur===id?' class="on"':''} aria-label="${t}" title="${t}">${I(ic)}</a>`).join('')}</nav>`; }
+  const P=`img/rd/${th}/`, I=n=>`<img src="${P}${n}.webp" alt="" draggable="false">`;
+  const items=[['home','Главная','n-home'],['crs','Курсы','n-crs'],['task','Задания','n-task'],['cal','Календарь','n-cal'],['lib','Библиотека','n-lib'],['msg','Сообщения','n-msg'],['ach','Достижения','n-ach'],['set','Настройки','n-set']];
+  return `<nav class="r3-rail r3-rail1 r3-rail1-${th}" aria-label="Разделы"><a class="r3-rlogo" href="#" data-r3="home" aria-label="Главная" title="Главная">${I('logo')}</a>${items.map(([id,t,ic])=>`<a href="#" data-r3="${id}" aria-label="${t}" title="${t}">${I(ic)}</a>`).join('')}${I('wave').replace('<img','<img class="r3-rwave"')}</nav>`;
+}
+function r3RailMount(){
+  try{ const old=document.getElementById('r3-rail-root'); old&&old.remove();
+    const H=document.documentElement, ck=H.dataset.cab||'', a=actor();
+    const kid = a && a.role==='student';
+    const two = /^rd2-/.test(ck) && kid && ['hub','home','level'].includes(S.route);
+    const one = /^rd-[gb]$/.test(ck) && kid && ['home','level'].includes(S.route) && !$('.rd-side');
+    H.classList.toggle('r3-on', !!(two||one)); H.classList.toggle('r3-one', !!one);
+    if(!(two||one)) return;
+    const vb=$('.viewas'); H.style.setProperty('--vab', (vb?vb.offsetHeight:0)+'px');
+    const d=document.createElement('div'); d.id='r3-rail-root'; d.innerHTML=r3Rail(ck); app.appendChild(d);
+  }catch(_){}
+}
+document.addEventListener('click', e=>{ const a=e.target.closest && e.target.closest('[data-r3]'); if(!a) return; e.preventDefault();
+  S.rdMenu=false; S.rdTab=a.dataset.r3; if(S.route==='hub') render(); else go('hub'); window.scrollTo(0,0); });
+
 function viewHubRauda(me, c){
   const th = genderOf(me)==='b' ? 'b' : 'g'; const P = `img/rd/${th}/`;
   const im = (n, cls='') => `<img class="${cls}" src="${P}${n}.webp" alt="" draggable="false">`;
@@ -11507,7 +12567,7 @@ function viewHubRauda(me, c){
      <div class="rd-row2">
        <div class="rd-card rd-prog"><div class="rd-ch"><h3>Мой прогресс</h3><span class="rd-pill">Эта неделя ⌄</span></div>
          <div class="rd-prog-in"><div class="rd-donut" style="--p:${pct}"><span>${pct}%</span></div><i class="rd-sep"></i>
-           <div class="rd-bars">${wk.map((v,i)=>`<div><i style="height:${22+Math.round(v/wmax*78)}%;background:${BARS[i]}"></i><small>${DS2[i]}</small></div>`).join('')}</div></div></div>
+           <div class="rd-bars">${wk.map((v,i)=>`<div><i style="height:${22+Math.round(v/wmax*78)}%;background:${BARS[i]}"></i><small>${DS2[i]}</small></div>`).join('')}</div></div>${attMini(me.id)}</div>
        <div class="rd-card rd-route"><div class="rd-ch"><h3>Мой маршрут</h3><a class="rd-pill" href="#" data-rd="crs">Все курсы →</a></div>
          <div class="rd-route-g">${subs.slice(0,4).map((x,i)=>`<button class="rd-rt" data-act="hub-subj" data-id="${x.id}" ${x.n?'':'disabled'}>${im(sIc(x))}<span><b>${esc(x.name)}</b><span class="rd-rt-bar"><i style="width:${x.p}%;background:${['#5DB27A','#F19A72','#6EB8E4','#5DB27A'][i]}"></i></span></span><em>${x.p}%</em></button>`).join('')}</div></div>
      </div>
@@ -11571,6 +12631,7 @@ function viewHubRauda(me, c){
           ${card('r2-sch','Расписание',schedRows,'cal')}
           ${card('r2-route','Мой маршрут',`<div class="r2-rl">${routeRows}</div><a class="r2-btn" href="#" data-rd="crs">Все курсы</a>`)}
         </div></div></div>
+        <div class="r2-bot r2-bot0">${card('r2-att','Журнал<small>посещение и домашние задания</small>',attMini(me.id))}</div>
         <div class="r2-bot">
           ${card('r2-task','Задачи',taskRows,'task')}
           ${card('r2-grp','Моя группа',`${i2('i-group','r2-grp-ic')}<a class="r2-btn" href="#" data-rd="grp">Открыть</a>`)}
@@ -11582,6 +12643,7 @@ function viewHubRauda(me, c){
         <a class="r2-mrow r2-msg" href="#" data-rd="msg">${i2('i-chat')}<b>Сообщения</b><span>›</span></a>
         <div class="r2-mst">${stats2.map(([ic,n,t],i)=>`<div class="r2-ms r2-ms${i}">${i2(ic)}<b class="tnum">${n}</b><small>${t}</small></div>`).join('')}</div>
         <a class="r2-mcard r2-mprog" href="#" data-rd="prog">${i2('i-bars3','r2-mprog-ic')}<div><b>Мой прогресс</b><small>эта неделя</small><span class="r2-mbar"><i style="width:${Math.max(pct,0)}%"></i><em${pct<30?' class="dk"':''}>${pct}% выполнено</em></span></div><strong class="tnum">${pct}%</strong></a>
+        <div class="r2-mcard r2-matt"><div class="r2-mh">Журнал</div>${attMini(me.id)}</div>
         <div class="r2-mcard r2-msch"><a class="r2-mh" href="#" data-rd="cal">Расписание ›</a>${upNext.length?upNext.map(e=>{ const nm=(subj(e.subjectId)||{}).name||''; return `<a class="r2-mli" href="#" data-rd="cal">${i2(sIc2(nm))}<b class="tnum">${e.time}</b><span>${esc(nm)}</span></a>`; }).join(''):'<p class="r2-empty">Уроков пока нет</p>'}</div>
         <div class="r2-mcard r2-mroute"><div class="r2-mh">Мой маршрут</div><div class="r2-mrg">${subs.slice(0,4).map(x=>`<button class="r2-mr" data-act="hub-subj" data-id="${x.id}" ${x.n?'':'disabled'}>${i2(rIc(x))}<span>${esc(x.name)}</span></button>`).join('')}<a class="r2-mr" href="#" data-rd="crs">${i2('r-all')}<span>Все курсы</span></a></div></div>
         <div class="r2-mcard r2-mtask"><a class="r2-mh" href="#" data-rd="task">Задачи</a>${taskRows}</div>
@@ -11616,9 +12678,10 @@ function viewHubRauda(me, c){
       set: sec('me','Профиль','Мой профиль','',`<div class="r2-pg">${card('r2-sc r2-h1','Ребёнок',`${i2('i-user','r2-sc-ic')}<b class="r2-big">${esc(me.name||'')}</b><small class="r2-sm">${esc(className(c))}</small>`)}${card('r2-sc r2-h2','Школа',`${i2('logo','r2-sc-ic')}<b class="r2-big">Rauda al-Husna</b><small class="r2-sm">${esc(DEP_INFO.s.name)} · ${esc(DEP_INFO.s.age)}</small>`)}</div>${schoolSec2}${S.viewAs?'':`<div class="r2-acts"><button class="r2-btn" data-act="to-site">Сайт школы</button><button class="r2-btn r2-btn2" data-act="logout">Выйти</button></div>`}`)
     };
     const pages2 = Object.assign({}, pages, tabs2map, {
-      prog: sec('prog','Учёба','Мой прогресс','',`<div class="r2-pg">${card('r2-prog','Всего<small>все предметы</small>',ring)}${subs.map((x,i)=>card('r2-ps','<span>'+esc(x.name)+'</span>',`<div class="r2-pbar"><i style="width:${x.p}%;background:${DOT[i%4]}"></i></div><small>${x.d} из ${x.n} ${plural(x.n,'урока','уроков','уроков')} · ${x.p}%</small>`)).join('')}</div>`),
+      prog: sec('prog','Учёба','Мой прогресс','',`<div class="r2-pg">${card('r2-att','Журнал<small>посещение и домашние задания</small>',attMini(me.id))}${card('r2-prog','Всего<small>все предметы</small>',ring)}${subs.map((x,i)=>card('r2-ps','<span>'+esc(x.name)+'</span>',`<div class="r2-pbar"><i style="width:${x.p}%;background:${DOT[i%4]}"></i></div><small>${x.d} из ${x.n} ${plural(x.n,'урока','уроков','уроков')} · ${x.p}%</small>`)).join('')}</div>`),
       grp: sec('grp','Класс','Моя группа','',`<div class="r2-pg">${card('r2-grp',esc(className(c)),`${i2('i-group','r2-grp-ic')}<p>${mates} ${plural(mates,'ребёнок','ребёнка','детей')} в группе</p>`)}${card('r2-sch','Учителя',teachers.length?teachers.map(t=>`<p class="r2-tch">${esc(t.name)}</p>`).join(''):'<p class="r2-empty">Пока нет</p>')}</div>`)
     });
+    return r3View({me,c,th,first,subs,done,total,stars,crs,skb,sched,nextS,tab,pages2,own});
     const topbar = `<header class="r2-bar"><a class="r2-brand" href="#" data-rd="home">${i2('logo','r2-logo')}<span><b>Rauda al-Husna</b><small>детский сад · 2 класс</small></span></a>
         <nav class="r2-nav" aria-label="Разделы">${nav2.map(([id,t,ic])=>`<a href="#" data-rd="${id}"${id===tab?' class="on"':''}>${i2(ic)}<span>${t.replace(' ','<br>')}</span></a>`).join('')}</nav>
         <div class="r2-tools"><button type="button" class="r2-ib" data-cs-open aria-label="Поиск">${i2('i-search')}</button><a class="r2-ib" href="#" data-rd="msg" aria-label="Объявления">${i2('i-bell')}</a>
@@ -11641,7 +12704,7 @@ function viewHubRauda(me, c){
        <a class="rd-mprof" href="#" data-rd="set">${JI.user}<span>Мой профиль</span></a><a class="rd-mib" href="#" data-rd="msg" aria-label="Объявления">${JI.bell}</a></div>
      <div class="rd-top"><button type="button" class="rd-search" data-cs-open>${ICON.search}<span>Поиск по платформе...</span></button>
        <a class="rd-ib" href="#" data-rd="msg" aria-label="Объявления">${JI.bell}</a><a class="rd-prof" href="#" data-rd="set">${JI.user}<span>Мой профиль</span></a></div>
-     ${tab==='home' ? heroHome + dash + installCard() : hero02 + (pages[tab]||'')}
+     ${tab==='home' ? heroHome + dash + installCard() : hero02 + `<div class="rd-card rd-attc"><div class="rd-ch"><h3>Журнал · посещение и домашние задания</h3></div>${attMini(me.id)}</div>` + (pages[tab]||'')}
    </main>
    <div class="rd-drawer${S.rdMenu?' open':''}" data-act="rd-menu"><nav aria-label="Разделы">${tabNav.map(([id,t,ic])=>`<a href="#" data-rd="${id}"${id===tab?' class="on"':''}>${im(ic)}<span>${t}</span></a>`).join('')}</nav></div></div>`;
 }
@@ -15097,4 +16160,3 @@ CONTENT['s1-adab-1'] = { title:'Адаб с Кораном', ar:'آدَابُ ا
 /* ОБЖ 1 четверти — в 3D (решение 04.11.2026): книжный вариант убран, работает 3D-версия выше */
 
 </script>
-
