@@ -12227,7 +12227,7 @@ function skAdminBox(){
     const nv=Object.values(((DB.siraKids[b]||{}).videos)||{}).filter(Boolean).length;
     return `<div class="skc-br"><b>${SK_KIDS[b]}</b><small>${B.pick.length} ${plural(B.pick.length,'урок','урока','уроков')} · мультиков загружено: ${nv} из ${B.pick.length}</small>
       <div class="skc-acc"><span class="lbl">Доступ (${n} ${plural(n,'ребёнок','ребёнка','детей')}):</span>${G.length||M.length ? G.map(c=>`<span class="pill info">${esc(className(c).replace(DEPS[c.dep]+' · ',''))}</span>`).join('')+M.map(u=>`<span class="pill rose">${esc(u.name)}</span>`).join('') : '<span class="hint">никому не выдан</span>'}</div>
-      <div class="row"><button class="btn btn-soft btn-sm" data-act="skc-open" data-id="${b}">${ICON.edit} Открыть ветку</button>${e?`<button class="btn btn-soft btn-sm" data-act="viewas" data-id="${e.id}" title="${esc(e.name)}">${ICON.eye} Глазами ребёнка</button>`:''}</div></div>`; }).join('');
+      <div class="row"><button class="btn btn-soft btn-sm" data-act="skc-open" data-id="${b}">${ICON.edit} Открыть ветку</button>${e?`<button class="btn btn-soft btn-sm" data-act="viewas-sira" data-id="${e.id}" title="${esc(e.name)}">${ICON.eye} Глазами ребёнка</button>`:''}</div></div>`; }).join('');
   const grp = d => [1,2,3].map(n=>sortGroups(DB.classes.filter(x=>x.dep===d && x.n===n)).map(x=>`<label class="chk"><input type="checkbox" data-act="skc-cls" data-id="${x.id}" ${(A.classes||[]).includes(x.id)?'checked':''}><span>${esc(className(x))}</span></label>`).join('')).join('');
   const others = students().filter(u=>u.classId && !(A.classes||[]).includes(u.classId)).sort((x,y)=>x.name.localeCompare(y.name));
   const nCls=(A.classes||[]).length, nMem=(A.members||[]).length;
@@ -13257,6 +13257,9 @@ document.addEventListener('click', e=>{
     case 'viewas': if(!isAdmin(realMe())) return; closeModal();
       if(LIVE && SNAP){ clearTimeout(syncTimer); syncTimer=null; syncNow(); }   // сначала сохранить своё
       sandboxEnter(); S.viewAs = id; S.tq=0; S.teacherCls=null; go('home'); break;
+    case 'viewas-sira': if(!isAdmin(realMe())) return; closeModal();   /* 05.12: «Глазами ребёнка» у Сиры — сразу в Сиру, а не в кабинет */
+      if(LIVE && SNAP){ clearTimeout(syncTimer); syncTimer=null; syncNow(); }
+      sandboxEnter(); S.viewAs = id; S.hubFor = id; S.tq=0; S.teacherCls=null; go('sira'); break;
     case 'exit-viewas': S.viewAs=null; S.courseCtx=null; sandboxExit(); go('home'); toast('Вы снова в админке. Пробные отметки не сохранены.'); break;
     case 'modal-close': closeModal(); break;
     case 'f-dep': S.filters.dep = el.dataset.v; S.filters.cls='all'; render(); break;
@@ -14477,7 +14480,7 @@ function viewSiraPP(me, b){
       <span class="pp-sl"><i>${i+1}.</i><b>${esc(x.t)}</b></span></button>`; }).join('');
   const games = ['quiz','order','memory','puzzle'].map(g=>{ const i=L.findIndex((_,k)=>skGameKind(L,k)===g); const open = i>=0 && (done[i] || staff || i===cur);
     return `<button type="button" class="pp-g" data-act="sk-les" data-i="${i}" data-part="game" ${i<0?'disabled':''}><img src="${PP}g-${g}.webp" alt=""><span>${SK_GAME_NAME[g]}</span></button>`; }).join('');
-  return `<div class="sk pp sk-s sk-${b}">${ppNav(b,'sk-top')}
+  return `${viewAsBar()}<div class="sk pp sk-s sk-${b}">${ppNav(b,'sk-top')}
     <main class="pp-main">
       <section class="pp-top" id="sk-top">
         <div class="pp-isl"><img class="pp-isl-m" src="${PP}island.webp" alt=""><div class="pp-title-pill"><b>Путь Пророка <span class="pp-saw" lang="ar">ﷺ</span></b><span>${L.length} ${plural(L.length,'остановка','остановки','остановок')}</span></div></div>
@@ -14580,7 +14583,7 @@ function skWin(b,i){ return `<div class="sk-win"><b>Ма ша Аллах!</b><sp
 function viewSiraLesson(){
   const me=actor(); const b=skBranchFor(me); const L=skLessons(b); const i=Math.min(S.skI||0,L.length-1); const l=L[i]; const part=S.skPart||'film';
   const staff=me.role!=='student'; const g=skGameKind(L,i);
-  return `<div class="sk sk-${b[0]} sk-${b} sk-les${b[0]==='s'?' pp-les-w':''}">${b[0]==='s'?ppNav(b,''):skRail(b,'')}<main class="sk-main">
+  return `${viewAsBar()}<div class="sk sk-${b[0]} sk-${b} sk-les${b[0]==='s'?' pp-les-w':''}">${b[0]==='s'?ppNav(b,''):skRail(b,'')}<main class="sk-main">
     <header class="sk-head"><button type="button" class="sk-back" data-act="sk-home">${SKI.back} К пути</button><div class="sk-steps">${[['film','Мультик'],['game',SK_GAME_NAME[g]]].map(([k,t],n)=>`<button type="button" data-act="sk-part" data-id="${k}" aria-pressed="${part===k}"><i>${n+1}</i>${t}</button>`).join('')}</div></header>
     <section class="sk-lw"><div class="sk-lt"><small>Урок ${i+1} · ${SK_PLACE[l.place]||''}</small><h1>${esc(l.t)}</h1></div>
     ${part==='film' ? `${skVideo(b,i,l)}
