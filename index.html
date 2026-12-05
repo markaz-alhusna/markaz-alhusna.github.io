@@ -4185,6 +4185,42 @@ html.side-mini .panel.cab.jm .side:not(:hover):not(:focus-within) .nav button{fo
 .sk.pp-les-w{display:block;padding:0 0 30px}
 .pp-les-w .sk-main{max-width:1100px;margin:14px auto 0;padding:0 18px}
 .pp-les-w .sk-rail{display:none}
+/* ===== 05.12: уведомления, окна и экран загрузки — в стиле того кабинета, где человек ===== */
+.toast{display:flex;align-items:center;gap:10px;min-width:220px;max-width:min(92vw,520px);padding:12px 20px;border-radius:18px;font-weight:700;line-height:1.35}
+.toast.has-bar{padding-bottom:20px}
+.toast .t-bar{position:absolute;left:18px;right:18px;bottom:8px;height:5px;border-radius:5px;background:rgba(127,127,127,.25);overflow:hidden}
+.toast .t-bar i{display:block;height:100%;border-radius:5px;background:currentColor;opacity:.75;transition:width .35s}
+html[data-cab="jm"] .toast{background:#FFFBF5;color:#3B3C12;border:1px solid #EADBC4;box-shadow:0 20px 40px -18px rgba(59,60,18,.55)}
+html[data-cab="jm"] .toast svg{color:#A84E32}
+html[data-cab^="rd"] .toast{font-family:Nunito,system-ui,sans-serif;font-weight:800;border-radius:24px;box-shadow:0 18px 34px -16px rgba(60,30,40,.55)}
+html[data-cab^="rd"] .toast svg{color:currentColor}
+html[data-cab="rd2-g"] .toast{background:#AB6D92;color:#FFF4E8}
+html[data-cab="rd2-b"] .toast{background:#FED771;color:#2B2523}
+html[data-cab="pp"] .toast{background:#F7EBDC;color:#0F4F55;font-family:Nunito,system-ui,sans-serif;font-weight:800;border-radius:24px;box-shadow:0 6px 0 -1px #D9C3A6,0 18px 30px -14px rgba(60,40,20,.55)}
+html[data-cab="pp"] .toast svg{color:#E53A22}
+html[data-cab="pp"] .modal{background:#F7EBDC;border-radius:32px;font-family:Nunito,system-ui,sans-serif;color:#163C40;border:0}
+html[data-cab="pp"] .modal h2{font-family:Nunito,system-ui,sans-serif;font-weight:900;color:#0F4F55}
+html[data-cab="pp"] .modal .btn-primary{background:linear-gradient(180deg,#F2533A,#C92A16);color:#fff;border-radius:999px}
+html[data-cab^="rd2"] .modal{background:#FFFDF9;color:#3B2638}
+html[data-cab="rd2-g"] .modal .btn-primary{background:#AB6D92;color:#FFF8F0}
+html[data-cab="rd2-b"] .modal .btn-primary{background:#FED771;color:#2B2523}
+/* экран загрузки */
+.boot{min-height:100dvh;display:grid;place-items:center;padding:24px;background:var(--boot-bg,linear-gradient(180deg,#1B3A66,#14315C));color:var(--boot-ink,#FFF8EC)}
+.boot-card{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;animation:popin .4s both}
+.boot-logo{width:58px;color:var(--boot-acc,#D7AC61)}.boot-logo svg{width:100%;height:auto;display:block}
+.boot h2{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:40px;letter-spacing:.06em;color:var(--boot-ink,#FFF8EC)}
+.boot p{margin:0;font-weight:700;font-size:16px;opacity:.85}
+.boot-dots{display:flex;gap:8px;margin-top:4px}.boot-dots b{width:10px;height:10px;border-radius:50%;background:var(--boot-acc,#D7AC61);animation:bootd 1s infinite ease-in-out}
+.boot-dots b:nth-child(2){animation-delay:.15s}.boot-dots b:nth-child(3){animation-delay:.3s}
+@keyframes bootd{0%,80%,100%{transform:scale(.55);opacity:.35}40%{transform:scale(1);opacity:1}}
+html[data-cab="jm"] .boot{--boot-bg:linear-gradient(180deg,#F6EBDD,#EFE0CA);--boot-ink:#3B3C12;--boot-acc:#A84E32}
+html[data-cab="rd-g"] .boot{--boot-bg:#F7E8EB;--boot-ink:#2B1C2D;--boot-acc:#EE7393}
+html[data-cab="rd-b"] .boot{--boot-bg:#FAE6DC;--boot-ink:#2B1C2D;--boot-acc:#F07A1C}
+html[data-cab="rd2-g"] .boot{--boot-bg:#F7F0F1;--boot-ink:#3B2638;--boot-acc:#AB6D92}
+html[data-cab="rd2-b"] .boot{--boot-bg:#F8E8D8;--boot-ink:#2B2523;--boot-acc:#B36E4E}
+html[data-cab="pp"] .boot{--boot-bg:linear-gradient(180deg,#D3EEFC,#A8DEF7);--boot-ink:#0F4F55;--boot-acc:#E53A22}
+html[data-cab^="rd"] .boot h2,html[data-cab="pp"] .boot h2{font-family:Nunito,system-ui,sans-serif;font-weight:900;letter-spacing:.02em}
+html[data-cab^="rd"] .boot p,html[data-cab="pp"] .boot p{font-family:Nunito,system-ui,sans-serif}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -4253,6 +4289,7 @@ const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.f
 const uid = p => p + Math.random().toString(36).slice(2,8);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const LIVE = !!(window.ALH_CFG && window.ALH_CFG.url);
+try{ const c0=localStorage.getItem('alh-cab'); if(c0) document.documentElement.dataset.cab=c0; }catch(_){}   /* 05.12: экран загрузки сразу в стиле последнего кабинета */
 const CODE_LEN = LIVE ? ((window.ALH_CFG.codeLen)||8) : 6;   // длина кода из письма   // рабочая версия с базой; без настроек — демо
 const TODAY = LIVE ? (()=>{ const d=new Date(); d.setHours(12,0,0,0); return d; })() : new Date('2026-10-07T12:00:00');
 const daysAgo = n => new Date(TODAY.getTime() - n*864e5).toISOString();
@@ -7494,7 +7531,7 @@ function render(){
 }
 function afterRender(){
   /* 01.12: всплывающие окна, подсказки, «Поиск» и полоса «Посмотреть как» — в стиле того кабинета, который открыт */
-  try{ const sk=$('[data-skin]'); document.documentElement.dataset.cab = $('.panel.cab.jm') ? 'jm' : sk ? sk.dataset.skin : $('.rd2-g') ? 'rd2-g' : $('.rd2-b') ? 'rd2-b' : $('.rd-g') ? 'rd-g' : $('.rd-b') ? 'rd-b' : ''; }catch(_){}
+  try{ const sk=$('[data-skin]'); document.documentElement.dataset.cab = $('.panel.cab.jm') ? 'jm' : sk ? sk.dataset.skin : $('.rd2-g') ? 'rd2-g' : $('.rd2-b') ? 'rd2-b' : $('.rd-g') ? 'rd-g' : $('.rd-b') ? 'rd-b' : $('.sk.pp') ? 'pp' : ''; if(S.me && !S.viewAs) localStorage.setItem('alh-cab', document.documentElement.dataset.cab); }catch(_){}
   { const old=document.getElementById('cab-tools-root'); old&&old.remove(); const h=cabTools(); if(h){ const d=document.createElement('div'); d.id='cab-tools-root'; d.innerHTML=h; app.appendChild(d); } }
   if(S.route==='clesson') hydrateFiles(app);
   $$('.jr-wrap').forEach(w=>{ w.scrollLeft = w.scrollWidth; });
@@ -13193,10 +13230,12 @@ function confirmBox(title, text, okText, onOk){
     <div class="modal-foot"><button class="btn btn-soft" data-act="modal-close">Отмена</button><button class="btn btn-danger" id="cf-ok">${esc(okText)}</button></div></div>`);
   $('#cf-ok').addEventListener('click', ()=>{ closeModal(); onOk(); });
 }
-function toast(msg){
+function toast(msg){   /* 05.12: вид — по кабинету (html[data-cab]); если в тексте есть «N%», показываем полоску и держим дольше */
   $$('.toast').forEach(t=>t.remove());
-  const t=document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); t.innerHTML=ICON.check+'<span>'+esc(msg)+'</span>';
-  document.body.appendChild(t); setTimeout(()=>t.remove(),2600);
+  const m=String(msg).match(/(\d{1,3})\s*%/); const pc=m?Math.min(100,+m[1]):null;
+  const t=document.createElement('div'); t.className='toast'+(pc!=null?' has-bar':''); t.setAttribute('role','status');
+  t.innerHTML=ICON.check+'<span>'+esc(msg)+'</span>'+(pc!=null?`<span class="t-bar" aria-hidden="true"><i style="width:${pc}%"></i></span>`:'');
+  document.body.appendChild(t); setTimeout(()=>t.remove(), pc!=null && pc<100 ? 60000 : 2800);
 }
 function guardAdmin(){ // в рабочей версии эту же проверку делает сервер
   const me = realMe(); if(!isAdmin(me) || S.viewAs){ toast('Нет прав на это действие'); return false; } return true;
@@ -13543,7 +13582,7 @@ document.addEventListener('visibilitychange', async () => {
   try{ await loadAll(); render(); }catch(_){}
 });
 
-function liveLoading(msg){ app.innerHTML = `<main class="login"><section class="login-form" style="margin:auto"><div class="login-card" style="text-align:center"><h2>AL-HUSNA</h2><p class="lead">${esc(msg)}</p></div></section></main>`; }
+function liveLoading(msg){ app.innerHTML = `<main class="boot" aria-busy="true"><div class="boot-card"><span class="boot-logo">${LOGO}</span><h2>AL-HUSNA</h2><p role="status">${esc(msg)}</p><i class="boot-dots" aria-hidden="true"><b></b><b></b><b></b></i></div></main>`; }
 async function liveEnter(){
   liveLoading('Загружаем…');
   const id = await loadAll();
