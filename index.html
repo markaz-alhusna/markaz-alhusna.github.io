@@ -4075,6 +4075,116 @@ html.side-mini .panel.cab.jm .side:not(:hover):not(:focus-within) .nav button{fo
   .r3-att{flex-direction:column;align-items:stretch;gap:12px;padding:16px 16px;border-left:0;border-top:6px solid var(--t2)}.r3-att .att-mini{grid-template-columns:repeat(2,minmax(0,1fr))}
   .r3-dep{min-height:120px;gap:18px;padding:16px 18px}.r3-dep-ic{height:76px}
 }
+/* ===== 05.12: «Путь Пророка ﷺ» для садика — по макету Джамили ===== */
+.sk.pp{--teal:#0F4F55;--red:#E53A22;--red2:#C92A16;--beige:#F7EBDC;--beige2:#EFDCC6;--ink:#163C40;--mut:#6D6460;
+  display:block;padding:0;min-height:100vh;color:var(--ink);font-family:Nunito,system-ui,sans-serif;
+  background:#A8DEF7 url('img/pp/bg-full.webp') left top / 1280px auto no-repeat}
+.sk.pp h1,.sk.pp h2,.sk.pp h3{font-family:Nunito,system-ui,sans-serif;color:var(--teal);font-weight:900;margin:0}
+.sk.pp button{font-family:Nunito,system-ui,sans-serif;cursor:pointer}
+.pp-nav{display:flex;align-items:center;gap:18px;padding:12px 18px 0 40px;max-width:1440px}
+.pp-brand{display:flex;align-items:center;gap:14px;border:0;background:none;padding:0;color:var(--teal)}
+.pp-brand img{width:28px;height:44px;object-fit:contain}.pp-brand b{font:900 29px Nunito,sans-serif;white-space:nowrap}
+.pp-vl{width:2px;height:40px;background:rgba(15,79,85,.35);border-radius:2px;flex:none}
+.pp-tabs{display:flex;gap:6px;flex:1;justify-content:space-around}
+.pp-tabs button{border:0;background:none;color:var(--teal);font:800 23px Nunito,sans-serif;padding:8px 22px;border-radius:999px;white-space:nowrap}
+.pp-tabs button.on{background:linear-gradient(180deg,#F2533A,var(--red2));color:#fff;box-shadow:0 6px 0 -1px #A3200F,0 12px 18px -8px rgba(160,30,10,.6)}
+.pp-cab{display:flex;align-items:center;gap:8px;border:0;background:var(--beige);color:var(--teal);font:900 22px Nunito,sans-serif;padding:8px 22px;border-radius:999px;box-shadow:0 5px 0 -1px #D9C3A6,0 10px 18px -10px rgba(80,50,20,.5);white-space:nowrap}
+.pp-cab svg{width:22px;height:22px}
+.pp-sw{display:flex;gap:4px;background:var(--beige);border-radius:999px;padding:4px}.pp-sw button{border:0;background:none;padding:6px 12px;border-radius:999px;font:800 13px Nunito,sans-serif;color:var(--teal)}.pp-sw button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.pp-main{max-width:1440px;padding:0 18px 30px;display:flex;flex-direction:column;gap:14px}
+.pp-top{display:grid;grid-template-columns:minmax(0,1fr) 270px 350px;gap:14px;min-height:370px;align-items:start}
+.pp-isl{position:relative;align-self:stretch;min-height:350px}
+.pp-isl-m{display:none}
+.pp-title-pill{position:absolute;left:30px;bottom:0;display:flex;align-items:center;gap:10px;background:var(--beige);border-radius:999px;padding:8px 10px 8px 24px;box-shadow:0 6px 0 -1px #D9C3A6,0 14px 22px -12px rgba(60,40,20,.55)}
+.pp-title-pill b{font:900 32px Nunito,sans-serif;color:var(--teal);white-space:nowrap}
+.pp-saw{font-family:Amiri,'Noto Naskh Arabic',serif;font-weight:400;font-size:.7em;background:none!important;padding:0!important;box-shadow:none!important}
+.pp-title-pill span:not(.pp-saw){background:#FBF4EA;border-radius:999px;padding:6px 14px;font:800 15px Nunito,sans-serif;color:var(--teal);white-space:nowrap}
+.pp-now{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:22px;text-align:center}
+.pp-now h1{font-size:56px;line-height:1.02}
+.pp-les{background:var(--beige);color:var(--teal);font:900 22px Nunito,sans-serif;padding:6px 30px;border-radius:999px;box-shadow:0 5px 0 -1px #D9C3A6}
+.pp-watch{display:flex;align-items:center;gap:14px;border:0;background:linear-gradient(180deg,#F2533A,var(--red2));color:#fff;font:900 22px/1.05 Nunito,sans-serif;padding:14px 26px 14px 18px;border-radius:999px;text-align:left;box-shadow:0 7px 0 -1px #A3200F,0 16px 24px -10px rgba(160,30,10,.6);transition:transform .15s}
+.pp-watch:hover{transform:translateY(-2px)}.pp-watch i{width:44px;height:44px;display:grid;place-items:center;color:#FBF1E4}.pp-watch i svg{width:44px;height:44px}
+.pp-watch span{max-width:130px}
+.pp-hi{margin:0;font:800 16px Nunito,sans-serif;color:var(--teal);opacity:.8}
+.pp-col{display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.pp-card{background:var(--beige);border-radius:34px;box-shadow:0 6px 0 -1px #D9C3A6,0 18px 28px -16px rgba(60,40,20,.55);color:var(--ink);border:0;text-align:left}
+.pp-my{padding:14px 22px 18px}.pp-my h2{font-size:30px;text-align:center}
+.pp-my-in{display:flex;align-items:center;gap:16px;margin-top:4px}
+.pp-ring{--p:0;flex:none;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) calc(var(--p)*1%),#E7D5BD 0);position:relative}
+.pp-ring::before{content:"";position:absolute;inset:12px;border-radius:50%;background:#FBF4EA}
+.pp-ring span{position:relative;font:900 26px Nunito,sans-serif;color:var(--teal)}
+.pp-my ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pp-my li{display:flex;align-items:center;gap:8px;font:700 16px Nunito,sans-serif;color:var(--ink)}
+.pp-my li svg{width:20px;height:20px;color:var(--teal)}.pp-my li.pp-st svg{color:var(--red)}.pp-my li.pp-fw i{color:var(--red);font:900 22px/1 Nunito,sans-serif;width:20px;text-align:center}
+.pp-next{padding:12px 20px 14px;display:block;width:100%}
+.pp-next small{display:block;text-align:center;font:800 19px Nunito,sans-serif;color:var(--teal)}
+.pp-next-in{display:flex;align-items:center;gap:12px;margin-top:8px}
+.pp-next-in>img:first-child{width:58px;height:58px;object-fit:contain}.pp-next-in>i{width:2px;height:44px;background:rgba(15,79,85,.3)}
+.pp-next-in b{flex:1;font:900 26px/1.1 Nunito,sans-serif;color:var(--teal)}.pp-next-in em{font-style:normal;font:900 30px Nunito,sans-serif;color:var(--red)}
+.pp-lk2{width:26px;height:auto}
+.pp-next:disabled{cursor:default}
+/* путь */
+.pp-path{overflow-x:auto;padding:6px 4px 10px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.pp-track{display:flex;align-items:flex-start;width:max-content}
+.pp-stop{flex:none;width:180px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:0;scroll-snap-align:start;transition:transform .15s}
+.pp-stop:not(:disabled):hover{transform:translateY(-3px)}
+.pp-si{position:relative;height:120px;width:100%;display:grid;place-items:end center}
+.pp-si>img:first-child{max-height:118px;max-width:176px;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(40,60,80,.22))}
+.pp-stop:disabled .pp-si>img:first-child{filter:grayscale(.35) opacity(.8) drop-shadow(0 10px 10px rgba(40,60,80,.18))}
+.pp-lk{position:absolute;right:20px;top:6px;width:24px;height:auto}
+.pp-si em{position:absolute;right:16px;top:2px;font-style:normal;color:#F3B51E;font-size:18px;text-shadow:0 1px 0 #fff}
+.pp-sl{display:flex;align-items:center;gap:6px;margin-top:-8px;background:var(--beige);border-radius:18px;padding:6px 14px 6px 6px;box-shadow:0 5px 0 -1px #D9C3A6,0 10px 16px -10px rgba(60,40,20,.5);min-height:46px}
+.pp-sl i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font:900 15px Nunito,sans-serif;font-style:normal;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.pp-sl b{font:800 17px/1.1 Nunito,sans-serif;color:var(--teal);text-align:center}
+.pp-stop.cur .pp-sl{outline:3px solid var(--red);outline-offset:2px}
+.pp-stop.done .pp-sl i{background:#3E9A55}
+.pp-dots{flex:none;width:44px;height:60px;margin:0 -10px;background:url('img/pp/dots.webp') center/contain no-repeat;align-self:flex-start;margin-top:40px}
+/* нижняя панель */
+.pp-panel{display:grid;grid-template-columns:minmax(0,1.05fr) 2px minmax(0,1.1fr) 2px minmax(0,1fr);gap:24px;align-items:center;background:var(--beige);border-radius:36px;padding:18px 30px 16px;box-shadow:0 7px 0 -1px #D9C3A6,0 20px 30px -18px rgba(60,40,20,.55)}
+.pp-div{align-self:stretch;background:rgba(15,79,85,.4);border-radius:2px;margin:10px 0}
+.pp-pg h2,.pp-pa h2{font-size:34px;margin-bottom:10px}
+.pp-gt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pp-g{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .15s}
+.pp-g:not(:disabled):hover{transform:translateY(-3px)}
+.pp-g img{width:78px;height:78px;object-fit:contain}
+.pp-g span{background:#FBF4EA;border-radius:12px;padding:3px 8px;font:800 13px/1.15 Nunito,sans-serif;color:var(--teal);text-align:center;box-shadow:0 3px 0 -1px #D9C3A6}
+.pp-pg small{display:block;text-align:center;margin-top:8px;font:700 12px Nunito,sans-serif;color:var(--mut)}
+.pp-pm{position:relative;display:grid;place-items:center}
+.pp-pm img{width:100%;max-width:400px;height:auto}
+.pp-red{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);border:0;background:linear-gradient(180deg,#F2533A,var(--red2));color:#fff;font:900 19px Nunito,sans-serif;padding:10px 24px;border-radius:999px;box-shadow:0 5px 0 -1px #A3200F,0 12px 18px -8px rgba(160,30,10,.6);white-space:nowrap}
+.pp-pa{display:flex;flex-direction:column;gap:10px}
+.pp-aw{display:flex;align-items:center;gap:14px;border-radius:999px;padding:4px 18px;font:800 19px Nunito,sans-serif;color:var(--teal);box-shadow:inset 0 -3px 0 rgba(0,0,0,.06)}
+.pp-aw img{width:38px;height:30px;object-fit:contain}.pp-aw span{flex:1;text-align:center}
+.pp-aw.a{background:#D6E7F5}.pp-aw.b{background:#DDEBCF}.pp-aw.c{background:#F8E9B3}
+.pp-mapm img{width:100%;height:auto;border-radius:18px;margin:10px 0}
+/* урок: те же цвета, что на главной Пути */
+.sk.sk-s.sk-les{--bg:#BFE5FA;--card:#F7EBDC;--ink:#163C40;--ac:#E53A22;--ac2:#0F4F55;background:linear-gradient(180deg,#D3EEFC 0%,#A8DEF7 100%)}
+.sk.sk-s.sk-les h1,.sk.sk-s.sk-les h2,.sk.sk-s.sk-les h3{font-family:Nunito,system-ui,sans-serif;font-weight:900;color:#0F4F55}
+@media (max-width:1180px){
+  .pp-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pp-isl{grid-column:1/-1;min-height:300px}
+  .pp-panel{grid-template-columns:1fr;gap:16px}.pp-div{display:none}
+  .pp-tabs button{font-size:18px;padding:8px 14px}.pp-brand b{font-size:22px}
+}
+@media (max-width:760px){
+  .sk.pp{background:#BFE5FA}
+  .pp-nav{flex-wrap:wrap;padding:10px 12px 0;gap:10px}.pp-vl{display:none}
+  .pp-brand b{font-size:21px}.pp-cab{margin-left:auto;font-size:15px;padding:7px 14px}.pp-cab svg{width:18px;height:18px}
+  .pp-tabs{order:3;width:100%;flex:none;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.pp-tabs button{font-size:16px;padding:7px 14px}
+  .pp-sw{order:4}
+  .pp-main{padding:0 12px 24px}
+  .pp-top{grid-template-columns:1fr;min-height:0}
+  .pp-isl{min-height:0}.pp-isl-m{display:block;width:100%;height:auto;border-radius:24px}
+  .pp-title-pill{position:static;margin:-26px auto 0;width:max-content;max-width:100%}.pp-title-pill b{font-size:22px}
+  .pp-now{padding-top:6px}.pp-now h1{font-size:38px}
+  .pp-path{margin:0 -12px;padding:6px 12px 10px}
+  .pp-stop{width:150px}.pp-sl b{font-size:15px}
+  .pp-panel{padding:16px 16px 18px;border-radius:28px}.pp-pg h2,.pp-pa h2{font-size:26px}
+  .pp-gt{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-red{position:static;transform:none;margin-top:-30px}
+  .pp-pm{display:flex;flex-direction:column;align-items:center}
+}
+.sk.pp-les-w{display:block;padding:0 0 30px}
+.pp-les-w .sk-main{max-width:1100px;margin:14px auto 0;padding:0 18px}
+.pp-les-w .sk-rail{display:none}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -14335,8 +14445,74 @@ function skRail(b, cur){
   return `<nav class="sk-rail" aria-label="Сира">${it.map(([ic,t,id])=>`<button type="button" data-sk-scroll="${id}" class="${cur===id?'on':''}">${SKI[ic]}<span>${t}</span></button>`).join('')}
     <button type="button" class="sk-out" data-act="sk-exit">${SKI.back}<span>Кабинет</span></button></nav>`;
 }
+/* ===== 05.12: «Путь Пророка ﷺ» для садика — по макету Джамили ===== */
+const PP = 'img/pp/';
+function ppIc(l, i){
+  const fixed = ['s-mecca','s-elephant','s-cloth','s-tent','s-scales'];
+  if(i < fixed.length) return fixed[i];
+  const t = l.t + ' ' + l.place;
+  if(/пещер|хира|читай|саур|thawr|hira/i.test(t)) return 's-cave';
+  if(/пустын|desert|дорог|road|шатр|палат/i.test(t)) return 's-tent';
+  if(/слон/i.test(t)) return 's-elephant';
+  if(/честн|камень|справедл|договор|худайби/i.test(t)) return 's-scales';
+  if(/рожд|семья|хадидж|дом/i.test(t)) return 's-cloth';
+  return 's-mecca';
+}
+function ppNav(b, cur){
+  const me = actor(); const staff = me && me.role!=='student';
+  const it=[['sk-top','Главная'],['sk-path','Путь'],['sk-games','Игры'],['sk-map','Карта'],['sk-stats','Награды']];
+  return `<header class="pp-nav"><button type="button" class="pp-brand" data-sk-scroll="sk-top"><img src="${PP}logo.webp" alt=""><b>Rauda al-Husna</b></button><i class="pp-vl"></i>
+    <nav class="pp-tabs" aria-label="Путь Пророка">${it.map(([id,t])=>`<button type="button" data-sk-scroll="${id}" class="${cur===id?'on':''}">${t}</button>`).join('')}</nav><i class="pp-vl"></i>
+    ${staff?`<div class="pp-sw" role="group" aria-label="Ветка">${Object.keys(SK_KIDS).filter(x=>x[0]==='s').map(x=>`<button type="button" data-act="sk-br" data-id="${x}" aria-pressed="${x===b}">${x==='s-g'?'Девочки':'Мальчики'}</button>`).join('')}</div>`:''}
+    <button type="button" class="pp-cab" data-act="sk-exit">${JI.user}<span>Мой кабинет</span></button></header>`;
+}
+function viewSiraPP(me, b){
+  const B=SK_BR.s, L=skLessons(b), staff = me.role!=='student';
+  const done=L.map((_,i)=>skStars(me.id,b,i)); const nDone=done.filter(Boolean).length; const stars=done.reduce((a,x)=>a+x,0);
+  const fi=done.findIndex(x=>!x); const cur=fi<0?L.length-1:fi; const l=L[cur];
+  const pc=Math.round(nDone/L.length*100); const nx=L[cur+1];
+  const nxOpen = nx && (done[cur] || staff);
+  const stops = L.map((x,i)=>{ const open = i===0 || done[i-1] || staff; return `${i?'<i class="pp-dots" aria-hidden="true"></i>':''}<button type="button" class="pp-stop${done[i]?' done':''}${i===cur?' cur':''}" data-act="sk-les" data-i="${i}" ${open?'':'disabled'} aria-label="${i+1}. ${esc(x.t)}">
+      <span class="pp-si"><img src="${PP}${ppIc(x,i)}.webp" alt="" draggable="false">${open?'':`<img class="pp-lk" src="${PP}lock.webp" alt="">`}${done[i]?`<em>${'★'.repeat(done[i])}</em>`:''}</span>
+      <span class="pp-sl"><i>${i+1}.</i><b>${esc(x.t)}</b></span></button>`; }).join('');
+  const games = ['quiz','order','memory','puzzle'].map(g=>{ const i=L.findIndex((_,k)=>skGameKind(L,k)===g); const open = i>=0 && (done[i] || staff || i===cur);
+    return `<button type="button" class="pp-g" data-act="sk-les" data-i="${i}" data-part="game" ${i<0?'disabled':''}><img src="${PP}g-${g}.webp" alt=""><span>${SK_GAME_NAME[g]}</span></button>`; }).join('');
+  return `<div class="sk pp sk-s sk-${b}">${ppNav(b,'sk-top')}
+    <main class="pp-main">
+      <section class="pp-top" id="sk-top">
+        <div class="pp-isl"><img class="pp-isl-m" src="${PP}island.webp" alt=""><div class="pp-title-pill"><b>Путь Пророка <span class="pp-saw" lang="ar">ﷺ</span></b><span>${L.length} ${plural(L.length,'остановка','остановки','остановок')}</span></div></div>
+        <div class="pp-now">
+          <h1>${esc(l.t)}</h1>
+          <span class="pp-les">Урок ${cur+1}</span>
+          <button type="button" class="pp-watch" data-act="sk-les" data-i="${cur}"><i>${SKI.play}</i><span>${done[cur]?'Смотреть ещё раз':'Смотреть мультик'}</span></button>
+          ${me.role==='student'?`<p class="pp-hi">Ас-саляму алейкум, ${esc(me.name.split(' ')[0])}!</p>`:''}
+        </div>
+        <div class="pp-col">
+          <article class="pp-card pp-my"><h2>Мой путь</h2><div class="pp-my-in"><div class="pp-ring" style="--p:${pc}"><span class="tnum">${pc}%</span></div>
+            <ul><li>${SKI.film}<span><b class="tnum">${nDone}</b> из ${L.length} ${plural(L.length,'урока','уроков','уроков')}</span></li><li class="pp-st">${SKI.star}<span><b class="tnum">${stars}</b> ${plural(stars,'звезда','звезды','звёзд')}</span></li><li class="pp-fw"><i>»</i><span><b class="tnum">${L.length-nDone}</b> впереди</span></li></ul></div></article>
+          ${nx?`<button type="button" class="pp-card pp-next" data-act="sk-les" data-i="${cur+1}" ${nxOpen?'':'disabled'}><small>Следующая остановка</small><span class="pp-next-in"><img src="${PP}${ppIc(nx,cur+1)}.webp" alt=""><i></i><b>${esc(nx.t)}</b>${nxOpen?'<em>›</em>':`<img class="pp-lk2" src="${PP}lock.webp" alt="">`}</span></button>`:''}
+        </div>
+      </section>
+      <section class="pp-path" id="sk-path" aria-label="Путь Пророка, ${L.length} остановок"><div class="pp-track">${stops}</div></section>
+      <section class="pp-panel">
+        <div class="pp-pg" id="sk-games"><h2>Игры</h2><div class="pp-gt">${games}</div><small>Игра открывается после мультика</small></div>
+        <i class="pp-div"></i>
+        <div class="pp-pm" id="sk-map"><img src="${PP}map.webp" alt="Карта: Мекка, Медина, Таиф"><button type="button" class="pp-red" data-act="pp-map">Открыть карту</button></div>
+        <i class="pp-div"></i>
+        <div class="pp-pa" id="sk-stats"><h2>Мои награды</h2>
+          <div class="pp-aw a"><img src="${PP}a-film.webp" alt=""><span><b class="tnum">${nDone}</b> ${plural(nDone,'мультик','мультика','мультиков')}</span></div>
+          <div class="pp-aw b"><img src="${PP}a-game.webp" alt=""><span><b class="tnum">${nDone}</b> ${plural(nDone,'игра','игры','игр')}</span></div>
+          <div class="pp-aw c"><img src="${PP}a-star.webp" alt=""><span><b class="tnum">${stars}</b> ${plural(stars,'звезда','звезды','звёзд')}</span></div></div>
+      </section>
+    </main></div>`;
+}
+document.addEventListener('click', e=>{ const a=e.target.closest && e.target.closest('[data-act="pp-map"]'); if(!a) return;
+  const me=actor(); const b=skBranchFor(me); const L=b?skLessons(b):[]; const places=[...new Set(L.map(x=>SK_PLACE[x.place]).filter(Boolean))];
+  openModal(`<div class="modal pp-mapm"><div><h2>Карта путешествия</h2><img src="${PP}map.webp" alt="Карта"><p class="sub">Места на пути: ${places.map(esc).join(', ')}.</p></div><div class="modal-foot"><button class="btn btn-primary" data-act="modal-close">Закрыть</button></div></div>`); });
+
 function viewSiraKids(){
   const me=actor(); const b=skBranchFor(me); if(!b){ S.route='hub'; return viewHub(); }
+  if(b[0]==='s') return viewSiraPP(me,b);
   const B=SK_BR[b[0]], L=skLessons(b);
   const done=L.map((_,i)=>skStars(me.id,b,i)); const nDone=done.filter(Boolean).length; const stars=done.reduce((a,x)=>a+x,0);
   const cur=Math.min(done.findIndex(x=>!x)<0?L.length-1:done.findIndex(x=>!x), L.length-1); const l=L[cur];
@@ -14404,7 +14580,7 @@ function skWin(b,i){ return `<div class="sk-win"><b>Ма ша Аллах!</b><sp
 function viewSiraLesson(){
   const me=actor(); const b=skBranchFor(me); const L=skLessons(b); const i=Math.min(S.skI||0,L.length-1); const l=L[i]; const part=S.skPart||'film';
   const staff=me.role!=='student'; const g=skGameKind(L,i);
-  return `<div class="sk sk-${b[0]} sk-${b} sk-les">${skRail(b,'')}<main class="sk-main">
+  return `<div class="sk sk-${b[0]} sk-${b} sk-les${b[0]==='s'?' pp-les-w':''}">${b[0]==='s'?ppNav(b,''):skRail(b,'')}<main class="sk-main">
     <header class="sk-head"><button type="button" class="sk-back" data-act="sk-home">${SKI.back} К пути</button><div class="sk-steps">${[['film','Мультик'],['game',SK_GAME_NAME[g]]].map(([k,t],n)=>`<button type="button" data-act="sk-part" data-id="${k}" aria-pressed="${part===k}"><i>${n+1}</i>${t}</button>`).join('')}</div></header>
     <section class="sk-lw"><div class="sk-lt"><small>Урок ${i+1} · ${SK_PLACE[l.place]||''}</small><h1>${esc(l.t)}</h1></div>
     ${part==='film' ? `${skVideo(b,i,l)}
