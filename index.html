@@ -4454,6 +4454,7 @@ html[data-cab="pp"] .cs-box{background:#F7EBDC}html[data-cab="pp"] .cs-in{border
   html.r3-three.r4-on .kid-top .logo{display:none}
   html.r3-three .r4-head{justify-content:flex-end}
 }
+.r4-chk{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;border:2px solid #9C62D6;color:#fff;font:900 15px Nunito,sans-serif;flex:none;font-style:normal}.r4-chk.on{background:#3BB08F;border-color:#3BB08F}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -12957,7 +12958,11 @@ function r4View(o){
 
 function viewHubRauda(me, c){
   const th = genderOf(me)==='b' ? 'b' : 'g'; const P = `img/rd/${th}/`;
-  const im = (n, cls='') => `<img class="${cls}" src="${P}${n}.webp" alt="" draggable="false">`;
+  /* 07.12: в 3 классе на всех страницах — только иконки 3 класса */
+  const R3M = {'dep-s2':'r3-sad','dep-s':'r3-sad','dep-m2':'r3-mad','dep-m':'r3-mad','crs':'r3-course','osn':'r3-osn','tajweed':'r3-tajweed','arabic':'r3-arabic','prophets':'r3-prophets','a-star':'s-star','a-book':'s-book','a-mosque':'i-medal','a-cap':'i-medal','logo':null};
+  const im = (n, cls='') => c && c.n===3 && /^chk-/.test(n) ? `<i class="r4-chk${n==='chk-on'?' on':''} ${cls}" aria-hidden="true">${n==='chk-on'?'✓':''}</i>`
+    : c && c.n===3 && n in R3M ? `<img class="${cls}" src="${R4SRC(R3M[n]?`img/rd3/${R3M[n]}.webp`:`img/rd3/${th}/logo.webp`)}" alt="" draggable="false">`
+    : `<img class="${cls}" src="${P}${n}.webp" alt="" draggable="false">`;
   const first = (me.name||'').split(' ')[0];
   const subs = subjOf(me, c.id);
   const done = subs.reduce((a,x)=>a+x.d,0), total = subs.reduce((a,x)=>a+x.n,0);
@@ -12968,7 +12973,7 @@ function viewHubRauda(me, c){
   const stars = starsOf(me.id);
   const nCrs = crs.length + (skb?1:0);
   const nav = [['top','Главная','n-home'],[nCrs?'crs':'subj','Курсы','n-crs'],['subj','Задания','n-task'],['week','Календарь','n-cal'],['lib','Библиотека','n-lib'],['news','Сообщения','n-msg'],['ach','Достижения','n-ach'],['set','Настройки','n-set']];
-  const sIc = x => RD_IC[x.name] || (x.id==='obzh'?'obzh':x.id==='adab'?'adab':x.id==='tajweed'?'tajweed':'osn');
+  const sIc = x => (c && c.n===3 ? (/таджвид/i.test(x.name)?'tajweed':/араб/i.test(x.name)?'arabic':/пророк/i.test(x.name)?'prophets':'osn') : null) || RD_IC[x.name] || (x.id==='obzh'?'obzh':x.id==='adab'?'adab':x.id==='tajweed'?'tajweed':'osn');
   const DS = ['ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС'];
   const subjCards = subs.map((x,i)=>`<article class="rd-card rd-subj" style="--i:${i}">
       <div class="rd-ct">${im(sIc(x),'rd-ic')}<span class="rd-badge">${x.n?(x.d>=x.n?'Пройдено':x.d?'Идёт':'Новое'):'Скоро'}</span></div>
@@ -13048,7 +13053,9 @@ function viewHubRauda(me, c){
   /* ===== 02.12: садик 2 класс — свой кабинет по макетам Джамили (Desktop + Mobile) ===== */
   if(c.n===3) return r4View({me,c,th,first,subs,done,total,stars,crs,skb,sched,nextS,tab,pages,own,upNext,tasks,hrs,pct,nCrs,news1});
   if(c.n===2){
-    const P2=`img/rd2/${th}/`, i2=(n,cl='')=>`<img class="${cl}" src="${P2}${n}.webp" alt="" draggable="false">`;
+    /* 07.12: в 3 классе все иконки — из набора 3 класса */
+    const R3I = {'i-bell':'i-bell','i-game':'i-game','i-group':'i-group','i-medal':'i-medal','i-user':'i-user','i-chat':'n-chat','i-mega':'pin','i-cap':'r3-course','i-books':'r3-mad','i-bars3':'s-star','r-all':'s-books','r-osn':'r3-osn','r-tajweed':'r3-tajweed','r-arabic':'r3-arabic','r-prophets':'r3-prophets','dep-sad':'r3-sad','i-quran':'r3-tajweed','i-book':'r3-osn'};
+    const P2=`img/rd2/${th}/`, i2=(n,cl='')=> c.n===3 && (R3I[n]||n==='logo') ? `<img class="${cl}" src="${R4SRC(n==='logo'?`img/rd3/${th}/logo.webp`:`img/rd3/${R3I[n]}.webp`)}" alt="" draggable="false">` : `<img class="${cl}" src="${P2}${n}.webp" alt="" draggable="false">`;
     const rIc = x => ({'Основы религии':'r-osn','Таджвид':'r-tajweed','Адаб':'r-adab','ОБЖ':'r-obzh'})[x.name] || (/войск/i.test(x.name)?'r-obzh':/хадис/i.test(x.name)?'i-book':'r-osn');
     const sIc2 = nm => /таджвид/i.test(nm)?'i-quran':'i-book';
     const go = nextS?`data-act="hub-subj" data-id="${nextS.id}"`:'data-act="hub-go"';
@@ -13105,7 +13112,7 @@ function viewHubRauda(me, c){
       .map(([ic,t,d],i)=>card('r2-sc r2-h'+i,t,`<img class="r2-lib-ic" src="img/rd/${th}/${ic}.webp" alt="" draggable="false"><span class="r2-tag">Скоро</span><small class="r2-sm">${d}</small>`)).join('');
     const newsCards = newsFor(me).map(n=>`<article class="r2-card r2-news"><div class="r2-cb">${i2('i-mega','r2-news-ic')}<div><b>${esc(n.title)}</b>${n.text?`<p>${esc(n.text)}</p>`:''}<small>${n.date?newsDate(n.date):''}</small></div></div></article>`).join('');
     const achCards = ach.map(([,t,ok],i)=>card('r2-sc r2-h'+(i%4)+(ok?'':' r2-off'),t,`${i2('i-medal','r2-ach-big')}<small class="r2-sm">${ok?'Получено':'Ещё впереди'}</small>`)).join('');
-    const depCards2 = [['s','r-osn'],['m','i-books'],['z','i-cap']].map(([d,ic],i)=>{ const D=DEP_INFO[d], mine=d==='s';
+    const depCards2 = [['s',c.n===3?'dep-sad':'r-osn'],['m','i-books'],['z','i-cap']].map(([d,ic],i)=>{ const D=DEP_INFO[d], mine=d==='s';
       return `<button type="button" class="r2-card r2-sc r2-h${i+1} r2-dep" data-site="${DEP_SITE[d]}"><span class="r2-ch">${D.name}</span><span class="r2-cb">${i2(ic,'r2-sc-ic')}<small class="r2-sm">${D.age}</small><span class="r2-ar" lang="ar">${D.ar}</span>${mine?'<span class="r2-tag">Ты здесь</span>':''}<span class="r2-btn">Прочитать о разделе</span></span></button>`; }).join('');
     const schoolSec2 = sec('school','AL-HUSNA','Наша школа','Нажми на отдел, чтобы прочитать о нём на сайте школы.',`<div class="r2-pg">${depCards2}</div>`);
     const tabs2map = {
