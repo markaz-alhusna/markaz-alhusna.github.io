@@ -966,7 +966,7 @@ button.cab-dep:hover,button.rd-dep:hover,button.r2-dep:hover{transform:translate
   .rd-drawer nav a img{width:38px;height:38px;object-fit:contain}.rd-drawer nav a.on{background:var(--act)}
 }
 /* главная садика — один экран, как в макете */
-html[data-cab^="rd"] #cab-tools-root{display:none}
+html[data-cab^="rd"] #cab-tools-root .cab-tools,html[data-cab="pp"] #cab-tools-root .cab-tools{display:none}
 .rd-t-home .rd-main{gap:12px;padding-top:12px}
 .rd-hero-home{min-height:0;height:200px;padding:16px 24px}
 .rd-hero-home .rd-hello{font-size:24px}
@@ -4372,6 +4372,18 @@ html.r4-on .r4-fix span{display:flex;flex-direction:column}html.r4-on .r4-fix b{
 html.r4-on .kid,html.r4-on .lvl{padding-top:66px}
 html.r4-on .kid-top .logo{display:none}
 @media (max-width:760px){html.r4-on .r4-fix{left:14px}html.r4-on .r4-fix img{width:26px;height:40px}html.r4-on .r4-fix b{font-size:17px}html.r4-on .r4-fix small{font-size:12px}html.r4-on .r4-fix{gap:8px;top:calc(var(--vab,0px) + 14px)}html.r4-on .r4-fix .r4-ib{width:40px;height:40px}html.r4-on .r4-fix img{margin-left:0}html.r4-on .kid,html.r4-on .lvl{padding-top:56px}}
+/* 07.12: окно поиска — в стиле кабинета */
+html[data-cab="jm"] .cs-box{background:#FFFBF5;border:1px solid #EADBC4}html[data-cab="jm"] .cs-in{border-color:#4B4C17;color:#3B3C12}html[data-cab="jm"] .cs-res{background:#F6EBDD;border-color:#EADBC4;color:#3B3C12}
+html[data-cab^="rd"] .cs-box,html[data-cab="pp"] .cs-box{font-family:Nunito,system-ui,sans-serif;border-radius:28px}
+html[data-cab="rd-g"] .cs-box{background:#FFF9F3}html[data-cab="rd-g"] .cs-in{border-color:#EE7393;color:#2B1C2D}html[data-cab="rd-g"] .cs-res{background:#F7E8EB;border-color:#F6D7DF;color:#2B1C2D}
+html[data-cab="rd-b"] .cs-box{background:#FFF9F3}html[data-cab="rd-b"] .cs-in{border-color:#F07A1C;color:#2B1C2D}html[data-cab="rd-b"] .cs-res{background:#FAE6DC;border-color:#F3D3C0;color:#2B1C2D}
+html[data-cab="rd2-g"] .cs-box{background:#FFFDF9}html[data-cab="rd2-g"] .cs-in{border-color:#AB6D92;color:#3B2638}html[data-cab="rd2-g"] .cs-res{background:#F7F0F1;border-color:#F6DBE0;color:#3B2638}
+html[data-cab="rd2-b"] .cs-box{background:#FFFDF9}html[data-cab="rd2-b"] .cs-in{border-color:#B36E4E;color:#2B2523}html[data-cab="rd2-b"] .cs-res{background:#F8E8D8;border-color:#F4E2D4;color:#2B2523}
+html[data-cab^="rd3"] .cs-box{background:#FFF7E9}html[data-cab^="rd3"] .cs-in{border-color:#9C62D6;color:#083F41}html[data-cab^="rd3"] .cs-res{background:#E4F5ED;border-color:#CDEBDD;color:#083F41}
+html[data-cab="pp"] .cs-box{background:#F7EBDC}html[data-cab="pp"] .cs-in{border-color:#0F4F55;color:#0F4F55}html[data-cab="pp"] .cs-res{background:#FBF4EA;border-color:#EFDCC6;color:#0F4F55}
+.r3-rail2 .r3-rsearch{display:grid;place-items:center;width:62px;height:58px;border:0;background:none;border-radius:18px;cursor:pointer;margin-top:-30px}.r3-rail2 .r3-rsearch img{width:44px;height:44px}
+.pp-srch{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:var(--beige);color:var(--teal);display:grid;place-items:center;box-shadow:0 5px 0 -1px #D9C3A6;cursor:pointer}.pp-srch svg{width:24px;height:24px}
+@media (max-width:760px){.pp-srch{width:38px;height:38px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -12794,7 +12806,7 @@ function r3Rail(sk){
   const cur = S.route==='hub' ? (S.rdTab||'home') : '';
   if(two){ const P=`img/rd2/${th}/`, I=n=>`<img src="${P}${n}.webp" alt="" draggable="false">`;
     const items=[['crs','Мой маршрут','i-book'],['lib','Записи и материалы','i-play'],['prog','Мой прогресс','i-bars'],['msg','Сообщения','i-chat'],['news','Объявления','i-mega']];
-    return `<nav class="r3-rail r3-rail2 r3-rail-${th}" aria-label="Разделы"><a class="r3-rlogo" href="#" data-r3="home" aria-label="Главная" title="Главная">${I('logo3')}</a>${items.map(([id,t,ic])=>`<a href="#" data-r3="${id}"${cur===id?' class="on"':''} aria-label="${t}" title="${t}">${I(ic)}</a>`).join('')}</nav>`; }
+    return `<nav class="r3-rail r3-rail2 r3-rail-${th}" aria-label="Разделы"><a class="r3-rlogo" href="#" data-r3="home" aria-label="Главная" title="Главная">${I('logo3')}</a><button type="button" class="r3-rsearch" data-cs-open aria-label="Поиск" title="Поиск">${I('i-search')}</button>${items.map(([id,t,ic])=>`<a href="#" data-r3="${id}"${cur===id?' class="on"':''} aria-label="${t}" title="${t}">${I(ic)}</a>`).join('')}</nav>`; }
   const P=`img/rd/${th}/`, I=n=>`<img src="${P}${n}.webp" alt="" draggable="false">`;
   const items=[['home','Главная','n-home'],['crs','Курсы','n-crs'],['task','Задания','n-task'],['cal','Календарь','n-cal'],['lib','Библиотека','n-lib'],['msg','Сообщения','n-msg'],['ach','Достижения','n-ach'],['set','Настройки','n-set']];
   return `<nav class="r3-rail r3-rail1 r3-rail1-${th}" aria-label="Разделы"><a class="r3-rlogo" href="#" data-r3="home" aria-label="Главная" title="Главная">${I('logo')}</a>${items.map(([id,t,ic])=>`<a href="#" data-r3="${id}" aria-label="${t}" title="${t}">${I(ic)}</a>`).join('')}${I('wave').replace('<img','<img class="r3-rwave"')}</nav>`;
@@ -14709,6 +14721,7 @@ function ppNav(b, cur){
   return `<header class="pp-nav"><button type="button" class="pp-brand" data-sk-scroll="sk-top"><img src="${PP}logo.webp" alt=""><b>Rauda al-Husna</b></button><i class="pp-vl"></i>
     <nav class="pp-tabs" aria-label="Путь Пророка">${it.map(([id,t])=>`<button type="button" data-sk-scroll="${id}" class="${cur===id?'on':''}">${t}</button>`).join('')}</nav><i class="pp-vl"></i>
     ${staff?`<div class="pp-sw" role="group" aria-label="Ветка">${Object.keys(SK_KIDS).filter(x=>x[0]==='s').map(x=>`<button type="button" data-act="sk-br" data-id="${x}" aria-pressed="${x===b}">${x==='s-g'?'Девочки':'Мальчики'}</button>`).join('')}</div>`:''}
+    <button type="button" class="pp-srch" data-cs-open aria-label="Поиск"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>
     <button type="button" class="pp-cab" data-act="sk-exit">${JI.user}<span>Мой кабинет</span></button></header>`;
 }
 function viewSiraPP(me, b){
@@ -14924,17 +14937,18 @@ function cabSearchRes(){
   const R = cabSearchIndex().map((r,i)=>[r,i]).filter(([r])=>(r.t+' '+r.s).toLowerCase().includes(q)).slice(0,14);
   return R.length ? R.map(([r,i])=>`<button type="button" class="cs-res" data-cs="${i}"><small>${r.k}</small><b>${esc(r.t)}</b>${r.s?`<span>${esc(r.s)}</span>`:''}</button>`).join('') : '<p class="hint" style="margin:0">Ничего не нашлось.</p>';
 }
-function cabTools(){
-  const me = S.me && !S.viewAs ? user(S.me) : null; if(!me) return '';
+function cabTools(){   /* 07.12: окно поиска открывается в любом кабинете, на любой странице и при «Посмотреть как» */
+  const modal = S.cabSearch && actor() ? `<div class="cs-modal" data-cs-close><div class="cs-box" role="dialog" aria-label="Поиск">
+      <label class="cs-in">${HI.search}<input type="search" id="cs-q" placeholder="Поиск" value="${esc(S.cabQ||'')}" autocomplete="off"></label>
+      <div class="cs-list" id="cs-list">${cabSearchRes()}</div></div></div>` : '';
+  const me = S.me && !S.viewAs ? user(S.me) : null; if(!me) return (actor() && ['hub','sira'].includes(S.route) ? `<div class="cab-tools"><button type="button" class="cab-sbtn" data-cs-open aria-label="Поиск">${HI.search}<span>Поиск</span></button></div>` : '') + modal;
   const r = S.route, a = actor();
-  const canSearch = r==='hub';
+  const canSearch = r==='hub' || r==='sira';
   const roles = (me.roles||[]).filter((x,i,A)=>A.indexOf(x)===i);
-  if(!canSearch && roles.length<2) return '';
+  if(!canSearch && roles.length<2) return modal;
   return `<div class="cab-tools">${roles.length>1?`<div class="cab-roles" role="group" aria-label="Роль">${roles.map(x=>`<button type="button" data-crole="${x}" aria-pressed="${me.role===x}">${ROLE_NAME[x]||x}</button>`).join('')}</div>`:''}
     ${canSearch?`<button type="button" class="cab-sbtn" data-cs-open aria-label="Поиск">${HI.search}<span>Поиск</span></button>`:''}</div>
-    ${S.cabSearch?`<div class="cs-modal" data-cs-close><div class="cs-box" role="dialog" aria-label="Поиск">
-      <label class="cs-in">${HI.search}<input type="search" id="cs-q" placeholder="Поиск" value="${esc(S.cabQ||'')}" autocomplete="off"></label>
-      <div class="cs-list" id="cs-list">${cabSearchRes()}</div></div></div>`:''}`;
+    ${modal}`;
 }
 document.addEventListener('click', e=>{
   const t = e.target;
