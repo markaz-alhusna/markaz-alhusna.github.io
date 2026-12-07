@@ -1,28 +1,147 @@
 {
- "try": 2,
+ "try": 3,
  "jobs": [
   {
-   "name": "vo-kaaba",
+   "name": "r3-osn",
    "models": [
     "google/gemini-2.5-flash-image"
    ],
-   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, pastel colours, rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: the Kaaba in Mecca: a simple cube building covered with black cloth (kiswa) with a horizontal gold embroidered band near the top and a golden door, standing on a small round light marble base, three-quarter view, no people, no other buildings. Single object centred, fully visible, plain pure white background (#FFFFFF) all the way to every edge and corner, no frame, no border, no vignette, no ground shadow, no text, no letters, square image.",
+   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, saturated but soft colours (violet, lilac, sunny yellow, mint teal, coral), rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: an open hardcover book lying open with a small golden crescent moon standing above the pages. Single object centred, fully visible, plain pure white background (#FFFFFF) all the way to every edge and corner, no frame, no border, no vignette, no ground shadow, no people, no faces, no animals, no text, no letters, no numbers, square image.",
    "ref": [
-    "img/rd2/b/i-medal.webp",
-    "img/rd2/g/i-quran.webp",
-    "img/rd2/b/r-tajweed.webp"
+    "images/gen/ref3/s-books.webp",
+    "images/gen/ref3/n-lib.webp",
+    "images/gen/ref3/i-medal.webp",
+    "images/gen/ref3/n-cal.webp"
    ]
   },
   {
-   "name": "vo-tents2",
+   "name": "r3-tajweed",
    "models": [
     "google/gemini-2.5-flash-image"
    ],
-   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, pastel colours, rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a group of three desert army tents with small flags, beige, terracotta and olive colours, no people. Single object centred, fully visible, plain pure white background (#FFFFFF) all the way to every edge and corner, no frame, no border, no vignette, no ground shadow, no text, no letters, square image.",
+   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, saturated but soft colours (violet, lilac, sunny yellow, mint teal, coral), rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a wooden folding Quran stand (rehal, X-shaped) holding a closed violet book with golden corners, three-quarter view. Single object centred, fully visible, plain pure white background (#FFFFFF) all the way to every edge and corner, no frame, no border, no vignette, no ground shadow, no people, no faces, no animals, no text, no letters, no numbers, square image.",
    "ref": [
-    "img/rd2/b/i-medal.webp",
-    "img/rd2/g/i-quran.webp",
-    "img/rd2/b/r-tajweed.webp"
+    "images/gen/ref3/s-books.webp",
+    "images/gen/ref3/n-lib.webp",
+    "images/gen/ref3/i-medal.webp",
+    "images/gen/ref3/n-cal.webp"
+   ]
+  },
+  {
+   "name": "r3-arabic",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, saturated but soft colours (violet, lilac, sunny yellow, mint teal, coral), rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a lilac notebook lying flat with a bamboo calligraphy reed pen (qalam) and a small round teal ink pot next to it, nothing written on the pages. Single object centred, fully visible, plain pure white background (#FFFFFF) all the way to every edge and corner, no frame, no border, no vignette, no ground shadow, no people, no faces, no animals, no text, no letters, no numbers, square image.",
+   "ref": [
+    "images/gen/ref3/s-books.webp",
+    "images/gen/ref3/n-lib.webp",
+    "images/gen/ref3/i-medal.webp",
+    "images/gen/ref3/n-cal.webp"
+   ]
+  },
+  {
+   "name": "r3-prophets",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, saturated but soft colours (violet, lilac, sunny yellow, mint teal, coral), rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a rolled ancient parchment scroll tied with a violet ribbon next to a small golden lantern, no figures. Single object centred, fully visible, plain pure white background (#FFFFFF) all the way to every edge and corner, no frame, no border, no vignette, no ground shadow, no people, no faces, no animals, no text, no letters, no numbers, square image.",
+   "ref": [
+    "images/gen/ref3/s-books.webp",
+    "images/gen/ref3/n-lib.webp",
+    "images/gen/ref3/i-medal.webp",
+    "images/gen/ref3/n-cal.webp"
+   ]
+  },
+  {
+   "name": "r3-notes",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, saturated but soft colours (violet, lilac, sunny yellow, mint teal, coral), rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a yellow spiral notepad with a few blank lines and a violet pencil lying diagonally on it. Single object centred, fully visible, plain pure white background (#FFFFFF) all the way to every edge and corner, no frame, no border, no vignette, no ground shadow, no people, no faces, no animals, no text, no letters, no numbers, square image.",
+   "ref": [
+    "images/gen/ref3/s-books.webp",
+    "images/gen/ref3/n-lib.webp",
+    "images/gen/ref3/i-medal.webp",
+    "images/gen/ref3/n-cal.webp"
+   ]
+  },
+  {
+   "name": "r3-slides",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, saturated but soft colours (violet, lilac, sunny yellow, mint teal, coral), rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a small presentation board on a wooden easel with a blank screen showing simple coloured shapes (a circle and bars). Single object centred, fully visible, plain pure white background (#FFFFFF) all the way to every edge and corner, no frame, no border, no vignette, no ground shadow, no people, no faces, no animals, no text, no letters, no numbers, square image.",
+   "ref": [
+    "images/gen/ref3/s-books.webp",
+    "images/gen/ref3/n-lib.webp",
+    "images/gen/ref3/i-medal.webp",
+    "images/gen/ref3/n-cal.webp"
+   ]
+  },
+  {
+   "name": "r3-audio",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, saturated but soft colours (violet, lilac, sunny yellow, mint teal, coral), rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a pair of rounded violet over-ear headphones. Single object centred, fully visible, plain pure white background (#FFFFFF) all the way to every edge and corner, no frame, no border, no vignette, no ground shadow, no people, no faces, no animals, no text, no letters, no numbers, square image.",
+   "ref": [
+    "images/gen/ref3/s-books.webp",
+    "images/gen/ref3/n-lib.webp",
+    "images/gen/ref3/i-medal.webp",
+    "images/gen/ref3/n-cal.webp"
+   ]
+  },
+  {
+   "name": "r3-video",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, saturated but soft colours (violet, lilac, sunny yellow, mint teal, coral), rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a rounded tablet screen showing a big white play triangle on a coral background. Single object centred, fully visible, plain pure white background (#FFFFFF) all the way to every edge and corner, no frame, no border, no vignette, no ground shadow, no people, no faces, no animals, no text, no letters, no numbers, square image.",
+   "ref": [
+    "images/gen/ref3/s-books.webp",
+    "images/gen/ref3/n-lib.webp",
+    "images/gen/ref3/i-medal.webp",
+    "images/gen/ref3/n-cal.webp"
+   ]
+  },
+  {
+   "name": "r3-course",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, saturated but soft colours (violet, lilac, sunny yellow, mint teal, coral), rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a traditional golden Ramadan lantern (fanous) with a small crescent moon on top and warm light inside. Single object centred, fully visible, plain pure white background (#FFFFFF) all the way to every edge and corner, no frame, no border, no vignette, no ground shadow, no people, no faces, no animals, no text, no letters, no numbers, square image.",
+   "ref": [
+    "images/gen/ref3/s-books.webp",
+    "images/gen/ref3/n-lib.webp",
+    "images/gen/ref3/i-medal.webp",
+    "images/gen/ref3/n-cal.webp"
+   ]
+  },
+  {
+   "name": "r3-sad",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, saturated but soft colours (violet, lilac, sunny yellow, mint teal, coral), rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a cute toy house built from colourful rounded toy blocks with a triangular roof. Single object centred, fully visible, plain pure white background (#FFFFFF) all the way to every edge and corner, no frame, no border, no vignette, no ground shadow, no people, no faces, no animals, no text, no letters, no numbers, square image.",
+   "ref": [
+    "images/gen/ref3/s-books.webp",
+    "images/gen/ref3/n-lib.webp",
+    "images/gen/ref3/i-medal.webp",
+    "images/gen/ref3/n-cal.webp"
+   ]
+  },
+  {
+   "name": "r3-mad",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW object in exactly the same visual style as the reference pictures: glossy soft 3D clay render, saturated but soft colours (violet, lilac, sunny yellow, mint teal, coral), rounded cute shapes, soft studio light, gentle highlights, children's educational app icon. Subject: a small cute building with a mint teal dome and an arched door, like a little school, no minaret text. Single object centred, fully visible, plain pure white background (#FFFFFF) all the way to every edge and corner, no frame, no border, no vignette, no ground shadow, no people, no faces, no animals, no text, no letters, no numbers, square image.",
+   "ref": [
+    "images/gen/ref3/s-books.webp",
+    "images/gen/ref3/n-lib.webp",
+    "images/gen/ref3/i-medal.webp",
+    "images/gen/ref3/n-cal.webp"
    ]
   }
  ]
