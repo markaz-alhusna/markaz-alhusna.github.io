@@ -4283,7 +4283,7 @@ a.r4-card:hover,.r4-pill:hover,.r4-note:hover,.r4-ann:hover{transform:translateY
 .r4-ring::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--card)}
 .r4-ring span{position:relative;font:900 27px Nunito,sans-serif}
 .r4-bars{display:flex;align-items:flex-end;gap:8px;height:96px}.r4-bars i{width:15px;height:var(--h);min-height:12px;border-radius:7px;background:#72C9AB}
-.r4-note{position:relative;display:block;padding:44px 18px 12px;background:url('img/rd3/g/note.webp') center/100% 100% no-repeat;color:var(--ink);text-decoration:none;min-height:186px;filter:drop-shadow(0 8px 10px rgba(8,63,65,.18))}
+.r4-note{position:relative;display:block;padding:44px 18px 12px;background:url('img/rd3/note.webp') center/100% 100% no-repeat;color:var(--ink);text-decoration:none;min-height:186px;filter:drop-shadow(0 8px 10px rgba(8,63,65,.18))}
 .r4-note h2{padding-bottom:8px;border-bottom:1.5px solid var(--line)}
 .r4-sr{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding:8px 0;border-bottom:1.5px solid var(--line)}
 .r4-sr span{background:#DCC5F2;border-radius:10px;padding:4px 10px;font:800 16px Nunito,sans-serif}.r4-sr b{font:600 17px/1.2 Nunito,sans-serif}.r4-sr small{display:none}
@@ -12821,7 +12821,7 @@ document.addEventListener('click', e=>{ const a=e.target.closest && e.target.clo
 /* ===== 07.12: садик 3 класс — кабинет по макетам Джамили (Desktop + Mobile) ===== */
 function r4View(o){
   const {me,c,th,first,subs,done,total,stars,crs,skb,sched,nextS,tab,pages,own,upNext,tasks,hrs,pct,nCrs,news1} = o;
-  const P=`img/rd3/${th}/`, I=(n,cl='')=>`<img class="${cl}" src="${P}${n}.webp" alt="" draggable="false">`;
+  const P=`img/rd3/${th}/`, I=(n,cl='')=>`<img class="${cl}" src="${['kid','logo','play-gr','play-pk'].includes(n)?P:'img/rd3/'}${n}.webp" alt="" draggable="false">`;
   const go = nextS?`data-act="hub-subj" data-id="${nextS.id}"`:'data-act="hub-go"';
   const tabsAll = [['home','Главная','s-book'],['crs','Мои занятия','n-book'],['task','Мои задания','n-task'],['msg','Сообщения','n-chat'],['lib','Библиотека','n-lib'],['cal','Календарь','n-cal'],['prog','Мой прогресс','s-star'],['grp','Моя группа','i-group'],['ach','Мои достижения','i-medal'],['news','Объявления','pin'],['set','Мой профиль','i-user']];
   const head = `<header class="r4-head">
@@ -12843,7 +12843,7 @@ function r4View(o){
   const schedC = `<a class="r4-note" href="#" data-rd="cal"><span class="r4-spiral" aria-hidden="true"></span><h2>Расписание</h2>${schedRows}</a>`;
   const taskC = `<div class="r4-card r4-tasks"><h2>Мои задания</h2><ul>${tasks.map(([t,ok])=>`<li><button type="button" ${go} class="${ok?'ok':''}"><i aria-hidden="true">${ok?'✓':''}</i><span>${t}</span></button></li>`).join('')}</ul>${I('pencil','r4-pencil')}</div>`;
   const SP=['sp-0','sp-1','sp-2','sp-3'];
-  const route = `<div class="r4-card r4-route"><h2>Мой маршрут</h2><div class="r4-spines">${subs.slice(0,6).map((x,i)=>`<button type="button" class="r4-sp" data-act="hub-subj" data-id="${x.id}" ${x.n?'':'disabled'} style="--sp:url('${P}${SP[i%4]}.webp')" title="${esc(x.name)}: ${x.n?x.p+'% пройдено':'скоро'}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1.3 6-1.3 9 .6 3-1.9 6-1.9 9-.6v13c-3-1.3-6-1.3-9 .6-3-1.9-6-1.9-9-.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6.1v13" stroke="currentColor" stroke-width="1.8"/></svg>${esc(x.name)}</span></button>`).join('')}</div><a class="r4-pb2" href="#" data-rd="crs">Все курсы <span aria-hidden="true">›</span></a></div>`;
+  const route = `<div class="r4-card r4-route"><h2>Мой маршрут</h2><div class="r4-spines">${subs.slice(0,6).map((x,i)=>`<button type="button" class="r4-sp" data-act="hub-subj" data-id="${x.id}" ${x.n?'':'disabled'} style="--sp:url('img/rd3/${SP[i%4]}.webp')" title="${esc(x.name)}: ${x.n?x.p+'% пройдено':'скоро'}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1.3 6-1.3 9 .6 3-1.9 6-1.9 9-.6v13c-3-1.3-6-1.3-9 .6-3-1.9-6-1.9-9-.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6.1v13" stroke="currentColor" stroke-width="1.8"/></svg>${esc(x.name)}</span></button>`).join('')}</div><a class="r4-pb2" href="#" data-rd="crs">Все курсы <span aria-hidden="true">›</span></a></div>`;
   const grp = `<div class="r4-card r4-row r4-grp">${I('i-group')}<div><h2>Моя группа</h2><a class="r4-yb r4-yb-s" href="#" data-rd="grp">Открыть <span aria-hidden="true">›</span></a></div></div>`;
   const achC = `<a class="r4-card r4-row r4-ach" href="#" data-rd="ach">${I('i-medal')}<h2>Мои достижения</h2><i aria-hidden="true">›</i></a>`;
   const ann = `<a class="r4-ann" href="#" data-rd="news"><div class="r4-ann-h">${I('pin')}<h2>Объявления</h2></div><div class="r4-ann-b">${I('i-game')}<span>${news1?esc(news1.title):'Пока новых объявлений нет'}</span><i aria-hidden="true">›</i></div></a>`;
