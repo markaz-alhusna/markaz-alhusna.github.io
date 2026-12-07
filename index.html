@@ -7730,12 +7730,12 @@ const app = $('#app');
 function go(route, extra={}){ Object.assign(S, extra, {route}); render(); window.scrollTo(0,0); }
 /* Боковое меню кабинетов сворачивается в узкую полоску с иконками (по умолчанию свёрнуто).
    Навела мышку — раскрылось поверх страницы; кнопка-стрелка закрепляет открытым или снова сворачивает. Выбор запоминается. */
-let SIDE_MINI = true; try{ SIDE_MINI = localStorage.getItem('alh-side')!=='open'; }catch(e){}
+let SIDE_MINI = true; try{ SIDE_MINI = localStorage.getItem('alh-side2')!=='open'; }catch(e){}
 document.documentElement.classList.toggle('side-mini', SIDE_MINI);
 const SIDE_TOG = () => `<button class="side-tog" type="button" aria-label="${SIDE_MINI?'Раскрыть меню':'Свернуть меню'}" title="${SIDE_MINI?'Закрепить меню открытым':'Свернуть меню'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
 document.addEventListener('click', e => { const b = e.target.closest('.side-tog'); if(!b) return; e.preventDefault(); e.stopPropagation();
   SIDE_MINI = !SIDE_MINI; document.documentElement.classList.toggle('side-mini', SIDE_MINI);
-  try{ localStorage.setItem('alh-side', SIDE_MINI?'mini':'open'); }catch(_){}
+  try{ localStorage.setItem('alh-side2', SIDE_MINI?'mini':'open'); }catch(_){}
   document.querySelectorAll('.side-tog').forEach(t=>{ t.setAttribute('aria-label', SIDE_MINI?'Раскрыть меню':'Свернуть меню'); t.title = SIDE_MINI?'Закрепить меню открытым':'Свернуть меню'; t.blur(); }); }, true);
 function render(){
   closeConfetti(); hideHand(); stopSay(); if(S.route!=='level') stopPraise(); ambientStop(); if(S.route!=='course') sjmStop(); s3Stop(); scStop();
