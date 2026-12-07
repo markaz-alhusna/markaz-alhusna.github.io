@@ -4454,6 +4454,18 @@ html[data-cab="pp"] .cs-box{background:#F7EBDC}html[data-cab="pp"] .cs-in{border
   html.r3-three.r4-on .kid-top .logo{display:none}
   html.r3-three .r4-head{justify-content:flex-end}
 }
+.r4-chk{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;border:2px solid #9C62D6;color:#fff;font:900 15px Nunito,sans-serif;flex:none;font-style:normal}.r4-chk.on{background:#3BB08F;border-color:#3BB08F}
+/* 07.12: в 3 классе всё в цветах 3 класса (без розового 1 класса и сиреневого 2 класса) */
+.r4-sub{--t0:#9C62D6;--t1:#49B8AF;--t2:#3BB08F;--t3:#F7C948}
+.r4-sub .r3-t0{border-top-color:#9C62D6}.r4-sub .r3-t1{border-top-color:#49B8AF}.r4-sub .r3-t2{border-top-color:#3BB08F}.r4-sub .r3-t3{border-top-color:#F7C948}
+.r4-sub .rd-card,.r4-sub .r3-card{background:#FFF7E9;border-color:#EADCC3}
+.r4-sub .rd-li{background:#E4F5ED!important;border:1.5px solid #CDEBDD!important;color:#083F41}
+.r4-sub .rd-dep.mine,.r4-sub .r3-dep.mine{background:#CDEBDD!important}
+.r4-sub .rd-here{background:#FDD86A;color:#083F41}
+.r4-sub .rd-more{color:#2F8F7A}
+/* 07.12: длинные названия уроков Сиры не вылезают; ﷺ — арабским шрифтом */
+.pp-now h1.pp-h-l{font-size:44px}.pp-now h1.pp-h-xl{font-size:36px}
+@media (max-width:760px){.pp-now h1.pp-h-l{font-size:30px}.pp-now h1.pp-h-xl{font-size:26px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -7763,6 +7775,8 @@ function render(){
   if(LIVE) scheduleSync();
 }
 function afterRender(){
+  try{ const R=document.querySelector('.pp, .sk'); if(R){ const w=document.createTreeWalker(R, NodeFilter.SHOW_TEXT); const L=[]; while(w.nextNode()){ const n=w.currentNode; if(n.nodeValue.includes('ﷺ') && !(n.parentElement&&n.parentElement.closest('.pp-saw,[lang=ar]'))) L.push(n); }
+    L.forEach(n=>{ const f=document.createDocumentFragment(); n.nodeValue.split('ﷺ').forEach((p,i)=>{ if(i){ const s=document.createElement('span'); s.className='pp-saw'; s.lang='ar'; s.textContent='ﷺ'; f.appendChild(s); } if(p) f.appendChild(document.createTextNode(p)); }); n.replaceWith(f); }); } }catch(_){}
   /* 01.12: всплывающие окна, подсказки, «Поиск» и полоса «Посмотреть как» — в стиле того кабинета, который открыт */
   try{ const sk=$('[data-skin]'); document.documentElement.dataset.cab = $('.panel.cab.jm') ? 'jm' : sk ? sk.dataset.skin : $('.rd3-g') ? 'rd3-g' : $('.rd3-b') ? 'rd3-b' : $('.rd2-g') ? 'rd2-g' : $('.rd2-b') ? 'rd2-b' : $('.rd-g') ? 'rd-g' : $('.rd-b') ? 'rd-b' : $('.sk.pp') ? 'pp' : ''; if(S.me && !S.viewAs) localStorage.setItem('alh-cab', document.documentElement.dataset.cab); }catch(_){}
   { const old=document.getElementById('cab-tools-root'); old&&old.remove(); const h=cabTools(); if(h){ const d=document.createElement('div'); d.id='cab-tools-root'; d.innerHTML=h; app.appendChild(d); } }
@@ -12957,7 +12971,11 @@ function r4View(o){
 
 function viewHubRauda(me, c){
   const th = genderOf(me)==='b' ? 'b' : 'g'; const P = `img/rd/${th}/`;
-  const im = (n, cls='') => `<img class="${cls}" src="${P}${n}.webp" alt="" draggable="false">`;
+  /* 07.12: в 3 классе на всех страницах — только иконки 3 класса */
+  const R3M = {'dep-s2':'r3-sad','dep-s':'r3-sad','dep-m2':'r3-mad','dep-m':'r3-mad','crs':'r3-course','osn':'r3-osn','tajweed':'r3-tajweed','arabic':'r3-arabic','prophets':'r3-prophets','a-star':'s-star','a-book':'s-book','a-mosque':'i-medal','a-cap':'i-medal','logo':null};
+  const im = (n, cls='') => c && c.n===3 && /^chk-/.test(n) ? `<i class="r4-chk${n==='chk-on'?' on':''} ${cls}" aria-hidden="true">${n==='chk-on'?'✓':''}</i>`
+    : c && c.n===3 && n in R3M ? `<img class="${cls}" src="${R4SRC(R3M[n]?`img/rd3/${R3M[n]}.webp`:`img/rd3/${th}/logo.webp`)}" alt="" draggable="false">`
+    : `<img class="${cls}" src="${P}${n}.webp" alt="" draggable="false">`;
   const first = (me.name||'').split(' ')[0];
   const subs = subjOf(me, c.id);
   const done = subs.reduce((a,x)=>a+x.d,0), total = subs.reduce((a,x)=>a+x.n,0);
@@ -12968,7 +12986,7 @@ function viewHubRauda(me, c){
   const stars = starsOf(me.id);
   const nCrs = crs.length + (skb?1:0);
   const nav = [['top','Главная','n-home'],[nCrs?'crs':'subj','Курсы','n-crs'],['subj','Задания','n-task'],['week','Календарь','n-cal'],['lib','Библиотека','n-lib'],['news','Сообщения','n-msg'],['ach','Достижения','n-ach'],['set','Настройки','n-set']];
-  const sIc = x => RD_IC[x.name] || (x.id==='obzh'?'obzh':x.id==='adab'?'adab':x.id==='tajweed'?'tajweed':'osn');
+  const sIc = x => (c && c.n===3 ? (/таджвид/i.test(x.name)?'tajweed':/араб/i.test(x.name)?'arabic':/пророк/i.test(x.name)?'prophets':'osn') : null) || RD_IC[x.name] || (x.id==='obzh'?'obzh':x.id==='adab'?'adab':x.id==='tajweed'?'tajweed':'osn');
   const DS = ['ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС'];
   const subjCards = subs.map((x,i)=>`<article class="rd-card rd-subj" style="--i:${i}">
       <div class="rd-ct">${im(sIc(x),'rd-ic')}<span class="rd-badge">${x.n?(x.d>=x.n?'Пройдено':x.d?'Идёт':'Новое'):'Скоро'}</span></div>
@@ -13048,7 +13066,9 @@ function viewHubRauda(me, c){
   /* ===== 02.12: садик 2 класс — свой кабинет по макетам Джамили (Desktop + Mobile) ===== */
   if(c.n===3) return r4View({me,c,th,first,subs,done,total,stars,crs,skb,sched,nextS,tab,pages,own,upNext,tasks,hrs,pct,nCrs,news1});
   if(c.n===2){
-    const P2=`img/rd2/${th}/`, i2=(n,cl='')=>`<img class="${cl}" src="${P2}${n}.webp" alt="" draggable="false">`;
+    /* 07.12: в 3 классе все иконки — из набора 3 класса */
+    const R3I = {'i-bell':'i-bell','i-game':'i-game','i-group':'i-group','i-medal':'i-medal','i-user':'i-user','i-chat':'n-chat','i-mega':'pin','i-cap':'r3-course','i-books':'r3-mad','i-bars3':'s-star','r-all':'s-books','r-osn':'r3-osn','r-tajweed':'r3-tajweed','r-arabic':'r3-arabic','r-prophets':'r3-prophets','dep-sad':'r3-sad','i-quran':'r3-tajweed','i-book':'r3-osn'};
+    const P2=`img/rd2/${th}/`, i2=(n,cl='')=> c.n===3 && (R3I[n]||n==='logo') ? `<img class="${cl}" src="${R4SRC(n==='logo'?`img/rd3/${th}/logo.webp`:`img/rd3/${R3I[n]}.webp`)}" alt="" draggable="false">` : `<img class="${cl}" src="${P2}${n}.webp" alt="" draggable="false">`;
     const rIc = x => ({'Основы религии':'r-osn','Таджвид':'r-tajweed','Адаб':'r-adab','ОБЖ':'r-obzh'})[x.name] || (/войск/i.test(x.name)?'r-obzh':/хадис/i.test(x.name)?'i-book':'r-osn');
     const sIc2 = nm => /таджвид/i.test(nm)?'i-quran':'i-book';
     const go = nextS?`data-act="hub-subj" data-id="${nextS.id}"`:'data-act="hub-go"';
@@ -13105,7 +13125,7 @@ function viewHubRauda(me, c){
       .map(([ic,t,d],i)=>card('r2-sc r2-h'+i,t,`<img class="r2-lib-ic" src="img/rd/${th}/${ic}.webp" alt="" draggable="false"><span class="r2-tag">Скоро</span><small class="r2-sm">${d}</small>`)).join('');
     const newsCards = newsFor(me).map(n=>`<article class="r2-card r2-news"><div class="r2-cb">${i2('i-mega','r2-news-ic')}<div><b>${esc(n.title)}</b>${n.text?`<p>${esc(n.text)}</p>`:''}<small>${n.date?newsDate(n.date):''}</small></div></div></article>`).join('');
     const achCards = ach.map(([,t,ok],i)=>card('r2-sc r2-h'+(i%4)+(ok?'':' r2-off'),t,`${i2('i-medal','r2-ach-big')}<small class="r2-sm">${ok?'Получено':'Ещё впереди'}</small>`)).join('');
-    const depCards2 = [['s','r-osn'],['m','i-books'],['z','i-cap']].map(([d,ic],i)=>{ const D=DEP_INFO[d], mine=d==='s';
+    const depCards2 = [['s',c.n===3?'dep-sad':'r-osn'],['m','i-books'],['z','i-cap']].map(([d,ic],i)=>{ const D=DEP_INFO[d], mine=d==='s';
       return `<button type="button" class="r2-card r2-sc r2-h${i+1} r2-dep" data-site="${DEP_SITE[d]}"><span class="r2-ch">${D.name}</span><span class="r2-cb">${i2(ic,'r2-sc-ic')}<small class="r2-sm">${D.age}</small><span class="r2-ar" lang="ar">${D.ar}</span>${mine?'<span class="r2-tag">Ты здесь</span>':''}<span class="r2-btn">Прочитать о разделе</span></span></button>`; }).join('');
     const schoolSec2 = sec('school','AL-HUSNA','Наша школа','Нажми на отдел, чтобы прочитать о нём на сайте школы.',`<div class="r2-pg">${depCards2}</div>`);
     const tabs2map = {
@@ -14745,9 +14765,43 @@ document.addEventListener('click', e=>{ const el=e.target.closest && e.target.cl
   confirmBox('Удалить материал?', esc(m.title), 'Удалить', ()=>{ DB.tmaterials=DB.tmaterials.filter(x=>x.id!==m.id); tSave(actor()); render(); toast('Материал удалён'); });
 });
 
+/* 07.12 (Меля): Сира садика («Рауда») — по «Карте курса сиры для Рауды. Блок 1 (Рамадан)», истории 1–30.
+   [название, место, [находка, название, пояснение], доброе дело, фон, проверка, картинка остановки]. Мадраса пока на прежнем списке SIRA_DAYS. */
+const SIRA_RAUDA = [
+  ['Описание Пророка ﷺ в Таурате','mecca',['book','Старая книга','Ещё до его рождения в прежних Писаниях было описание последнего Пророка ﷺ.'],'Скажи «Бисмиллях» и начни наш курс вместе с мамой.','night',[],'pp-01'],
+  ['Дуа Ибрахима, весть Исы, сон Амины','mecca',['star','Добрая весть','Пророк Ибрахим просил Аллаха о нём, пророк Иса сообщил о нём радостную весть, а его мама Амина видела свет.'],'Сделай дуа за маму и папу.','night',[],'pp-02'],
+  ['Колодец Замзам','mecca',['jug','Вода Замзам','Дедушка Пророка ﷺ Абдуль-Мутталиб заново откопал колодец Замзам.'],'Пей воду сидя и скажи «Бисмиллях».','wind',[],'pp-03'],
+  ['Выкуп Абдуллаха','mecca',['star2','Сто верблюдов','За Абдуллаха, папу Пророка ﷺ, дали выкуп — сто верблюдов.'],'Выполни сегодня своё обещание.','wind',[],'pp-04'],
+  ['Год слона','mecca',['rock','Камешки птиц','Аллах послал птиц с камешками и защитил Каабу от войска со слонами.'],'Помоги маме накрыть на стол к ифтару.','wind',[],'s-elephant'],
+  ['Рождение Пророка ﷺ','mecca',['star','Радостная весть','В Году слона в Мекке родился наш Пророк ﷺ.'],'Скажи «Альхамдулиллях» после еды.','night',[],'s-cloth'],
+  ['Халима берёт сироту','desert',['milk','Кормилица Халима','Халима взяла к себе малыша-сироту и стала его кормилицей.'],'Позаботься о том, кто младше.','wind',[],'s-tent'],
+  ['Благословение у бану Саад','desert',['milk','Много молока','Когда малыш появился у Халимы, в её доме стало много молока и бараки.'],'Поделись угощением с братом или сестрой.','wind',[],'pp-08'],
+  ['Пребывание у бану Саад','desert',['dune','Жизнь в пустыне','Маленьким он рос в пустыне у бану Саад, где чистый воздух и простая жизнь.'],'Помоги дома без просьбы.','wind',[],'pp-09'],
+  ['Рассечение груди','desert',['drop','Чистое сердце','Когда он был маленьким, Аллах очистил его сердце.'],'Не держи сегодня обиду в сердце.','wind',[],'pp-10'],
+  ['Смерть Амины','road',['moon','Тихая дорога','Мама Амина умерла в пути, в местечке Абва. Ему было шесть лет.'],'Обними маму и скажи, что любишь её.','night',[],'pp-11'],
+  ['Любовь дедушки','mecca',['rug','Коврик у Каабы','Дедушка Абдуль-Мутталиб очень любил его и сажал рядом с собой на свой коврик.'],'Посиди с дедушкой или бабушкой, позвони им.','wind',[],'pp-12'],
+  ['Смерть дедушки','mecca',['moon','Тихий вечер','Когда ему было восемь лет, умер дедушка, и о нём стал заботиться дядя Абу Талиб.'],'Сделай дуа за своих близких.','night',[],'pp-13'],
+  ['Забота дяди','mecca',['house','Дом дяди','Дядя Абу Талиб любил его как родного сына и заботился о нём.'],'Скажи «Джазакаллаху хайран» тому, кто о тебе заботится.','wind',[],'pp-14'],
+  ['Путешествие в Шам','road',['dune','Караван','Вместе с дядей он отправился с торговым караваном в Шам.'],'Прочитай с мамой дуа перед выходом из дома.','wind',[],'pp-15'],
+  ['Союз благородных (Хильф аль-Фудуль)','mecca',['envelope','Договор','Люди договорились защищать обиженных, и Пророк ﷺ был вместе с ними.'],'Заступись за того, кого обижают.','wind',[],'s-scales'],
+  ['Женитьба на Хадидже','mecca',['house','Тёплый дом','Хадиджа увидела его честность и стала его женой.'],'Скажи маме доброе слово.','night',[],'pp-17'],
+  ['Зейд в доме Пророка ﷺ','mecca',['house','Добрый дом','Мальчик Зейд жил в доме Пророка ﷺ, и к нему относились с добротой.'],'Встреть гостей с улыбкой.','wind',[],'pp-18'],
+  ['Выбор Зейда','mecca',['key','Выбор Зейда','Когда за Зейдом приехали родные, он выбрал остаться с Пророком ﷺ.'],'Скажи сегодня только правду.','wind',[],'pp-19'],
+  ['Ни разу не поклонился идолу','mecca',['kaaba','Только Аллаху','Даже до пророчества он ни разу не поклонился идолу.'],'Скажи «Ла иляха илля-Ллах».','wind',[],'s-mecca'],
+  ['Пророк ﷺ берёт к себе Али','mecca',['bread','Общий хлеб','Когда было трудно, Пророк ﷺ взял к себе маленького Али, чтобы помочь дяде.'],'Поделись едой или игрушкой.','wind',[],'pp-21'],
+  ['Курайшиты заново строят Каабу','mecca',['rock','Камни Каабы','Курайшиты заново строили Каабу, и Пророк ﷺ носил камни вместе со всеми.'],'Помоги в общем деле дома.','wind',[],'pp-22'],
+  ['Кто положит Чёрный камень?','mecca',['rock','Чёрный камень','Он мудро помирил людей: положил камень на ткань, и все вместе подняли его.'],'Помири двух друзей или уступи в споре.','wind',[],'pp-23'],
+  ['Уединение в пещере Хира','hira',['mountain','Гора Хира','Он поднимался в пещеру Хира, чтобы поминать Аллаха в тишине.'],'Посиди тихо минутку и поблагодари Аллаха.','night',[],'s-cave'],
+  ['«Читай!»','hira',['book','Первое слово','Первое слово откровения было «Читай!».'],'Послушай аят вместе с мамой.','night',[],'pp-24'],
+  ['«Аллах никогда не опозорит тебя»','mecca',['jug','Слова поддержки','Хадиджа успокоила его: «Аллах никогда не опозорит тебя».'],'Поддержи добрым словом того, кому грустно.','night',[],'pp-26'],
+  ['Встреча с Варакой ибн Науфалем','mecca',['book','Учёный Варака','Хадиджа привела его к своему родственнику Вараке, и тот сказал, что к нему пришло откровение, как к пророку Мусе.'],'Задай маме вопрос о том, что хочешь узнать.','night',[],'pp-27'],
+  ['Перерыв в откровении','hira',['moon','Ожидание','Какое-то время откровение не приходило, и он ждал.'],'Потерпи сегодня, если что-то не получается.','night',[],'pp-28'],
+  ['Первыми поверили родные','mecca',['star','Первые звёздочки','Первыми уверовали самые близкие: Хадиджа, Али и Зейд.'],'Улыбнись брату или сестре.','wind',[],'pp-29'],
+  ['Абу Бакр не сомневался','mecca',['star2','Верный друг','Его друг Абу Бакр сразу поверил ему и не сомневался.'],'Не подводи друга, который тебе верит.','wind',[],'pp-30'],
+];
 /* ===== Сира для детей: Рауда и Мадраса (черновик 30.11.2026) ===== */
 const SK_BR = {
-  s: { name:'Рауда', title:'История Пророка ﷺ', sub:'Путешествие для малышей: смотрим мультик и играем', pick:SIRA_DAYS.map((_,i)=>i), grid:2 },
+  s: { name:'Рауда', title:'История Пророка ﷺ', sub:'Путешествие для малышей: смотрим мультик и играем', pick:SIRA_RAUDA.map((_,i)=>i), grid:2 },
   m: { name:'Мадраса', title:'Сира Пророка ﷺ', sub:'Жизнь Пророка ﷺ от Мекки до Медины: мультики, игры, задания', pick:SIRA_DAYS.map((_,i)=>i), grid:3 }
 };
 const SK_PLACE = { mecca:'Мекка', desert:'Пустыня', hira:'Гора Хира', habasha:'Абиссиния', taif:'Таиф', sky:'Ночное небо', aqaba:'Акаба', thawr:'Гора Саур', road:'Дорога в Медину', quba:'Куба', medina:'Медина', badr:'Бадр', uhud:'Ухуд', khandaq:'Медина', hudaybiya:'Худайбия' };
@@ -14759,7 +14813,7 @@ DB.siraKids = DB.siraKids || {}; Object.keys(SK_KIDS).forEach(k=>{ DB.siraKids[k
 DB.siraKids.access = DB.siraKids.access || { classes: LIVE ? [] : ['s1','s1b','m1','b1'], members:[] };
 const skAllowed = u => { const A=DB.siraKids.access||{}; return (A.classes||[]).includes(u.classId) || (A.members||[]).includes(u.id); };
 const skImg = k => `sira/${k}.jpg`;
-function skLessons(b){ return SK_BR[b[0]].pick.map(i=>{ const d=SIRA_DAYS[i]; return { t:d[0], place:d[1], find:{ic:d[2][0], n:d[2][1], note:d[2][2]}, sunna:d[3], check:d[5]||[] }; }); }
+function skLessons(b){ const SRC = b[0]==='s' ? SIRA_RAUDA : SIRA_DAYS; return SK_BR[b[0]].pick.map(i=>{ const d=SRC[i]; return { t:d[0], place:d[1], find:{ic:d[2][0], n:d[2][1], note:d[2][2]}, sunna:d[3], check:d[5]||[], img:d[6]||'' }; }); }
 const skKey = (b,i) => `SK:${b}:${i}`;
 const skStars = (uid,b,i) => ((DB.progress[uid]||{})[skKey(b,i)])||0;
 function skBranchFor(u){ if(!u) return null; if(u.role!=='student') return SK_KIDS[S.skBr] ? S.skBr : 's-g'; const c=cls(u.classId); if(!c || !skAllowed(u)) return null;
@@ -14784,6 +14838,7 @@ function skRail(b, cur){
 /* ===== 05.12: «Путь Пророка ﷺ» для садика — по макету Джамили ===== */
 const PP = 'img/pp/';
 function ppIc(l, i){
+  if(l.img) return l.img;
   const fixed = ['s-mecca','s-elephant','s-cloth','s-tent','s-scales'];
   if(i < fixed.length) return fixed[i];
   const t = l.t + ' ' + l.place;
@@ -14810,7 +14865,7 @@ function viewSiraPP(me, b){
   const pc=Math.round(nDone/L.length*100); const nx=L[cur+1];
   const nxOpen = nx && (done[cur] || staff);
   const stops = L.map((x,i)=>{ const open = i===0 || done[i-1] || staff; return `${i?'<i class="pp-dots" aria-hidden="true"></i>':''}<button type="button" class="pp-stop${done[i]?' done':''}${i===cur?' cur':''}" data-act="sk-les" data-i="${i}" ${open?'':'disabled'} aria-label="${i+1}. ${esc(x.t)}">
-      <span class="pp-si"><img src="${PP}${ppIc(x,i)}.webp" alt="" draggable="false">${open?'':`<img class="pp-lk" src="${PP}lock.webp" alt="">`}${done[i]?`<em>${'★'.repeat(done[i])}</em>`:''}</span>
+      <span class="pp-si"><img src="${R4SRC(PP+ppIc(x,i)+'.webp')}" alt="" draggable="false">${open?'':`<img class="pp-lk" src="${PP}lock.webp" alt="">`}${done[i]?`<em>${'★'.repeat(done[i])}</em>`:''}</span>
       <span class="pp-sl"><i>${i+1}.</i><b>${esc(x.t)}</b></span></button>`; }).join('');
   const games = ['quiz','order','memory','puzzle'].map(g=>{ const i=L.findIndex((_,k)=>skGameKind(L,k)===g); const open = i>=0 && (done[i] || staff || i===cur);
     return `<button type="button" class="pp-g" data-act="sk-les" data-i="${i}" data-part="game" ${i<0?'disabled':''}><img src="${PP}g-${g}.webp" alt=""><span>${SK_GAME_NAME[g]}</span></button>`; }).join('');
@@ -14819,7 +14874,7 @@ function viewSiraPP(me, b){
       <section class="pp-top" id="sk-top">
         <div class="pp-isl"><img class="pp-isl-m" src="${PP}island.webp" alt=""><div class="pp-title-pill"><b>Путь Пророка <span class="pp-saw" lang="ar">ﷺ</span></b><span>${L.length} ${plural(L.length,'остановка','остановки','остановок')}</span></div></div>
         <div class="pp-now">
-          <h1>${esc(l.t)}</h1>
+          <h1 class="${l.t.length>34?'pp-h-xl':l.t.length>20?'pp-h-l':''}">${esc(l.t)}</h1>
           <span class="pp-les">Урок ${cur+1}</span>
           <button type="button" class="pp-watch" data-act="sk-les" data-i="${cur}"><i>${SKI.play}</i><span>${done[cur]?'Смотреть ещё раз':'Смотреть мультик'}</span></button>
           ${me.role==='student'?`<p class="pp-hi">Ас-саляму алейкум, ${esc(me.name.split(' ')[0])}!</p>`:''}
@@ -14827,7 +14882,7 @@ function viewSiraPP(me, b){
         <div class="pp-col">
           <article class="pp-card pp-my"><h2>Мой путь</h2><div class="pp-my-in"><div class="pp-ring" style="--p:${pc}"><span class="tnum">${pc}%</span></div>
             <ul><li>${SKI.film}<span><b class="tnum">${nDone}</b> из ${L.length} ${plural(L.length,'урока','уроков','уроков')}</span></li><li class="pp-st">${SKI.star}<span><b class="tnum">${stars}</b> ${plural(stars,'звезда','звезды','звёзд')}</span></li><li class="pp-fw"><i>»</i><span><b class="tnum">${L.length-nDone}</b> впереди</span></li></ul></div></article>
-          ${nx?`<button type="button" class="pp-card pp-next" data-act="sk-les" data-i="${cur+1}" ${nxOpen?'':'disabled'}><small>Следующая остановка</small><span class="pp-next-in"><img src="${PP}${ppIc(nx,cur+1)}.webp" alt=""><i></i><b>${esc(nx.t)}</b>${nxOpen?'<em>›</em>':`<img class="pp-lk2" src="${PP}lock.webp" alt="">`}</span></button>`:''}
+          ${nx?`<button type="button" class="pp-card pp-next" data-act="sk-les" data-i="${cur+1}" ${nxOpen?'':'disabled'}><small>Следующая остановка</small><span class="pp-next-in"><img src="${R4SRC(PP+ppIc(nx,cur+1)+'.webp')}" alt=""><i></i><b>${esc(nx.t)}</b>${nxOpen?'<em>›</em>':`<img class="pp-lk2" src="${PP}lock.webp" alt="">`}</span></button>`:''}
         </div>
       </section>
       <section class="pp-path" id="sk-path" aria-label="Путь Пророка, ${L.length} остановок"><div class="pp-track">${stops}</div></section>
