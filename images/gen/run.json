@@ -1,14 +1,316 @@
 {
- "try": 4,
+ "try": 5,
  "jobs": [
   {
-   "name": "r3-osn2",
+   "name": "pp-01",
    "models": [
     "google/gemini-2.5-flash-image"
    ],
-   "prompt": "Edit the reference picture: keep EXACTLY the same open book icon (same glossy soft 3D clay style, same colours, same angle, same layered colourful pages underneath, same pure white background), but REMOVE the crescent moon completely. Where the crescent was, show the open pages of the book with the same soft rounded text lines continuing across both pages and the centre fold. No moon, no symbols, no letters, no faces, nothing else added.",
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: an old rolled parchment scroll tied with a cord, lying next to a closed old leather book.",
    "ref": [
-    "images/gen/ref3/osn-old.png"
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-02",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: a calm night: a deep blue small sky dome over the island with a few soft stars and a soft warm glow of light shining on the horizon over tiny distant palaces.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-03",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: an old round stone water well with a wooden frame, rope and a bucket full of clear water.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-04",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: many camel footprints in the sand going in one direction and a coiled camel rope halter lying beside them.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-08",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: a lush green desert oasis meadow with fresh grass and a clay jug overflowing with white milk.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-09",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: soft golden sand dunes with a small black Bedouin goat-hair tent far away and a palm tree, clear morning.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-10",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: a shining golden basin filled with clear water standing on the sand.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-11",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: a quiet narrow desert road between low hills at sunset, a single small acacia tree by the road.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-12",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: a woven carpet rug spread on the ground in the shade, with a cushion on it, the black cube of the Kaaba small in the background.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-13",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: an evening scene: a small old oil lamp glowing softly on a stone step, calm dusk sky colours.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-14",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: a small cosy old Meccan mud-brick house with a wooden door and a lantern hanging by the door.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-15",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: a trade caravan route: bundles of goods, sacks and rolled carpets loaded on the ground next to a big shady tree, road going into the distance.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-17",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: a beautiful warm home interior corner: soft cushions, a low table with a plate of dates and a glowing lamp.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-18",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: an open wooden doorway of an old house with warm light inside and a pair of small sandals at the threshold.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-19",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: a desert road that splits into two paths, one path leading to a small warm house with light.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-21",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: a low wooden table with round flat bread and a bowl of dates, shared meal.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-22",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: big cut stone blocks stacked for building, a wooden ladder and simple building tools, a partly built stone wall.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-23",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: a large cloth spread out on the ground with its four corners lifted up, a black smooth stone resting in the middle of the cloth.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-24",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: a mountain at night with a soft beam of gentle light coming from the sky onto its peak, starry sky, small cave opening on the mountain.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-26",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: a thick soft woolen cloak blanket folded neatly next to a glowing oil lamp.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-27",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: a stack of old books and scrolls with an oil lamp on a wooden shelf.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-28",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: quiet rocky mountains at early dawn with a soft pale sky, calm and peaceful.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-29",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: a small house at night with warm glowing windows and a few stars above.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
+   ]
+  },
+  {
+   "name": "pp-30",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: a crescent moon and a glowing Ramadan lantern above a tiny view of Mecca houses with the black cube of the Kaaba.",
+   "ref": [
+    "images/gen/refpp/s-mecca.png",
+    "images/gen/refpp/s-elephant.png",
+    "images/gen/refpp/s-tent.png",
+    "images/gen/refpp/s-cave.png"
    ]
   }
  ]
