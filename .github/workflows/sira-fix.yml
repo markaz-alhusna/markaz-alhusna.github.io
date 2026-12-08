@@ -53,4 +53,4 @@ jobs:
         if: always()
         run: |
           git config user.name "al-husna-bot"; git config user.email "actions@users.noreply.github.com"
-          git add sira/assets; git diff --cached --quiet || (git commit -m "Сира: правки озвучки" && (for t in 1 2 3 4 5; do git pull --rebase -q origin sira-video && git push origin HEAD:sira-video && break; sleep 5; done))
+          git add sira/assets ':!sira/assets/subscription-*.json'; git diff --cached --quiet || (git commit -m "Сира: правки озвучки" && (for t in 1 2 3 4 5; do { git pull --rebase -X theirs -q origin sira-video || { git rebase --abort; false; }; } && git push origin HEAD:sira-video && break; sleep 5; done))
