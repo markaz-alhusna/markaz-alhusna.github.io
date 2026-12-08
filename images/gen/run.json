@@ -1,25 +1,25 @@
 {
- "try": 7,
+ "try": 8,
  "jobs": [
   {
-   "name": "kid3-g",
+   "name": "kid3-g2",
    "models": [
     "google/gemini-2.5-flash-image"
    ],
    "ref": [
     "images/gen/ref3k/kid-g.png"
    ],
-   "prompt": "Edit the reference picture. Keep EXACTLY the same character, same soft 3D clay style, same face without any facial features (blank face), same pose, same colours, same backpack, same clothes and same pure white background. Change ONLY one thing: make her cream skirt/dress longer so it reaches all the way down to the ground and covers the feet; only the tips of the shoes may peek out. Nothing else changes."
+   "prompt": "Edit the reference picture. Keep EXACTLY the same character, same soft 3D clay style, same blank face without any facial features, same pose, same colours, same backpack, same jacket and same pure white background. Change ONLY the length of her long cream skirt: extend the hem lower so it touches the floor and completely hides the shoes and feet; the skirt falls in soft folds onto the ground, maxi length. Nothing else changes."
   },
   {
-   "name": "kid3-b",
+   "name": "kid3-b2",
    "models": [
     "google/gemini-2.5-flash-image"
    ],
    "ref": [
     "images/gen/ref3k/kid-b.png"
    ],
-   "prompt": "Edit the reference picture. Keep EXACTLY the same character, same soft 3D clay style, same face without any facial features (blank face), same pose, same colours, same backpack, same clothes and same pure white background. Change ONLY one thing: make his beige trousers a little shorter so they end clearly above the ankle bones and a bit of the ankles/white socks is visible above the shoes. Nothing else changes."
+   "prompt": "Edit the reference picture. Keep EXACTLY the same character, same soft 3D clay style, same blank face without any facial features, same pose, same colours, same backpack, same jacket and same pure white background. Keep his LONG full-length beige trousers (NOT shorts, NOT cropped at the calf, no rolled cuffs). Change ONLY the very bottom: the trouser hems should end about 3 cm above the ankle bone, so a small strip of white sock is visible between the hem and the shoe. The trousers still cover the whole leg down to just above the ankle. Nothing else changes."
   }
  ]
 }
