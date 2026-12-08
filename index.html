@@ -4466,6 +4466,104 @@ html[data-cab="pp"] .cs-box{background:#F7EBDC}html[data-cab="pp"] .cs-in{border
 /* 07.12: длинные названия уроков Сиры не вылезают; ﷺ — арабским шрифтом */
 .pp-now h1.pp-h-l{font-size:44px}.pp-now h1.pp-h-xl{font-size:36px}
 @media (max-width:760px){.pp-now h1.pp-h-l{font-size:30px}.pp-now h1.pp-h-xl{font-size:26px}}
+/* 08.12: ребёнок не заходит на «Продолжить урок» и на кнопки разделов */
+@media (min-width:1101px){
+  .r4-only-d .r4-top{grid-template-columns:372px minmax(0,1fr) 266px}
+  .r4-only-d .r4-kid{left:0;height:236px}
+  .r4-only-d .r4-lab{left:max(28%,130px)}
+}
+.r4-only-d .r4-hello{position:relative;z-index:3}
+.r4-only-d .r4-cont{z-index:3}
+@media (min-width:761px) and (max-width:1100px){ .r4-only-d .r4-kid{left:48px} }
+@media (min-width:761px){ html.r3-three .rd3.r4{width:calc(100% - 76px)!important;box-sizing:border-box} html:not(.side-mini).r3-three .rd3.r4{width:calc(100% - 240px)!important} html.r3-three .rd3.r4 .r4-main{min-width:0} }
+html.r3-three .rd3.r4 .r4-nav .r4-pill{min-width:0;flex-shrink:1}html.r3-three .rd3.r4 .r4-nav .r4-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.r3-three .rd3.r4{display:block}
+html.r3-three .rd3.r4 .r4-main{width:100%;box-sizing:border-box}
+html.r3-three .rd3.r4 .r4-main{container-type:inline-size}
+@container (max-width:1090px){
+  .r4-top{grid-template-columns:300px minmax(0,1fr)}.r4-top .r4-stats{grid-column:1/-1}
+  .r4-nav{flex-wrap:wrap}.r4-pill{flex:1 1 30%}.r4-vl{display:none}
+  .r4-grid{grid-template-columns:1fr 1fr;grid-template-areas:"prog sched" "tasks route" "jour route" "grp ann" "ach ann"}
+  .r4-search{width:200px}
+  .r4-only-d .r4-top{grid-template-columns:300px minmax(0,1fr)}
+  .r4-only-d .r4-kid{left:48px;height:236px}
+}
+@container (max-width:1260px){ .r4-nav{gap:8px} .r4-pill{padding-left:6px;padding-right:10px;gap:6px;font-size:16px} .r4-pill img{width:34px;height:34px} }
+/* 08.12: у мальчика и девочки одинаково — приветствие всегда в 2 строки, предметы не заходят на ребёнка; карандаш не на тексте */
+.r4-only-d .r4-hello{font-size:34px!important}
+.r4-only-d .r4-hello .r4-h1{display:block;white-space:nowrap}
+.r4-only-d .r4-hello span:last-child{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r4-only-d .r4-lab{left:max(36%,176px)!important}
+.r4-tasks{overflow:visible}
+.r4-tasks ul{max-width:none;padding-right:8px}
+.r4-pencil{height:96px;right:6px;top:-18px;transform:rotate(28deg);pointer-events:none}
+/* 08.12: кнопка ▶ рядом с «Продолжить урок», а не поверх; отступ до кнопок разделов; журнал 2×2 */
+.r4-only-d .r4-cont{gap:12px}
+.r4-only-d .r4-play{position:static;transform:none;flex:none}
+.r4-only-d .r4-hl{padding-bottom:18px}
+.r4-only-d .r4-nav{margin-top:6px}
+.r4-jour .att-mini{grid-template-columns:repeat(2,minmax(0,1fr))}
+.r4-jour .att-mini .am{padding:8px 6px}
+.r4-jour .att-mini .am small{font-size:12px;hyphens:none;overflow-wrap:normal}
+html.r3-three .r4-only-d .r4-kid{margin-left:36px}
+.r4-stats b{white-space:nowrap}
+/* 08.12: 3 класс — компьютер: прежняя главная; телефон: новый длинный экран */
+.r4-only-m{display:none}
+@media (max-width:760px){
+  .r4-only-m{display:block}
+  .rd3.r4.rd-t-home{display:none!important}
+}
+/* ===== 08.12: садик 3 класс — новая главная по макету Джамили (Desktop + Mobile, Амина и Юсуф) ===== */
+.rd.rd2.r3.r4h{--bg:#E4F5ED;--hero:transparent;--chip:#FFF7EA;--chipT:#2B1C2D;--helloC:#083F41;--clsC:#083F41;--btn2B:transparent;--btn2T:#2B1C2D;--card:#FFF7EA;--ink:#0E3B3D;--mut:#6C7470;--kick:#4F6A66;
+  --t0:#9C62D6;--t1:#3F95DA;--t2:#4FAE79;--t3:#E8676A;--pill:#F4E8D6;--go:#FFD75B;--goT:#0E3B3D;--bdg:#F6D9A8;--mine:#FFF7EA;--nbar:#49B8AF;--sh:0 10px 22px -14px rgba(8,63,65,.45),0 2px 6px -3px rgba(8,63,65,.15)}
+.rd.rd2.r3.r4h.r4h-b{--bg:#49B8AF;--helloC:#FFFFFF;--clsC:#FFFFFF;--kick:#0E3B3D}
+.rd.rd2.r3.r4h .r3-btn2{background:#FFF7EA;color:#2B1C2D;border:0;box-shadow:0 8px 14px -8px rgba(8,63,65,.45)}
+.r4h .r3-btn{background:#FFD75B;color:#0E3B3D}
+.r4h .r3-chips span{box-shadow:0 4px 8px -5px rgba(8,63,65,.4)}
+.r4h .r3-hero.r3-only-d{height:560px;box-shadow:none;background:transparent;overflow:visible;margin-top:-20px}
+.r4h .r3-hero-l{padding:70px 0 0 34px;width:min(470px,40%)}
+.r4h .r3-hero .r3-blob{left:auto;right:0;top:0;width:min(640px,48%)}
+.r4h .r3-hero .r3-kid{left:min(400px,32%);bottom:0;width:auto;height:540px}
+.r4h .r3-name{text-align:center;text-shadow:none}
+.r4h-stats{position:absolute;right:0;top:320px;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);background:#FFF7EA;border-radius:22px;padding:14px 10px;box-shadow:var(--sh);width:min(640px,48%)}
+.r4h-stats>div{display:flex;align-items:center;gap:10px;padding:6px 12px}.r4h-stats>div+div{border-left:1.5px solid #EADCC3}
+.r4h-stats img{width:36px;height:36px;object-fit:contain}.r4h-stats b{display:block;font:900 22px/1 Nunito,sans-serif;color:#0E3B3D}.r4h-stats small{font:700 15px Nunito,sans-serif;color:#0E3B3D}
+.r4h .r3-subj{padding-top:52px;overflow:visible}
+.r4h-tab{position:absolute;left:-6px;top:-22px;width:calc(100% - 30px);max-width:280px;height:54px;background:var(--tab) left center/100% 100% no-repeat;display:flex;align-items:center;padding:0 40px 6px 30px;filter:drop-shadow(0 4px 4px rgba(40,30,60,.18))}
+.r4h-tab span{color:#fff;font:900 19px/1.1 Nunito,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.18)}
+.r4h-badge{display:inline-block;margin-bottom:8px}
+.r4h .r3-g4{row-gap:44px;padding-top:18px}
+.r4h .r3-wk-ic{display:none}
+.r4h .r3-wk b{background:#DCC5F2;color:#2B1C2D;border-radius:999px;padding:2px 12px;display:inline-block;width:max-content}
+.r4h .r3-crs .r3-go{background:#9D64C9;color:#fff;width:100%;justify-content:center}
+.r4h .r3-news{background:#FFF2D1;display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:center}
+.r4h .r3-news>*:not(.r4h-nic){grid-column:2}.r4h-nic{grid-row:1/span 4;width:72px;height:auto}
+.r4h .r3-dep{background:#FFF7EA;text-decoration:none;color:inherit}
+.r4h .r3-dep.mine .r3-badge{background:#F6D9A8}
+.r4h-open{margin-left:auto;background:#FFD75B;color:#0E3B3D;border-radius:999px;padding:6px 16px;font:800 14px Nunito,sans-serif;text-decoration:none;box-shadow:0 6px 10px -6px rgba(120,80,20,.6)}
+.r4h .r4h-x .r3-more{margin-left:auto;font-size:22px}
+.r4h .r3-dep-ic{width:78px;height:64px;object-fit:contain}
+html.r3-three .rd.r4h{margin-left:76px}html:not(.side-mini).r3-three .rd.r4h{margin-left:240px}
+@media (max-width:760px){html.r3-three .rd.r4h{margin-left:0}}
+.r4h .r3-mtop .r3-mlogo{width:34px}
+/* мобильная */
+.r4h .r3-hero.r3-only-m{background:#ECF8F3;border-radius:28px;padding:22px 18px 18px;box-shadow:var(--sh)}
+.r4h-b .r3-hero.r3-only-m{background:#4FBDB3}
+.r4h .r3-only-m .r3-name{text-align:left}
+.r4h-mart{position:relative;height:250px;margin:4px -6px 10px}
+.r4h-mart .r4h-mlab{position:absolute;left:0;bottom:12px;width:66%;height:auto}
+.r4h-mart .r3-kid{position:absolute!important;right:0;bottom:0;height:250px!important;width:auto!important;left:auto!important;top:auto!important}
+.r4h .r3-subj{border-top:0!important}
+.r4h-badge{align-self:flex-start;width:max-content}
+.r4h .r3-wk b{font:900 18px/1.3 Nunito,sans-serif}
+.r4h .r3-wk strong{font-size:20px}
+.r4h .r3-news{border-left:0;box-shadow:var(--sh)}
+.r4h .r3-name.r4h-long{font-size:48px}
+.r4h .r3-hero.r3-only-d .r3-kid{left:min(430px,34%)}
+.r4h-b .r3-h span{color:#0E3B3D}
+.r4h-stats b{white-space:nowrap}
+@media (max-width:760px){.r4h .r3-only-m .r3-cls{font-size:14px;margin:6px 0 0}.r4h-mart{height:230px;margin-top:0}.r4h-mart .r3-kid{height:230px!important}.r4h .r3-only-m .r3-name.r4h-long{font-size:36px}}
+.r4h-b .r3-mtop small{color:#0E3B3D}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -5347,7 +5445,7 @@ CONTENT['m1-4'] = {
       { t:'sort', title:'Счастье верующего или погибель неверующего?', hint:'Разложи примеры из тетради.',
         bins:[ {id:'light',name:'Счастье верующего',ic:'☀️'}, {id:'dark',name:'Погибель неверующего',ic:'🌫️'} ],
         items:[
-          ['🤲','Покой в сердце от зикра','light'],['🌱','Терпение в трудности','light'],['🙏','Благодарность за милости','light'],['🔑','Надежда на Рай','light'],
+          ['🤲','Покой в сердце от зикра','light'],['🌱','Терпение в трудности','light'],['🌟','Благодарность за милости','light'],['🔑','Надежда на Рай','light'],
           ['⛈️','Тяжёлая жизнь без напоминания','dark'],['🌀','Тревога и пустота','dark'],['⛓️','Надежда на амулеты','dark'],
         ]},
     ]},
@@ -9683,7 +9781,7 @@ CONTENT['m1-tajweed-1'] = {
     { id:'MTJ1L3', tag:'Урок 3', name:'После первых аятов. Буквы غ и خ', bg:'sand', steps:[
       { t:'learn', title:'Хадиджа поддерживает Пророка ﷺ', points:[
         ['🏠','Пророк ﷺ вернулся домой взволнованным и сказал Хадидже: «Укройте меня, укройте меня!»'],
-        ['🤍','Хадиджа, да будет доволен ею Аллах, успокоила его: «Аллах никогда не опозорит тебя! Ты поддерживаешь родственные связи, помогаешь слабым и гостеприимен».'],
+        ['✨','Хадиджа, да будет доволен ею Аллах, успокоила его: «Аллах никогда не опозорит тебя! Ты поддерживаешь родственные связи, помогаешь слабым и гостеприимен».'],
         ['💡','Она первой уверовала в его пророчество. Так поддерживает настоящая жена и верная подруга.'],
         ['⬆️','Начало горла (ближе ко рту) — место букв гайн غ и хо خ. Это самые «высокие» буквы горла.'],
       ]},
@@ -10098,7 +10196,7 @@ CONTENT['m1-tajweed-4'] = {
     { id:'MTJ4L6', tag:'Урок 6', name:'Виды идгама', bg:'sand', steps:[
       { t:'learn', title:'Когда буквы сливаются', points:[
         ['🟰','Мислейн — одинаковые буквы: первая с сукуном, вторая с огласовкой: ٱضْرِب بِّعَصَاكَ.'],
-        ['👯','Мутаджанисейн — одно место выхода, разные качества: قَد تَّبَيَّنَ (даль в та).'],
+        ['👥','Мутаджанисейн — одно место выхода, разные качества: قَد تَّبَيَّنَ (даль в та).'],
         ['🤏','Мутакарибейн — близкие места выхода: قُل رَّبِّ (лям в ра).'],
       ]},
       { t:'pairs', title:'Соедини вид и пример', hint:'Нажми слева, потом справа.', pairs:[
@@ -12828,7 +12926,8 @@ function rdName(t, th){
 function r3View(o){
   const {me,c,th,first,subs,done,total,stars,crs,skb,sched,nextS,tab,pages2,own} = o;
   const R4IC = {'r-osn':'r3-osn','r-tajweed':'r3-tajweed','r-arabic':'r3-arabic','r-prophets':'r3-prophets','l-crs':'r3-course','book':'r3-notes','palette':'r3-slides','star2':'r3-audio','notebook':'r3-video','l-notes':'r3-notes','l-slides':'r3-slides','l-video':'r3-audio','i-play':'r3-video','d-sad':'r3-sad','d-mad':'r3-mad'};
-  const P=`img/rd2/${th}/`, I=(n,cl='')=> o.r4 && R4IC[n] ? `<img class="${cl} r4-ic3" src="${typeof R4SRC==='function'?R4SRC('img/rd3/'+R4IC[n]+'.webp'):'img/rd3/'+R4IC[n]+'.webp'}" alt="" draggable="false">` : `<img class="${cl}" src="${P}${n}.webp" alt="" draggable="false">`;
+  const R4H = {'l-notes':'h-notes','l-slides':'h-slides','l-video':'h-audio','i-play':'h-video','l-crs':'h-crs','d-sad':'h-sad','d-mad':'h-mad','hero':`${th}/kid2`,'hero-bg':'lab2','logo3':`${th}/logo`,'i-search':'h-search','i-user':'i-user','i-user2':'i-user','i-exit':'h-exit'};
+  const P=`img/rd2/${th}/`, I=(n,cl='')=> o.r4home && R4H[n] && !['h-search','h-exit'].includes(R4H[n]) ? `<img class="${cl}" src="${R4SRC('img/rd3/'+R4H[n]+'.webp')}" alt="" draggable="false">` : o.r4 && R4IC[n] ? `<img class="${cl} r4-ic3" src="${typeof R4SRC==='function'?R4SRC('img/rd3/'+R4IC[n]+'.webp'):'img/rd3/'+R4IC[n]+'.webp'}" alt="" draggable="false">` : `<img class="${cl}" src="${P}${n}.webp" alt="" draggable="false">`;
   const go = nextS?`data-act="hub-subj" data-id="${nextS.id}"`:'data-act="hub-go"';
   const nCrs = crs.length + (skb?1:0);
   const icOf = nm => o.r4 && /араб/i.test(nm)?'r-arabic':o.r4 && /пророк/i.test(nm)?'r-prophets':/таджвид/i.test(nm)?'r-tajweed':/адаб/i.test(nm)?'r-adab':/обж|войск/i.test(nm)?'r-obzh':/хадис/i.test(nm)?'i-book':'r-osn';
@@ -12836,8 +12935,8 @@ function r3View(o){
   const badge = x => x.n?(x.d>=x.n?'Пройдено':x.d?'Идёт':'Новое'):'Скоро';
   const uN = n => `${n} ${plural(n,'урок','урока','уроков')}`;
   const subjCards = subs.map((x,i)=>`<article class="r3-card r3-subj r3-t${i%4}">
-      <div class="r3-ct">${I(icOf(x.name),'r3-ic')}<span class="r3-badge">${badge(x)}</span></div>
-      <h3>${esc(x.name)}</h3><p>${esc(SUBJ_INFO[x.id]||'')}</p>
+      ${o.r4home?`<div class="r4h-tab" style="--tab:url('${R4SRC('img/rd3/h-tab'+(i%4+1)+'.webp')}')"><span>${esc(x.name)}</span></div><span class="r3-badge r4h-badge">${badge(x).toLowerCase()}</span>`:`<div class="r3-ct">${I(icOf(x.name),'r3-ic')}<span class="r3-badge">${badge(x)}</span></div>
+      <h3>${esc(x.name)}</h3>`}<p>${esc(SUBJ_INFO[x.id]||'')}</p>
       <div class="r3-pills"><span>${uN(x.n)}</span><span>${x.d} пройдено</span></div>
       <div class="r3-line"><i style="width:${x.p}%"></i></div>
       <button class="r3-go" data-act="hub-subj" data-id="${x.id}" ${x.n?'':'disabled'}>${x.d?'Дальше':'Начать'} <span aria-hidden="true">→</span></button></article>`).join('');
@@ -12854,24 +12953,26 @@ function r3View(o){
   const lib = [['l-notes','Конспекты','Короткие записи и ключевые уроки'],['l-slides','Презентации','Слайды с уроков учителя'],['l-video','Аудио','Дуа, суры и буквы — слушать и повторять'],['i-play','Записи уроков','Видео прошедших занятий']]
     .map(([ic,t,d])=>`<div class="r3-card r3-lib">${I(ic,'r3-lib-ic')}<span class="r3-badge">скоро</span><div class="r3-lib-t"><h3>${t}</h3><small>${d}</small></div></div>`).join('');
   const fresh = n => n.date && (TODAY - new Date(n.date+'T12:00:00'))/864e5 <= 7;
-  const newsL = newsFor(me).map(n=>`<article class="r3-news"><div class="r3-nh"><b>${esc(n.title)}</b>${fresh(n)?'<span class="r3-badge">новое</span>':''}</div>${n.text?`<p>${esc(n.text)}</p>`:''}${n.date?`<small>${newsDate(n.date)}</small>`:''}</article>`).join('');
+  const newsL = newsFor(me).map(n=>`<article class="r3-news">${o.r4home?`<img class="r4h-nic" src="${R4SRC('img/rd3/h-game.webp')}" alt="">`:''}<div class="r3-nh"><b>${esc(n.title)}</b>${fresh(n)?'<span class="r3-badge">новое</span>':''}</div>${n.text?`<p>${esc(n.text)}</p>`:''}${n.date?`<small>${newsDate(n.date)}</small>`:''}</article>`).join('');
   const deps = [['s','d-sad'],['m','d-mad']].map(([d,ic])=>{ const D=DEP_INFO[d], mine=d==='s';
     return `<button type="button" class="r3-card r3-dep${mine?' mine':''}" data-site="${DEP_SITE[d]}">${I(ic,'r3-dep-ic')}<span class="r3-dep-t"><b>${D.name}</b><small>${D.age}</small></span>${mine?'<span class="r3-badge">Ты здесь</span>':'<span class="r3-more">Подробнее →</span>'}</button>`; }).join('');
   const chips = `<div class="r3-chips"><span>✦ ${stars} ${plural(stars,'звезда','звезды','звёзд')}</span><span>${done} из ${total} ${plural(total,'урока','уроков','уроков')}</span>${nCrs?`<span>${nCrs} ${plural(nCrs,'курс','курса','курсов')}</span>`:''}</div>`;
   const contTxt = nextS ? 'Продолжить: '+esc(nextS.name) : 'Мои уроки';
   const ctas = `<div class="r3-cta"><button class="r3-btn" ${go}>${contTxt} <span aria-hidden="true">→</span></button>${nCrs?`<a class="r3-btn r3-btn2" href="#" data-rd="crs">Курсы</a>`:''}</div>`;
   const heroD = `<section class="r3-hero r3-only-d${tab==='home'?'':' r3-hero-s'}">
-      <div class="r3-hero-l">${chips}<div class="r3-hello">Ас-саляму алейкум,</div><h1 class="r3-name">${esc(first)}!</h1><div class="r3-cls">${esc(className(c))}</div>${ctas}</div>
+      <div class="r3-hero-l">${chips}<div class="r3-hello">Ас-саляму алейкум,</div><h1 class="r3-name${o.r4home&&first.length>6?' r4h-long':''}">${esc(first)}!</h1><div class="r3-cls">${esc(className(c))}</div>${ctas}</div>
       ${I('hero-bg','r3-blob')}${I('hero','r3-kid')}
-      ${tab==='home'?`<button class="r3-pill" ${go}>Продолжить урок</button><button class="r3-play" ${go} aria-label="Продолжить урок">${I('i-go')}</button>`:''}</section>`;
-  const heroM = `<section class="r3-hero r3-only-m${tab==='home'?'':' r3-hero-s'}"><div class="r3-hello">Ас-саляму алейкум,</div><h1 class="r3-name">${esc(first)}!</h1>
-      ${tab==='home'?I('hero','r3-kid'):''}${chips}${tab==='home'?ctas:''}</section>`;
+      ${o.r4home?`<div class="r4h-stats">${[['h-st1',total,plural(total,'урок','урока','уроков')],['h-st2',subs.length+nCrs,plural(subs.length+nCrs,'курс','курса','курсов')],['h-st3',stars,plural(stars,'звезда','звезды','звёзд')],['h-st4',o.hrs||'0 ч','обучения']].map(([ic,n,tt])=>`<div><img src="${R4SRC('img/rd3/'+ic+'.webp')}" alt=""><span><b class="tnum">${n}</b><small>${tt}</small></span></div>`).join('')}</div>`
+      : tab==='home'?`<button class="r3-pill" ${go}>Продолжить урок</button><button class="r3-play" ${go} aria-label="Продолжить урок">${I('i-go')}</button>`:''}</section>`;
+  const heroM = `<section class="r3-hero r3-only-m${tab==='home'?'':' r3-hero-s'}"><div class="r3-hello">Ас-саляму алейкум,</div><h1 class="r3-name">${esc(first)}!</h1>${o.r4home?`<div class="r3-cls">${esc(className(c))}</div>`:''}
+      ${tab==='home'&&o.r4home?`<div class="r4h-mart">${I('hero-bg','r4h-mlab')}${I('hero','r3-kid')}</div>`:tab==='home'?I('hero','r3-kid'):''}${chips}${tab==='home'?ctas:''}</section>`;
   const S_SUBJ = subs.length?sec('subj','Учёба','Мой маршрут','Каждый предмет — свой путь. Иди по шагам, звёзды копятся.',`<div class="r3-g4">${subjCards}</div>`):'';
   const S_WEEK = sec('week','Неделя','Расписание','Живые уроки с учителем онлайн. Время — по Мекке (как в Москве).', sched.length?`<div class="r3-g4 r3-gw">${week}</div>`:'<p class="r3-empty">Уроков в расписании пока нет.</p>');
   const S_CRS = nCrs?sec('crs','Дополнительно','Курсы','Дополнительные занятия и тематические программы.',`<div class="r3-g4">${crsCards}</div>`):'';
   const S_LIB = sec('lib','Материалы','Библиотека','Всё для повторения дома — в одном месте.',`<div class="r3-g4 r3-gl">${lib}</div>`);
   const S_NEWS = sec('news','Новости','Объявления','Важные новости школы и напоминания.',`<div class="r3-feed">${newsL||'<p class="r3-empty">Пока новых объявлений нет.</p>'}</div>`);
-  const S_SCH = sec('school','AL-HUSNA','Наша школа','Выбери направление обучения.',`<div class="r3-g2">${deps}</div>`);
+  const r4hX = o.r4home ? `<div class="r3-card r3-dep r4h-x">${`<img class="r3-dep-ic" src="${R4SRC('img/rd3/h-group.webp')}" alt="">`}<span class="r3-dep-t"><b>Моя группа</b></span><a class="r4h-open" href="#" data-rd="grp">Открыть <span aria-hidden="true">›</span></a></div><a class="r3-card r3-dep r4h-x" href="#" data-rd="ach"><img class="r3-dep-ic" src="${R4SRC('img/rd3/h-medal.webp')}" alt=""><span class="r3-dep-t"><b>Мои достижения</b></span><span class="r3-more" aria-hidden="true">›</span></a>` : '';
+  const S_SCH = sec('school','AL-HUSNA','Наша школа','Выбери направление обучения.',`<div class="r3-g2">${deps}${r4hX}</div>`);
   const pages = {
     home: S_SUBJ + S_WEEK + S_CRS + S_LIB + S_NEWS + S_SCH,
     crs: (S_SUBJ + S_CRS) || '<p class="r3-empty">Предметов пока нет.</p>',
@@ -12884,7 +12985,7 @@ function r3View(o){
   if(o.only) return att + body;
   const mtop = `<header class="r3-mtop"><a class="r3-mbrand" href="#" data-rd="home">${I('logo3','r3-mlogo')}<span><b>Rauda al-Husna</b><small>детский садик · ${c.n} класс</small></span></a>
       <button type="button" class="r3-mi" data-cs-open aria-label="Поиск">${I('i-search')}</button><a class="r3-mi" href="#" data-rd="set" aria-label="Мой профиль">${I(th==='b'?'i-user2':'i-user')}</a>${S.viewAs?'':`<button type="button" class="r3-mi" data-act="logout" aria-label="Выйти">${I('i-exit')}</button>`}</header>`;
-  return `${viewAsBar()}<div class="rd rd2 rd-${th} rd2-${th} r3 rd-t-${tab}"><main class="r3-main">${mtop}${heroD}${heroM}${att}${body}${tab==='home'?installCard():''}</main></div>`;
+  return `${o.noVab?'':viewAsBar()}<div class="rd rd2 rd-${th} rd2-${th} r3 rd-t-${tab}${o.r4home?` r4h r4h-${th}`:''}"${o.r4home?` data-skin="rd3-${th}"`:''}><main class="r3-main">${mtop}${heroD}${heroM}${att}${body}${tab==='home'?installCard():''}</main></div>`;
 }
 /* Боковая панель с логотипом — одна и та же на главной, на карте уроков и в играх (садик 1 и 2 класс) */
 function r3Rail(sk){
@@ -12901,7 +13002,7 @@ function r3Rail(sk){
 function r3Rail3(th){
   const cur = S.route==='hub' ? (S.rdTab||'home') : '';
   const I=p=>`<img src="${R4SRC(p)}" alt="" draggable="false">`;
-  const items=[['home','Главная','s-book'],['crs','Мои занятия','n-book'],['task','Мои задания','n-task'],['msg','Сообщения','n-chat'],['lib','Библиотека','n-lib'],['cal','Календарь','n-cal'],['prog','Мой прогресс','s-star'],['grp','Моя группа','i-group'],['ach','Мои достижения','i-medal'],['news','Объявления','pin'],['set','Мой профиль','i-user']];
+  const items=[['crs','Мои занятия','h-notes'],['task','Мои задания','h-slides'],['msg','Сообщения','h-audio'],['lib','Библиотека','h-video'],['cal','Календарь','h-cal']];
   return `<nav class="r3-rail r3-rail3 r3-rail3-${th}" aria-label="Разделы">${SIDE_TOG()}<a class="r3-rlogo" href="#" data-r3="home" aria-label="Главная" title="Главная">${I(`img/rd3/${th}/logo.webp`)}<span class="r3-rt r3-rb">Rauda al-Husna<small>детский сад</small></span></a><button type="button" class="r3-rsearch" data-cs-open aria-label="Поиск" title="Поиск"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="r3-rt">Поиск</span></button>${items.map(([id,t,ic])=>`<a href="#" data-r3="${id}"${cur===id?' class="on"':''} aria-label="${t}" title="${t}">${I('img/rd3/'+ic+'.webp')}<span class="r3-rt">${t}</span></a>`).join('')}</nav>`;
 }
 function r3RailMount(){
@@ -12939,7 +13040,7 @@ function r4View(o){
       <button type="button" class="r4-search r4-msearch" data-cs-open><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Поиск</span></button>`;
   const drawer = `<div class="rd-drawer r4-drawer${S.rdMenu?' open':''}" data-act="rd-menu"><nav aria-label="Разделы">${tabsAll.map(([id,t,ic])=>`<a href="#" data-rd="${id}"${id===tab?' class="on"':''}>${I(ic)}<span>${t}</span></a>`).join('')}${S.viewAs?'':'<button type="button" class="r4-out" data-act="logout">Выйти</button>'}</nav></div>`;
   const stats = `<div class="r4-card r4-stats">${[['s-book',total,plural(total,'урок','урока','уроков')],['s-books',subs.length+nCrs,plural(subs.length+nCrs,'курс','курса','курсов')],['s-star',stars,plural(stars,'звезда','звезды','звёзд')],['s-clock',hrs,'обучения']].map(([ic,n,t])=>`<div class="r4-st">${I(ic)}<div><b class="tnum">${n}</b><small>${t}</small></div></div>`).join('')}</div>`;
-  const hello = `<h1 class="r4-hello">Ас-саляму алейкум, <span>${esc(first)}!</span></h1>`;
+  const hello = `<h1 class="r4-hello"><span class="r4-h1">Ас-саляму алейкум,</span> <span>${esc(first)}!</span></h1>`;
   const cont = `<div class="r4-cont"><button class="r4-yb" ${go}>Продолжить урок</button><button class="r4-play" ${go} aria-label="Продолжить урок">${I(th==='b'?'play-gr':'play-pk')}</button></div>`;
   const nav = `<nav class="r4-nav" aria-label="Разделы">${[['crs','Мои занятия','n-book'],['task','Мои задания','n-task'],['msg','Сообщения','n-chat'],['lib','Библиотека','n-lib']].map(([id,t,ic])=>`<a class="r4-pill" href="#" data-rd="${id}">${I(ic)}<span>${t}</span><i aria-hidden="true">›</i></a>`).join('')}<i class="r4-vl" aria-hidden="true"></i><a class="r4-pill" href="#" data-rd="cal">${I('n-cal')}<span>Календарь</span><i aria-hidden="true">›</i></a></nav>`;
   const bars = subs.slice(0,5).map(x=>`<i style="--h:${Math.max(12,x.p)}%" title="${esc(x.name)}: ${x.p}%"></i>`).join('');
@@ -12961,7 +13062,10 @@ function r4View(o){
     ${nav}
     <div class="r4-grid">${prog}${schedC}${taskC}${route}${grp}${ann}${jour}${achC}</div>`;
   let body;
-  if(tab==='home') body = homeD;
+  /* 08.12 (Меля): на компьютере — главная как была (макет для ноутбука), на телефоне — новый длинный экран */
+  if(tab==='home'){ body = `<div class="r4-only-d">${homeD}</div>`;
+    const mob = r3View(Object.assign({}, o, {r4:true, r4home:true, tab:'home', noVab:true}));
+    return `${viewAsBar()}<div class="rd rd3 rd3-${th} r4 rd-t-home"><main class="r4-main">${head}${body}</main>${drawer}</div><div class="r4-only-m">${mob}</div>`; }
   else {
     const sub = r3View(Object.assign({}, o, {pages2:pages, only:true, r4:true}));
     body = `<div class="r4-subhead">${hello}${stats}</div>${nav}<div class="r4-sub r3">${sub}</div>`;
