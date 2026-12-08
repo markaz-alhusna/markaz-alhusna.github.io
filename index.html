@@ -8133,6 +8133,20 @@ document.addEventListener('click', e=>{
   e.stopPropagation();
   playSrc(b.dataset.ayah ? ayahUrl(b.dataset.ayah) : VOICE.names[b.dataset.word], b);
 }, true);
+/* 08.12 (устаза): аят включается сам, как только появляется на экране — в садике после слов ведущей, в мадрасе сразу.
+   Ребёнку не нужно нажимать «Послушать». В выборе далиля (там несколько аятов) сам не включается. */
+const AUTO_AYAH = { seen:new WeakSet(), timer:null };
+function voiceBusy(){ try{ return (curAudio && !curAudio.paused && !curAudio.ended) || praiseOn || ('speechSynthesis' in window && speechSynthesis.speaking); }catch(_){ return false; } }
+function autoAyahScan(){
+  const b = [...document.querySelectorAll('#ayp, .ayah [data-ayah], .build [data-ayah]')].find(x=>x.offsetParent && !AUTO_AYAH.seen.has(x) && !x.closest('.dalil'));
+  if(!b) return; AUTO_AYAH.seen.add(b);
+  let waited = 0; const t0 = Date.now();
+  const tryPlay = () => { if(!document.body.contains(b)) return;
+    if(voiceBusy() && Date.now()-t0 < 25000){ setTimeout(tryPlay, 300); return; }
+    if(b.classList.contains('on')) return; b.click(); };
+  setTimeout(tryPlay, 700);
+}
+new MutationObserver(()=>{ clearTimeout(AUTO_AYAH.timer); AUTO_AYAH.timer = setTimeout(autoAyahScan, 120); }).observe(document.documentElement, { childList:true, subtree:true });
 const PLAY_IC = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>`;
 const ayahBtn = sa => sa ? `<button type="button" class="ayah-play" data-ayah="${sa}" aria-label="Послушать аят">${PLAY_IC}<span>Послушать</span></button>` : '';
 const wordBtn = w => w && VOICE.names[w] ? `<span role="button" tabindex="0" class="ayah-play sm" data-word="${esc(w)}" aria-label="Послушать">${PLAY_IC}</span>` : '';
