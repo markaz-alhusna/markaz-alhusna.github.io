@@ -4489,6 +4489,14 @@ html.r3-three .rd3.r4 .r4-main{container-type:inline-size}
   .r4-only-d .r4-kid{left:48px;height:236px}
 }
 @container (max-width:1260px){ .r4-nav{gap:8px} .r4-pill{padding-left:6px;padding-right:10px;gap:6px;font-size:16px} .r4-pill img{width:34px;height:34px} }
+/* 08.12: у мальчика и девочки одинаково — приветствие всегда в 2 строки, предметы не заходят на ребёнка; карандаш не на тексте */
+.r4-only-d .r4-hello{font-size:34px!important}
+.r4-only-d .r4-hello .r4-h1{display:block;white-space:nowrap}
+.r4-only-d .r4-hello span:last-child{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r4-only-d .r4-lab{left:max(36%,176px)!important}
+.r4-tasks{overflow:visible}
+.r4-tasks ul{max-width:none;padding-right:8px}
+.r4-pencil{height:96px;right:6px;top:-18px;transform:rotate(28deg);pointer-events:none}
 /* 08.12: кнопка ▶ рядом с «Продолжить урок», а не поверх; отступ до кнопок разделов; журнал 2×2 */
 .r4-only-d .r4-cont{gap:12px}
 .r4-only-d .r4-play{position:static;transform:none;flex:none}
@@ -13032,7 +13040,7 @@ function r4View(o){
       <button type="button" class="r4-search r4-msearch" data-cs-open><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Поиск</span></button>`;
   const drawer = `<div class="rd-drawer r4-drawer${S.rdMenu?' open':''}" data-act="rd-menu"><nav aria-label="Разделы">${tabsAll.map(([id,t,ic])=>`<a href="#" data-rd="${id}"${id===tab?' class="on"':''}>${I(ic)}<span>${t}</span></a>`).join('')}${S.viewAs?'':'<button type="button" class="r4-out" data-act="logout">Выйти</button>'}</nav></div>`;
   const stats = `<div class="r4-card r4-stats">${[['s-book',total,plural(total,'урок','урока','уроков')],['s-books',subs.length+nCrs,plural(subs.length+nCrs,'курс','курса','курсов')],['s-star',stars,plural(stars,'звезда','звезды','звёзд')],['s-clock',hrs,'обучения']].map(([ic,n,t])=>`<div class="r4-st">${I(ic)}<div><b class="tnum">${n}</b><small>${t}</small></div></div>`).join('')}</div>`;
-  const hello = `<h1 class="r4-hello">Ас-саляму алейкум, <span>${esc(first)}!</span></h1>`;
+  const hello = `<h1 class="r4-hello"><span class="r4-h1">Ас-саляму алейкум,</span> <span>${esc(first)}!</span></h1>`;
   const cont = `<div class="r4-cont"><button class="r4-yb" ${go}>Продолжить урок</button><button class="r4-play" ${go} aria-label="Продолжить урок">${I(th==='b'?'play-gr':'play-pk')}</button></div>`;
   const nav = `<nav class="r4-nav" aria-label="Разделы">${[['crs','Мои занятия','n-book'],['task','Мои задания','n-task'],['msg','Сообщения','n-chat'],['lib','Библиотека','n-lib']].map(([id,t,ic])=>`<a class="r4-pill" href="#" data-rd="${id}">${I(ic)}<span>${t}</span><i aria-hidden="true">›</i></a>`).join('')}<i class="r4-vl" aria-hidden="true"></i><a class="r4-pill" href="#" data-rd="cal">${I('n-cal')}<span>Календарь</span><i aria-hidden="true">›</i></a></nav>`;
   const bars = subs.slice(0,5).map(x=>`<i style="--h:${Math.max(12,x.p)}%" title="${esc(x.name)}: ${x.p}%"></i>`).join('');
