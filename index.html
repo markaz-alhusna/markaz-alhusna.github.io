@@ -4466,6 +4466,12 @@ html[data-cab="pp"] .cs-box{background:#F7EBDC}html[data-cab="pp"] .cs-in{border
 /* 07.12: длинные названия уроков Сиры не вылезают; ﷺ — арабским шрифтом */
 .pp-now h1.pp-h-l{font-size:44px}.pp-now h1.pp-h-xl{font-size:36px}
 @media (max-width:760px){.pp-now h1.pp-h-l{font-size:30px}.pp-now h1.pp-h-xl{font-size:26px}}
+/* 08.12: 3 класс — компьютер: прежняя главная; телефон: новый длинный экран */
+.r4-only-m{display:none}
+@media (max-width:760px){
+  .r4-only-m{display:block}
+  .rd3.r4.rd-t-home{display:none!important}
+}
 /* ===== 08.12: садик 3 класс — новая главная по макету Джамили (Desktop + Mobile, Амина и Юсуф) ===== */
 .rd.rd2.r3.r4h{--bg:#E4F5ED;--hero:transparent;--chip:#FFF7EA;--chipT:#2B1C2D;--helloC:#083F41;--clsC:#083F41;--btn2B:transparent;--btn2T:#2B1C2D;--card:#FFF7EA;--ink:#0E3B3D;--mut:#6C7470;--kick:#4F6A66;
   --t0:#9C62D6;--t1:#3F95DA;--t2:#4FAE79;--t3:#E8676A;--pill:#F4E8D6;--go:#FFD75B;--goT:#0E3B3D;--bdg:#F6D9A8;--mine:#FFF7EA;--nbar:#49B8AF;--sh:0 10px 22px -14px rgba(8,63,65,.45),0 2px 6px -3px rgba(8,63,65,.15)}
@@ -4516,6 +4522,7 @@ html.r3-three .rd.r4h{margin-left:76px}html:not(.side-mini).r3-three .rd.r4h{mar
 .r4h-b .r3-h span{color:#0E3B3D}
 .r4h-stats b{white-space:nowrap}
 @media (max-width:760px){.r4h .r3-only-m .r3-cls{font-size:14px;margin:6px 0 0}.r4h-mart{height:230px;margin-top:0}.r4h-mart .r3-kid{height:230px!important}.r4h .r3-only-m .r3-name.r4h-long{font-size:36px}}
+.r4h-b .r3-mtop small{color:#0E3B3D}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -12937,7 +12944,7 @@ function r3View(o){
   if(o.only) return att + body;
   const mtop = `<header class="r3-mtop"><a class="r3-mbrand" href="#" data-rd="home">${I('logo3','r3-mlogo')}<span><b>Rauda al-Husna</b><small>детский садик · ${c.n} класс</small></span></a>
       <button type="button" class="r3-mi" data-cs-open aria-label="Поиск">${I('i-search')}</button><a class="r3-mi" href="#" data-rd="set" aria-label="Мой профиль">${I(th==='b'?'i-user2':'i-user')}</a>${S.viewAs?'':`<button type="button" class="r3-mi" data-act="logout" aria-label="Выйти">${I('i-exit')}</button>`}</header>`;
-  return `${viewAsBar()}<div class="rd rd2 rd-${th} rd2-${th} r3 rd-t-${tab}${o.r4home?` r4h r4h-${th}`:''}"${o.r4home?` data-skin="rd3-${th}"`:''}><main class="r3-main">${mtop}${heroD}${heroM}${att}${body}${tab==='home'?installCard():''}</main></div>`;
+  return `${o.noVab?'':viewAsBar()}<div class="rd rd2 rd-${th} rd2-${th} r3 rd-t-${tab}${o.r4home?` r4h r4h-${th}`:''}"${o.r4home?` data-skin="rd3-${th}"`:''}><main class="r3-main">${mtop}${heroD}${heroM}${att}${body}${tab==='home'?installCard():''}</main></div>`;
 }
 /* Боковая панель с логотипом — одна и та же на главной, на карте уроков и в играх (садик 1 и 2 класс) */
 function r3Rail(sk){
@@ -13014,7 +13021,10 @@ function r4View(o){
     ${nav}
     <div class="r4-grid">${prog}${schedC}${taskC}${route}${grp}${ann}${jour}${achC}</div>`;
   let body;
-  if(tab==='home') return r3View(Object.assign({}, o, {r4:true, r4home:true, tab:'home'}));
+  /* 08.12 (Меля): на компьютере — главная как была (макет для ноутбука), на телефоне — новый длинный экран */
+  if(tab==='home'){ body = `<div class="r4-only-d">${homeD}</div>`;
+    const mob = r3View(Object.assign({}, o, {r4:true, r4home:true, tab:'home', noVab:true}));
+    return `${viewAsBar()}<div class="rd rd3 rd3-${th} r4 rd-t-home"><main class="r4-main">${head}${body}</main>${drawer}</div><div class="r4-only-m">${mob}</div>`; }
   else {
     const sub = r3View(Object.assign({}, o, {pages2:pages, only:true, r4:true}));
     body = `<div class="r4-subhead">${hello}${stats}</div>${nav}<div class="r4-sub r3">${sub}</div>`;
