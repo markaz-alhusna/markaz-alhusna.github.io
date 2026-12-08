@@ -1,44 +1,25 @@
 {
- "try": 6,
+ "try": 7,
  "jobs": [
   {
-   "name": "pp-13b",
+   "name": "kid3-g",
    "models": [
     "google/gemini-2.5-flash-image"
    ],
-   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: a small old oil lamp glowing softly on a stone step next to a low stone wall and a palm, evening mood shown only by the warm lamp light. Do NOT draw any sky panel, background glow, haze, gradient or coloured square behind the island — the background must be plain pure white.",
    "ref": [
-    "images/gen/refpp/s-mecca.png",
-    "images/gen/refpp/s-elephant.png",
-    "images/gen/refpp/s-tent.png",
-    "images/gen/refpp/s-cave.png"
-   ]
+    "images/gen/ref3k/kid-g.png"
+   ],
+   "prompt": "Edit the reference picture. Keep EXACTLY the same character, same soft 3D clay style, same face without any facial features (blank face), same pose, same colours, same backpack, same clothes and same pure white background. Change ONLY one thing: make her cream skirt/dress longer so it reaches all the way down to the ground and covers the feet; only the tips of the shoes may peek out. Nothing else changes."
   },
   {
-   "name": "pp-28b",
+   "name": "kid3-b",
    "models": [
     "google/gemini-2.5-flash-image"
    ],
-   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: quiet rocky mountains with a few palms and stones, calm and peaceful early morning. Do NOT draw any sky panel, background glow, haze, gradient or coloured square behind the island — the background must be plain pure white.",
    "ref": [
-    "images/gen/refpp/s-mecca.png",
-    "images/gen/refpp/s-elephant.png",
-    "images/gen/refpp/s-tent.png",
-    "images/gen/refpp/s-cave.png"
-   ]
-  },
-  {
-   "name": "pp-29b",
-   "models": [
-    "google/gemini-2.5-flash-image"
+    "images/gen/ref3k/kid-b.png"
    ],
-   "prompt": "Make a NEW stop illustration for a children's map in EXACTLY the same visual style as the reference pictures: warm sandy-golden glossy 3D clay render, soft studio light, the object stands on a small rounded sandy island base with a few small stones and green desert plants, gentle warm colours (sand, gold, cream, terracotta, soft lilac mountains, green palms), pure white background, centred, nothing cut off. STRICT RULES: no people, no human figures or silhouettes, no faces, no hands, no animals with eyes/mouth/nose, no birds, no angels, no letters, no text, no numbers, no symbols on objects, no rainbow, no hearts. Subject: a small old Meccan mud-brick house with warm glowing windows and a lantern by the door. Do NOT draw any sky panel, background glow, haze, gradient or coloured square behind the island — the background must be plain pure white.",
-   "ref": [
-    "images/gen/refpp/s-mecca.png",
-    "images/gen/refpp/s-elephant.png",
-    "images/gen/refpp/s-tent.png",
-    "images/gen/refpp/s-cave.png"
-   ]
+   "prompt": "Edit the reference picture. Keep EXACTLY the same character, same soft 3D clay style, same face without any facial features (blank face), same pose, same colours, same backpack, same clothes and same pure white background. Change ONLY one thing: make his beige trousers a little shorter so they end clearly above the ankle bones and a bit of the ankles/white socks is visible above the shoes. Nothing else changes."
   }
  ]
 }
