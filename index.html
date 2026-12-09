@@ -4158,7 +4158,7 @@ html.side-mini .cab-nav a.on::before,html.side-mini .panel.cab .nav button[aria-
   .pp-panel{grid-template-columns:1fr;gap:16px}.pp-div{display:none}
   .pp-tabs button{font-size:18px;padding:8px 14px}.pp-brand b{font-size:22px}
 }
-@media (max-width:760px){
+@media (max-width:1100px){
   .sk.pp{background:#BFE5FA}
   .pp-nav{flex-wrap:wrap;padding:10px 12px 0;gap:10px}.pp-vl{display:none}
   .pp-brand b{font-size:21px}.pp-cab{margin-left:auto;font-size:15px;padding:7px 14px}.pp-cab svg{width:18px;height:18px}
@@ -4600,6 +4600,24 @@ html.r3-three .rd.r4h{margin-left:76px}html:not(.side-mini).r3-three .rd.r4h{mar
 .nt-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.nt-row select{border-radius:12px;padding:8px 10px;border:1px solid var(--line,#e5dccb);font:inherit;background:#fff}
 .nt-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}.nt-list{display:flex;flex-direction:column;gap:10px}.nt-list .link-btn{margin-top:6px;background:none;border:0;padding:0;color:#B0442F;font:inherit;font-size:12px;cursor:pointer}
 [data-rd="msg"].has-note,[data-r3="msg"].has-note{position:relative}[data-rd="msg"].has-note::after,[data-r3="msg"].has-note::after{content:attr(data-unread);position:absolute;top:2px;right:2px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:99px;background:linear-gradient(135deg,#D8B26A,#B8903F);color:#fff;font:700 11px/18px Nunito,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}
+/* 09.12: узкие телефоны (320–359) и всё, что шире телефона, но уже компьютера */
+@media (max-width:359px){
+  .rd-hero-home .rd-letters,.rd-hero-home .rd-name-svg{height:58px!important;font-size:58px!important;max-width:100%}
+  .rd-tile{font-size:15px!important;gap:4px;padding:10px 8px!important}.rd-tile img{width:48px!important;height:48px!important}.rd-tile b{min-width:0;overflow-wrap:anywhere}
+  .rd-bars{gap:2px!important}.rd-bars small{font-size:10px}
+  .r3-dep{flex-wrap:wrap;gap:10px!important;padding:14px 16px!important}.r3-dep .r3-badge,.r3-dep .r3-more{white-space:normal}
+}
+@media (max-width:1100px){ .r4-only-d .r4-lab{left:auto!important;right:0!important;max-width:44%} }
+@media (min-width:761px) and (max-width:1100px){ .pp .pp-main{max-width:760px;margin:0 auto} .pp .pp-nav{max-width:760px;margin:0 auto} }
+@media (max-width:1100px){ html,body{overflow-x:clip} .r4-st{min-width:0;flex-wrap:wrap;gap:6px}.r4-st small{white-space:normal} .jm-stat{min-width:0}.jm-stat>div{min-width:0}.jm-stat span{overflow-wrap:anywhere} .r4-stats .r4-st{min-width:0}.r4-stats b{font-size:clamp(15px,2.2vw,22px)!important} .r3-dep{flex-wrap:wrap} }
+@media (max-width:359px){
+  .pp-now h1{font-size:28px!important}.pp-title-pill b{font-size:17px!important}.pp-title-pill{padding-left:10px;padding-right:10px}
+  .pp-cab{font-size:13px!important;padding:6px 10px!important}.pp-tabs button{font-size:14px!important;padding:6px 10px!important}
+  .pp-isl,.pp-now,.pp-top{min-width:0;max-width:100%}
+  .r4-prof span{display:none}
+  .rd-mprof{padding:0 10px!important;font-size:0!important;gap:0}.rd-mprof svg{width:20px!important;height:20px!important}
+  .r4-hello,.r4-only-d .r4-hello{font-size:26px!important}.r4-hello .r4-h1{white-space:normal!important}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
