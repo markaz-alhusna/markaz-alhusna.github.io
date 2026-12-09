@@ -4706,6 +4706,10 @@ html.r3-three .rd.r4h{margin-left:76px}html:not(.side-mini).r3-three .rd.r4h{mar
   .smz-stop{flex-basis:clamp(130px,38vw,190px)}
   .smz-path{margin-top:22px}.smz-lock{right:14px;top:14px}
 }
+.smz-les small,.smz-les h2,.smz-les p{text-shadow:0 0 2px #EEDFD1,0 0 8px rgba(238,223,209,.98),0 0 18px rgba(238,223,209,.95),0 0 32px rgba(238,223,209,.85)}
+.smz-les h2 .smz-saw,.smz-les small .smz-saw{color:#5A3E1B;font-weight:700;text-shadow:0 0 3px #F1E3D5,0 0 10px rgba(241,227,213,1),0 0 22px rgba(241,227,213,.95)}
+.smz-les p{color:#2E2418;font-weight:500}
+@media (max-width:1100px){.smz-les small,.smz-les h2,.smz-les p{text-shadow:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -16608,7 +16612,7 @@ function viewSiraMZ(me,b){
       <header class="smz-head"><div><h1>Ас-саляму алейкум${me.role==='student'?', '+esc(me.name.split(' ')[0]):''}!</h1><p>${B.sub.replace('ﷺ','<span class="smz-saw" lang="ar">ﷺ</span>')}</p></div>
       <div class="smz-head-r">${staff?`<div class="smz-sw" role="group" aria-label="Ветка">${Object.keys(SK_KIDS).filter(x=>x[0]==='m').map(x=>`<button type="button" data-act="sk-br" data-id="${x}" aria-pressed="${x===b}">${SK_KIDS[x].replace('Мадраса · ','')}</button>`).join('')}</div>`:''}
         <span class="smz-pill">${stars} <i aria-hidden="true">☆</i></span><button type="button" class="smz-cab" data-act="sk-exit">${SMZI.user}<span>Мой кабинет</span></button></div></header>
-      <div class="smz-les"><small>Сира Пророка <span class="smz-saw" lang="ar">ﷺ</span> · Урок ${cur+1}</small><h2>${esc(l.t)}</h2><p>${esc(l.find.note)}</p>
+      <div class="smz-les"><small>Сира Пророка <span class="smz-saw" lang="ar">ﷺ</span> · Урок ${cur+1}</small><h2>${esc(l.t).replace(/ﷺ/g,'<span class="smz-saw" lang="ar">ﷺ</span>')}</h2><p>${esc(l.find.note).replace(/ﷺ/g,'<span class="smz-saw" lang="ar">ﷺ</span>')}</p>
         <button type="button" class="smz-play" data-act="sk-les" data-i="${cur}"><i>${SKI.play}</i>${done[cur]?'Посмотреть ещё раз':'Смотреть мультик'}</button></div>
       <article class="smz-my"><h3>Мой путь</h3><img class="smz-pin" src="${SMZ('pin')}" alt=""><span class="smz-bar"><i style="--p:${pc}%"></i></span><b class="smz-pc tnum">${pc}%</b>
         <div class="smz-my-f"><span><b class="tnum">${nDone}</b> из ${L.length} ${plural(L.length,'урока','уроков','уроков')}</span><span><b class="tnum">${stars}</b> ${plural(stars,'звезда','звезды','звёзд')}<br><b class="tnum">${L.length-nDone}</b> впереди</span></div></article>
