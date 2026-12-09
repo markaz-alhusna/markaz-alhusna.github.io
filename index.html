@@ -4620,7 +4620,7 @@ html.r3-three .rd.r4h{margin-left:76px}html:not(.side-mini).r3-three .rd.r4h{mar
 }
 
 /* ===== 09.12: Сира мадрасы — макет Джамили ===== */
-.smz{--g:#163A2C;--g2:#0F2A20;--gold:#C9A25B;--gold2:#E6C98E;--sand:#F3E6D3;--ink:#2A2118;display:grid;grid-template-columns:148px minmax(0,1fr);min-height:100vh;background:linear-gradient(180deg,#F1E3D1,#EAD7BF);color:var(--ink);font-family:"Golos Text",Nunito,sans-serif}
+.smz{--g:#163A2C;--g2:#0F2A20;--gold:#C9A25B;--gold2:#E6C98E;--sand:#F3E6D3;--ink:#2A2118;display:grid;grid-template-columns:148px minmax(0,1fr);min-height:100vh;background:linear-gradient(180deg,#E4CEBE 0,#EBD3C0 70vh,#EFD6C1 100vh,#EAD3BC);color:var(--ink);font-family:"Golos Text",Nunito,sans-serif}
 .smz h1,.smz h2,.smz h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;color:var(--ink);margin:0}
 .smz-saw{font-family:Amiri,'Noto Naskh Arabic',serif;font-weight:400}
 .smz-side{position:sticky;top:0;height:100vh;background:radial-gradient(120% 60% at 50% 0,#1E4A38,var(--g) 55%,var(--g2));border-right:2px solid var(--gold);border-radius:0 0 28px 0;display:flex;flex-direction:column;align-items:center;padding:22px 10px;gap:20px;box-shadow:6px 0 24px -12px rgba(0,0,0,.5);z-index:5}
@@ -4630,24 +4630,24 @@ html.r3-three .rd.r4h{margin-left:76px}html:not(.side-mini).r3-three .rd.r4h{mar
 .smz-side nav button svg{width:20px;height:20px;flex:none}
 .smz-side nav button.on{background:linear-gradient(180deg,#E2C287,#B88E45);color:#2A1E0E;border-color:#F0D9A8;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 10px -4px rgba(0,0,0,.5)}
 .smz-side nav button:hover:not(.on){border-color:rgba(201,162,91,.45)}
-.smz-main{padding:18px 26px 40px;min-width:0}
-.smz-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:4px}
+.smz-main{padding:0 26px 40px;min-width:0}
+.smz-head{position:absolute;left:2%;right:2%;top:2.5%;z-index:4;display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 .smz-head h1{font-size:clamp(30px,3.2vw,48px);line-height:1.05}
 .smz-head p{margin:4px 0 0;font:italic 600 clamp(15px,1.4vw,21px) "Cormorant Garamond",serif;color:#3a2e22}
 .smz-head-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .smz-pill{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 16px;border-radius:99px;background:var(--g);color:var(--gold2);font:700 16px "Golos Text",sans-serif;border:1.5px solid var(--gold)}
 .smz-cab{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:99px;background:var(--g);color:#F5E7C9;font:600 15px "Golos Text",sans-serif;border:1.5px solid var(--gold);cursor:pointer}.smz-cab svg{width:18px;height:18px}
 .smz-sw{display:flex;gap:4px;background:rgba(22,58,44,.08);padding:4px;border-radius:99px}.smz-sw button{border:0;background:none;padding:6px 12px;border-radius:99px;font:600 13px "Golos Text",sans-serif;cursor:pointer}.smz-sw button[aria-pressed="true"]{background:var(--g);color:var(--gold2)}
-.smz-stage{position:relative;margin:0 -26px;aspect-ratio:1600/1087;max-height:calc(100vh - 40px);overflow:hidden}
-.smz-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;pointer-events:none}
-.smz-les{position:absolute;left:3%;top:9%;width:32%;z-index:2}
+.smz-stage{position:relative;margin:0 -26px;aspect-ratio:1600/1087;overflow:hidden;background:#E6CFBE}
+.smz-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+.smz-les{position:absolute;left:3%;top:19%;width:32%;z-index:2}
 .smz-les small{font:500 clamp(13px,1.2vw,17px) "Golos Text",sans-serif;color:#3a2e22}
 .smz-les h2{font-size:clamp(28px,3.4vw,52px);line-height:1;margin:6px 0 8px}
 .smz-les p{margin:0;font-size:clamp(14px,1.2vw,18px);line-height:1.4;max-width:30ch}
 .smz-play{position:absolute;left:0;top:calc(100% + 12vh);display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 26px 0 8px;border-radius:99px;background:linear-gradient(180deg,#1E4A38,var(--g2));color:#F7EBD0;font:700 clamp(15px,1.3vw,19px) "Golos Text",sans-serif;border:2px solid var(--gold);box-shadow:0 10px 24px -10px rgba(0,0,0,.6);cursor:pointer;white-space:nowrap}
 .smz-play i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#F3E3C2;color:var(--g)}.smz-play i svg{width:18px;height:18px}
 .smz-play:hover{transform:translateY(-1px)}
-.smz-my{position:absolute;right:2.5%;top:6%;width:27%;height:20%;z-index:2;text-align:left}
+.smz-my{position:absolute;right:2%;top:17%;width:22%;height:16%;z-index:2;text-align:left}
 .smz-my h3{font-size:clamp(22px,2.3vw,34px)}
 .smz-pin{position:absolute;left:2%;top:46%;width:clamp(24px,2.4vw,36px)}
 .smz-pc{position:absolute;right:6%;top:40%;font:700 clamp(22px,2.2vw,32px) "Cormorant Garamond",serif}
@@ -4660,7 +4660,7 @@ html.r3-three .rd.r4h{margin-left:76px}html:not(.side-mini).r3-three .rd.r4h{mar
 .smz-lock{position:absolute;right:-4%;top:30%;width:clamp(26px,2.4vw,38px)}
 .smz-next:disabled{cursor:default}
 .smz-sh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.smz-sh h2{font-size:clamp(26px,2.6vw,38px)}.smz-sh span{font:italic 600 18px "Cormorant Garamond",serif}
-.smz-path{margin-top:-6px;position:relative;z-index:3}
+.smz-path{margin-top:-9%;position:relative;z-index:3}
 .smz-track{display:flex;gap:6px;overflow-x:auto;padding:8px 4px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin}
 .smz-stop{position:relative;flex:0 0 clamp(150px,14vw,210px);scroll-snap-align:start;border:0;background:none;cursor:pointer;padding:0 0 4px;text-align:center;font-family:inherit;color:var(--ink)}
 .smz-stop img{width:100%;aspect-ratio:3/2;object-fit:contain;display:block;filter:drop-shadow(0 10px 10px rgba(80,50,20,.25));transition:transform .25s}
@@ -4688,8 +4688,9 @@ html.r3-three .rd.r4h{margin-left:76px}html:not(.side-mini).r3-three .rd.r4h{mar
   .smz-side{position:sticky;top:0;height:auto;flex-direction:row;border-right:0;border-bottom:2px solid var(--gold);border-radius:0 0 22px 22px;padding:8px 10px;gap:10px;overflow-x:auto;scrollbar-width:none}
   .smz-logo img{width:40px}
   .smz-side nav{flex-direction:row;gap:4px;width:auto}.smz-side nav button{width:auto;padding:7px 11px;font-size:13px;white-space:nowrap}.smz-side nav button svg{width:17px;height:17px}
-  .smz-main{padding:12px 14px 32px;max-width:760px;margin:0 auto;width:100%;box-sizing:border-box}
-  .smz-head{flex-direction:column}.smz-head-r{justify-content:flex-start}
+  .smz-main{padding:0 14px 32px;max-width:760px;margin:0 auto;width:100%;box-sizing:border-box}
+  .smz-head{position:static;flex-direction:column;padding:12px 14px 4px}.smz-head-r{justify-content:flex-start}
+  .smz-stage{background:none}.smz-bg{-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 84%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 84%,transparent);order:1}.smz-head{order:0}.smz-les{order:2}.smz-my{order:3}.smz-next{order:4}
   .smz-stage{margin:10px -14px 0;aspect-ratio:auto;max-height:none;overflow:visible;display:flex;flex-direction:column;gap:12px}
   .smz-bg{position:relative;inset:auto;height:auto;aspect-ratio:1600/900;object-fit:cover;object-position:center 45%;border-radius:0}
   .smz-les,.smz-my,.smz-next{position:relative;left:auto;right:auto;top:auto;width:auto;margin:0 14px}
@@ -16568,11 +16569,11 @@ function viewSiraMZ(me,b){
     <nav aria-label="Сира">${nav.map(([ic,t,id],i)=>`<button type="button" data-sk-scroll="${id}" class="${i?'':'on'}">${SKI[ic]}<span>${t}</span></button>`).join('')}
     <button type="button" data-act="sk-exit">${SMZI.user}<span>Кабинет</span></button></nav></aside>
   <main class="smz-main">
-    <header class="smz-head" id="smz-top"><div><h1>Ас-саляму алейкум${me.role==='student'?', '+esc(me.name.split(' ')[0]):''}!</h1><p>${B.sub.replace('ﷺ','<span class="smz-saw" lang="ar">ﷺ</span>')}</p></div>
+    <section class="smz-stage" id="smz-top">
+      <img class="smz-bg" src="${SMZ('bg')}" alt="" draggable="false">
+      <header class="smz-head"><div><h1>Ас-саляму алейкум${me.role==='student'?', '+esc(me.name.split(' ')[0]):''}!</h1><p>${B.sub.replace('ﷺ','<span class="smz-saw" lang="ar">ﷺ</span>')}</p></div>
       <div class="smz-head-r">${staff?`<div class="smz-sw" role="group" aria-label="Ветка">${Object.keys(SK_KIDS).filter(x=>x[0]==='m').map(x=>`<button type="button" data-act="sk-br" data-id="${x}" aria-pressed="${x===b}">${SK_KIDS[x].replace('Мадраса · ','')}</button>`).join('')}</div>`:''}
         <span class="smz-pill">${stars} <i aria-hidden="true">☆</i></span><button type="button" class="smz-cab" data-act="sk-exit">${SMZI.user}<span>Мой кабинет</span></button></div></header>
-    <section class="smz-stage">
-      <img class="smz-bg" src="${SMZ('bg')}" alt="" draggable="false">
       <div class="smz-les"><small>Сира Пророка <span class="smz-saw" lang="ar">ﷺ</span> · Урок ${cur+1}</small><h2>${esc(l.t)}</h2><p>${esc(l.find.note)}</p>
         <button type="button" class="smz-play" data-act="sk-les" data-i="${cur}"><i>${SKI.play}</i>${done[cur]?'Посмотреть ещё раз':'Смотреть мультик'}</button></div>
       <article class="smz-my"><h3>Мой путь</h3><img class="smz-pin" src="${SMZ('pin')}" alt=""><b class="smz-pc tnum">${pc}%</b>
