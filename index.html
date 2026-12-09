@@ -4566,7 +4566,7 @@ html.r3-three .rd.r4h{margin-left:76px}html:not(.side-mini).r3-three .rd.r4h{mar
 .r4h-b .r3-mtop small{color:#0E3B3D}
 .ft-list{display:flex;flex-wrap:wrap;gap:4px;max-width:260px}.ft-chip{font-size:12px;padding:3px 8px;border-radius:8px;background:#F0EBE2;white-space:nowrap}.ft-chip.s3{background:var(--sun)}.ft-chip.s2{background:var(--sun-soft)}.ft-chip i{font-style:normal;opacity:.7}
 .lesson ul li{transition:transform .35s ease, box-shadow .35s ease, background .35s ease;border-radius:12px}
-.lesson ul li.rd-on{transform:translateX(12px) scale(1.025);background:rgba(255,255,255,.75);box-shadow:0 6px 18px rgba(20,49,92,.12)}
+.lesson ul li.rd-on{transform:translateX(16px) scale(1.04);background:#FFF4D6;box-shadow:0 0 0 2px #E8C77E,0 10px 26px rgba(20,49,92,.22);position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.lesson ul li.rd-on{transform:none}}
 .ayah .ar:has(.ay-frag){color:rgba(20,49,92,.55)}.ayah .ar .ay-frag{color:var(--navy);font-weight:700}
 .mzl .ayah .ar:has(.ay-frag){color:rgba(251,239,208,.6)}.mzl .ayah .ar .ay-frag{color:#F3C969}
@@ -7537,7 +7537,7 @@ const doneCount = sid => Object.keys(DB.progress[sid]||{}).filter(k=>!k.startsWi
 /* Итоговый тест четверти: учителю и админу видна только первая попытка, дальше ученик играет для себя */
 function ftModal(sid, ck){ const u=user(sid)||{}, p=DB.progress[sid]||{}, st=p['T:'+ck], m=p['TM:'+ck]||0, D=p['TD:'+ck]||{}; const miss=D.miss||[];
   const ok = D.n ? Math.max(0, D.n - new Set(miss.map(x=>x.s+'|'+x.q)).size) : null;
-  const rows = miss.length ? miss.map((x,i)=>`<li><span class="ft-step">Шаг ${x.s} · ${esc(x.k)}</span><b>${esc(x.q)}</b>${x.a?`<span class="ft-ans">Выбрала: ${esc(x.a)}</span>`:''}</li>`).join('')
+  const rows = miss.length ? miss.map((x,i)=>`<li><span class="ft-step">Шаг ${x.s} · ${esc(x.k)}</span><b>${esc(x.q)}</b><span class="ft-ans">Выбрала: ${esc(x.a||'—')}</span></li>`).join('')
     : (m ? '<p class="hint">Подробности по ошибкам появятся у тех, кто пройдёт тест после обновления.</p>' : '<p class="hint">Ошибок нет — всё с первого раза.</p>');
   openModal(`<div class="modal ft-modal" role="dialog" aria-label="Итог четверти"><div><small class="hint">Итог четверти · первая попытка${D.d?' · '+esc(fmtDate(D.d)):''}</small><h2>${esc(u.name||'')}</h2><p class="sub">${esc(tLabel(ck))}</p></div>
     <div class="ft-sum"><div><b>${st||0}★</b><span>из 3</span></div><div><b>${m}</b><span>${plural(m,'ошибка','ошибки','ошибок')}</span></div>${D.n?`<div><b>${ok} из ${D.n}</b><span>заданий без ошибок</span></div>`:''}</div>
@@ -8111,7 +8111,7 @@ function viewLevel(){
 }
 /* 09.12: каждую ошибку запоминаем — какой шаг, какое задание, что выбрала (для подробного итога четверти) */
 let LAST_TAP=null; document.addEventListener('pointerdown',e=>{ LAST_TAP=e.target.closest && e.target.closest('button,.opt,.chip,.tile,.p-card,.basket,.d-opt,.step,[data-i]'); },true);
-const txt1 = el => el ? el.innerText.replace(/\s+/g,' ').trim() : '';
+const txt1 = el => { if(!el) return ''; const t=el.innerText.replace(/\s+/g,' ').trim(); if(t) return t; const i=el.querySelector('img[alt]'); return (el.getAttribute('aria-label')||(i&&i.alt)||'').trim() || 'картинку'; };
 function missInfo(){ const st=curLevel().steps[S.level.step]||{}; const q=['.think-h h2','.tf-card .stmt','.sort-item','.fill-s','.dalil-q','.k-ask','.game-head h2'].map(x=>document.querySelector(x)).find(Boolean);
   return { s:S.level.step+1, k:STEP_LABEL[st.t]||st.t||'', t:(st.title||'').slice(0,60), q:(txt1(q)||st.title||'').slice(0,160), a:txt1(LAST_TAP).slice(0,90) }; }
 function mountLevel(){ Object.assign(S.level,{step:0,n:curLevel().steps.length}); let _m=0; S.level.miss=[];
@@ -16518,7 +16518,10 @@ if(!LIVE){ try{
       else if(x.t==='tf'&&x.cards){ const c=x.cards[r%x.cards.length]; out.push({s:sn,k:STEP_LABEL.tf,q:c[0],a:c[1]?'Неверно':'Верно'}); }
       else if(x.t==='sort'&&x.items&&x.bins){ const it=x.items[r%x.items.length]; const b=x.bins.find(b=>b.id!==it[2]); out.push({s:sn,k:STEP_LABEL.sort,q:it[1],a:b?b.name:''}); }
       else if(x.t==='fill'&&x.items){ const it=x.items[r%x.items.length]; out.push({s:sn,k:STEP_LABEL.fill,q:(it.before+' … '+(it.after||'')).trim(),a:it.o.find((_,k)=>k!==it.a)||''}); }
-      else if(!/^(learn|intro|story|readaloud|listen|stretch)$/.test(x.t)){ const it=(x.items||x.rounds||[])[r%Math.max(1,(x.items||x.rounds||[]).length)]; const q=(it&&(it.say||it.q||(Array.isArray(it)&&typeof it[1]==='string'&&it[1])))||x.say||x.title; if(q && typeof q==='string') out.push({s:sn,k:STEP_LABEL[x.t]||x.t,q:q.replace(/^[~@%^#&]\S*\s*/,''),a:''}); } }
+      else if(!/^(learn|intro|story|readaloud|listen|stretch)$/.test(x.t)){ const L=(x.items||x.rounds||[]); const it=L[r%Math.max(1,L.length)]; const q=(it&&(it.say||it.q))||x.say||x.title; let a='';
+        const op=it&&(it.opts||it.o); if(op&&op.length){ const w=op.find((o,k)=>typeof it.a==='number'?k!==it.a:(Array.isArray(o)?!o[2]:true)); a=Array.isArray(w)?String(w[1]||'').replace(/^\^/,''):String(w||''); }
+        else if(it&&typeof it.a==='boolean') a=it.a?'Нет':'Да';
+        if(q && typeof q==='string' && a) out.push({s:sn,k:STEP_LABEL[x.t]||x.t,q:q.replace(/^[~@%^#&]\S*\s*/,''),a:a.replace(/^[~@%^#&]\S*\s*/,'')||'картинку'}); } }
     return out.filter((x,k,A)=>A.findIndex(y=>y.q===x.q)===k); };
   DB.classes.forEach((c,ci)=>{ const u=DB.users.find(x=>x.role==='student'&&x.classId===c.id); if(!u) return;
     const P=DB.progress[u.id]=DB.progress[u.id]||{};
