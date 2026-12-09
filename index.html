@@ -4640,11 +4640,12 @@ html.r3-three .rd.r4h{margin-left:76px}html:not(.side-mini).r3-three .rd.r4h{mar
 .smz-sw{display:flex;gap:4px;background:rgba(22,58,44,.08);padding:4px;border-radius:99px}.smz-sw button{border:0;background:none;padding:6px 12px;border-radius:99px;font:600 13px "Golos Text",sans-serif;cursor:pointer}.smz-sw button[aria-pressed="true"]{background:var(--g);color:var(--gold2)}
 .smz-stage{position:relative;margin:0 -26px;aspect-ratio:1600/1087;overflow:hidden;background:#E6CFBE}
 .smz-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
-.smz-les{position:absolute;left:3%;top:19%;width:32%;z-index:2}
+.smz-stage::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(236,220,206,.97) 0,rgba(236,220,206,.9) 17%,rgba(236,220,206,.45) 27%,rgba(236,220,206,0) 36%)}
+.smz-les{position:absolute;left:3%;top:14%;bottom:26%;width:22.5%;z-index:2;display:flex;flex-direction:column;justify-content:center}
 .smz-les small{font:500 clamp(13px,1.2vw,17px) "Golos Text",sans-serif;color:#3a2e22}
-.smz-les h2{font-size:clamp(28px,3.4vw,52px);line-height:1;margin:6px 0 8px}
-.smz-les p{margin:0;font-size:clamp(14px,1.2vw,18px);line-height:1.4;max-width:30ch}
-.smz-play{position:absolute;left:0;top:calc(100% + 12vh);display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 26px 0 8px;border-radius:99px;background:linear-gradient(180deg,#1E4A38,var(--g2));color:#F7EBD0;font:700 clamp(15px,1.3vw,19px) "Golos Text",sans-serif;border:2px solid var(--gold);box-shadow:0 10px 24px -10px rgba(0,0,0,.6);cursor:pointer;white-space:nowrap}
+.smz-les h2{font-size:clamp(24px,2.6vw,42px);line-height:1.05;margin:8px 0 10px}
+.smz-les p{margin:0;font-size:clamp(13px,1.05vw,17px);line-height:1.45;color:#3a2e22}
+.smz-play{position:relative;align-self:flex-start;margin-top:clamp(16px,2.4vw,30px);display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 26px 0 8px;border-radius:99px;background:linear-gradient(180deg,#1E4A38,var(--g2));color:#F7EBD0;font:700 clamp(15px,1.3vw,19px) "Golos Text",sans-serif;border:2px solid var(--gold);box-shadow:0 10px 24px -10px rgba(0,0,0,.6);cursor:pointer;white-space:nowrap}
 .smz-play i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#F3E3C2;color:var(--g)}.smz-play i svg{width:18px;height:18px}
 .smz-play:hover{transform:translateY(-1px)}
 .smz-my{position:absolute;right:2%;top:17%;width:22%;height:16%;z-index:2;text-align:left}
@@ -4696,6 +4697,7 @@ html.r3-three .rd.r4h{margin-left:76px}html:not(.side-mini).r3-three .rd.r4h{mar
   .smz-les,.smz-my,.smz-next{position:relative;left:auto;right:auto;top:auto;width:auto;margin:0 14px}
   .smz-les{margin-top:-8px}
   .smz-play{position:static;margin-top:14px}
+  .smz-les{display:block;bottom:auto}.smz-stage::before{display:none}
   .smz-my,.smz-next{background:linear-gradient(160deg,#F7EBD9,#EBD6B8);border:1px solid #E0C79D;border-radius:22px;padding:16px 18px;box-shadow:0 10px 24px -16px rgba(80,50,20,.5);text-align:left}
   .smz-pin{left:auto;right:70px;top:16px;width:28px}.smz-pc{top:12px;right:18px}
   .smz-my-f{position:static;margin-top:10px}
@@ -16588,7 +16590,7 @@ function viewSiraKids(){
 /* ===== 09.12: Сира МАДРАСЫ — по макету Джамили («Главная» + «Путь, игры и награды» — один экран) ===== */
 const SMZ = n => R4SRC('img/pp/pp-smz-'+n+'.webp');
 /* остановки по «Карте блока 1»: из макета — 3 (шатры), 6 (камень), 7 (Мекка), 8 (слон), 9 (дом), 10 (весы); остальные сгенерированы в том же стиле */
-const SMZ_ST = {2:'st4',5:'st6',6:'st1',7:'st2',8:'st3',9:'st5'};
+const SMZ_ST = {2:'st4',5:'st6',6:'st1',8:'st3',9:'st5'};   /* 8 «Год слона» — Кааба и следы (без слона) */
 const smzStop = (l,i) => SMZ(SMZ_ST[i] || ('m'+String(i+1).padStart(2,'0')));
 const SMZI = { user: jsv('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>') };
 function viewSiraMZ(me,b){
