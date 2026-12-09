@@ -4580,7 +4580,7 @@ html.r3-three .rd.r4h{margin-left:76px}html:not(.side-mini).r3-three .rd.r4h{mar
 /* 09.12: телефон — что не помещалось по ширине */
 @media (max-width:560px){
   .rd-stat b{font-size:16px!important;overflow-wrap:anywhere;min-width:0}
-  .rd-route-g>*,.rd-rt,.rd-rt>span{min-width:0}.rd-rt b{overflow-wrap:anywhere}
+  .rd-route-g>*,.rd-rt,.rd-rt>span{min-width:0}.rd-rt b{overflow-wrap:normal;hyphens:auto;line-height:1.15}
   .rd-ar{font-size:20px!important;flex-shrink:1;min-width:0;text-align:right}
   .jm-stud{flex-wrap:wrap;max-width:100%;min-width:0;box-sizing:border-box}.jm-stud .grow{min-width:0;flex:1 1 160px}.jm-stud small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jm-stud .pill{margin-left:auto}
   .jm-stud *{max-width:100%}
@@ -4617,6 +4617,93 @@ html.r3-three .rd.r4h{margin-left:76px}html:not(.side-mini).r3-three .rd.r4h{mar
   .r4-prof span{display:none}
   .rd-mprof{padding:0 10px!important;font-size:0!important;gap:0}.rd-mprof svg{width:20px!important;height:20px!important}
   .r4-hello,.r4-only-d .r4-hello{font-size:26px!important}.r4-hello .r4-h1{white-space:normal!important}
+}
+
+/* ===== 09.12: Сира мадрасы — макет Джамили ===== */
+.smz{--g:#163A2C;--g2:#0F2A20;--gold:#C9A25B;--gold2:#E6C98E;--sand:#F3E6D3;--ink:#2A2118;display:grid;grid-template-columns:148px minmax(0,1fr);min-height:100vh;background:linear-gradient(180deg,#F1E3D1,#EAD7BF);color:var(--ink);font-family:"Golos Text",Nunito,sans-serif}
+.smz h1,.smz h2,.smz h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;color:var(--ink);margin:0}
+.smz-saw{font-family:Amiri,'Noto Naskh Arabic',serif;font-weight:400}
+.smz-side{position:sticky;top:0;height:100vh;background:radial-gradient(120% 60% at 50% 0,#1E4A38,var(--g) 55%,var(--g2));border-right:2px solid var(--gold);border-radius:0 0 28px 0;display:flex;flex-direction:column;align-items:center;padding:22px 10px;gap:20px;box-shadow:6px 0 24px -12px rgba(0,0,0,.5);z-index:5}
+.smz-logo img{width:92px;height:auto;display:block}
+.smz-side nav{display:flex;flex-direction:column;gap:8px;width:100%}
+.smz-side nav button{display:flex;align-items:center;gap:10px;width:100%;border:1px solid transparent;background:none;color:var(--gold2);font:600 14px "Golos Text",sans-serif;padding:9px 12px;border-radius:12px;cursor:pointer;text-align:left}
+.smz-side nav button svg{width:20px;height:20px;flex:none}
+.smz-side nav button.on{background:linear-gradient(180deg,#E2C287,#B88E45);color:#2A1E0E;border-color:#F0D9A8;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 10px -4px rgba(0,0,0,.5)}
+.smz-side nav button:hover:not(.on){border-color:rgba(201,162,91,.45)}
+.smz-main{padding:18px 26px 40px;min-width:0}
+.smz-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:4px}
+.smz-head h1{font-size:clamp(30px,3.2vw,48px);line-height:1.05}
+.smz-head p{margin:4px 0 0;font:italic 600 clamp(15px,1.4vw,21px) "Cormorant Garamond",serif;color:#3a2e22}
+.smz-head-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.smz-pill{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 16px;border-radius:99px;background:var(--g);color:var(--gold2);font:700 16px "Golos Text",sans-serif;border:1.5px solid var(--gold)}
+.smz-cab{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:99px;background:var(--g);color:#F5E7C9;font:600 15px "Golos Text",sans-serif;border:1.5px solid var(--gold);cursor:pointer}.smz-cab svg{width:18px;height:18px}
+.smz-sw{display:flex;gap:4px;background:rgba(22,58,44,.08);padding:4px;border-radius:99px}.smz-sw button{border:0;background:none;padding:6px 12px;border-radius:99px;font:600 13px "Golos Text",sans-serif;cursor:pointer}.smz-sw button[aria-pressed="true"]{background:var(--g);color:var(--gold2)}
+.smz-stage{position:relative;margin:0 -26px;aspect-ratio:1600/1087;max-height:calc(100vh - 40px);overflow:hidden}
+.smz-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;pointer-events:none}
+.smz-les{position:absolute;left:3%;top:9%;width:32%;z-index:2}
+.smz-les small{font:500 clamp(13px,1.2vw,17px) "Golos Text",sans-serif;color:#3a2e22}
+.smz-les h2{font-size:clamp(28px,3.4vw,52px);line-height:1;margin:6px 0 8px}
+.smz-les p{margin:0;font-size:clamp(14px,1.2vw,18px);line-height:1.4;max-width:30ch}
+.smz-play{position:absolute;left:0;top:calc(100% + 12vh);display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 26px 0 8px;border-radius:99px;background:linear-gradient(180deg,#1E4A38,var(--g2));color:#F7EBD0;font:700 clamp(15px,1.3vw,19px) "Golos Text",sans-serif;border:2px solid var(--gold);box-shadow:0 10px 24px -10px rgba(0,0,0,.6);cursor:pointer;white-space:nowrap}
+.smz-play i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#F3E3C2;color:var(--g)}.smz-play i svg{width:18px;height:18px}
+.smz-play:hover{transform:translateY(-1px)}
+.smz-my{position:absolute;right:2.5%;top:6%;width:27%;height:20%;z-index:2;text-align:left}
+.smz-my h3{font-size:clamp(22px,2.3vw,34px)}
+.smz-pin{position:absolute;left:2%;top:46%;width:clamp(24px,2.4vw,36px)}
+.smz-pc{position:absolute;right:6%;top:40%;font:700 clamp(22px,2.2vw,32px) "Cormorant Garamond",serif}
+.smz-my-f{position:absolute;left:0;right:4%;top:86%;display:flex;justify-content:space-between;gap:10px;font-size:clamp(12px,.95vw,14px);line-height:1.35}
+.smz-my-f span:last-child{text-align:right}.smz-my-f b{font-weight:700}
+.smz-next{position:absolute;left:72%;top:52%;width:25%;z-index:2;border:0;background:none;text-align:center;cursor:pointer;font-family:inherit;color:var(--ink);padding:0}
+.smz-next small{display:block;font-size:clamp(12px,1vw,15px)}
+.smz-next b{display:block;font:700 clamp(22px,2.3vw,34px)/1.05 "Cormorant Garamond",serif;margin:4px 0}
+.smz-next em{font:italic 600 clamp(13px,1.1vw,16px) "Cormorant Garamond",serif}
+.smz-lock{position:absolute;right:-4%;top:30%;width:clamp(26px,2.4vw,38px)}
+.smz-next:disabled{cursor:default}
+.smz-sh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.smz-sh h2{font-size:clamp(26px,2.6vw,38px)}.smz-sh span{font:italic 600 18px "Cormorant Garamond",serif}
+.smz-path{margin-top:-6px;position:relative;z-index:3}
+.smz-track{display:flex;gap:6px;overflow-x:auto;padding:8px 4px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.smz-stop{position:relative;flex:0 0 clamp(150px,14vw,210px);scroll-snap-align:start;border:0;background:none;cursor:pointer;padding:0 0 4px;text-align:center;font-family:inherit;color:var(--ink)}
+.smz-stop img{width:100%;aspect-ratio:3/2;object-fit:contain;display:block;filter:drop-shadow(0 10px 10px rgba(80,50,20,.25));transition:transform .25s}
+.smz-stop:hover:not(:disabled) img{transform:translateY(-4px)}
+.smz-stop:disabled{cursor:default}.smz-stop:disabled img{opacity:.88}
+.smz-dot{display:block;height:20px;margin:2px -3px 4px;background:linear-gradient(var(--gold),var(--gold)) center 9px/100% 1.5px no-repeat;position:relative}
+.smz-dot::after{content:'';position:absolute;left:50%;top:3px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F6E2AE,#B88A3E 70%);box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.smz-stop.cur .smz-dot::after{width:17px;height:17px;margin-left:-8.5px;top:1px;box-shadow:0 0 0 4px rgba(201,162,91,.35)}
+.smz-stop span{font-size:14px;font-weight:600}.smz-stop span em{font-style:normal;color:#8a6a35;margin-right:2px}
+.smz-st{display:block;color:#B88A3E;font-size:12px;letter-spacing:1px}
+.smz-row3{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr) minmax(0,.8fr);gap:22px;margin-top:18px;align-items:start}
+.smz-row3 h2{font-size:clamp(26px,2.6vw,38px);text-align:center;margin-bottom:10px}
+.smz-gw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.smz-gw img{width:100%;height:auto;display:block}
+.smz-gl{display:flex;flex-direction:column;justify-content:space-around;padding:6% 0 8%}
+.smz-gl button{border:0;background:none;font:700 clamp(16px,1.5vw,22px) "Cormorant Garamond",serif;color:var(--ink);text-align:left;cursor:pointer;padding:4px 6px;border-radius:10px}
+.smz-gl button:hover:not(:disabled){background:rgba(201,162,91,.18)}.smz-gl button:disabled{opacity:.55;cursor:default}
+.smz-hint{font:italic 500 14px "Cormorant Garamond",serif;margin:6px 0 0;text-align:center}
+.smz-map img{width:100%;height:auto;display:block;filter:drop-shadow(0 16px 18px rgba(80,50,20,.25))}
+.smz-aw{display:flex;flex-direction:column;gap:14px;align-items:center}
+.smz-med{display:flex;align-items:center;gap:14px;width:100%;max-width:280px}.smz-med img{width:clamp(64px,5.6vw,86px);height:auto}.smz-med span{font:700 clamp(18px,1.7vw,24px) "Cormorant Garamond",serif}
+/* планшет и телефон */
+@media (max-width:1100px){
+  .smz{grid-template-columns:1fr}
+  .smz-side{position:sticky;top:0;height:auto;flex-direction:row;border-right:0;border-bottom:2px solid var(--gold);border-radius:0 0 22px 22px;padding:8px 10px;gap:10px;overflow-x:auto;scrollbar-width:none}
+  .smz-logo img{width:40px}
+  .smz-side nav{flex-direction:row;gap:4px;width:auto}.smz-side nav button{width:auto;padding:7px 11px;font-size:13px;white-space:nowrap}.smz-side nav button svg{width:17px;height:17px}
+  .smz-main{padding:12px 14px 32px;max-width:760px;margin:0 auto;width:100%;box-sizing:border-box}
+  .smz-head{flex-direction:column}.smz-head-r{justify-content:flex-start}
+  .smz-stage{margin:10px -14px 0;aspect-ratio:auto;max-height:none;overflow:visible;display:flex;flex-direction:column;gap:12px}
+  .smz-bg{position:relative;inset:auto;height:auto;aspect-ratio:1600/900;object-fit:cover;object-position:center 45%;border-radius:0}
+  .smz-les,.smz-my,.smz-next{position:relative;left:auto;right:auto;top:auto;width:auto;margin:0 14px}
+  .smz-les{margin-top:-8px}
+  .smz-play{position:static;margin-top:14px}
+  .smz-my,.smz-next{background:linear-gradient(160deg,#F7EBD9,#EBD6B8);border:1px solid #E0C79D;border-radius:22px;padding:16px 18px;box-shadow:0 10px 24px -16px rgba(80,50,20,.5);text-align:left}
+  .smz-pin{left:auto;right:70px;top:16px;width:28px}.smz-pc{top:12px;right:18px}
+  .smz-my-f{position:static;margin-top:10px}
+  .smz-lock{right:16px;top:16px;width:30px}
+  .smz-row3{grid-template-columns:1fr;gap:26px}
+  .smz-gw{max-width:420px;margin:0 auto}.smz-map{max-width:620px;margin:0 auto}
+  .smz-aw{flex-direction:row;flex-wrap:wrap;justify-content:center}.smz-med{width:auto;flex-direction:column;gap:4px;text-align:center;max-width:none}
+  .smz-stop{flex-basis:clamp(130px,38vw,190px)}
+  .smz-path{margin-top:22px}.smz-lock{right:14px;top:14px}
 }
 </style>
 
@@ -16429,6 +16516,7 @@ document.addEventListener('click', e=>{ const a=e.target.closest && e.target.clo
 function viewSiraKids(){
   const me=actor(); const b=skBranchFor(me); if(!b){ S.route='hub'; return viewHub(); }
   if(b[0]==='s') return viewSiraPP(me,b);
+  if(b[0]==='m') return viewSiraMZ(me,b);
   const B=SK_BR[b[0]], L=skLessons(b);
   const done=L.map((_,i)=>skStars(me.id,b,i)); const nDone=done.filter(Boolean).length; const stars=done.reduce((a,x)=>a+x,0);
   const cur=Math.min(done.findIndex(x=>!x)<0?L.length-1:done.findIndex(x=>!x), L.length-1); const l=L[cur];
@@ -16459,6 +16547,48 @@ function viewSiraKids(){
         ${[['mecca',62,78],['hira',66,72],['taif',86,84],['thawr',58,84],['quba',52,30],['medina',50,22],['badr',30,46],['habasha',6,94]].filter(([p])=>L.some(x=>x.place===p)).map(([p,x,y])=>{ const i=L.findIndex(z=>z.place===p); return `<span class="sk-pin ${done[i]?'ok':''}" style="left:${x}%;top:${y}%"><i></i><b>${SK_PLACE[p]}</b></span>`; }).join('')}</div></article>
       <article class="sk-card sk-stats" id="sk-stats"><div class="sk-sh"><h2>Мои награды</h2></div>
         <div class="sk-st"><div class="a">${SKI.film}<b class="tnum">${nDone}</b><span>мультиков</span></div><div class="b">${SKI.game}<b class="tnum">${nDone}</b><span>игр</span></div><div class="c">${SKI.star}<b class="tnum">${stars}</b><span>звёзд</span></div></div></article>
+    </section>
+  </main></div>`;
+}
+
+/* ===== 09.12: Сира МАДРАСЫ — по макету Джамили («Главная» + «Путь, игры и награды» — один экран) ===== */
+const SMZ = n => R4SRC('img/pp/pp-smz-'+n+'.webp');
+const SMZ_ST = ['st1','st2','st3','st4','st5','st6'];   /* остановки 1–6 из макета; остальные — после генерации по конспектам */
+const smzStop = (l,i) => SMZ_ST[i] ? SMZ(SMZ_ST[i]) : (l.img ? R4SRC(l.img) : skImg(l.place));
+const SMZI = { user: jsv('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>') };
+function viewSiraMZ(me,b){
+  const B=SK_BR.m, L=skLessons(b);
+  const done=L.map((_,i)=>skStars(me.id,b,i)); const nDone=done.filter(Boolean).length; const stars=done.reduce((a,x)=>a+x,0);
+  const cur=Math.min(done.findIndex(x=>!x)<0?L.length-1:done.findIndex(x=>!x), L.length-1); const l=L[cur]; const nx=L[cur+1];
+  const pc=Math.round(nDone/L.length*100); const staff=me.role!=='student';
+  const nav=[['home','Главная','smz-top'],['path','Путь','smz-path'],['game','Игры','smz-games'],['map','Карта','smz-map'],['star','Награды','smz-stats']];
+  const gk = g => L.findIndex((_,k)=>skGameKind(L,k)===g);
+  return `${viewAsBar()}<div class="smz sk-${b}" data-skin="smz">
+  <aside class="smz-side"><div class="smz-logo"><img src="${SMZ('logo')}" alt="Madrasa Al-Husna"></div>
+    <nav aria-label="Сира">${nav.map(([ic,t,id],i)=>`<button type="button" data-sk-scroll="${id}" class="${i?'':'on'}">${SKI[ic]}<span>${t}</span></button>`).join('')}
+    <button type="button" data-act="sk-exit">${SMZI.user}<span>Кабинет</span></button></nav></aside>
+  <main class="smz-main">
+    <header class="smz-head" id="smz-top"><div><h1>Ас-саляму алейкум${me.role==='student'?', '+esc(me.name.split(' ')[0]):''}!</h1><p>${B.sub.replace('ﷺ','<span class="smz-saw" lang="ar">ﷺ</span>')}</p></div>
+      <div class="smz-head-r">${staff?`<div class="smz-sw" role="group" aria-label="Ветка">${Object.keys(SK_KIDS).filter(x=>x[0]==='m').map(x=>`<button type="button" data-act="sk-br" data-id="${x}" aria-pressed="${x===b}">${SK_KIDS[x].replace('Мадраса · ','')}</button>`).join('')}</div>`:''}
+        <span class="smz-pill">${stars} <i aria-hidden="true">☆</i></span><button type="button" class="smz-cab" data-act="sk-exit">${SMZI.user}<span>Мой кабинет</span></button></div></header>
+    <section class="smz-stage">
+      <img class="smz-bg" src="${SMZ('bg')}" alt="" draggable="false">
+      <div class="smz-les"><small>Сира Пророка <span class="smz-saw" lang="ar">ﷺ</span> · Урок ${cur+1}</small><h2>${esc(l.t)}</h2><p>${esc(l.find.note)}</p>
+        <button type="button" class="smz-play" data-act="sk-les" data-i="${cur}"><i>${SKI.play}</i>${done[cur]?'Посмотреть ещё раз':'Смотреть мультик'}</button></div>
+      <article class="smz-my"><h3>Мой путь</h3><img class="smz-pin" src="${SMZ('pin')}" alt=""><b class="smz-pc tnum">${pc}%</b>
+        <div class="smz-my-f"><span><b class="tnum">${nDone}</b> из ${L.length} ${plural(L.length,'урока','уроков','уроков')}</span><span><b class="tnum">${stars}</b> ${plural(stars,'звезда','звезды','звёзд')}<br><b class="tnum">${L.length-nDone}</b> впереди</span></div></article>
+      ${nx?`<button type="button" class="smz-next" data-act="sk-les" data-i="${cur+1}" ${done[cur]||staff?'':'disabled'}><small>Следующая остановка</small><b>${esc(nx.t)}</b><em>${esc(SK_PLACE[nx.place]||'')} · ${SK_GAME_NAME[skGameKind(L,cur+1)]}</em>${done[cur]||staff?'':`<img class="smz-lock" src="${SMZ('lock')}" alt="закрыто">`}</button>`:''}
+    </section>
+    <section class="smz-path" id="smz-path"><div class="smz-sh"><h2>Путь Пророка <span class="smz-saw" lang="ar">ﷺ</span></h2><span>${L.length} ${plural(L.length,'остановка','остановки','остановок')}</span></div>
+      <div class="smz-track">${L.map((x,i)=>{ const open=i===0||done[i-1]||staff; return `<button type="button" class="smz-stop${done[i]?' done':''}${i===cur?' cur':''}" data-act="sk-les" data-i="${i}" ${open?'':'disabled'}>
+        <img src="${smzStop(x,i)}" alt="" loading="lazy" draggable="false"><i class="smz-dot"></i><span><em>${i+1}</em> ${esc(x.t)}</span>${done[i]?`<b class="smz-st">${'★'.repeat(done[i])}</b>`:''}</button>`; }).join('')}</div></section>
+    <section class="smz-row3">
+      <article class="smz-games" id="smz-games"><h2>Игры</h2><div class="smz-gw"><img src="${SMZ('games')}" alt="" draggable="false">
+        <div class="smz-gl">${['quiz','order','memory','puzzle'].map(g=>{ const i=gk(g); return `<button type="button" data-act="sk-les" data-i="${i<0?0:i}" data-part="game" ${i<0||(!done[i]&&!staff)?'disabled':''}>${SK_GAME_NAME[g]}</button>`; }).join('')}</div></div>
+        <p class="smz-hint">Игра открывается после мультика в каждом уроке</p></article>
+      <article class="smz-map" id="smz-map"><h2>Карта путешествия</h2><img src="${SMZ('map')}" alt="Карта: Мекка, Медина, Куба, Бадр, гора Хира, гора Саур, Таиф, Абиссиния" draggable="false"></article>
+      <article class="smz-aw" id="smz-stats"><h2>Мои награды</h2>
+        ${[['med1',nDone,plural(nDone,'мультик','мультика','мультиков')],['med2',nDone,plural(nDone,'игра','игры','игр')],['med3',stars,plural(stars,'звезда','звезды','звёзд')]].map(([m,n,t])=>`<div class="smz-med"><img src="${SMZ(m)}" alt=""><span><b class="tnum">${n}</b> ${t}</span></div>`).join('')}</article>
     </section>
   </main></div>`;
 }
