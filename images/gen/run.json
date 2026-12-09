@@ -1,65 +1,15 @@
 {
- "try": 10,
+ "try": 11,
  "jobs": [
   {
-   "name": "smz-m14b",
+   "name": "smz-m08",
    "models": [
     "google/gemini-2.5-flash-image"
    ],
    "ref": [
     "images/gen/refsmz/st1.png"
    ],
-   "prompt": "Use the reference picture ONLY as a style reference: the same realistic miniature 3D diorama look, a small floating island on a rough rock base, warm sandy palette, soft warm light, gentle shadow, centered, the whole island fully visible. The background must be PURE PLAIN WHITE everywhere around the island: no sky panel, no rectangle, no circle, no backdrop, nothing behind the island. Create a NEW diorama: a floating rock island with a narrow alley between old mud-brick houses at dusk, thorny branches scattered on the path, closed wooden doors. Strictly NO people, NO human figures, NO animals, NO faces, NO idols or statues, NO text, NO letters, NO writing."
-  },
-  {
-   "name": "smz-m19b",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
-   "ref": [
-    "images/gen/refsmz/st1.png"
-   ],
-   "prompt": "Use the reference picture ONLY as a style reference: the same realistic miniature 3D diorama look, a small floating island on a rough rock base, warm sandy palette, soft warm light, gentle shadow, centered, the whole island fully visible. The background must be PURE PLAIN WHITE everywhere around the island: no sky panel, no rectangle, no circle, no backdrop, nothing behind the island. Create a NEW diorama: a floating rock island with a calm desert and a few palms at night colours; a small glowing crescent moon and a few tiny stars float just above the island, and a soft thin beam of light rises upward from it. Strictly NO people, NO human figures, NO animals, NO faces, NO idols or statues, NO text, NO letters, NO writing."
-  },
-  {
-   "name": "smz-m25b",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
-   "ref": [
-    "images/gen/refsmz/st1.png"
-   ],
-   "prompt": "Use the reference picture ONLY as a style reference: the same realistic miniature 3D diorama look, a small floating island on a rough rock base, warm sandy palette, soft warm light, gentle shadow, centered, the whole island fully visible. The background must be PURE PLAIN WHITE everywhere around the island: no sky panel, no rectangle, no circle, no backdrop, nothing behind the island. Create a NEW diorama: a floating rock island of desert sand with a woven cloth holding dates and a clay water jug; a small crescent moon floats just above the island. Strictly NO people, NO human figures, NO animals, NO faces, NO idols or statues, NO text, NO letters, NO writing."
-  },
-  {
-   "name": "smz-m27b",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
-   "ref": [
-    "images/gen/refsmz/st1.png"
-   ],
-   "prompt": "Use the reference picture ONLY as a style reference: the same realistic miniature 3D diorama look, a small floating island on a rough rock base, warm sandy palette, soft warm light, gentle shadow, centered, the whole island fully visible. The background must be PURE PLAIN WHITE everywhere around the island: no sky panel, no rectangle, no circle, no backdrop, nothing behind the island. Create a NEW diorama: a floating rock island with a wide sandy valley, a little dust in the air, several plain cloth banners on poles planted in the sand and two stone wells. Strictly NO people, NO human figures, NO animals, NO faces, NO idols or statues, NO text, NO letters, NO writing."
-  },
-  {
-   "name": "smz-m12b",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
-   "ref": [
-    "images/gen/refsmz/st1.png"
-   ],
-   "prompt": "Use the reference picture ONLY as a style reference: the same realistic miniature 3D diorama look, a small floating island on a rough rock base, warm sandy palette, soft warm light, gentle shadow, centered, the whole island fully visible. The background must be PURE PLAIN WHITE everywhere around the island: no sky panel, no rectangle, no circle, no backdrop, nothing behind the island. Create a NEW diorama: a floating rock island with a rocky hill with a flat top above a small mud-brick desert town; a small sun floats above one side of the island and a small pale crescent moon above the other side. Strictly NO people, NO human figures, NO animals, NO faces, NO idols or statues, NO text, NO letters, NO writing."
-  },
-  {
-   "name": "smz-m11b",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
-   "ref": [
-    "images/gen/refsmz/st1.png"
-   ],
-   "prompt": "Use the reference picture ONLY as a style reference: the same realistic miniature 3D diorama look, a small floating island on a rough rock base, warm sandy palette, soft warm light, gentle shadow, centered, the whole island fully visible. The background must be PURE PLAIN WHITE everywhere around the island: no sky panel, no rectangle, no circle, no backdrop, nothing behind the island. Create a NEW diorama: a floating rock island with a tall rocky mountain with a small cave near its top, warm soft light glowing from the cave entrance; a few tiny stars float above the peak. Strictly NO people, NO human figures, NO animals, NO faces, NO idols or statues, NO text, NO letters, NO writing."
+   "prompt": "Use the reference picture ONLY as a style reference: the same realistic miniature 3D diorama look, a small floating island on a rough rock base, warm sandy palette, soft warm light, gentle shadow, centered, the whole island fully visible. The background must be PURE PLAIN WHITE everywhere around the island: no sky panel, no rectangle, no backdrop. Create a NEW diorama: a floating rock island of desert sand in old Mecca with the Kaaba (a simple cube covered with a plain black cloth with a thin gold band, no writing) standing in the middle, and a trail of large round elephant footprints in the sand leading toward it and stopping before it, a few small pebbles scattered on the sand, low rocky hills. Strictly NO people, NO human figures, NO animals (no elephant, no birds), NO faces, NO text, NO letters, NO writing."
   }
  ]
 }
