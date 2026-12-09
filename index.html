@@ -4577,6 +4577,29 @@ html.r3-three .rd.r4h{margin-left:76px}html:not(.side-mini).r3-three .rd.r4h{mar
 .ft-chip{border:0;cursor:pointer;font:inherit;font-size:12px;text-align:left}.ft-chip:hover{filter:brightness(.96);box-shadow:0 0 0 1.5px rgba(20,49,92,.25)}
 .ft-modal{max-width:560px}.ft-sum{display:flex;gap:10px;margin:14px 0}.ft-sum>div{flex:1;background:#F6F1E7;border-radius:12px;padding:10px 12px}.ft-sum b{display:block;font-size:20px}.ft-sum span{font-size:12px;opacity:.7}
 .ft-h{font-size:15px;margin:6px 0}.ft-miss{max-height:44vh;overflow:auto;padding-left:20px;margin:0}.ft-miss li{margin:0 0 10px}.ft-miss b{display:block;font-weight:600}.ft-step{display:block;font-size:12px;opacity:.65}.ft-ans{display:block;font-size:13px;color:#B0442F}
+/* 09.12: телефон — что не помещалось по ширине */
+@media (max-width:560px){
+  .rd-stat b{font-size:16px!important;overflow-wrap:anywhere;min-width:0}
+  .rd-route-g>*,.rd-rt,.rd-rt>span{min-width:0}.rd-rt b{overflow-wrap:anywhere}
+  .rd-ar{font-size:20px!important;flex-shrink:1;min-width:0;text-align:right}
+  .jm-stud{flex-wrap:wrap;max-width:100%;min-width:0;box-sizing:border-box}.jm-stud .grow{min-width:0;flex:1 1 160px}.jm-stud small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jm-stud .pill{margin-left:auto}
+  .jm-stud *{max-width:100%}
+  .cab-hero-in{display:block!important}.cab-arch{position:absolute!important;right:14px;top:12px;width:86px!important;opacity:.55}
+  .cab-hero{padding-top:18px!important}.cab-hello{padding-right:0}
+}
+.t-notes{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}.t-notes-h{display:flex;align-items:center;gap:8px;font-size:15px}.t-notes-h svg{width:18px;height:18px}
+.t-note{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 0 0 1px rgba(20,49,92,.08),0 6px 18px -10px rgba(20,49,92,.25);position:relative}
+.t-note.new{box-shadow:0 0 0 1.5px rgba(184,144,63,.6),0 10px 24px -12px rgba(184,144,63,.45)}
+.t-note header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:12.5px;margin-bottom:6px}.t-note header span{font-weight:700}.t-note header em{font-style:normal;opacity:.65}.t-note header time{opacity:.55;margin-left:auto}
+.t-note header i{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,#D8B26A,#B8903F);padding:2px 8px;border-radius:99px}
+.t-note p{margin:0;line-height:1.5;font-size:14.5px}.t-note .nt-st{font-size:11px;font-weight:600;opacity:.6}.t-note.unread .nt-st{color:#B0442F;opacity:1}
+.nt-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:12px}@media (max-width:900px){.nt-wrap{grid-template-columns:1fr}}
+.nt-form textarea{width:100%;box-sizing:border-box;border-radius:14px;border:1px solid var(--line,#e5dccb);padding:12px;font:inherit;resize:vertical;margin:10px 0;background:#fffdf8}
+.nt-who{display:flex;flex-wrap:wrap;gap:8px}.nt-kid{display:flex;align-items:center;gap:8px;border:1px solid var(--line,#e5dccb);background:#fff;border-radius:99px;padding:4px 12px 4px 4px;font:inherit;font-size:13px;cursor:pointer;position:relative}
+.nt-kid[aria-pressed="true"]{background:#2C2B1E;color:#fff;border-color:#2C2B1E}.nt-kid .avatar{width:28px;height:28px;font-size:12px}.nt-kid i{position:absolute;top:2px;right:4px;width:8px;height:8px;border-radius:50%;background:#C9A24D}
+.nt-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.nt-row select{border-radius:12px;padding:8px 10px;border:1px solid var(--line,#e5dccb);font:inherit;background:#fff}
+.nt-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}.nt-list{display:flex;flex-direction:column;gap:10px}.nt-list .link-btn{margin-top:6px;background:none;border:0;padding:0;color:#B0442F;font:inherit;font-size:12px;cursor:pointer}
+[data-rd="msg"].has-note,[data-r3="msg"].has-note{position:relative}[data-rd="msg"].has-note::after,[data-r3="msg"].has-note::after{content:attr(data-unread);position:absolute;top:2px;right:2px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:99px;background:linear-gradient(135deg,#D8B26A,#B8903F);color:#fff;font:700 11px/18px Nunito,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -7702,8 +7725,44 @@ function noticesFor(sid){
   upcomingLessons(DB.schedule.filter(e=>e.classId===s.classId), 14).filter(l=>l.off==='cancel').forEach(l=>{
     const r=DB.cancels[l.key]; items.push(`<li><b>${fmtDay(l.date)}</b>: урок «${esc(subj(l.e.subjectId).name)}» в ${esc(l.e.time)} отменён${r&&r.reason?` — ${esc(r.reason)}`:''}.</li>`); });
   items.push(...recNotices(sid));
-  return items.length ? `<div class="notice"><b>${ICON.info} Объявления</b><ul>${items.join('')}</ul></div>` : '';
+  return notesFor(sid) + (items.length ? `<div class="notice"><b>${ICON.info} Объявления</b><ul>${items.join('')}</ul></div>` : '');
 }
+/* 09.12: ЗАМЕТКИ УЧИТЕЛЯ — учитель пишет ученику (после урока или общую), приходит в кабинет как сообщение, видит родитель.
+   Сайт: таблица notes (SQL 13), новые подтягиваются раз в 30 секунд. Демо: в памяти. */
+const NOTES = { list:[], ok:!LIVE, seen:new Set(), loaded:false, timer:null };
+if(!LIVE){ const d=n=>new Date(Date.now()-n*36e5).toISOString();
+  NOTES.list=[{id:'n1',student_id:'u10',author_name:'Умм Хамза',kind:'lesson',subject:'Таджвид',body:'Сегодня Амина очень старалась: правильно произносит букву ب и узнаёт её в словах. Дома повторите, пожалуйста, песенку про буквы.',created_at:d(3),read_at:null},
+    {id:'n2',student_id:'u10',author_name:'Умм Хамза',kind:'general',subject:'',body:'Ма шаа Аллах, за неделю все задания выполнены. Продолжаем в том же духе!',created_at:d(50),read_at:d(40)},
+    {id:'n3',student_id:'u7',author_name:'Умм Мухаммад',kind:'lesson',subject:'Фикх',body:'На уроке разобрали виды воды. Марьям путает «тахур» и «тахир» — пусть ещё раз пройдёт игру 2-го урока.',created_at:d(5),read_at:null},
+    {id:'n4',student_id:'u13',author_name:'Умм Хамза',kind:'general',subject:'',body:'Хадиджа стала увереннее отвечать на уроках. Спасибо за поддержку дома!',created_at:d(26),read_at:null}];
+  NOTES.list.forEach(n=>NOTES.seen.add(n.id)); NOTES.loaded=true; }
+const noteKind = k => k==='lesson' ? 'после урока' : 'заметка';
+const notesOf = sid => NOTES.list.filter(n=>n.student_id===sid).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
+function notesFor(sid){ const L=notesOf(sid); if(!L.length) return '';
+  return `<div class="t-notes"><b class="t-notes-h">${ICON.mail} Сообщения от учителя</b>${L.slice(0,6).map(n=>`<article class="t-note${n.read_at?'':' new'}" data-note-id="${esc(n.id)}">
+    <header><span>${esc(n.author_name||'Учитель')}</span><em>${noteKind(n.kind)}${n.subject?' · '+esc(n.subject):''}</em><time>${esc(fmtDate(n.created_at))}</time>${n.read_at?'':'<i>новое</i>'}</header>
+    <p>${esc(n.body).replace(/\n/g,'<br>')}</p></article>`).join('')}</div>`; }
+async function notesLoad(){ if(!LIVE) return;
+  try{ await SB.ensure(); const rows=await SB.req('/rest/v1/notes?select=*&order=created_at.desc&limit=400'); NOTES.ok=true;
+    const fresh=rows.filter(n=>!NOTES.seen.has(n.id)); rows.forEach(n=>NOTES.seen.add(n.id)); NOTES.list=rows;
+    const me=actor(); const mine=fresh.filter(n=>me && n.student_id===me.id && !n.read_at);
+    if(NOTES.loaded && mine.length){ toast(mine.length>1?`Новые сообщения от учителя: ${mine.length}`:'Новое сообщение от учителя'); if(S.route==='hub'||S.route==='home') render(); }
+    NOTES.loaded=true;
+  }catch(e){ NOTES.ok=false; NOTES.loaded=true; console.warn('notes', e.status, e.message); } }
+function notesStart(){ if(!LIVE||NOTES.timer) return; notesLoad().then(()=>{ if(S.route==='hub'||S.route==='home') render(); });
+  NOTES.timer=setInterval(()=>{ if(document.visibilityState==='visible' && SB.sess) notesLoad(); },30000);
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible' && SB.sess) notesLoad(); }); }
+/* ученик увидел — отметить прочитанным (не в режиме «Посмотреть как») */
+function notesMarkSeen(){ const me=actor(); if(!me||me.role!=='student'||S.viewAs) return;
+  const els=[...document.querySelectorAll('.t-note.new')].filter(x=>x.offsetParent); if(!els.length) return;
+  const ids=els.map(x=>x.dataset.noteId); const now=new Date().toISOString();
+  setTimeout(()=>{ ids.forEach(id=>{ const n=NOTES.list.find(x=>x.id===id); if(n) n.read_at=now; }); els.forEach(x=>{ x.classList.remove('new'); const i=x.querySelector('header i'); if(i) i.remove(); }); },4000);
+  if(LIVE) SB.ensure().then(()=>SB.req(`/rest/v1/notes?id=in.(${ids.join(',')})`,{method:'PATCH',body:{read_at:now}})).catch(e=>console.warn('notes seen',e.message)); }
+async function noteSend(sid, kind, subject, body){
+  const me=actor(); const row={student_id:sid, author_name:me.name, kind, subject:subject||null, body};
+  if(LIVE && !S.viewAs){ await SB.ensure(); const r=await SB.req('/rest/v1/notes',{method:'POST',headers:{Prefer:'return=representation'},body:row}); const n=r[0]; NOTES.seen.add(n.id); NOTES.list.unshift(n); return n; }
+  const n={...row, id:'d'+Date.now(), created_at:new Date().toISOString(), read_at:null}; NOTES.list.unshift(n); return n; }
+async function noteDel(id){ if(LIVE && !S.viewAs){ await SB.ensure(); await SB.req(`/rest/v1/notes?id=eq.${encodeURIComponent(id)}`,{method:'DELETE'}); } NOTES.list=NOTES.list.filter(n=>n.id!==id); }
 function holidaysBox(){
   return `<section class="box" style="margin-top:18px"><div class="box-h"><h3>Каникулы и выходные</h3></div>
     <div class="list">${DB.holidays.length ? DB.holidays.slice().sort((a,b)=>a.from.localeCompare(b.from)).map(h=>`<div class="list-row"><div class="grow"><b>${esc(h.title)}</b><span>с ${fmtDate(h.from)} по ${fmtDate(h.to)} · ${h.dep==='all'?'вся школа':DEPS[h.dep]}</span></div>
@@ -7903,6 +7962,8 @@ function render(){
   if(LIVE) scheduleSync();
 }
 function afterRender(){
+  try{ const me=actor(); const un=me&&me.role==='student'?notesOf(me.id).filter(n=>!n.read_at).length:0;
+    document.querySelectorAll('[data-rd="msg"],[data-r3="msg"],[data-tab="msg"],[data-ch="msg"]').forEach(a=>{ a.classList.toggle('has-note',un>0); if(un) a.dataset.unread=un; }); notesMarkSeen(); }catch(_){}
   try{ const R=document.querySelector('.pp, .sk'); if(R){ const w=document.createTreeWalker(R, NodeFilter.SHOW_TEXT); const L=[]; while(w.nextNode()){ const n=w.currentNode; if(n.nodeValue.includes('ﷺ') && !(n.parentElement&&n.parentElement.closest('.pp-saw,[lang=ar]'))) L.push(n); }
     L.forEach(n=>{ const f=document.createDocumentFragment(); n.nodeValue.split('ﷺ').forEach((p,i)=>{ if(i){ const s=document.createElement('span'); s.className='pp-saw'; s.lang='ar'; s.textContent='ﷺ'; f.appendChild(s); } if(p) f.appendChild(document.createTextNode(p)); }); n.replaceWith(f); }); } }catch(_){}
   /* 01.12: всплывающие окна, подсказки, «Поиск» и полоса «Посмотреть как» — в стиле того кабинета, который открыт */
@@ -9919,9 +9980,9 @@ CONTENT['m2-fiqh-1'] = {
 
     /* ---------------- Урок 3 ---------------- */
     { id:'F1L3', tag:'Урок 3', name:'Этикет справления нужды', bg:'sand', steps:[
-      { t:'learn', title:'Истинджа и истинджмар', points:[
+      { t:'learn', title:'Истинджа и истиджмар', points:[
         ['💧','Истинджа (إِسْتِنْجَاء) — удаление остатков нечистот водой.'],
-        ['🧻','Истинджмар (إِسْتِجْمَار) — удаление остатков нечистот без воды: туалетной бумагой, салфетками, камнями.'],
+        ['🧻','Истиджмар (إِسْتِجْمَار) — удаление остатков нечистот без воды: туалетной бумагой, салфетками, камнями.'],
         ['✋','Очищаются левой рукой. Правая рука — для еды и приветствий.'],
       ]},
       { t:'learn', title:'Как заходить и выходить', points:[
@@ -9960,7 +10021,7 @@ CONTENT['m2-fiqh-1'] = {
       ]},
       { t:'pairs', title:'Соедини', hint:'Нажми слева, потом справа.', pairs:[
         ['Истинджа','Очищение водой'],
-        ['Истинджмар','Очищение бумагой или камнями'],
+        ['Истиджмар','Очищение бумагой или камнями'],
         ['Перед входом','Бисмиллях и ду‘а'],
         ['После выхода','Гуфранака'],
         ['Входим','С левой ноги'],
@@ -10025,7 +10086,7 @@ CONTENT['m2-fiqh-1'] = {
         { before:'Очищение сердца называется', after:'.', o:['хиссия','ма‘навия','истинджа'], a:1 },
         { before:'Вода, какой её создал Аллах, называется', after:'.', o:['тахир','наджас','тахур'], a:2 },
         { before:'В уборную входят с', after:'ноги.', o:['правой','левой'], a:1 },
-        { before:'Очищение после нужды водой называется', after:'.', o:['истинджа','истинджмар','гусль'], a:0 },
+        { before:'Очищение после нужды водой называется', after:'.', o:['истинджа','истиджмар','гусль'], a:0 },
         { before:'Подстригать ногти по сунне начинают с', after:'руки.', o:['левой','правой'], a:1 },
       ]},
       { t:'dalil', title:'Выбери далиль', hint:'Найди аят, который служит доводом.', items:[
@@ -10045,7 +10106,7 @@ CONTENT['m2-fiqh-1'] = {
         ['Тахир','Чистая, но не очищающая'],
         ['Гуфранака','Прошу прощения'],
         ['Фитра','Естество'],
-        ['Истинджмар','Без воды'],
+        ['Истиджмар','Без воды'],
       ]},
       { t:'think', qs:[
         { q:'Девочка говорит: «Я совершила вуду, значит, на одежде уже ничего не может быть». Что она перепутала?',
@@ -13293,6 +13354,7 @@ function viewTeacher(){
     body = tHomeJM(me, my, myLessons);
   } else if(S.teacherTab==='classes'){ body = tClassesView(me, my, myLessons);
   } else if(S.teacherTab==='grades'){ body = tGradesView(me, my);
+  } else if(S.teacherTab==='notes'){ body = tNotesView(me, my);
   } else if(S.teacherTab==='materials'){ body = tMaterialsView(me, my);
   } else if(S.teacherTab==='profile'){ body = tProfileView(me, my, myLessons);
   } else if(S.teacherTab==='settings'){ body = tSettingsView(me);
@@ -14470,7 +14532,7 @@ function viewHubRauda(me, c){
     task: sec('task','Учёба','Мои задания','',tasksBig) + (subs.length?sec('subj','Учёба','Мой маршрут','',`<div class="rd-grid4">${subjCards}</div>`):''),
     cal: sched.length?sec('week','Неделя','Расписание','Живые уроки с учителем онлайн. Время — по Мекке (как в Москве).',`<div class="rd-grid4">${week}</div>`):sec('week','Неделя','Расписание','','<p class="rd-empty">Уроков в расписании пока нет.</p>'),
     lib: sec('lib','Материалы','Библиотека','Всё для повторения дома — в одном месте.',`<div class="rd-grid4">${lib}</div>`),
-    msg: sec('news','Новости','Объявления','',`<div class="rd-feed">${news}${own?`<div class="rd-own">${own}</div>`:''}${!news&&!own?'<p class="rd-empty">Пока новых объявлений нет.</p>':''}</div>`),
+    msg: sec('news','Новости','Объявления','',`<div class="rd-feed">${own?`<div class="rd-own">${own}</div>`:''}${news}${!news&&!own?'<p class="rd-empty">Пока новых объявлений нет.</p>':''}</div>`),
     ach: sec('ach','Успехи','Мои достижения','',achBig),
     school: sec('school','AL-HUSNA','Наша школа','Нажми на отдел, чтобы прочитать о нём на сайте школы.',`<div class="rd-grid3">${deps}</div>`),
     set: sec('school','AL-HUSNA','Наша школа','',`<div class="rd-grid3">${deps}</div>`) + `<section class="rd-sec rd-set">${S.viewAs?'':`<button class="rd-btn line" data-act="to-site">${ICON.globe} Сайт школы</button><button class="rd-btn line" data-act="logout">${ICON.logout} Выйти</button>`}</section>`
@@ -14546,7 +14608,7 @@ function viewHubRauda(me, c){
       task: sec('task','Учёба','Мои задания','',`<div class="r2-pg">${card('r2-task','Задачи на сегодня',taskRows)}${subjCards2}</div>`),
       cal: sec('week','Неделя','Расписание','Живые уроки с учителем онлайн. Время — по Мекке (как в Москве).', sched.length?`<div class="r2-pg">${weekCards}</div>`:'<p class="r2-empty">Уроков в расписании пока нет.</p>'),
       lib: sec('lib','Материалы','Библиотека','Всё для повторения дома — в одном месте.',`<div class="r2-pg">${libCards}</div>`),
-      msg: sec('news','Новости','Объявления','',`<div class="r2-feed">${newsCards}${own?`<div class="rd-own">${own}</div>`:''}${!newsCards&&!own?'<p class="r2-empty">Пока новых объявлений нет.</p>':''}</div>`),
+      msg: sec('news','Новости','Объявления','',`<div class="r2-feed">${own?`<div class="rd-own">${own}</div>`:''}${newsCards}${!newsCards&&!own?'<p class="r2-empty">Пока новых объявлений нет.</p>':''}</div>`),
       ach: sec('ach','Успехи','Мои достижения','',`<div class="r2-pg">${achCards}</div>`),
       set: sec('me','Профиль','Мой профиль','',`<div class="r2-pg">${card('r2-sc r2-h1','Ребёнок',`${i2('i-user','r2-sc-ic')}<b class="r2-big">${esc(me.name||'')}</b><small class="r2-sm">${esc(className(c))}</small>`)}${card('r2-sc r2-h2','Школа',`${i2('logo','r2-sc-ic')}<b class="r2-big">Rauda al-Husna</b><small class="r2-sm">${esc(DEP_INFO.s.name)} · ${esc(DEP_INFO.s.age)}</small>`)}</div>${schoolSec2}${S.viewAs?'':`<div class="r2-acts"><button class="r2-btn" data-act="to-site">Сайт школы</button><button class="r2-btn r2-btn2" data-act="logout">Выйти</button></div>`}`)
     };
@@ -15317,7 +15379,7 @@ async function liveEnter(){
   const id = await loadAll();
   S.me = id; S.viewAs = null; S.adminTab = 'overview'; S.tq = 0; S.busy = false;
   const u = user(id); if(u.role==='student') u.last = new Date().toISOString();
-  go('home');
+  go('home'); notesStart();
 }
 const NO_ACCESS = 'Доступ закрыт. Этой почты нет в журнале школы. Обратитесь к администратору AL-HUSNA.';
 async function liveSendCode(email, again){
@@ -16069,7 +16131,7 @@ Object.assign(JI, {
 });
 const T_TABS = [
   ['home','Главная','home'],['schedule','Расписание','cal'],['classes','Классы и ученики','users'],['games','Задания','check'],
-  ['grades','Оценки и успеваемость','chart'],['journal','Посещаемость','calok'],['recs','Хранилище','box'],['access','Доступ','unlock'],
+  ['grades','Оценки и успеваемость','chart'],['notes','Заметки ученикам','mail'],['journal','Посещаемость','calok'],['recs','Хранилище','box'],['access','Доступ','unlock'],
   ['materials','Учебные материалы','note'],['courses','Мои курсы','layers'],['profile','Профиль','user'],['settings','Настройки','gear']
 ];
 let TDATA_OK = false;
@@ -16114,6 +16176,35 @@ function tGradesView(me, my){
     ${L.length?`<div class="table-wrap"><table class="jm-grades"><thead><tr><th>Ученик</th><th>Посещаемость</th><th>ДЗ сдано</th><th>Уровни</th><th>Звёзды</th><th>Итоги четвертей<br><span class="hint">первая попытка</span></th><th>Статус</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="box empty">В группе пока нет учениц.</div>'}`
   :'<div class="box empty">У вас пока нет групп в расписании.</div>'}`;
 }
+function tNotesView(me, my){
+  if(!S.teacherCls || !my.find(c=>c.id===S.teacherCls)) S.teacherCls = my[0] && my[0].id;
+  const c = cls(S.teacherCls); const L = c ? classStudents(c.id) : [];
+  if(!S.noteTo || !L.some(x=>x.id===S.noteTo)) S.noteTo = L[0] && L[0].id;
+  const subs = c ? subjectsFor(c.id).map(x=>x.name) : [];
+  const sent = S.noteTo ? notesOf(S.noteTo) : [];
+  return `<div class="main-head"><div class="t"><small>Связь с семьёй</small><h1>Заметки ученикам</h1><p>Напишите, как ученица занимается — после урока или просто общую заметку. Она сразу придёт в кабинет ученицы, её увидят родители.</p></div></div>
+  ${LIVE && !NOTES.ok ? '<div class="notice warn"><b>Заметки ещё не включены.</b> Администратору нужно один раз запустить SQL 13 в Supabase.</div>' : ''}
+  ${my.length?tClassTabs(my, S.teacherCls)+`
+   ${L.length?`<div class="nt-wrap"><section class="box nt-form"><div class="box-h"><h3>Новая заметка</h3></div>
+     <div class="nt-who" role="group" aria-label="Кому">${L.map(x=>`<button type="button" class="nt-kid" aria-pressed="${x.id===S.noteTo}" data-nt-to="${x.id}">${avatar(x)}<span>${esc(x.name)}</span>${notesOf(x.id).some(n=>!n.read_at)?'<i title="есть непрочитанные"></i>':''}</button>`).join('')}</div>
+     <div class="nt-row"><div class="seg" role="group" aria-label="Вид заметки"><button type="button" data-nt-kind="lesson" aria-pressed="${(S.noteKind||'lesson')==='lesson'}">После урока</button><button type="button" data-nt-kind="general" aria-pressed="${S.noteKind==='general'}">Общая</button></div>
+       ${subs.length?`<select id="nt-subj" aria-label="Предмет"><option value="">Без предмета</option>${subs.map(x=>`<option${S.noteSubj===x?' selected':''}>${esc(x)}</option>`).join('')}</select>`:''}</div>
+     <textarea id="nt-body" maxlength="2000" rows="5" placeholder="Например: сегодня хорошо отвечала, путает буквы ح и خ — повторите дома, пожалуйста.">${esc(S.noteDraft||'')}</textarea>
+     <div class="nt-foot"><span class="hint">Видит ученица и её родители</span><button type="button" class="btn btn-primary" data-nt-send="1">Отправить</button></div></section>
+    <section class="box nt-list"><div class="box-h"><h3>Отправленные · ${esc((user(S.noteTo)||{}).name||'')}</h3></div>
+     ${sent.length?sent.map(n=>`<article class="t-note${n.read_at?'':' unread'}"><header><span>${esc(n.author_name||'')}</span><em>${noteKind(n.kind)}${n.subject?' · '+esc(n.subject):''}</em><time>${esc(fmtDate(n.created_at))}</time><b class="nt-st">${n.read_at?'прочитано':'ещё не прочитано'}</b></header><p>${esc(n.body).replace(/\n/g,'<br>')}</p>${n.author_name===me.name?`<button type="button" class="link-btn" data-nt-del="${esc(n.id)}">Удалить</button>`:''}</article>`).join(''):'<p class="hint">Заметок этой ученице пока нет.</p>'}</section></div>`
+   :'<div class="box empty">В этой группе пока нет учеников.</div>'}`
+  :'<div class="box empty">У вас пока нет групп в расписании.</div>'}`;
+}
+document.addEventListener('click', async e=>{ const t=e.target.closest && e.target.closest('[data-nt-to],[data-nt-kind],[data-nt-send],[data-nt-del]'); if(!t) return;
+  const ta=document.getElementById('nt-body'); if(ta) S.noteDraft=ta.value; const sj=document.getElementById('nt-subj'); if(sj) S.noteSubj=sj.value;
+  if(t.dataset.ntTo){ S.noteTo=t.dataset.ntTo; render(); return; }
+  if(t.dataset.ntKind){ S.noteKind=t.dataset.ntKind; render(); return; }
+  if(t.dataset.ntDel){ try{ await noteDel(t.dataset.ntDel); toast('Заметка удалена'); }catch(err){ toast('Не получилось удалить'); } render(); return; }
+  if(t.dataset.ntSend){ const body=(S.noteDraft||'').trim(); if(!body){ toast('Напишите текст заметки'); ta&&ta.focus(); return; }
+    t.disabled=true; try{ await noteSend(S.noteTo, S.noteKind||'lesson', S.noteSubj||'', body); S.noteDraft=''; toast(S.viewAs?'Заметка отправлена (в режиме просмотра — не сохраняется)':'Заметка отправлена'); }
+    catch(err){ toast(/notes|relation|404|42P01/.test(String(err.message)+err.status)?'Заметки ещё не включены — нужен SQL 13':'Не получилось отправить, попробуйте ещё раз'); console.warn(err); }
+    render(); } });
 function tMaterialsView(me, my){
   const all = (DB.tmaterials||[]).filter(m=>m.teacherId===me.id);
   const f = S.matF || 'all'; const L = all.filter(m=>f==='all'||m.type===f).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
