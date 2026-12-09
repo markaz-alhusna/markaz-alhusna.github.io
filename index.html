@@ -4564,6 +4564,10 @@ html.r3-three .rd.r4h{margin-left:76px}html:not(.side-mini).r3-three .rd.r4h{mar
 .r4h-stats b{white-space:nowrap}
 @media (max-width:760px){.r4h .r3-only-m .r3-cls{font-size:14px;margin:6px 0 0}.r4h-mart{height:230px;margin-top:0}.r4h-mart .r3-kid{height:230px!important}.r4h .r3-only-m .r3-name.r4h-long{font-size:36px}}
 .r4h-b .r3-mtop small{color:#0E3B3D}
+.ft-list{display:flex;flex-wrap:wrap;gap:4px;max-width:260px}.ft-chip{font-size:12px;padding:3px 8px;border-radius:8px;background:#F0EBE2;white-space:nowrap}.ft-chip.s3{background:var(--sun)}.ft-chip.s2{background:var(--sun-soft)}.ft-chip i{font-style:normal;opacity:.7}
+.lesson ul li{transition:transform .35s ease, box-shadow .35s ease, background .35s ease;border-radius:12px}
+.lesson ul li.rd-on{transform:translateX(12px) scale(1.025);background:rgba(255,255,255,.75);box-shadow:0 6px 18px rgba(20,49,92,.12)}
+@media (prefers-reduced-motion:reduce){.lesson ul li.rd-on{transform:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -4729,9 +4733,9 @@ const CONTENT = {
         { t:'sort', title:'Кто где живёт?', hint:'Все они — творения Аллаха. Нажми на нужный домик.',
           bins:[ {id:'home',name:'Домашние',ic:'🏡'}, {id:'wild',name:'Дикие',ic:'🌲'}, {id:'sea',name:'Морские',ic:'🌊'} ],
           items:[
-            ['🐄','Корова','home'],['🐪','Верблюд','home'],['🐎','Лошадь','home'],['🐏','Баран','home'],
-            ['🐅','Тигр','wild'],['🦒','Жираф','wild'],['🦔','Ёжик','wild'],['🐊','Крокодил','wild'],
-            ['🦈','Акула','sea'],['🐬','Дельфин','sea'],['🦀','Краб','sea'],['🐢','Черепаха','sea'],
+            ['🏡','Корова','home'],['🏡','Верблюд','home'],['🏡','Лошадь','home'],['🏡','Баран','home'],
+            ['🌲','Тигр','wild'],['🌲','Жираф','wild'],['🌲','Ёжик','wild'],['🌲','Крокодил','wild'],
+            ['🌊','Акула','sea'],['🌊','Дельфин','sea'],['🌊','Краб','sea'],['🌊','Черепаха','sea'],
           ]},
       ]},
 
@@ -7519,8 +7523,13 @@ function accessPanel(cid, subjList, sid){
     <p class="hint" style="margin-top:12px">${ro?'Просмотр: менять доступ к этому предмету может его учитель или администратор.':'Изменения сразу видят ученицы этой группы. В рабочей версии четверть будет открываться сама в указанную дату.'}</p>`;
 }
 const levelsFor = classId => (CONTENT[lvlC(classId)+'-1']||{}).levels || [];
-const starsOf = sid => Object.values(DB.progress[sid]||{}).reduce((a,b)=>a+b,0);
-const doneCount = sid => Object.keys(DB.progress[sid]||{}).filter(k=>!k.startsWith('C:')).length;
+const isTK = k => k.startsWith('T:') || k.startsWith('TM:');
+const starsOf = sid => Object.entries(DB.progress[sid]||{}).reduce((a,[k,b])=>a+(isTK(k)?0:b),0);
+const doneCount = sid => Object.keys(DB.progress[sid]||{}).filter(k=>!k.startsWith('C:') && !isTK(k)).length;
+/* Итоговый тест четверти: учителю и админу видна только первая попытка, дальше ученик играет для себя */
+const tLabel = k => { const c=CONTENT[k]||{}; const n=k.split('-').pop(); return `${c.title||'Основы'} · ${n} четв.`; };
+function firstTests(s){ const p=DB.progress[s.id]||{}; const ks=Object.keys(p).filter(k=>k.startsWith('T:')).sort();
+  return ks.length ? `<div class="ft-list">${ks.map(k=>{ const ck=k.slice(2), m=p['TM:'+ck]; return `<span class="ft-chip s${p[k]}" title="Первая попытка">${esc(tLabel(ck))} — <b>${p[k]}★</b>${m!=null?` <i>${m} ${plural(m,'ошибка','ошибки','ошибок')}</i>`:''}</span>`; }).join('')}</div>` : '<span class="hint">ещё не проходила</span>'; }
 /* 01.12 (Меля): когда ребёнок заходил и сколько был на платформе в последний раз */
 function visitInfo(s){
   if(!s.last) return 'входа ещё не было';
@@ -8136,7 +8145,7 @@ document.addEventListener('click', e=>{
 /* 08.12 (устаза): аят включается сам, как только появляется на экране — в садике после слов ведущей, в мадрасе сразу.
    Ребёнку не нужно нажимать «Послушать». В выборе далиля (там несколько аятов) сам не включается. */
 const AUTO_AYAH = { seen:new WeakSet(), timer:null };
-function voiceBusy(){ try{ return (curAudio && !curAudio.paused && !curAudio.ended) || praiseOn || ('speechSynthesis' in window && speechSynthesis.speaking); }catch(_){ return false; } }
+function voiceBusy(){ try{ return (typeof MZR!=='undefined' && MZR.on) || (curAudio && !curAudio.paused && !curAudio.ended) || praiseOn || ('speechSynthesis' in window && speechSynthesis.speaking); }catch(_){ return false; } }
 function autoAyahScan(){
   const b = [...document.querySelectorAll('#ayp, .ayah [data-ayah], .build [data-ayah]')].find(x=>x.offsetParent && !AUTO_AYAH.seen.has(x) && !x.closest('.dalil'));
   if(!b) return; AUTO_AYAH.seen.add(b);
@@ -8147,6 +8156,25 @@ function autoAyahScan(){
   setTimeout(tryPlay, 700);
 }
 new MutationObserver(()=>{ clearTimeout(AUTO_AYAH.timer); AUTO_AYAH.timer = setTimeout(autoAyahScan, 120); }).observe(document.documentElement, { childList:true, subtree:true });
+/* МАДРАСА · Фикх и Матери: голос читает задание (без вариантов ответа) и разъяснения.
+   Абзац, который сейчас звучит, чуть выдвигается вперёд, потом возвращается. Звучат только готовые записи. */
+const MZR = { on:false, tok:0, seen:new WeakSet(), timer:null };
+const MZR_SEL = '.lesson ul li, .game-head, .think-h h2, .tf-card .stmt, .fill-s, .dalil-q';
+function mzrActive(){ try{ if(S.courseCtx) return false; const c=curContent(); const k=Object.keys(CONTENT).find(x=>CONTENT[x]===c); return !!k && /^m2-fiqh-|^m3-mothers-/.test(k); }catch(_){ return false; } }
+const mzrText = el => el.classList.contains('game-head') ? [...el.children].map(x=>x.textContent.trim()).filter(Boolean) : [el.querySelector('span:last-child') && el.tagName==='LI' ? el.querySelector('span:last-child').textContent.trim() : el.textContent.replace(/\s+/g,' ').trim()];
+function mzrScan(){
+  if(!mzrActive()) return;
+  const els=[...document.querySelectorAll(MZR_SEL)].filter(x=>x.offsetParent && !MZR.seen.has(x)); if(!els.length) return;
+  els.forEach(x=>MZR.seen.add(x));
+  const tok=++MZR.tok; let i=0; MZR.on=true;
+  const nextEl=()=>{ if(tok!==MZR.tok) return; document.querySelectorAll('.rd-on').forEach(x=>x.classList.remove('rd-on'));
+    if(i>=els.length){ MZR.on=false; return; } const el=els[i++]; if(!document.body.contains(el)) return nextEl();
+    const parts=mzrText(el).filter(t=>VOICE.files[t]||VOICE.parts[t]); if(!parts.length) return nextEl();
+    if(el.tagName==='LI') el.classList.add('rd-on'); say(parts, ()=>setTimeout(nextEl,250)); };
+  setTimeout(nextEl,150);
+}
+new MutationObserver(()=>{ clearTimeout(MZR.timer); MZR.timer=setTimeout(mzrScan,80); }).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('click', e=>{ if(MZR.on && e.target.closest('.opt,.tf-btn,.chip,.d-opt,[data-go],.basket,.p-card')){ MZR.tok++; MZR.on=false; stopSay(); document.querySelectorAll('.rd-on').forEach(x=>x.classList.remove('rd-on')); } }, true);
 const PLAY_IC = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>`;
 const ayahBtn = sa => sa ? `<button type="button" class="ayah-play" data-ayah="${sa}" aria-label="Послушать аят">${PLAY_IC}<span>Послушать</span></button>` : '';
 const wordBtn = w => w && VOICE.names[w] ? `<span role="button" tabindex="0" class="ayah-play sm" data-word="${esc(w)}" aria-label="Послушать">${PLAY_IC}</span>` : '';
@@ -8372,6 +8400,8 @@ function finishLevel(lv){
   if(!preview){
     DB.progress[me.id] = DB.progress[me.id] || {};
     DB.progress[me.id][lv.id] = Math.max(DB.progress[me.id][lv.id]||0, stars);
+    if(!inCourse && S.level.i===curContent().levels.length-1){ const ck=Object.keys(CONTENT).find(x=>CONTENT[x]===curContent());
+      if(ck && DB.progress[me.id]['T:'+ck]==null){ DB.progress[me.id]['T:'+ck]=stars; DB.progress[me.id]['TM:'+ck]=m; } }
     me.last = TODAY.toISOString();
   }
   const L = curContent().levels; const isLast = S.level.i===L.length-1;
@@ -9820,7 +9850,7 @@ CONTENT['m2-fiqh-1'] = {
       { t:'learn', title:'Морская вода', points:[
         ['🌊','Мужчина спросил Пророка ﷺ: «Можно ли совершать омовение морской водой?» Пресной воды у них было мало.'],
         ['📜','Пророк ﷺ сказал: «Морская вода чистая и пригодна для очищения, а умерших в ней животных разрешается употреблять в пищу».'],
-        ['🐟','Значит, солёная морская вода — тахур. Даже на корабле или на острове можно делать вуду морской водой.'],
+        ['🌊','Значит, солёная морская вода — тахур. Даже на корабле или на острове можно делать вуду морской водой.'],
       ]},
       { t:'sort', title:'Тахур, тахир или наджас?', hint:'Посмотри, изменились ли качества воды и от чего.',
         bins:[ {id:'a',name:'Тахур',ic:'💧'}, {id:'b',name:'Тахир',ic:'🥛'}, {id:'c',name:'Наджас',ic:'⚠️'} ],
@@ -10122,6 +10152,7 @@ CONTENT['m2-fiqh-2'] = {
         ['✋','3. Прикосновение к половым органам.'],
         ['🍖','4. Мясо верблюда.'],
         ['📜','«Аллах не принимает молитву кого-либо из вас, если он осквернился, пока он не совершит омовение заново» (аль-Бухари).'],
+        ['🧺','Если моча или кал человека или животного попали на тело или одежду того, кто с вуду, омовение не нарушается. Но наджасу нужно убрать с того места, куда она попала.'],
       ]},
       { t:'learn', title:'Сомнение', points:[
         ['❓','Пророк ﷺ велел сомневающемуся не прерывать намаз, пока он не услышит звук или не почувствует запах.'],
@@ -10130,12 +10161,14 @@ CONTENT['m2-fiqh-2'] = {
       { t:'sort', title:'Обновить или не обновлять?', hint:'Нарушилось ли омовение?',
         bins:[ {id:'r',name:'Обновить',ic:'🔄'}, {id:'k',name:'Не обновлять',ic:'✅'} ],
         items:[ ['🚽','Сходила по малой нужде','r'],['💨','Вышли газы','r'],['💤','Уснула на пару минут','r'],['✋','Дотронулась до половых органов','r'],['🏥','Очнулась после наркоза','r'],['🍖','Поела мясо верблюда','r'],
-                ['🥛','Пролила на себя молоко','k'],['👂','Прикрыла глаза, но всё слышит','k'] ]},
+                ['🥛','Пролила на себя молоко','k'],['👂','Прикрыла глаза, но всё слышит','k'],['🧺','На одежду попала моча (наджасу отмыть)','k'] ]},
       { t:'think', qs:[
         { q:'Папа устал, присел и прикрыл глаза, но слышит все разговоры. Нарушилось ли омовение?',
           o:['Да','Нет: разум с ним, он не спит','Только если прошло 5 минут'], a:1, why:'Омовение нарушает сон, когда человек перестаёт слышать.' },
         { q:'Девочка проспала под наркозом всё время Зухра. Что ей сделать, когда придёт в себя?',
           o:['Ничего','Восполнить пропущенный Зухр','Только совершить Аср'], a:1, why:'Причина была уважительной — молитву восполняют.' },
+        { q:'Девочка была с вуду, и на её одежду попала моча младшего братика. Нужно ли ей заново брать вуду?',
+          o:['Да, вуду нарушилось','Нет, но наджасу нужно смыть с этого места','Нет, и смывать ничего не нужно'], a:1, why:'Вуду не нарушилось, но наджасу убирают с того места, куда она попала.' },
       ]},
       { t:'pairs', title:'Соедини', hint:'Нажми слева, потом справа.', pairs:[
         ['Науакыдуль-вуду','То, что нарушает омовение'],
@@ -10211,7 +10244,7 @@ CONTENT['m2-fiqh-3'] = {
       ]},
       { t:'sort', title:'Подходят ли носки для масха?', hint:'Разложи.',
         bins:[ {id:'y',name:'Подходят',ic:'✅'}, {id:'n',name:'Не подходят',ic:'❌'} ],
-        items:[ ['🧦','Махровые носочки','y'],['🧦','Летние тоненькие носочки','n'],['🐱','Носки с котятами','n'],['🧦','Укороченные носочки-следки','n'],['🧦','Плотные, закрывают щиколотки, надеты в вуду','y'] ]},
+        items:[ ['🧦','Махровые носочки','y'],['🧦','Летние тоненькие носочки','n'],['🧦','Носки с котятами','n'],['🧦','Укороченные носочки-следки','n'],['🧦','Плотные, закрывают щиколотки, надеты в вуду','y'] ]},
       { t:'think', qs:[
         { q:'Марьям сделала вуду и надела носки. Потом сходила в туалет, сняла носки от жары и через полчаса надела снова, чтобы сделать масх. В чём ошибка?',
           o:['Ошибки нет','Она надела носки снова уже без омовения','Нужно было подождать час'], a:1, why:'Носки должны быть надеты в состоянии омовения.' },
@@ -10223,7 +10256,7 @@ CONTENT['m2-fiqh-3'] = {
       { t:'learn', title:'Что такое гусль', points:[
         ['🚿','Аль-гусль — полное омовение: омывание всего тела водой.'],
         ['📅','Гусль обязателен после хайда и нифаса, а также по другим причинам, о которых расскажет учитель.'],
-        ['🕊️','Тело умершего омывают полностью.'],
+        ['💧','Тело умершего омывают полностью.'],
       ]},
       { t:'learn', title:'Когда гусль желателен (сунна)', points:[
         ['☪️','Когда неверующий принимает ислам.'],
@@ -10252,15 +10285,15 @@ CONTENT['m2-fiqh-3'] = {
         ['🕌','От наджасы верующий обязан очищаться — она мешает молитве и другим поклонениям.'],
       ], ayah:AYAH.baqara222 },
       { t:'learn', title:'Три вида наджасы', points:[
-        ['🐕','Тяжёлая: слюна, моча, кал собаки — любой собаки. Моют 7 раз, первый раз песком или землёй. «Если собака выпьет из сосуда, то нужно вымыть его семь раз, один раз из которых песком» (Муслим).'],
+        ['🔴','Тяжёлая: слюна, моча, кал собаки — любой собаки. Моют 7 раз, первый раз песком или землёй. «Если собака выпьет из сосуда, то нужно вымыть его семь раз, один раз из которых песком» (Муслим).'],
         ['🟤','Средняя: моча и кал людей, нечистоты животных, мясо которых не едят, кровь хайда. Моют водой, пока следы не исчезнут.'],
         ['💧','Лёгкая: моча грудного мальчика, который питается только грудным молоком. Достаточно побрызгать водой.'],
         ['🎀','Если это девочка или малыш уже ест кашу или смесь — место промывают водой.'],
         ['📍','Если знаем, куда попала наджаса, — очищаем только это место.'],
       ]},
       { t:'sort', title:'Какая это наджаса?', hint:'Разложи по видам.',
-        bins:[ {id:'t',name:'Тяжёлая',ic:'🐕'}, {id:'s',name:'Средняя',ic:'🟤'}, {id:'l',name:'Лёгкая',ic:'💧'} ],
-        items:[ ['👅','Слюна собаки','t'],['🐕','Моча собаки','t'],['🚽','Моча взрослого','s'],['🍼','Моча сестрёнки 1,5 лет','s'],['🍼','Моча грудного мальчика (только молоко)','l'] ]},
+        bins:[ {id:'t',name:'Тяжёлая',ic:'🔴'}, {id:'s',name:'Средняя',ic:'🟤'}, {id:'l',name:'Лёгкая',ic:'💧'} ],
+        items:[ ['👅','Слюна собаки','t'],['⚠️','Моча собаки','t'],['🚽','Моча взрослого','s'],['🍼','Моча сестрёнки 1,5 лет','s'],['🍼','Моча грудного мальчика (только молоко)','l'] ]},
       { t:'pairs', title:'Как очистить?', hint:'Нажми слева, потом справа.', pairs:[
         ['Тяжёлая наджаса','7 раз, первый — песком'],
         ['Средняя наджаса','Мыть, пока следы не исчезнут'],
@@ -10308,8 +10341,8 @@ CONTENT['m2-fiqh-3'] = {
         ['🧦','Условия масха'],['🚿','Гусль'],['🧺','Виды наджасы'],['🏜️','Таяммум'],
       ]},
       { t:'sort', title:'Какая это наджаса?', hint:'Разложи.',
-        bins:[ {id:'t',name:'Тяжёлая',ic:'🐕'}, {id:'s',name:'Средняя',ic:'🟤'}, {id:'l',name:'Лёгкая',ic:'💧'} ],
-        items:[ ['🐕','Собака лизнула руку','t'],['🩸','Кровь хайда','s'],['🍼','Грудной мальчик (только молоко)','l'],['🚽','Кал человека','s'] ]},
+        bins:[ {id:'t',name:'Тяжёлая',ic:'🔴'}, {id:'s',name:'Средняя',ic:'🟤'}, {id:'l',name:'Лёгкая',ic:'💧'} ],
+        items:[ ['✋','Собака лизнула руку','t'],['🩸','Кровь хайда','s'],['🍼','Грудной мальчик (только молоко)','l'],['🚽','Кал человека','s'] ]},
       { t:'fill', title:'Продолжи предложение', hint:'Выбери ответ.', items:[
         { before:'Масх для того, кто дома, длится', after:'.', o:['одни сутки','трое суток','неделю'], a:0 },
         { before:'Носки для масха надевают, когда человек', after:'.', o:['без омовения','в омовении'], a:1 },
@@ -10634,7 +10667,7 @@ CONTENT['m3-mothers-1'] = { title:'Истории матерей правове�
       ['🏡','‘Аиша говорила: «Я не помню своих родителей иначе как исповедующими религию. И не проходило ни дня, чтобы к нам не приходил Посланник Аллаха ﷺ».'],
       ['🧠','У неё была крепкая память: она помнила, как ниспосылались аяты, когда сама ещё была маленькой и играла.'],
       ['🧸','Она была ребёнком: у неё были подружки и игрушки, и Пророк ﷺ бережно учитывал её возраст.'],
-      ['🐎','Пророк ﷺ спросил про игрушечного коня с крыльями. Она ответила: «Разве у Сулеймана, сына Давуда, не было крылатых коней?» — и он засмеялся.'],
+      ['📖','Пророк ﷺ спросил про игрушечного коня с крыльями. Она ответила: «Разве у Сулеймана, сына Давуда, не было крылатых коней?» — и он засмеялся.'],
     ]},
     { t:'tf', title:'Верно или неверно?', hint:'Прочитай и реши.', cards:[
       ['Хорошая мусульманка в детстве совсем не играет.', false, 'Неверно. ‘Аиша играла с подружками.'],
@@ -10939,6 +10972,34 @@ CONTENT['m3-mothers-5'] = { title:'Истории матерей правове�
     { t:'think', qs:[ { q:'Какое качество ‘Аиши ты возьмёшь себе?', o:['Щедрость','Справедливость','Скромность','Все'], a:3, why:'Каждое её качество — пример.' } ]},
   ]),
 ]};
+
+/* Фикх и Матери: задания вразброс — после каждого «Узнай» идут задания именно по нему, одинаковые типы не подряд */
+(function(){
+function stems(o){const s=new Set();(JSON.stringify(o).toLowerCase().match(/[а-яё]{5,}/g)||[]).forEach(w=>s.add(w.slice(0,5)));return s;}
+function interleave(steps){
+  const L=steps.map((s,i)=>s.t==='learn'?i:-1).filter(i=>i>=0);
+  if(L.length<2) return steps;
+  const head=steps.slice(0,L[0]);
+  const ls=L.map(i=>stems(steps[i]));
+  const cnt={};ls.forEach(S=>S.forEach(w=>cnt[w]=(cnt[w]||0)+1));
+  const buckets=L.map(()=>[]);
+  steps.forEach((s,i)=>{ if(i<L[0]||s.t==='learn') return;
+    const P=stems(s);let best=-1,bi=L.length-1;
+    const sc=ls.map(S=>{let c=0;P.forEach(w=>{if(S.has(w)&&cnt[w]<L.length)c++;});return c;});
+    best=Math.max(...sc); if(best<=0) bi=L.length-1; else { const thr=Math.max(2,Math.ceil(best*0.5)); bi=0; sc.forEach((c,k)=>{ if(c>=thr) bi=k; }); if(best<2) bi=sc.lastIndexOf(best); }
+    if(i<L[L.length-1]) bi=Math.min(bi, L.filter(x=>x<i).length-1); // never move earlier-than-original task later? keep original if already placed before later learn
+    buckets[bi].push(s);});
+  if(!buckets[buckets.length-1].length){ for(let k=buckets.length-2;k>=0;k--){ if(buckets[k].length>1){ buckets[buckets.length-1].push(buckets[k].pop()); break; } } }
+  // order within bucket: avoid same type adjacent globally
+  const out=[...head];
+  L.forEach((li,k)=>{out.push(steps[li]);let b=buckets[k];const r=[];while(b.length){const last=(r.length?r[r.length-1]:out[out.length-1]).t;let j=b.findIndex(x=>x.t!==last);if(j<0)j=0;r.push(b.splice(j,1)[0]);}out.push(...r);});
+  return out;
+}
+
+
+function noRepeat(steps){ const head=steps[0]&&steps[0].t==='intro'?[steps[0]]:[]; const b=steps.slice(head.length), r=[...head]; while(b.length){ const last=r.length?r[r.length-1].t:''; let j=b.findIndex(x=>x.t!==last); if(j<0) j=0; r.push(b.splice(j,1)[0]); } return r; }
+Object.keys(CONTENT).filter(k=>/^m2-fiqh-|^m3-mothers-/.test(k)).forEach(k=>(CONTENT[k].levels||[]).forEach(l=>{ l.steps = l.steps.some(s=>s.t==='learn') ? interleave(l.steps) : noRepeat(l.steps); }));
+})();
 
 CONTENT['m1-tajweed-1'] = {
   title:'Махраджи букв', ar:'مَخَارِجُ الْحُرُوفِ',
@@ -14680,9 +14741,9 @@ const secKeyOf = c => c.dep==='s' ? 's-'+(groupSex(c)||'g') : c.dep==='b' ? 'b-b
 function stRows(list, row){
   const parts=[]; const groups=[...KID_SECTIONS.map(([d,sx,t])=>[d+'-'+sx,t]),['none','Только отдельные курсы']];
   groups.forEach(([k,t])=>{ const L=list.filter(s=>{ const c=cls(s.classId); return k==='none' ? !c : c && secKeyOf(c)===k; }); if(!L.length) return;
-    parts.push(`<tr class="st-sec"><td colspan="7"><b>${t}</b> <span class="hint">· ${L.length} ${plural(L.length,'ученик','ученика','учеников')}</span></td></tr>`);
+    parts.push(`<tr class="st-sec"><td colspan="8"><b>${t}</b> <span class="hint">· ${L.length} ${plural(L.length,'ученик','ученика','учеников')}</span></td></tr>`);
     [1,2,3,0].forEach(n=>{ const M=L.filter(s=>((cls(s.classId)||{}).n||0)===n).sort((a,b)=>a.name.localeCompare(b.name)); if(!M.length) return;
-      if(n) parts.push(`<tr class="st-cls"><td colspan="7">${n} класс</td></tr>`); M.forEach(s=>parts.push(row(s))); }); });
+      if(n) parts.push(`<tr class="st-cls"><td colspan="8">${n} класс</td></tr>`); M.forEach(s=>parts.push(row(s))); }); });
   return parts.join(''); }
 function adStudents(){
   const f = S.filters;
@@ -14702,12 +14763,13 @@ function adStudents(){
       <label class="search"><span class="sr">Поиск</span>${ICON.search}<input class="input" id="f-q" placeholder="Имя или почта" value="${esc(f.q)}"></label>
     </div>
     <div class="table-wrap"><table>
-      <thead><tr><th>Ученик</th><th>Класс</th><th>Учителя</th><th>Прогресс</th><th>Посещаемость</th><th>Статус</th><th></th></tr></thead>
+      <thead><tr><th>Ученик</th><th>Класс</th><th>Учителя</th><th>Прогресс</th><th>Итоги четвертей<br><span class="hint">первая попытка</span></th><th>Посещаемость</th><th>Статус</th><th></th></tr></thead>
       <tbody>${list.length? stRows(list, s=>{ const c=cls(s.classId); const tt=groupTeachers(s.classId); const tot=levelsFor(s.classId).length; const d=doneCount(s.id); const [k,tx]=statusOf(s);
         return `<tr><td><div class="who">${avatar(s)}<div><b>${esc(s.name)}</b><span>${esc(s.email)}</span></div></div></td>
         <td><span class="tag">${c?esc(c.n+' класс · '+groupShort(c)):'только курсы'}</span></td>
         <td>${tt.length?tt.map(x=>esc(x.name)).join(', '):'<span class="hint">нет уроков</span>'}</td>
         <td>${tot?`<div class="prog-cell"><div class="bar"><i style="width:${d/tot*100}%"></i></div><span class="tnum">${d}/${tot}</span></div>`:'<span class="hint">нет материала</span>'}</td>
+        <td>${firstTests(s)}</td>
         <td>${(()=>{ const r=attStats(s.id); const p=attPct(r); return p==null?'<span class="hint">нет отметок</span>':`<span class="tnum" style="font-weight:700;color:${p<80?'var(--bad)':'var(--good)'}">${p}%</span> <span class="hint">· ${r.n} ${plural(r.n,'пропуск','пропуска','пропусков')}</span>`; })()}</td>
         <td><span class="pill ${k}">${tx}</span>${s.last?`<div class="hint" style="margin-top:4px;white-space:nowrap">${esc(visitInfo(s))}</div>`:''}</td>
         <td><div class="row-actions">
@@ -14715,7 +14777,7 @@ function adStudents(){
           <button class="icon-btn" data-act="student-edit" data-id="${s.id}" title="Изменить или перевести" aria-label="Изменить">${ICON.edit}</button>
           <button class="icon-btn" data-act="student-toggle" data-id="${s.id}" title="${s.active?'Закрыть доступ':'Открыть доступ'}" aria-label="${s.active?'Закрыть доступ':'Открыть доступ'}">${s.active?ICON.ban:ICON.unlock}</button>
           <button class="icon-btn" data-act="student-del" data-id="${s.id}" title="Удалить" aria-label="Удалить">${ICON.trash}</button>
-        </div></td></tr>`; }) : `<tr><td colspan="7"><div class="empty">Никого не нашли. Измените фильтр или добавьте ученика.</div></td></tr>`}</tbody>
+        </div></td></tr>`; }) : `<tr><td colspan="8"><div class="empty">Никого не нашли. Измените фильтр или добавьте ученика.</div></td></tr>`}</tbody>
     </table></div>`;
 }
 function classSelect(id, val){
@@ -16009,13 +16071,13 @@ function tGradesView(me, my){
   if(!S.teacherCls || !my.find(c=>c.id===S.teacherCls)) S.teacherCls = my[0] && my[0].id;
   const c = cls(S.teacherCls); const L = c ? classStudents(c.id) : [];
   const rows = L.map(s=>{ const r=attStats(s.id); const a=attPct(r); const hw=pctOf(r.hy,r.hn); const tot=levelsFor(s.classId).length, d=doneCount(s.id); const st=statusOf(s);
-    return `<tr><td><div class="who">${avatar(s)}<b>${esc(s.name)}</b></div></td><td class="tnum">${a==null?'—':a+'%'}</td><td class="tnum">${hw==null?'—':hw+'%'}</td><td><div class="lv"><span class="bar"><i style="width:${tot?Math.round(d/tot*100):0}%"></i></span><span class="tnum">${d}/${tot||0}</span></div></td><td class="tnum">${starsOf(s.id)} ★</td><td><span class="pill ${st[0]}">${st[1]}</span></td></tr>`; }).join('');
+    return `<tr><td><div class="who">${avatar(s)}<b>${esc(s.name)}</b></div></td><td class="tnum">${a==null?'—':a+'%'}</td><td class="tnum">${hw==null?'—':hw+'%'}</td><td><div class="lv"><span class="bar"><i style="width:${tot?Math.round(d/tot*100):0}%"></i></span><span class="tnum">${d}/${tot||0}</span></div></td><td class="tnum">${starsOf(s.id)} ★</td><td>${firstTests(s)}</td><td><span class="pill ${st[0]}">${st[1]}</span></td></tr>`; }).join('');
   const avg = (f)=>{ const v=L.map(f).filter(x=>x!=null); return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null; };
   const aA=avg(s=>attPct(attStats(s.id))), aH=avg(s=>{const r=attStats(s.id); return pctOf(r.hy,r.hn);}), aL=avg(s=>{const t=levelsFor(s.classId).length; return t?Math.round(doneCount(s.id)/t*100):null;});
   return `<div class="main-head"><div class="t"><small>Итоги</small><h1>Оценки и успеваемость</h1><p>Посещаемость, домашние задания и пройденные уровни по каждой ученице вашей группы.</p></div></div>
   ${my.length?tClassTabs(my, S.teacherCls)+`
     <div class="stats"><div class="stat"><b class="tnum">${aA==null?'—':aA+'%'}</b><span>посещаемость</span></div><div class="stat"><b class="tnum">${aH==null?'—':aH+'%'}</b><span>домашних заданий сдано</span></div><div class="stat"><b class="tnum">${aL==null?'—':aL+'%'}</b><span>уровней пройдено</span></div><div class="stat"><b class="tnum">${L.reduce((a,s)=>a+starsOf(s.id),0)}</b><span>звёзд у группы</span></div></div>
-    ${L.length?`<div class="table-wrap"><table class="jm-grades"><thead><tr><th>Ученик</th><th>Посещаемость</th><th>ДЗ сдано</th><th>Уровни</th><th>Звёзды</th><th>Статус</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="box empty">В группе пока нет учениц.</div>'}`
+    ${L.length?`<div class="table-wrap"><table class="jm-grades"><thead><tr><th>Ученик</th><th>Посещаемость</th><th>ДЗ сдано</th><th>Уровни</th><th>Звёзды</th><th>Итоги четвертей<br><span class="hint">первая попытка</span></th><th>Статус</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="box empty">В группе пока нет учениц.</div>'}`
   :'<div class="box empty">У вас пока нет групп в расписании.</div>'}`;
 }
 function tMaterialsView(me, my){
