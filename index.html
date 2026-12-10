@@ -4809,6 +4809,65 @@ html.r3-three .rd.r4h{margin-left:76px}html:not(.side-mini).r3-three .rd.r4h{mar
 .smz-pinm b{position:absolute;top:-13px;white-space:nowrap;font:700 clamp(11px,1vw,14px)/1 "Golos Text",sans-serif;color:#2A2118;background:rgba(250,241,229,.95);border:1px solid #C9A25B;border-radius:99px;padding:5px 9px;box-shadow:0 4px 10px -4px rgba(0,0,0,.45)}
 .smz-pinm.r b{left:12px}.smz-pinm.l b{right:12px}
 .smz-pinm.ru b{left:14px;top:-34px}.smz-pinm.rd b{left:14px;top:6px}.smz-pinm.lu b{right:14px;top:-34px}.smz-pinm.ld b{right:14px;top:6px}
+
+/* ===== 10.12: таджвид садика 1 год — игры по ТЗ ===== */
+.tj-l{--c1:#FFF1C9;--c2:#E0A53A;display:inline-grid;place-items:center;min-width:1.3em;height:1.3em;padding:0 .12em .14em;border-radius:.32em;background:var(--c1);color:var(--c2);font:700 1em/1 Amiri,'Noto Naskh Arabic',serif;box-shadow:inset 0 -3px 0 rgba(0,0,0,.06)}
+.tj-l.lg{font-size:64px}.tj-l.xl{font-size:clamp(120px,24vw,200px);border-radius:.25em}
+.tj-cnt{display:flex;gap:6px;justify-content:center;margin:12px 0 0}.tj-cnt i{width:12px;height:12px;border-radius:50%;background:#E8DFCF}.tj-cnt i.on{background:#E3B341;box-shadow:0 0 0 3px rgba(227,179,65,.25)}
+.tj-hint{animation:tjBlink 1s ease-in-out 3}@keyframes tjBlink{50%{filter:brightness(1.25);transform:scale(1.08)}}
+.tj-intro{display:grid;gap:10px;justify-items:center;padding:18px}
+.tji-row{display:flex;gap:10px;justify-content:center}.tji-row span{opacity:.35;transform:scale(.8);transition:.4s;font-size:34px}.tji-row span.on{opacity:1;transform:scale(1)}
+.tji-stage{min-height:min(52vw,250px);display:grid;place-items:center}
+.tji-big{animation:tjIn .6s ease}.tji-big.pulse .tj-l{animation:tjPulse .7s ease}.tji-big.sway .tj-l{animation:tjSway 1.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes tjIn{from{opacity:0;transform:translateY(30px) scale(.6)}}@keyframes tjPulse{40%{transform:scale(1.08);filter:drop-shadow(0 0 18px rgba(255,214,102,.9))}}@keyframes tjSway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.tji-poem{margin:0;text-align:center;font:600 18px/1.5 Nunito,sans-serif;color:#3B4A5A;min-height:1.5em}
+.tj-paint{display:grid;justify-items:center;padding:16px}.tj-paint canvas{width:min(78vw,360px);height:auto;aspect-ratio:1;background:#FFFDF7;border-radius:26px;box-shadow:inset 0 0 0 2px #F1E4C8;touch-action:none;cursor:crosshair}
+.tj-paint canvas.far{box-shadow:inset 0 0 0 3px #F2B7A8}.tj-paint canvas.done{animation:tjPulse .8s ease}
+.tj-cards{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:14px;padding:16px;max-width:600px;margin:0 auto}.tj-cards>.tj-card{flex:1 1 140px;max-width:200px}.tj-cards.n2{--n:2}.tj-cards.n4{--n:4}
+.tj-card{border:0;background:#fff;border-radius:24px;padding:18px 8px;box-shadow:0 8px 20px -12px rgba(30,50,80,.4);cursor:pointer;transition:transform .2s}.tj-card:hover{transform:translateY(-3px)}.tj-card.ok{box-shadow:0 0 0 4px #7CCB8F,0 0 24px rgba(124,203,143,.6)}
+.tj-sky{display:block!important;width:100%;position:relative;height:340px;border-radius:26px;background:linear-gradient(#CFE9FF,#EEF7FF);overflow:hidden}
+.tj-bal{position:absolute;left:var(--x);bottom:-110px;transform:translateX(-50%);border:0;background:none;cursor:pointer;animation:tjUp 7s linear var(--d) infinite;filter:hue-rotate(calc(var(--h)*1deg))}
+.tj-bal .tj-l{font-size:40px;border-radius:50% 50% 46% 46%;width:84px;height:96px;background:radial-gradient(circle at 35% 30%,#fff 0,#FFD5DF 20%,#F28AA5 85%);color:#7A2140;box-shadow:none}
+.tj-bal i{display:block;width:2px;height:40px;margin:0 auto;background:#B9A9A0}
+.tj-bal.pop-b{animation:none;opacity:0;transform:translateX(-50%) scale(1.6);transition:.3s}.tj-bal.away{animation-duration:1.4s}
+@keyframes tjUp{to{bottom:110%}}
+.tj-street{display:flex!important;width:100%;box-sizing:border-box;flex-wrap:wrap;gap:10px;justify-content:center;padding:22px 14px;border-radius:26px;background:linear-gradient(#1F2B46,#2C3A5C)}
+.tj-lamp{border:0;background:none;display:grid;justify-items:center;cursor:pointer;width:72px}.tj-lamp i{width:4px;height:44px;background:#5B6680;order:2}
+.tj-lamp .tj-l{font-size:34px;background:#3A4766;color:#8C97B3;border-radius:50% 50% 14px 14px;width:62px;height:62px}
+.tj-lamp.lit .tj-l{background:radial-gradient(circle,#FFF6C8,#FFD866);color:#7A5200;box-shadow:0 0 30px 8px rgba(255,216,102,.55)}
+.tj-house{display:block!important;width:100%;max-width:460px;padding:18px;border-radius:26px;background:#F7E9D2}.tj-roof{height:40px;margin:0 8%;background:#C9784C;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.tj-wins{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:14px;background:#EBCFA4;border-radius:0 0 18px 18px}
+.tj-win{height:96px;border:4px solid #9C6B45;border-radius:12px;background:#5A7FA8;overflow:hidden;cursor:pointer;padding:0}.tj-win span{display:block;transform:translateY(100%);transition:transform .3s}.tj-win.up span{transform:none}.tj-win .tj-l{font-size:44px}
+.tj-yn{display:grid;place-items:center;padding:20px}
+.tj-shadow{display:flex!important;flex-wrap:wrap;justify-content:space-around;align-items:flex-start;gap:18px;padding:18px}.tjs-col{display:flex;flex-direction:column;gap:12px;align-items:center}
+.tjs-l{border:0;background:none;cursor:grab;touch-action:none;position:relative;z-index:2}.tjs-l.drag{cursor:grabbing;z-index:5}
+.tjs-sh{display:grid;place-items:center;font:700 64px/1 Amiri,serif;color:#7F7F86;opacity:.45;min-width:96px;height:84px;filter:blur(.4px)}.tjs-sh.ok{opacity:1;filter:none}
+.tj-puz{padding:18px;display:grid;gap:20px;justify-items:center}
+.tjp-board{position:relative;display:grid;grid-template-columns:repeat(3,1fr);width:min(80vw,300px);height:200px;background:#FFFDF7;border-radius:22px;box-shadow:inset 0 0 0 2px #F1E4C8;overflow:hidden}
+.tjp-slot{border:0;border-right:2px dashed #E6D7B8;background:none;position:relative;cursor:pointer;overflow:hidden}.tjp-slot:last-child{border-right:0}
+.tjp-ghost{position:absolute;top:0;bottom:0;width:300%;display:grid;place-items:center;font:700 150px/1 Amiri,serif;color:rgba(0,0,0,.07)}
+.tjp-slot[data-s="0"] .tjp-ghost{left:0}.tjp-slot[data-s="1"] .tjp-ghost{left:-100%}.tjp-slot[data-s="2"] .tjp-ghost{left:-200%}
+.tjp-slot.ok .tjp-ghost{color:#3A92D6}
+.tjp-pieces{display:flex;gap:12px}.tjp-pc{border:0;width:96px;height:120px;border-radius:18px;background:var(--c1,#fff);overflow:hidden;cursor:pointer;position:relative}
+.tjp-pc span{position:absolute;inset:0;display:grid;place-items:center;font:700 90px/1 Amiri,serif;color:var(--c2)}.tjp-pc.sel{box-shadow:0 0 0 4px #3A92D6}.tjp-pc.gone{visibility:hidden}
+.tjp-board.done{box-shadow:0 0 0 4px #7CCB8F}
+.tj-room{display:grid!important;justify-items:stretch!important;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:22px;border-radius:26px;background:linear-gradient(#FBF2E4,#F3E2C8)}
+.tjh-it{position:relative;border:0;background:none;height:120px;cursor:pointer}.tjh-l{position:absolute;inset:auto 0 6px;display:grid;place-items:center}.tjh-l .tj-l{font-size:44px}
+.tjh-ob{position:absolute;inset:0;display:grid;place-items:end center;transition:transform .45s ease}.tjh-ob svg{width:96px;height:96px}
+.tjh-it.up .tjh-ob{transform:translateY(-62%)}.tjh-it.ok .tjh-l .tj-l{box-shadow:0 0 0 4px #7CCB8F}
+.tj-fall .ct-field{position:relative;height:380px;border-radius:26px;overflow:hidden;background:linear-gradient(#EAF5FF,#FFF9EE);touch-action:none}
+.tj-fall.rain .ct-field{background:linear-gradient(#C9D8E8,#EEF4FA)}
+.tjf-it{position:absolute;transform:translate(-50%,-50%);pointer-events:none}.tjf-it .tj-l{font-size:38px}.tjf-it.drop .tj-l{border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#D8ECFF;color:#2A6FB0}
+.tjf-it.bump{animation:tjBump .5s ease}@keyframes tjBump{50%{transform:translate(-50%,-80%) rotate(12deg)}}
+.tjf-cloud{position:absolute;left:10%;right:10%;top:-30px;height:70px;border-radius:50px;background:#fff;box-shadow:0 10px 30px rgba(120,140,170,.3)}
+.tjf-hold{position:absolute;bottom:6px;transform:translateX(-50%);width:110px}.tjf-hold img{width:100%}.tjf-hold.pop{animation:tjPulse .3s}
+.tjf-jug{display:block;width:84px;height:96px;margin:0 auto;border-radius:20px 20px 28px 28px;background:#E2C29A;position:relative;overflow:hidden;box-shadow:inset 0 0 0 4px #B98F5E}.tjf-jug i{position:absolute;left:0;right:0;bottom:0;height:0;background:#7FC1F0;transition:height .4s}
+.tj-night .k-mem{background:linear-gradient(#111C3A,#24345E);border-radius:26px;padding:18px}
+@media (max-width:560px){ .tj-l.lg{font-size:48px} .tj-room{grid-template-columns:repeat(3,1fr);gap:8px;padding:12px} .tjh-ob svg{width:72px;height:72px} .tj-shadow{gap:8px} .tjs-sh{font-size:48px;min-width:70px} .tj-lamp{width:58px}.tj-lamp .tj-l{width:50px;height:50px;font-size:28px} .tj-win{height:76px} }
+
+html[data-cab^="rd"] .lvl[data-skin] .level-body .k-card[class*="tj-"]::before{grid-column:1/-1;flex:0 0 calc(100% + 44px);box-sizing:border-box;border-radius:0}
+.k-card.tj-sky,.k-card.tj-house,.k-card.tj-street{overflow:hidden}
+html[data-cab^="rd"] .lvl[data-skin] .level-body .k-card.tj-sky::before{position:relative;z-index:3}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -5914,165 +5973,7 @@ Object.assign(AYAH, {
    язык 1 — корень, 2 — середина, 3 — края, 4 — кончик; губы 1 — обе губки, 2 — губка и зубки.
    Буквы сами рассказывают о себе (шаг «история»). Голоса букв — записи устазы (VOICE.files). */
 const TJ_SAY_HOUSE = 'Где живёт буква? Нажми на её этаж в домике.';
-CONTENT['s1-tajweed-1'] = {
-  title:'Домик звуков', ar:'مَخَارِجُ الْحُرُوفِ',
-  levels:[
-    { id:'TJ1L1', tag:'Урок 1', icon:'%ه', name:'Буквы ء и ه', bg:'sky', steps:[
-      { t:'story', house:'halq', bg:'sky', beats:[
-        { line:'Ас-саляму алейкум! Это домик звуков. В нём живут буквы Корана. Сегодня к нам придут две буквы из горлышка.' },
-        { who:'ء', floor:1, line:'Ас-саляму алейкум! Я буква ء. Я звучу коротко и чётко: звук на миг остановился в горлышке.' },
-        { who:'ء', floor:1, home:1, line:'Я живу в самой глубине горлышка. Бегу на свой этаж!' },
-        { who:'ه', floor:1, line:'А я буква ه. Я мягкая, как тёплый выдох. Так мы дышим на стекло, чтобы оно запотело.' },
-        { who:'ه', floor:1, home:1, line:'Я живу рядом с ء, тоже в глубине горла. Мы соседки!' },
-        { floor:1, line:'Положи ладошку на горлышко и скажи ء. А теперь подыши, как буква ه. Чувствуешь, откуда идёт звук?' },
-      ]},
-      { t:'tapone', rounds:[
-        { say:'Нажми на ء.', opts:[['%ه','ه'],['%ء','ء']], a:1 },
-        { say:'Нажми на букву ه.', opts:[['%ء','ء'],['%ه','ه']], a:1 },
-      ]},
-      { t:'catch', say:'Лови в корзинку только букву ه!', target:'ه', others:['ء'], need:5, done:'Ма ша Аллах! Полная корзинка буквы ه.' },
-      { t:'archery', rounds:[
-        { say:'Натяни лук и попади в ء!', opts:['ء','ه','ه'], a:'ء' },
-        { say:'А теперь попади в букву ه!', opts:['ء','ه','ء'], a:'ه' },
-      ], done:'Ма ша Аллах! ء и ه живут в глубине горла.' },
-    ]},
-
-    { id:'TJ1L2', tag:'Урок 2', icon:'%ع', name:'Буквы ع и ح', bg:'meadow', steps:[
-      { t:'story', house:'halq', bg:'meadow', beats:[
-        { floor:2, line:'Поднимаемся на этаж выше — в середину горла. Кто же там живёт?' },
-        { who:'ع', floor:2, line:'Я буква ع! Когда меня говорят, середина горлышка немного сжимается, и звук получается глубоким.' },
-        { who:'ع', floor:2, home:2, line:'Мой этаж — середина горла. Побежала домой!' },
-        { who:'ح', floor:2, line:'А я буква ح. Воздух сильно проходит через середину горла, как когда дышим после горячего чая.' },
-        { who:'ح', floor:2, home:2, line:'Не путай меня с ه из глубины! Я живу в середине.' },
-      ]},
-      { t:'tapone', rounds:[
-        { say:'Нажми на букву ع.', opts:[['%ح','ح'],['%ع','ع'],['%ء','ء']], a:1 },
-        { say:'Нажми на ح из середины горла.', opts:[['%ه','ه'],['%ح','ح']], a:1 },
-      ]},
-      { t:'housesort', say:TJ_SAY_HOUSE, houses:['halq'], items:[ ['ء','ء','halq:1'], ['ع','ع','halq:2'], ['ه','ه','halq:1'], ['ح','ح','halq:2'] ],
-        done:'Ма ша Аллах! Все буквы дома.' },
-      { t:'river', hero:'ع', rows:[
-        { say:'Помоги ع перейти речку! Прыгай на камушек с буквой ع.', opts:['ع','ه'], a:'ع' },
-        { say:'Теперь на камушек с ح.', opts:['ء','ح'], a:'ح' },
-        { say:'А теперь на ء.', opts:['ء','ع'], a:'ء' },
-      ], done:'Ма ша Аллах! ع дома!' },
-    ]},
-
-    { id:'TJ1L3', tag:'Урок 3', icon:'%خ', name:'Буквы غ и خ', bg:'water', steps:[
-      { t:'story', house:'halq', bg:'water', beats:[
-        { floor:3, line:'Самый верхний этаж горла — его начало. Он ближе всего к ротику.' },
-        { who:'غ', floor:3, line:'Я буква غ! Я звучу, как будто полощем горлышко водичкой.' },
-        { who:'غ', floor:3, home:3, line:'Начало горла — мой дом.' },
-        { who:'خ', floor:3, line:'А я буква خ. Я звучу твёрдо и толсто. Так звучит, когда прочищаем горлышко.' },
-        { who:'خ', floor:3, home:3, line:'Теперь на каждом этаже горлышка живут буквы!' },
-      ]},
-      { t:'memory', say:'Открывай карточки и находи одинаковые буквы!', letters:[['غ','غ'],['خ','خ'],['ع','ع']], done:'Ма ша Аллах! Все пары найдены.' },
-      { t:'housesort', say:TJ_SAY_HOUSE, houses:['halq'], items:[ ['خ','خ','halq:3'], ['ع','ع','halq:2'], ['ء','ء','halq:1'], ['غ','غ','halq:3'], ['ح','ح','halq:2'], ['ه','ه','halq:1'] ],
-        done:'Ма ша Аллах! Ты знаешь все буквы горлышка.' },
-      { t:'readaloud', say:'Назови вслух все буквы горлышка по порядку, от самой глубокой. Нажми на кнопку и читай.', items:['ء','ه','ع','ح','غ','خ'], done:'Ма ша Аллах! Все буквы горлышка теперь твои друзья.' },
-    ]},
-
-    { id:'TJ1L4', tag:'Урок 4', icon:'%ق', name:'Буквы ق и ك', bg:'gift', steps:[
-      { t:'story', house:'lisan', bg:'gift', beats:[
-        { line:'Из горлышка переходим в новый домик — на язычок! У язычка четыре этажа.' },
-        { floor:1, line:'Самый нижний этаж, рядом с горлышком, — корень языка.' },
-        { who:'ق', floor:1, line:'Я буква ق! Корень языка поднимается к самому верху нёба, и я звучу густо и толсто.' },
-        { who:'ق', floor:1, home:1, line:'Мой этаж — корень языка.' },
-        { who:'ك', floor:1, line:'А я буква ك. Я живу чуть ближе к ротику и звучу тоньше.' },
-        { who:'ك', floor:1, home:1, line:'Мы с ق соседи, только он толстый, а я тоненькая!' },
-      ]},
-      { t:'tapone', rounds:[
-        { say:'Нажми на толстую букву ق.', opts:[['%ك','ك'],['%ق','ق']], a:1 },
-        { say:'Нажми на тонкую букву ك.', opts:[['%ق','ق'],['%ك','ك'],['%خ','خ']], a:1 },
-      ]},
-      { t:'oddone', bg:'gift', rounds:[
-        { say:'Кто лишний? Одна буква живёт не в горлышке.', opts:['ع','ح','ق','ه'], a:'ق', why:'ق живёт на корне языка, а остальные — в горлышке.' },
-        { say:'А здесь кто лишний?', opts:['ق','ك','خ'], a:'خ', why:'خ живёт в начале горла, а ق и ك — на корне языка.' },
-      ], done:'Ма ша Аллах! Ты отлично знаешь домики.' },
-      { t:'archery', rounds:[
-        { say:'Попади в букву ك!', opts:['ق','ك','ق'], a:'ك' },
-        { say:'Попади в букву ق!', opts:['ك','ق','خ'], a:'ق' },
-      ], done:'Ма ша Аллах! ق и ك живут на корне языка.' },
-    ]},
-
-    { id:'TJ1L5', tag:'Урок 5', icon:'%ض', name:'Буква ض', bg:'sky', steps:[
-      { t:'story', house:'lisan', bg:'sky', beats:[
-        { who:'ض', floor:3, line:'Ас-саляму алейкум! Я буква ض — особенная буква. Меня почти нет в других языках!' },
-        { who:'ض', floor:3, line:'Арабский язык даже называют языком буквы ض. Вот какая я знаменитая!' },
-        { who:'ض', floor:3, line:'Чтобы сказать меня, краешек язычка прижимается к верхним боковым зубкам. Звук получается толстым и сильным.' },
-        { who:'ض', floor:3, home:3, line:'Мой этаж — края языка. Побежала!' },
-      ]},
-      { t:'tapone', rounds:[
-        { say:'Нажми на знаменитую букву ض.', opts:[['%ق','ق'],['%ض','ض'],['%ع','ع']], a:1 },
-        { say:'Найди ещё раз букву ض.', opts:[['%ض','ض'],['%ك','ك'],['%ح','ح']], a:0 },
-      ]},
-      { t:'dots', rounds:[
-        { rasm:'ص', l:'ض', name:'ض', d:'1u', opts:['0','1u','2u'] },
-        { rasm:'ٯ', l:'ق', name:'ق', d:'2u', opts:['1u','2u','1d'] },
-      ], done:'Ма ша Аллах! Точки на месте.' },
-      { t:'balloons', say:'Лопни все шарики с буквой ض!', target:'ض', others:['ق','ك','خ'], need:5, done:'Ма ша Аллах! Все буквы ض найдены.' },
-    ]},
-
-    { id:'TJ1L6', tag:'Урок 6', icon:'@star2', name:'Повторяем буквы', bg:'final', steps:[
-      { t:'story', house:'halq', bg:'final', beats:[
-        { line:'Сегодня в гостях все наши друзья! Шесть букв живут в горлышке, а четыре — на язычке.' },
-        { line:'Давай вспомним, кто где живёт, и поиграем вместе с ними.' },
-      ]},
-      { t:'housesort', say:'Эта буква живёт в горлышке или на язычке? Нажми на её домик.', houses:['halq','lisan'], whole:true,
-        items:[ ['ع','ع','halq'], ['ق','ق','lisan'], ['ه','ه','halq'], ['ض','ض','lisan'], ['غ','غ','halq'], ['ك','ك','lisan'] ],
-        done:'Ма ша Аллах! Все буквы нашли свои домики.' },
-      { t:'memory', say:'Найди одинаковые буквы!', letters:[['ء','ء'],['ح','ح'],['خ','خ'],['ق','ق']], done:'Ма ша Аллах! Все пары найдены.' },
-      { t:'river', hero:'ض', rows:[
-        { say:'Переправа! Прыгай только на буквы горлышка. Где буква из горла?', opts:['ق','غ'], a:'غ' },
-        { say:'А теперь на букву с языка.', opts:['ض','ه'], a:'ض' },
-        { say:'Где ء?', opts:['ء','ك'], a:'ء' },
-        { say:'И последний камушек — буква ع.', opts:['خ','ع'], a:'ع' },
-      ], done:'Ма ша Аллах! Ты отлично помнишь буквы.' },
-    ]},
-
-    { id:'TJ1L7', tag:'Урок 7', icon:'%ل', name:'Буквы ل، ن، ر', bg:'meadow', steps:[
-      { t:'story', house:'lisan', bg:'meadow', beats:[
-        { floor:4, line:'Идём на самый верхний этаж язычка — кончик языка. Здесь живут три подружки.' },
-        { who:'ل', floor:4, line:'Я буква ل! Кончик языка касается бугорков над верхними зубками.' },
-        { who:'ل', floor:4, home:4, line:'Кончик языка — мой дом.' },
-        { who:'ن', floor:4, line:'Я буква ن. Язычок там же, а звук немножко уходит в носик.' },
-        { who:'ن', floor:4, home:4, line:'Попробуй зажать носик, и я сразу стану другой!' },
-        { who:'ر', floor:4, line:'А я буква ر! Кончик язычка легонько стучит.' },
-        { who:'ر', floor:4, home:4, line:'Нас на кончике языка трое!' },
-      ]},
-      { t:'tapone', rounds:[
-        { say:'Нажми на букву ل.', opts:[['%ن','ن'],['%ل','ل'],['%ر','ر']], a:1 },
-        { say:'Нажми на букву ن.', opts:[['%ن','ن'],['%ر','ر'],['%ل','ل']], a:0 },
-        { say:'Нажми на букву ر.', opts:[['%ل','ل'],['%ن','ن'],['%ر','ر']], a:2 },
-      ]},
-      { t:'catch', say:'Лови в корзинку только букву ن!', target:'ن', others:['ل','ر'], need:5, done:'Ма ша Аллах! Все буквы ن пойманы.' },
-      { t:'readaloud', say:'Прочитай вслух три подружки с кончика языка. Нажми на кнопку и читай.', items:['ل','ن','ر'], done:'Ма ша Аллах! ل, ن и ر живут на кончике языка.' },
-    ]},
-
-    { id:'TJ1L8', tag:'Урок 8', icon:'%ش', name:'Буквы ج، ش، ي', bg:'water', steps:[
-      { t:'story', house:'lisan', bg:'water', beats:[
-        { floor:2, line:'Последний этаж этой четверти — середина языка.' },
-        { who:'ج', floor:2, line:'Я буква ج! Середина язычка поднимается к нёбу.' },
-        { who:'ج', floor:2, home:2, line:'Я живу в середине языка.' },
-        { who:'ش', floor:2, line:'Я буква ش. Я звучу, как когда просим тишины.' },
-        { who:'ش', floor:2, home:2, line:'И я в середине!' },
-        { who:'ي', floor:2, line:'А я буква ي. Я тоже живу в середине языка.' },
-        { who:'ي', floor:2, home:2, line:'Ма ша Аллах! Теперь ты знаешь все буквы первой четверти!' },
-      ]},
-      { t:'dots', rounds:[
-        { rasm:'ح', l:'ج', name:'ج', d:'1d', opts:['0','1u','1d'] },
-        { rasm:'س', l:'ش', name:'ش', d:'3u', opts:['1u','2u','3u'] },
-        { rasm:'ى', l:'ي', name:'ي', d:'2d', opts:['1d','2d','2u'] },
-      ], done:'Ма ша Аллах! Все точки на месте.' },
-      { t:'housesort', say:'Где живёт буква на язычке? Нажми на её этаж.', houses:['lisan'],
-        items:[ ['ش','ش','lisan:2'], ['ل','ل','lisan:4'], ['ق','ق','lisan:1'], ['ض','ض','lisan:3'], ['ر','ر','lisan:4'], ['ج','ج','lisan:2'] ],
-        done:'Ма ша Аллах! Все буквы язычка дома.' },
-      { t:'balloons', say:'Лопни все шарики с буквой ش!', target:'ش', others:['ج','ي','ن'], need:5, done:'Ма ша Аллах! Первая четверть таджвида пройдена!' },
-    ]},
-  ]
-};
-
-/* ---------------- 2 четверть: кончик языка и губы ---------------- */
+/* 1 четверть — пересобрана 10.12 по ТЗ устазы: см. «ТАДЖВИД САДИКА · 1 год — игры» ниже */
 CONTENT['s1-tajweed-2'] = {
   title:'Кончик языка и губы', ar:'طَرَفُ اللِّسَانِ وَالشَّفَتَانِ',
   levels:[
@@ -11925,6 +11826,307 @@ CONTENT['m2-tashih-5'] = { title:'Тасхих: ат-Такасур, аль-Ка
 
 Object.assign(STEPS, { listen:kListen, yesno:kYesNo, tapone:kTapOne, sortkid:kSort, matchkid:kMatch, tapall:kTapAll, collect:kCollect, pencil:kPencil, rain:kRain, repeat:kRepeat, trace:kTrace, archery:kArch, balloons:kBalloons, memory:kMemory, story:kStory, train:kTrain, stretch:kStretch, housesort:kHouseSort, dots:kDots, catch:kCatch, river:kRiver, oddone:kOdd, readaloud:kRead, ayah:kAyah, ayahbuild:kAyahBuild, ayahmiss:kAyahMiss });
 Object.assign(STEP_LABEL, { listen:'Слушай', yesno:'Да или нет', tapone:'Выбери', sortkid:'Разложи', matchkid:'Кто что ест', tapall:'Найди', collect:'Собери', pencil:'Опыт', rain:'Дождик', repeat:'Повтори', trace:'Обведи', archery:'Лук', balloons:'Шарики', memory:'Пары', story:'История', train:'Поезд', stretch:'Тянем звук', housesort:'Где живёт буква', dots:'Точки', catch:'Лови', river:'Переправа', oddone:'Кто лишний', readaloud:'Прочитай', ayah:'Слушай аят', ayahbuild:'Собери аят', ayahmiss:'Какое слово?' });
+/* ===== 10.12: ТАДЖВИД САДИКА · 1 год — игры по ТЗ устазы («Игры к урокам», раздел 3–7).
+   Урок на платформе: видеоурок → Игра 1 → Игра 2 → Игра 3. В каждой игре 8–10 заданий.
+   Букву называем только по имени (Хамза, Ха, Айн…). Без лиц, без музыки, голос ведёт ребёнка.
+   Ошибка: предмет дёргается, голос ещё раз называет букву; после трёх ошибок подряд — подсказка. ===== */
+const TJN = { 'ء':'Хамза','ه':'Ха','ع':'Айн','ح':'Ха','غ':'Гойн','خ':'Хо','ق':'Коф','ك':'Кяф','ض':'Дод','ل':'Лям','ن':'Нун','ر':'Ро','ج':'Джим','ش':'Шин','ي':'Йа',
+  'ط':'То','د':'Даль','ت':'Та','ص':'Сод','س':'Син','ز':'Зай','ظ':'Зо','ذ':'Заль','ث':'Са','ف':'Фа','و':'Вав','ب':'Ба','م':'Мим' };
+const tjN = l => TJN[l] || l;
+const tjL = (l, cls='') => `<span class="tj-l ${cls}" style="${letVars(l)}" lang="ar">${l}</span>`;
+const TJ_OK = () => kPraise();
+function tjWrong(root, el, target, wrongs, sel){ S.level.mistakes++; S.level.miss && S.level.miss.push && S.level.miss.push(tjN(target));
+  if(el) shakeEl(el); say('Это не '+tjN(target)+'. Найди '+tjN(target)+'.');
+  if(wrongs>=3 && sel){ const t=$(sel,root); if(t){ t.classList.add('tj-hint'); pointAt(t,300); } } }
+const tjDone = (root, text, next) => { stepProg(1); const f=$('#tjf',root)||root; f.insertAdjacentHTML('beforeend', `<p class="k-why">${mix(text||'Ма ша Аллах!')}</p>`+kNext()); say(text||'Ма ша Аллах!'); kGoHint(root);
+  root.addEventListener('click', e=>{ if(e.target.closest('[data-go]')){ stopSay(); next(); } }); };
+const tjSub = root => { root.innerHTML=''; const d=document.createElement('div'); root.appendChild(d); return d; };
+
+/* 4.1 Знакомство с буквами — всё само, без нажатий */
+function tjIntro(root, s, next){
+  const alive=()=>document.body.contains(root); let tok=0;
+  root.innerHTML = `<div class="k-ask"><button class="k-spk" data-say aria-label="Послушать ещё раз">${ICON.spk}</button><p id="tjq">Слушай и повторяй</p></div>
+    <div class="k-card tj-intro"><div class="tji-row" id="tjr">${s.letters.map(l=>`<span data-l="${l}">${tjL(l)}</span>`).join('')}</div>
+    <div class="tji-stage" id="tjs"></div><p class="tji-poem" id="tjp"></p></div><div id="tjf"></div>`;
+  const stage=$('#tjs',root), cap=$('#tjq',root), poem=$('#tjp',root);
+  const seq=[]; s.letters.forEach((l,i)=>{ const n=tjN(l);
+    seq.push({show:l}, {say:n}, {say:n}, {say:n}, {say:'Повторяй за мной: '+n, wait:3000}, {say:'И давай ещё раз: '+n, wait:3000});
+    if(s.poem && i===(s.poemAt==null?0:s.poemAt)) seq.push({poem:s.poem}); });
+  (s.review||[]).forEach(l=>seq.push({show:l, old:1}, {say:'Помнишь меня? Я — '+tjN(l)+'! Повтори!', wait:3000}));
+  let k=0; const my=++tok;
+  const step=()=>{ if(!alive()||my!==tok) return; if(k>=seq.length){ stage.innerHTML=''; tjDone(root, s.done||'Ма ша Аллах! Ты познакомился с буквами урока.', next); return; }
+    const x=seq[k++]; stepProg(k/seq.length);
+    if(x.show){ $$('#tjr span',root).forEach(e=>e.classList.toggle('on', e.dataset.l===x.show)); stage.innerHTML = `<div class="tji-big${x.old?' old':''}">${tjL(x.show,'xl')}</div>`; cap.textContent = tjN(x.show); poem.textContent=''; return setTimeout(step,700); }
+    if(x.poem){ const b=$('.tji-big',root); b && b.classList.add('sway'); poem.innerHTML = esc(x.poem).replace(/\n/g,'<br>'); cap.textContent='Стих урока';
+      return say(x.poem.replace(/\n/g,' '), ()=>{ b && b.classList.remove('sway'); setTimeout(step,600); }); }
+    cap.textContent = x.say; const b=$('.tji-big',root); b && (b.classList.remove('pulse'), void b.offsetWidth, b.classList.add('pulse'));
+    say(x.say, ()=>setTimeout(step, x.wait||700));
+  };
+  kBind(root, ()=>cap.textContent, ()=>{}); setTimeout(step,400);
+}
+
+/* 4.2 Обведи пальчиком / 4.3 Закрась букву — рисуем пальцем, считаем, сколько буквы закрыто */
+function tjPaint(root, s, next){
+  const items=s.items; let k=0; const alive=()=>document.body.contains(root);
+  const verb = s.mode==='fill' ? 'Закрась букву ' : 'Обведи пальчиком букву ';
+  const draw=()=>{ const l=items[k]; const c=(LET_COL[l]||['#FFF1C9','#E0A53A']);
+    root.innerHTML = kAsk(verb+tjN(l)) + `<div class="k-card tj-paint ${s.mode||'trace'}"><canvas width="360" height="360" id="tjc" aria-label="${esc(verb+tjN(l))}"></canvas>
+      <div class="tj-cnt">${items.map((_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')}</div></div><div id="tjf"></div>`;
+    const cv=$('#tjc',root), g=cv.getContext('2d'); const W=360,H=360;
+    const font='bold 250px Amiri, "Noto Naskh Arabic", serif';
+    const m=document.createElement('canvas'); m.width=W; m.height=H; const mg=m.getContext('2d'); mg.font=font; mg.textAlign='center'; mg.textBaseline='middle'; mg.fillText(l,W/2,H/2+20);
+    const md=mg.getImageData(0,0,W,H).data; const mask=new Uint8Array(W*H); let tot=0; for(let i=0;i<W*H;i++){ if(md[i*4+3]>100){ mask[i]=1; tot++; } }
+    const painted=new Uint8Array(W*H); let got=0, done=false;
+    const base=()=>{ g.clearRect(0,0,W,H); g.font=font; g.textAlign='center'; g.textBaseline='middle';
+      if(s.mode==='fill'){ g.lineWidth=5; g.strokeStyle=c[1]; g.setLineDash([]); g.strokeText(l,W/2,H/2+20); }
+      else { g.fillStyle='rgba(0,0,0,.06)'; g.fillText(l,W/2,H/2+20); g.lineWidth=3; g.setLineDash([9,8]); g.strokeStyle=c[1]; g.strokeText(l,W/2,H/2+20); g.setLineDash([]); } };
+    base();
+    const R = s.mode==='fill' ? 22 : 16, need = s.mode==='fill' ? .8 : .55;
+    const dot=(x,y)=>{ g.save(); g.globalCompositeOperation='source-over'; g.fillStyle= s.mode==='fill'? c[1] : 'rgba(255,214,102,.85)'; g.shadowColor='#FFD866'; g.shadowBlur= s.mode==='fill'?0:10; g.beginPath(); g.arc(x,y,R*.55,0,7); g.fill(); g.restore();
+      for(let yy=Math.max(0,y-R|0); yy<Math.min(H,y+R); yy++) for(let xx=Math.max(0,x-R|0); xx<Math.min(W,x+R); xx++){ const i=yy*W+xx; if(mask[i] && !painted[i] && (xx-x)**2+(yy-y)**2<=R*R){ painted[i]=1; got++; } } };
+    let on=false, last=null;
+    const pos=e=>{ const r=cv.getBoundingClientRect(); return [(e.clientX-r.left)/r.width*W, (e.clientY-r.top)/r.height*H]; };
+    const near=(x,y)=>{ for(let dy=-24;dy<=24;dy+=6) for(let dx=-24;dx<=24;dx+=6){ const xx=x+dx|0, yy=y+dy|0; if(xx>=0&&yy>=0&&xx<W&&yy<H&&mask[yy*W+xx]) return true; } return false; };
+    const move=e=>{ if(!on||done) return; e.preventDefault(); const [x,y]=pos(e); if(s.mode!=='fill' && !near(x,y)){ cv.classList.add('far'); return; } cv.classList.remove('far');
+      if(last){ const d=Math.hypot(x-last[0],y-last[1]); const n=Math.ceil(d/4); for(let i=1;i<=n;i++) dot(last[0]+(x-last[0])*i/n, last[1]+(y-last[1])*i/n); } else dot(x,y); last=[x,y];
+      if(got/tot>=need){ done=true; on=false; g.clearRect(0,0,W,H); g.font=font; g.textAlign='center'; g.textBaseline='middle'; g.fillStyle=c[1]; g.fillText(l,W/2,H/2+20); cv.classList.add('done');
+        say([TJ_OK(), tjN(l)]); stepProg((k+1)/items.length);
+        setTimeout(()=>{ if(!alive()) return; k++; if(k>=items.length) tjDone(root, s.done, next); else draw(); }, 1600); } };
+    cv.addEventListener('pointerdown', e=>{ on=true; last=null; cv.setPointerCapture(e.pointerId); move(e); });
+    cv.addEventListener('pointermove', move); cv.addEventListener('pointerup', ()=>{ on=false; last=null; });
+    say(verb+tjN(l)); setTimeout(()=>{ if(alive() && !got) pointAt(cv,0); }, 6000);
+  };
+  kBind(root, ()=>verb+tjN(items[Math.min(k,items.length-1)]), ()=>{}); draw();
+}
+
+/* Выбор буквы по голосу — разные сцены: карточки (4.9), шарики (4.4), фонарики (4.15), окошки (4.14), «Верно — неверно» (4.10) */
+function tjPick(root, s, next){
+  let k=0, wrong=0, busy=false, timer=null; const alive=()=>document.body.contains(root); const R=s.rounds; const skin=s.skin||'cards';
+  const ask = r => r.say || ({cards:'Нажми на букву ', balloons:'Лопни шарик с буквой ', lanterns:'Зажги фонарик с буквой ', windows:'Нажми на букву '+'', yn:''}[skin]||'Нажми на букву ')+(skin==='yn'?'Это '+tjN(r.a)+'?':tjN(r.a)) + (skin==='windows'?', когда она выглянет':'');
+  const cnt = () => `<div class="tj-cnt">${R.map((_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')}</div>`;
+  const draw=()=>{ clearInterval(timer); if(!alive()) return; const r=R[k]; wrong=0; busy=false;
+    if(skin==='lanterns'){ const lamps=s.lamps; root.innerHTML = kAsk(ask(r)) + `<div class="k-card tj-street">${lamps.map((l,i)=>`<button class="tj-lamp${(s._lit||[]).includes(i)?' lit':''}" data-l="${l}" data-i="${i}"><i></i>${tjL(l)}</button>`).join('')}</div>${cnt()}<div id="tjf"></div>`; }
+    else if(skin==='balloons'){ const opts=shuffle(r.opts); root.innerHTML = kAsk(ask(r)) + `<div class="k-card tj-sky">${opts.map((l,i)=>`<button class="tj-bal" data-l="${l}" style="--x:${8+i*(84/Math.max(1,opts.length-1))}%;--d:${(i*0.7)%2.1}s;--h:${[0,160,210,40,280][i%5]}">${tjL(l)}<i></i></button>`).join('')}</div>${cnt()}<div id="tjf"></div>`; }
+    else if(skin==='windows'){ root.innerHTML = kAsk(ask(r)) + `<div class="k-card tj-house"><div class="tj-roof"></div><div class="tj-wins">${Array.from({length:6},(_,i)=>`<button class="tj-win" data-w="${i}"><span></span></button>`).join('')}</div></div>${cnt()}<div id="tjf"></div>`;
+      let tick=0; const peek=()=>{ if(!alive()||busy) return clearInterval(timer); $$('.tj-win',root).forEach(w=>{ w.classList.remove('up'); w.dataset.l=''; });
+        const pool=r.opts; const l = (tick%3===1) ? r.a : pool[Math.floor(Math.random()*pool.length)]; tick++;
+        const w=$$('.tj-win',root)[Math.floor(Math.random()*6)]; w.dataset.l=l; w.querySelector('span').innerHTML=tjL(l); w.classList.add('up'); };
+      setTimeout(peek,900); timer=setInterval(peek, 2000); }
+    else if(skin==='yn'){ root.innerHTML = kAsk(ask(r)) + `<div class="k-card tj-yn">${tjL(r.show,'xl')}</div><div class="k-yn-btns"><button class="k-yes" data-yn="1" aria-label="Да">${ICON.check}</button><button class="k-no" data-yn="0" aria-label="Нет">${ICON.x}</button></div>${cnt()}<div id="tjf"></div>`; }
+    else { const opts=shuffle(r.opts); root.innerHTML = kAsk(ask(r)) + `<div class="k-card tj-cards n${opts.length}">${opts.map(l=>`<button class="tj-card" data-l="${l}">${tjL(l,'lg')}</button>`).join('')}</div>${cnt()}<div id="tjf"></div>`; }
+    say(skin==='cards' && !r.say ? tjN(r.a) : ask(r));
+    setTimeout(()=>{ if(alive() && k<R.length && !busy){ const t=$(`[data-l="${r.a}"]:not(.lit)`,root); t && pointAt(t,0); } }, 7000);
+  };
+  const good=(b)=>{ busy=true; clearInterval(timer); b && b.classList.add('ok','pop'); const r=R[k];
+    if(skin==='balloons' && b) b.classList.add('pop-b'); if(skin==='lanterns'){ (s._lit=s._lit||[]).push(+b.dataset.i); b.classList.add('lit'); }
+    say([TJ_OK(), skin==='yn'? '' : tjN(r.a)].filter(Boolean)); stepProg((k+1)/R.length);
+    setTimeout(()=>{ if(!alive()) return; k++; if(k>=R.length){ root.innerHTML += ''; $$('.tj-cnt i',root).forEach(i=>i.classList.add('on')); tjDone(root, s.done, next); } else draw(); }, 1300); };
+  kBind(root, ()=>ask(R[Math.min(k,R.length-1)]), e=>{ if(busy||k>=R.length) return; const r=R[k];
+    if(skin==='yn'){ const b=e.target.closest('[data-yn]'); if(!b) return; const ok=(b.dataset.yn==='1')===(r.show===r.a); if(ok) good(b); else { wrong++; S.level.mistakes++; shakeEl(b); say('Посмотри ещё раз. Это '+tjN(r.show)+'?'); } return; }
+    const b=e.target.closest('[data-l]'); if(!b || !b.dataset.l) return;
+    if(b.dataset.l===r.a && !b.classList.contains('lit')) good(b);
+    else { wrong++; if(skin==='balloons'){ b.classList.add('away'); } tjWrong(root, b, r.a, wrong, `[data-l="${r.a}"]`); }
+  });
+  draw();
+}
+
+/* 4.5 Звёздное небо — пары букв под звёздами (несколько небес подряд) */
+function tjStars(root, s, next){
+  let b=0; const run=()=>{ const sub=tjSub(root); sub.className='tj-night';
+    kMemory(sub, { say:s.say||'Нажимай на звёздочки и ищи одинаковые буквы', letters:s.boards[b].map(l=>[l,tjN(l)]), done:b+1<s.boards.length?'Ма ша Аллах! Ещё одно небо.':(s.done||'Ма ша Аллах! Все пары найдены.') },
+      ()=>{ b++; if(b<s.boards.length) run(); else next(); }); };
+  run();
+}
+
+/* 4.12 Тень — перетащи (или нажми) названную букву к её тени */
+function tjShadow(root, s, next){
+  let k=0, wrong=0, busy=false; const alive=()=>document.body.contains(root);
+  const draw=()=>{ const r=s.rounds[k]; wrong=0; busy=false; const set=r.set, mix=shuffle(set), sh=shuffle(set);
+    root.innerHTML = kAsk('Перетащи букву '+tjN(r.a)+' к её тени') + `<div class="k-card tj-shadow"><div class="tjs-col">${mix.map(l=>`<button class="tjs-l" data-l="${l}">${tjL(l,'lg')}</button>`).join('')}</div>
+      <div class="tjs-col sh">${sh.map(l=>`<span class="tjs-sh" data-s="${l}" lang="ar">${l}</span>`).join('')}</div></div>
+      <div class="tj-cnt">${s.rounds.map((_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')}</div><div id="tjf"></div>`;
+    say('Перетащи букву '+tjN(r.a)+' к её тени');
+    $$('.tjs-l',root).forEach(el=>{ let st=null;
+      el.addEventListener('pointerdown', e=>{ if(busy) return; if(el.dataset.l!==r.a){ wrong++; tjWrong(root, el, r.a, wrong, `.tjs-l[data-l="${r.a}"]`); return; } st=[e.clientX,e.clientY]; el.setPointerCapture(e.pointerId); el.classList.add('drag'); });
+      el.addEventListener('pointermove', e=>{ if(!st) return; el.style.transform=`translate(${e.clientX-st[0]}px,${e.clientY-st[1]}px)`; });
+      el.addEventListener('pointerup', e=>{ if(!st) return; st=null; el.classList.remove('drag'); fly(el); }); });
+  };
+  const fly=el=>{ busy=true; const r=s.rounds[k]; const t=$(`.tjs-sh[data-s="${r.a}"]`,root); const a=el.getBoundingClientRect(), z=t.getBoundingClientRect();
+    el.style.transition='transform .45s ease'; el.style.transform=`translate(${z.left-a.left+(z.width-a.width)/2}px,${z.top-a.top+(z.height-a.height)/2}px)`;
+    setTimeout(()=>{ t.classList.add('ok'); t.innerHTML=tjL(r.a,'lg'); el.style.visibility='hidden'; say([TJ_OK(), tjN(r.a)]); stepProg((k+1)/s.rounds.length);
+      setTimeout(()=>{ if(!alive()) return; k++; if(k>=s.rounds.length) tjDone(root, s.done, next); else draw(); }, 1200); }, 460); };
+  kBind(root, ()=>'Перетащи букву '+tjN(s.rounds[Math.min(k,s.rounds.length-1)].a)+' к её тени', ()=>{}); draw();
+}
+
+/* 4.13 Пазл — буква из 3 частей: нажми на кусочек, потом на его место */
+function tjPuzzle(root, s, next){
+  let k=0, sel=null, put=0, wrong=0; const alive=()=>document.body.contains(root);
+  const cut=[[0,0,0,66],[0,33,0,33],[0,66,0,0]]; // inset: top right bottom left в % — три вертикальные полосы
+  const clip = i => `inset(0 ${[66.6,33.3,0][i]}% 0 ${[0,33.3,66.6][i]}%)`;
+  const draw=()=>{ const l=s.items[k]; sel=null; put=0; wrong=0; const order=shuffle([0,1,2]);
+    root.innerHTML = kAsk('Собери букву '+tjN(l)) + `<div class="k-card tj-puz"><div class="tjp-board" id="tjb">${[0,1,2].map(i=>`<button class="tjp-slot" data-s="${i}" style="--cl:${clip(i)}"><span class="tjp-ghost" lang="ar">${l}</span></button>`).join('')}<div class="tjp-full" lang="ar" style="${letVars(l)}"></div></div>
+      <div class="tjp-pieces">${order.map(i=>`<button class="tjp-pc" data-p="${i}" style="${letVars(l)}"><span lang="ar" style="clip-path:${clip(i)}">${l}</span></button>`).join('')}</div></div>
+      <div class="tj-cnt">${s.items.map((_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')}</div><div id="tjf"></div>`;
+    say('Собери букву '+tjN(l)); };
+  kBind(root, ()=>'Собери букву '+tjN(s.items[Math.min(k,s.items.length-1)]), e=>{
+    const p=e.target.closest('.tjp-pc'); if(p && !p.disabled){ $$('.tjp-pc.sel',root).forEach(x=>x.classList.remove('sel')); p.classList.add('sel'); sel=+p.dataset.p; return; }
+    const sl=e.target.closest('.tjp-slot'); if(!sl || sel==null) return;
+    if(+sl.dataset.s===sel){ const pc=$(`.tjp-pc[data-p="${sel}"]`,root); pc.disabled=true; pc.classList.add('gone'); sl.classList.add('ok'); sel=null; put++;
+      if(put===3){ const l=s.items[k]; $('#tjb',root).classList.add('done'); say([TJ_OK(), tjN(l)]); stepProg((k+1)/s.items.length);
+        setTimeout(()=>{ if(!alive()) return; k++; if(k>=s.items.length) tjDone(root, s.done, next); else draw(); }, 1500); }
+    } else { wrong++; S.level.mistakes++; shakeEl(sl); say('Этот кусочек не отсюда. Попробуй другое место.'); }
+  });
+  draw();
+}
+
+/* 4.19 Прятки — запомни, под каким предметом какая буква */
+const TJ_THINGS = [['@cup','кружка'],['@pillow','подушка'],['@boot','ботинок'],['@wardrobe','шкаф'],['@basket','корзинка'],['@box','коробка']];
+const TJ_THING_SVG = {
+  cup:'<svg viewBox="0 0 64 64"><path d="M14 18h30v26a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10z" fill="#E8B07A"/><path d="M44 24h6a7 7 0 0 1 0 14h-6" fill="none" stroke="#C98A52" stroke-width="5"/><rect x="14" y="16" width="30" height="5" rx="2" fill="#C98A52"/></svg>',
+  pillow:'<svg viewBox="0 0 64 64"><path d="M8 22c8-6 40-6 48 0 3 8 3 14 0 22-8 6-40 6-48 0-3-8-3-14 0-22z" fill="#B9D7F2"/><path d="M14 30h36M14 36h36" stroke="#8DB6DE" stroke-width="2"/></svg>',
+  boot:'<svg viewBox="0 0 64 64"><path d="M18 10h16v28l16 6c4 2 6 6 6 10H12V14a4 4 0 0 1 6-4z" fill="#9C6B45"/><rect x="12" y="50" width="44" height="6" rx="2" fill="#6E4A2E"/></svg>',
+  wardrobe:'<svg viewBox="0 0 64 64"><rect x="12" y="6" width="40" height="52" rx="3" fill="#C99A6B"/><path d="M32 8v48" stroke="#8C6440" stroke-width="2"/><circle cx="28" cy="32" r="2" fill="#6E4A2E"/><circle cx="36" cy="32" r="2" fill="#6E4A2E"/></svg>',
+  basket:'<svg viewBox="0 0 64 64"><path d="M10 26h44l-6 26H16z" fill="#D9A55B"/><path d="M20 26c0-12 24-12 24 0" fill="none" stroke="#B07F3A" stroke-width="4"/><path d="M14 34h36M16 42h32" stroke="#B07F3A" stroke-width="2"/></svg>',
+  box:'<svg viewBox="0 0 64 64"><path d="M10 22l22-10 22 10v26L32 58 10 48z" fill="#D8B48A"/><path d="M10 22l22 10 22-10M32 32v26" stroke="#B08A5E" stroke-width="2" fill="none"/></svg>'
+};
+function tjHide(root, s, next){
+  const things=TJ_THINGS.slice(0,s.letters.length); const L=s.letters; let phase=0, k=0, wrong=0, busy=false; const alive=()=>document.body.contains(root); const lifted=new Set();
+  const qs = s.asks; const ask = () => phase===0 ? 'Поднимай предметы и запоминай, под каким предметом какая буква спряталась' : 'Где спряталась буква '+tjN(L[qs[k]])+'?';
+  const draw=()=>{ root.innerHTML = kAsk(ask()) + `<div class="k-card tj-room">${things.map(([p,n],i)=>`<button class="tjh-it" data-i="${i}" aria-label="${n}"><span class="tjh-l">${tjL(L[i],'lg')}</span><span class="tjh-ob">${TJ_THING_SVG[p.slice(1)]}</span></button>`).join('')}</div>
+      ${phase===0?`<div class="k-foot"><button class="k-go" data-ready>${ICON.play}<span>Готов</span></button></div><p class="tr-hint">Если ты забыл, где какая буква спряталась, подними предметы снова и постарайся их запомнить.</p>`:`<div class="tj-cnt">${qs.map((_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')}</div>`}<div id="tjf"></div>`;
+    say(ask()); };
+  kBind(root, ask, e=>{
+    if(e.target.closest('[data-ready]')){ phase=1; say('Ну что ж, начинаем!', ()=>{ if(alive()) draw(); }); return; }
+    const b=e.target.closest('.tjh-it'); if(!b || busy) return; const i=+b.dataset.i;
+    if(phase===0){ b.classList.add('up'); lifted.add(i); say(tjN(L[i])); setTimeout(()=>b.classList.remove('up'),1400); return; }
+    if(i===qs[k]){ busy=true; b.classList.add('up','ok'); say([TJ_OK(), tjN(L[i])]); stepProg((k+1)/qs.length);
+      setTimeout(()=>{ if(!alive()) return; busy=false; k++; if(k>=qs.length) tjDone(root, s.done, next); else draw(); }, 1500); }
+    else { wrong++; S.level.mistakes++; b.classList.add('up'); setTimeout(()=>b.classList.remove('up'),900); say('Здесь '+tjN(L[i])+'. Где же '+tjN(L[qs[k]])+'?'); if(wrong>=3) pointAt($(`.tjh-it[data-i="${qs[k]}"]`,root),600); }
+  });
+  draw();
+}
+
+/* 4.7 Корзина букв / 4.8 Дождик — буквы падают, двигай корзину (кувшин) и лови только нужные */
+function tjFall(root, s, next){
+  const seq=s.seq; let gi=0, got=0, done=false, raf=null, last=0, spawnT=0, bx=50; const items=[]; const alive=()=>document.body.contains(root);
+  const total=seq.reduce((a,x)=>a+x.n,0); let all=0;
+  const ask=()=>{ const g=seq[Math.min(gi,seq.length-1)]; return g.say || (s.skin==='rain'?'Лови в кувшин капли с буквой ':'Собери в корзину все буквы ')+tjN(g.a); };
+  root.innerHTML = kAsk(ask()) + `<div class="k-card tj-fall ${s.skin||'basket'}"><div class="ct-field" id="ctf">${s.skin==='rain'?'<div class="tjf-cloud"></div>':''}<div class="ct-basket tjf-hold" id="ctb">${s.skin==='rain'?'<span class="tjf-jug"><i id="tjj"></i></span>':kImg('basket')}</div></div>
+    <div class="tj-cnt">${Array.from({length:total},(_,i)=>`<i data-c="${i}"></i>`).join('')}</div><p class="tr-hint">Води пальчиком влево и вправо</p></div><div id="tjf"></div>`;
+  const f=$('#ctf',root), bk=$('#ctb',root);
+  const setB=x=>{ bx=Math.max(8,Math.min(92,x)); bk.style.left=bx+'%'; };
+  f.addEventListener('pointermove', e=>{ const r=f.getBoundingClientRect(); setB((e.clientX-r.left)/r.width*100); });
+  f.addEventListener('pointerdown', e=>{ const r=f.getBoundingClientRect(); setB((e.clientX-r.left)/r.width*100); });
+  const spawn=()=>{ const g=seq[gi]; const isT=Math.random()<.5; const l=isT?g.a:g.others[Math.floor(Math.random()*g.others.length)];
+    const el=document.createElement('span'); el.className='tjf-it'+(s.skin==='rain'?' drop':''); el.innerHTML=tjL(l); f.appendChild(el); items.push({el,l,x:8+Math.random()*84,y:-12}); };
+  const loop=t=>{ if(!alive()||done) return cancelAnimationFrame(raf); const dt=Math.min(50,t-(last||t)); last=t; spawnT-=dt; if(spawnT<=0){ spawn(); spawnT=1500; }
+    const fh=f.clientHeight||300;
+    for(let i=items.length-1;i>=0;i--){ const it=items[i]; it.y+=dt*0.028; it.el.style.left=it.x+'%'; it.el.style.top=it.y+'%';
+      if(it.y>78 && it.y<92 && Math.abs(it.x-bx)<11){ const g=seq[gi];
+        if(it.l===g.a){ got++; all++; it.el.remove(); items.splice(i,1); $(`.tj-cnt i[data-c="${all-1}"]`,root).classList.add('on'); bk.classList.add('pop'); setTimeout(()=>bk.classList.remove('pop'),300);
+          const j=$('#tjj',root); if(j) j.style.height=(all/total*100)+'%'; say(TJ_OK()); stepProg(all/total);
+          if(got>=g.n){ gi++; got=0; if(gi>=seq.length){ done=true; items.forEach(x=>x.el.remove()); return tjDone(root, s.done, next); } setTimeout(()=>{ $('.k-ask p',root).textContent=ask(); say(ask()); }, 700); } }
+        else { it.y=70; it.x+= it.x<bx?-14:14; it.el.classList.add('bump'); S.level.mistakes++; say('Это '+tjN(it.l)+'. Лови '+tjN(seq[gi].a)+'.'); }
+        continue; }
+      if(it.y>100){ it.el.remove(); items.splice(i,1); } }
+    raf=requestAnimationFrame(loop); };
+  kBind(root, ask, ()=>{}); say(ask()); setB(50); raf=requestAnimationFrame(loop);
+}
+
+Object.assign(STEPS, { tjintro:tjIntro, tjpaint:tjPaint, tjpick:tjPick, tjstars:tjStars, tjshadow:tjShadow, tjpuzzle:tjPuzzle, tjhide:tjHide, tjfall:tjFall });
+Object.assign(STEP_LABEL, { tjintro:'Знакомство', tjpaint:'Рисуем букву', tjpick:'Найди букву', tjstars:'Звёздное небо', tjshadow:'Тень', tjpuzzle:'Пазл', tjhide:'Прятки', tjfall:'Лови буквы' });
+
+/* 4.16 Переход через ручей — несколько ручьёв подряд (в каждом 5 камушков) */
+function tjRiver(root, s, next){ let b=0; const run=()=>{ const sub=tjSub(root); kRiver(sub, { hero:s.hero, rows:s.parts[b], done:b+1<s.parts.length?'Ма ша Аллах! Впереди ещё один ручей.':(s.done||'Ма ша Аллах! Ручей перейдён.') }, ()=>{ b++; if(b<s.parts.length) run(); else next(); }); }; run(); }
+Object.assign(STEPS, { tjriver:tjRiver }); Object.assign(STEP_LABEL, { tjriver:'Переход через ручей' });
+Object.assign(TJ_THING_SVG, {
+  kettle:'<svg viewBox="0 0 64 64"><path d="M16 26h28l4 22a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6z" fill="#7FB8A8"/><path d="M44 30l12-6-4 12" fill="#5E9A8A"/><path d="M22 26c0-10 16-10 16 0" fill="none" stroke="#5E9A8A" stroke-width="4"/></svg>',
+  bucket:'<svg viewBox="0 0 64 64"><path d="M14 22h36l-5 32H19z" fill="#9CB4CF"/><path d="M14 22c0-14 36-14 36 0" fill="none" stroke="#6F8AA8" stroke-width="3"/></svg>',
+  bag:'<svg viewBox="0 0 64 64"><path d="M12 24h40l-4 30H16z" fill="#E3A0A8"/><path d="M22 24c0-12 20-12 20 0" fill="none" stroke="#C27C86" stroke-width="4"/></svg>'
+});
+TJ_THINGS.push(['@kettle','чайник'],['@bucket','ведёрко'],['@bag','сумка']);
+
+/* ---------- содержание: 1 четверть (уроки 1–8) ---------- */
+const TJP = { // стихи устазы («Стихи», 1 четверть)
+  1:'Хамза с Ха — сестрички-птички,\nДве весёлые синички.\n«Бисмиллях!» — сказали дружно\nИ летят туда, где нужно.',
+  2:'Айн нашла в саду виноград,\nХа — инжир, и каждый рад.\nРазделили пополам —\nХватит им и хватит нам!',
+  3:'Гойн и Хо смотрели в небо:\nОблако — сгустились в небе!\nКап-кап-кап — бежит водица,\nЧтоб цветочкам всем напиться.',
+  4:'Коф несёт с водой кувшин,\nКяф — корзину для маслин.',
+  5:'Дод — особенная, вот:\nЛишь в арабском он живёт!',
+  7:'Лям, и Нун, и с ними Ро\nСели в лодку, взяв весло.\nРо воскликнул: «Субханаллах!\nСколько рыбок в волнах!»',
+  8:'Джим, и Шин, и с ними Йа —\nВот весёлая семья!'
+};
+const tjR = (as, pool, n) => as.map((a,i)=>({ a, opts: shuffle([a, ...shuffle(pool.filter(x=>x!==a)).slice(0,(n||3)-1)]) }));
+const tjArch = (as, pool) => as.map(a=>({ say:'Попади в букву '+tjN(a), opts: shuffle([a, ...shuffle(pool.filter(x=>x!==a)).slice(0,2)]), a }));
+const tjRiv = (as, pool) => as.map(a=>({ say:'Наступи на камушек с буквой '+tjN(a), opts: shuffle([a, ...shuffle(pool.filter(x=>x!==a)).slice(0,2)]), a }));
+const TJQ1 = ['ء','ه','ع','ح','غ','خ','ق','ك','ض'];
+CONTENT['s1-tajweed-1'] = {
+  title:'Буквы: 1 четверть', ar:'الْحُرُوفُ',
+  levels:[
+    { id:'TJ1L1', tag:'Урок 1', icon:'%ه', name:'Буквы ء и ه', bg:'sky', steps:[
+      { t:'tjintro', letters:['ء','ه'], poem:TJP[1] },
+      { t:'tjpaint', mode:'trace', items:['ء','ه','ء','ه','ء','ه','ء','ه','ء','ه'], done:'Ма ша Аллах! Ты обвёл Хамзу и Ха.' },
+      { t:'tjpick', skin:'cards', rounds:tjR(['ء','ه','ه','ء','ء','ه','ء','ه','ه','ء'], ['ء','ه'], 2), done:'Ма ша Аллах! Ты слышишь Хамзу и Ха.' },
+    ]},
+    { id:'TJ1L2', tag:'Урок 2', icon:'%ع', name:'Буквы ع и ح', bg:'meadow', steps:[
+      { t:'tjintro', letters:['ع','ح'], poem:TJP[2], review:['ء','ه'] },
+      { t:'tjpaint', mode:'fill', items:['ع','ح','ع','ح','ع','ح','ء','ه','ء'], done:'Ма ша Аллах! Все буквы закрашены.' },
+      { t:'tjstars', boards:[['ء','ه','ع','ح'],['ع','ح','ء','ه']], done:'Ма ша Аллах! На небе горят все звёзды.' },
+    ]},
+    { id:'TJ1L3', tag:'Урок 3', icon:'%خ', name:'Буквы غ и خ', bg:'water', steps:[
+      { t:'tjintro', letters:['غ','خ'], poem:TJP[3], review:['ع','ح'] },
+      { t:'dots', opts:['0','1u','1d','2u'], rounds:[
+        { rasm:'ع', l:'غ', name:'Гойн', d:'1u', say:'Сделаем букву Гойн. Где её точка? Найди карточку.' },
+        { rasm:'ح', l:'خ', name:'Хо', d:'1u', say:'Сделаем букву Хо. Где её точка? Найди карточку.' },
+        { rasm:'ع', l:'ع', name:'Айн', d:'0', say:'Сделай Айн. Нужна ли ей точка?' },
+        { rasm:'ع', l:'غ', name:'Гойн', d:'1u', say:'Сделай Гойн.' },
+        { rasm:'ح', l:'ح', name:'Ха', d:'0', say:'Сделай Ха из горлышка. Нужна ли ей точка?' },
+        { rasm:'ح', l:'خ', name:'Хо', d:'1u', say:'Сделай Хо.' },
+        { rasm:'ع', l:'غ', name:'Гойн', d:'1u', say:'Ещё раз сделай Гойн.' },
+        { rasm:'ح', l:'خ', name:'Хо', d:'1u', say:'И снова Хо.' },
+        { rasm:'ع', l:'ع', name:'Айн', d:'0', say:'А теперь Айн.' },
+      ], done:'Ма ша Аллах! Точки на месте.' },
+      { t:'tjpick', skin:'balloons', rounds:tjR(['غ','غ','خ','خ','غ','خ','ع','ء','ه'], ['ء','ه','ع','ح','غ','خ'], 4), done:'Ма ша Аллах! Все шарики лопнули.' },
+    ]},
+    { id:'TJ1L4', tag:'Урок 4', icon:'%ق', name:'Буквы ق и ك', bg:'gift', steps:[
+      { t:'tjintro', letters:['ق','ك'], poem:TJP[4], review:['غ','خ'] },
+      { t:'tjshadow', rounds:[['ق',['ق','ك','غ','خ']],['ك',['ك','ق','ع','ه']],['ق',['ق','ك','خ','ح']],['ك',['ك','ق','غ','ء']],['ق',['ق','ك','ع','خ']],['ك',['ك','ق','ح','غ']],['غ',['غ','ع','ق','خ']],['خ',['خ','ح','ك','غ']],['ع',['ع','غ','ق','ه']]].map(([a,set])=>({a,set})), done:'Ма ша Аллах! Все буквы нашли свои тени.' },
+      { t:'tjfall', skin:'basket', seq:[{a:'ق',n:3,others:['ك','غ','خ']},{a:'ك',n:3,others:['ق','ع','ح']},{a:'ه',n:2,others:['ح','ء','ق'],say:'А теперь собери Ха — ту, что как облачко'},{a:'خ',n:2,others:['ح','غ','ك'],say:'А теперь собери Хо'}], done:'Ма ша Аллах! Корзинка полная.' },
+    ]},
+    { id:'TJ1L5', tag:'Урок 5', icon:'%ض', name:'Буква ض', bg:'sky', steps:[
+      { t:'tjintro', letters:['ض'], poem:TJP[5], review:['ق','ك'] },
+      { t:'tjpuzzle', items:['ض','ق','ض','ك','ض','غ','ض','ع','خ'], done:'Ма ша Аллах! Все буквы собраны.' },
+      { t:'archery', rounds:tjArch(['ض','ء','ض','ه','ض','ع','ض','ق','ض','ك'], TJQ1), done:'Ма ша Аллах! Меткий выстрел!' },
+    ]},
+    { id:'TJ1L6', tag:'Урок 6', icon:'%ع', name:'Закрепление: 9 букв', bg:'meadow', steps:[
+      { t:'tjhide', letters:shuffle(TJQ1), asks:[0,1,2,3,4,5,6,7,8], done:'Ма ша Аллах! Ты нашёл все буквы.' },
+      { t:'tjpick', skin:'windows', rounds:['ء','ء','ه','ه','ع','ح','ح','غ','خ','ق'].map(a=>({a, opts:TJQ1})), done:'Ма ша Аллах! Какие быстрые ручки!' },
+      { t:'tjstars', boards:[['ء','ه','ع','ح','غ'],['خ','ق','ك','ض','ع']], done:'Ма ша Аллах! Все пары найдены.' },
+    ]},
+    { id:'TJ1L7', tag:'Урок 7', icon:'%ن', name:'Буквы ل، ن، ر', bg:'water', steps:[
+      { t:'tjintro', letters:['ل','ن','ر'], poem:TJP[7], review:['ض'] },
+      { t:'tjriver', hero:'ل', parts:[tjRiv(['ل','ن','ر','ض','ل'], ['ل','ن','ر','ض','ق','ك','ء']), tjRiv(['ن','ق','ر','ك','ء'], ['ل','ن','ر','ض','ق','ك','ء'])], done:'Ма ша Аллах! Ручей перейдён.' },
+      { t:'tjpick', skin:'lanterns', lamps:['ل','ن','ر','ل','ن','ر','ع','غ','ه','ح'], rounds:['ل','ن','ر','ل','ن','ر','ع','غ','ه','ح'].map(a=>({a})), done:'Ма ша Аллах! Улица освещена.' },
+    ]},
+    { id:'TJ1L8', tag:'Урок 8', icon:'%ش', name:'Буквы ج، ش، ي', bg:'gift', steps:[
+      { t:'tjintro', letters:['ج','ش','ي'], poem:TJP[8], review:['ل','ن','ر'] },
+      { t:'dots', opts:['1u','1d','2d','3u','0'], rounds:[
+        { rasm:'ح', l:'ج', name:'Джим', d:'1d', say:'Сделаем букву Джим. Где её точка?' },
+        { rasm:'س', l:'ش', name:'Шин', d:'3u', say:'Сделаем букву Шин. Где её точки?' },
+        { rasm:'ى', l:'ي', name:'Йа', d:'2d', say:'Сделаем букву Йа. Где её точки?' },
+        { rasm:'ح', l:'ج', name:'Джим', d:'1d', say:'Сделай Джим.' },
+        { rasm:'س', l:'ش', name:'Шин', d:'3u', say:'Сделай Шин.' },
+        { rasm:'ى', l:'ي', name:'Йа', d:'2d', say:'Сделай Йа.' },
+        { rasm:'ح', l:'خ', name:'Хо', d:'1u', say:'А теперь сделай Хо.' },
+        { rasm:'ع', l:'غ', name:'Гойн', d:'1u', say:'Сделай Гойн.' },
+        { rasm:'ں', l:'ن', name:'Нун', d:'1u', say:'Сделай Нун.' },
+        { rasm:'ص', l:'ض', name:'Дод', d:'1u', say:'Сделай Дод.' },
+      ], done:'Ма ша Аллах! Все точки на месте.' },
+      { t:'tjfall', skin:'rain', seq:[{a:'ج',n:2,others:['ح','خ','ش']},{a:'ش',n:2,others:['ج','ي','ر']},{a:'ي',n:2,others:['ن','ش','ل']},{a:'ل',n:1,others:['ن','ر'],say:'Лови Лям'},{a:'ن',n:1,others:['ل','ر'],say:'Лови Нун'},{a:'ض',n:1,others:['ق','ك'],say:'Лови Дод'}], done:'Ма ша Аллах! Кувшин полный. Первая четверть пройдена!' },
+    ]},
+  ]
+};
+
 /* --- Войско Аллаха: общая сцена (небо, облака, песок) --- */
 const voScene = (inner, cls='') => `<div class="vo-scene ${cls}"><i class="vo-cl a"></i><i class="vo-cl b"></i><i class="vo-cl c"></i><div class="vo-ground"></div>${inner}</div>`;
 const voDone = (root, text) => { say(text); $('#kf',root).innerHTML = `<p class="k-why vo-why">${mix(text)}</p>` + kNext(); kGoHint(root); };
