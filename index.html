@@ -4916,6 +4916,16 @@ html[data-cab^="rd"] .lvl[data-skin] .level-body .k-card.tj-sky::before{position
 
 .k-ask p .ar{font-family:Amiri,'Noto Naskh Arabic',serif;font-size:1.7em;line-height:1;vertical-align:middle;padding:0 .1em}
 .tji-cap .ar,.tji-cap{font-family:inherit}.tjst-water{justify-content:center}.tjst-stone{width:72px;height:62px}.tjst-stone .tj-l{font-size:32px}
+
+/* 10.12 (вечер-3): таджвид — крупнее и ровнее на компьютере */
+#lbody:has(.k-card[class*="tj-"]) .k-ask p{font-size:clamp(16px,1.6vw,21px);line-height:1.35}
+#lbody:has(.k-card[class*="tj-"]) .k-ask{max-width:760px;margin-left:auto;margin-right:auto}
+#lbody .k-card[class*="tj-"]{max-width:760px}
+.tj-cards .tj-l.lg{font-size:clamp(64px,8vw,112px)}.tj-cards>.tj-card{max-width:240px;padding:22px 10px}
+.tji-cap{font-size:clamp(18px,2vw,24px)}.tji-cap.rep{color:#2E7D5B}
+.tj-intro .tjpm-text p{font-size:clamp(18px,2.1vw,24px)}
+.tj-room .tjh-ob svg{width:clamp(80px,9vw,120px);height:clamp(80px,9vw,120px)}.tjh-it{height:clamp(110px,12vw,150px)}
+.tj-fall .ct-field{height:clamp(360px,46vh,480px)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -8347,7 +8357,7 @@ function drawSteps(){
   const lv=curLevel(), cur=S.level.step, nav=$('#steps'); if(!nav) return;
   const jump = adminPrev();
   nav.innerHTML = lv.steps.map((s,i)=>{ const tag = jump ? 'button' : 'span';
-    return `<${tag} class="st ${i<cur?'done':i===cur?'cur':''}" ${jump?`data-act="jump-step" data-i="${i}" title="Перейти к заданию"`:''}><i>${i<cur?'✓':i+1}</i><b>${STEP_LABEL[s.t]}</b></${tag}>`; }).join('');
+    return `<${tag} class="st ${i<cur?'done':i===cur?'cur':''}" ${jump?`data-act="jump-step" data-i="${i}" title="Перейти к заданию"`:''}><i>${i<cur?'✓':i+1}</i><b>${s.label||STEP_LABEL[s.t]}</b></${tag}>`; }).join('');
   const c=$('.st.cur',nav); if(c) nav.scrollLeft = c.offsetLeft - nav.clientWidth/2 + c.clientWidth/2;
 }
 function setProgress(p){ const b=$('#pbar'); if(b) b.style.width = Math.round(p*100)+'%'; }
@@ -8356,7 +8366,7 @@ function freshBody(){ const old=$('#lbody'); const root=old.cloneNode(false); ol
 function runStep(){
   drawSteps(); stepProg(0);
   const st=curLevel().steps[S.level.step];
-  const root=freshBody(); try{ root.style.setProperty('--sk-h', JSON.stringify(STEP_LABEL[st.t]||'Задание')); }catch(_){}
+  const root=freshBody(); try{ root.style.setProperty('--sk-h', JSON.stringify(st.label||STEP_LABEL[st.t]||'Задание')); }catch(_){}
   STEPS[st.t](root, st, nextStep);
 }
 function nextStep(){
@@ -11918,7 +11928,8 @@ function tjIntro(root, s, next){
       const line=()=>{ if(!alive()) return; $$('#tjp p',root).forEach((p,j)=>p.classList.toggle('on',j===i)); if(i>=lines.length){ $$('#tjp p',root).forEach(p=>p.classList.add('on')); return setTimeout(step, 3000); }
         tjSay(lines[i], ()=>{ i++; setTimeout(line,400); }, 3800); };
       return setTimeout(line, 600); }
-    cap.textContent = x.say; const b=$('.tji-big',root); b && (b.classList.remove('pulse'), void b.offsetWidth, b.classList.add('pulse'));
+    cap.innerHTML = x.say.length>3 ? mix(x.say) : ''; const b=$('.tji-big',root); b && (b.classList.remove('pulse'), void b.offsetWidth, b.classList.add('pulse'));
+    if(x.wait) cap.classList.add('rep'); else cap.classList.remove('rep');
     tjSay(x.say, ()=>setTimeout(step, x.wait||400), 1200);
   };
   kBind(root, ()=>cap.textContent||'', ()=>{}); setTimeout(step,400);
@@ -12212,6 +12223,7 @@ const tjOpts = (a, pool, n) => shuffle([a, ...shuffle(pool.filter(x=>x!==a)).sli
 const tjRounds = (as, pool, n) => as.map(a=>({ a, opts:tjOpts(a,pool,n) }));
 const TJQ1 = ['ء','ه','ع','ح','غ','خ','ق','ك','ض'];
 const tjDot = (rasm,l,d,say) => ({ rasm, l, name:l, d, say: say || ('Сделаем букву '+l+'. Где её точки? Найди карточку и перетащи наверх.') });
+const TJ_LABEL = st => st.t==='tjintro'?'Знакомство с буквами' : st.t==='tjpaint'?(st.mode==='fill'?'Закрась букву':'Обведи пальчиком') : st.t==='tjpick'?({cards:'Послушай и выбери',balloons:'Шарики',lanterns:'Фонарики',windows:'Быстрые ручки',stream:'Переход через ручей',yn:'Верно — неверно'}[st.skin||'cards']) : st.t==='tjfall'?(st.skin==='rain'?'Дождик':'Корзина букв') : st.t==='dots'?'Точки' : st.t==='archery'?'Стрела' : st.t==='tjstars'?'Звёздное небо' : st.t==='tjshadow'?'Тень' : st.t==='tjpuzzle'?'Пазл' : st.t==='tjhide'?'Прятки' : st.t==='tjchest'?'Сундук четверти' : '';
 CONTENT['s1-tajweed-1'] = {
   title:'Буквы: 1 четверть', ar:'الْحُرُوفُ',
   levels:[
@@ -12260,6 +12272,7 @@ CONTENT['s1-tajweed-1'] = {
     ]},
   ]
 };
+CONTENT['s1-tajweed-1'].levels.forEach(lv=>lv.steps.forEach(st=>{ st.label = st.label || TJ_LABEL(st); }));
 
 
 /* --- Войско Аллаха: общая сцена (небо, облака, песок) --- */
