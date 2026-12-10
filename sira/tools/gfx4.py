@@ -154,25 +154,28 @@ def title_card(path, label, title, sub):
 def section_card(path, label, title):
     img = canvas(); side_veil(img, OLIVE_DK, 215, 0.62); veil(img, OLIVE_DK, 0, 120, 0.5)
     d = ImageDraw.Draw(img)
-    tracked(d, 130, 760, label, F(INTER_SB, 28), BEIGE, 9)
-    d.line((130, 806, 230, 806), fill=BLUE, width=3)
     f = F(PRATA, 82)
-    lines = layout(title, f, 1150, 82)
-    draw_lines(img, lines, f, 82, 130, 826, 100, CREAM)
+    lines = layout(title, f, 1300, 82)
+    y = min(826, 1000 - 100 * len(lines))   # lift long titles so they stay inside the frame
+    tracked(d, 130, y - 66, label, F(INTER_SB, 28), BEIGE, 9)
+    d.line((130, y - 20, 230, y - 20), fill=BLUE, width=3)
+    draw_lines(img, lines, f, 82, 130, y, 100, CREAM)
     img.save(path)
 
 
-def feature_card(path, num, title):
+def feature_card(path, num, title, label="ОСОБЕННОСТЬ СИРЫ"):
     """Numbered feature over live footage: big numeral + title, lower left."""
     img = canvas(); side_veil(img, OLIVE_DK, 200, 0.55); veil(img, OLIVE_DK, 0, 110, 0.55)
     d = ImageDraw.Draw(img)
     fn = F(PRATA, 250)
-    draw_lines(img, [[("t", str(num), d.textlength(str(num), font=fn))]], fn, 250, 120, 600, 0, BLUE)
+    nw = d.textlength(str(num), font=fn)
+    draw_lines(img, [[("t", str(num), nw)]], fn, 250, 120, 600, 0, BLUE)
     d = ImageDraw.Draw(img)
-    tracked(d, 300, 728, "ОСОБЕННОСТЬ СИРЫ", F(INTER_SB, 26), BEIGE, 8)
+    x = max(300, int(120 + nw + 50))
+    tracked(d, x, 728, label, F(INTER_SB, 26), BEIGE, 8)
     f = F(PRATA, 66)
-    lines = layout(title, f, 900, 66)
-    draw_lines(img, lines, f, 66, 300, 770, 82, CREAM)
+    lines = layout(title, f, min(900 if x <= 300 else 1150, 1820 - x), 66)
+    draw_lines(img, lines, f, 66, x, 770, 82, CREAM)
     img.save(path)
 
 
