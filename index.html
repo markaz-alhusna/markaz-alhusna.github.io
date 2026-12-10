@@ -8991,7 +8991,7 @@ function arSplit(t){ if(typeof t!=='string' || t.startsWith('ar:') || !/[\u0600-
 function say(text, onDone){
   if(!text) return;
   let list = (Array.isArray(text) ? text.flat(3) : [text]).filter(Boolean);
-  if(window.TJ_QUIET){ list = list.filter(t=>typeof t==='string' && !t.startsWith('ar:') && !PRAISE_SET.has(t)).map(t=>t.replace(/[\u0600-\u06FF]+/g,'').replace(/\s+([.,!?])/g,'$1').trim()).filter(t=>t && /[а-яё]/i.test(t)); if(!list.length){ onDone && setTimeout(onDone,0); return; } }
+  if(window.TJ_QUIET){ onDone && setTimeout(onDone,0); return; }   /* 10.12 (Меля): в 1 четверти садика — никаких фраз голосом */
   list = okTrim(list);
   if(!list.length){ onDone && onDone(); return; }
   if(praiseOn){ praiseNext = { text:list, onDone }; return; }      // похвалу не обрываем: следующая фраза подождёт
@@ -12098,7 +12098,7 @@ function tjTrace(root, s, next){
   const items=s.items; let k=0; const alive=()=>document.body.contains(root);
   const draw=()=>{ const l=items[k]; const D=TJ_GLYPH[l]; if(!D){ k++; return k>=items.length?tjDone(root,s,next):draw(); }
     const col=['#2E9E66','#3A92D6','#C84E8C','#E0A53A','#8A63D2'][k%5];
-    root.innerHTML = kAsk('Смотри, как пишется '+l) + `<div class="k-card tj-paint trace2"><div class="tjc-wrap"><canvas width="600" height="600" id="tjc"></canvas></div>
+    root.innerHTML = kAsk('Веди пальчиком по точкам от жёлтой точки') + `<div class="k-card tj-paint trace2"><div class="tjc-wrap"><canvas width="600" height="600" id="tjc"></canvas></div>
       <div class="tjc-bar"><i id="tjb"></i></div>${items.length>1?tjCnt(items.length,k):''}</div><div id="tjf"></div>`;
     const cv=$('#tjc',root), g=cv.getContext('2d'); g.scale(2,2);
     const pts=[]; D.s.forEach((st,si)=>st.forEach(([x,y])=>pts.push({x,y,si}))); D.d.forEach(([x,y])=>pts.push({x,y,dot:1}));
@@ -12112,12 +12112,8 @@ function tjTrace(root, s, next){
     const blob=p=>{ g.save(); g.fillStyle=col; g.beginPath(); g.arc(p.x,p.y,9,0,7); g.fill(); g.restore(); };
     let sm=null; const startMark=()=>{ if(!sm){ sm=document.createElement('i'); sm.className='tjc-pen'; cv.parentNode.appendChild(sm); } if(reached>=pts.length){ sm.remove(); return; } const p=pts[reached]; sm.style.left=(p.x/3)+'%'; sm.style.top=(p.y/3)+'%'; };
     const step=(i)=>{ const p=pts[i]; if(p.dot) blob(p); else if(i>0 && !pts[i-1].dot && pts[i-1].si===p.si) ink(pts[i-1],p); else blob({x:p.x,y:p.y}); };
-    img.onload=()=>{ if(!ready) base(); }; base();
-    /* показ: точка сама пишет букву в правильном порядке */
-    say('Смотри, как пишется буква'); let di=0; const pen=document.createElement('i'); pen.className='tjc-pen'; cv.parentNode.appendChild(pen);
-    const demoT=setInterval(()=>{ if(!alive()) return clearInterval(demoT);
-      if(di>=pts.length){ clearInterval(demoT); pen.remove(); setTimeout(()=>{ if(!alive()) return; base(); ready=true; startMark(); $('.k-ask p',root).innerHTML=mix('Теперь ты! Веди пальчиком от жёлтой точки'); say('Теперь ты! Веди пальчиком от жёлтой точки'); }, 800); return; }
-      step(di); const p=pts[di]; pen.style.left=(p.x/3)+'%'; pen.style.top=(p.y/3)+'%'; di++; }, 45);
+    img.onload=()=>{ if(!reached) base(); }; base();
+    ready=true; startMark();
     tjHint(root, ()=>{ if(!ready||done) return null; const p=pts[reached]; const r=cv.getBoundingClientRect(); let f=$('.tjc-tgt',root); if(!f){ f=document.createElement('i'); f.className='tjc-tgt'; cv.parentNode.appendChild(f); } f.style.left=(p.x/3)+'%'; f.style.top=(p.y/3)+'%'; return f; });
     const pos=e=>{ const r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*300, y:(e.clientY-r.top)/r.height*300}; };
     const move=e=>{ if(!on||done||!ready) return; e.preventDefault(); const q=pos(e);
