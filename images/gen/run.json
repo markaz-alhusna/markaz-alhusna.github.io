@@ -1,15 +1,16 @@
 {
- "try": 11,
+ "try": 12,
  "jobs": [
   {
-   "name": "smz-m08",
+   "name": "smz-map2",
    "models": [
     "google/gemini-2.5-flash-image"
    ],
    "ref": [
-    "images/gen/refsmz/st1.png"
+    "images/gen/refsmz/maplayout.png",
+    "images/gen/refsmz/mapstyle.png"
    ],
-   "prompt": "Use the reference picture ONLY as a style reference: the same realistic miniature 3D diorama look, a small floating island on a rough rock base, warm sandy palette, soft warm light, gentle shadow, centered, the whole island fully visible. The background must be PURE PLAIN WHITE everywhere around the island: no sky panel, no rectangle, no backdrop. Create a NEW diorama: a floating rock island of desert sand in old Mecca with the Kaaba (a simple cube covered with a plain black cloth with a thin gold band, no writing) standing in the middle, and a trail of large round elephant footprints in the sand leading toward it and stopping before it, a few small pebbles scattered on the sand, low rocky hills. Strictly NO people, NO human figures, NO animals (no elephant, no birds), NO faces, NO text, NO letters, NO writing."
+   "prompt": "Two reference images. IMAGE 1 is an exact geographic layout: beige = land, teal = sea (the Red Sea between Arabia on the right and Africa on the left), white = empty background. IMAGE 2 is ONLY a style reference. Redraw IMAGE 1 as a realistic miniature 3D relief diorama in exactly the style of IMAGE 2: sandy desert land with rocky brown mountain ridges, a few small palm trees and green shrubs, turquoise sea water with gentle ripples, the whole map as one floating piece with thick rough rocky edges, warm soft light. KEEP THE COASTLINE SHAPE, THE POSITION AND THE PROPORTIONS OF IMAGE 1 EXACTLY: the sea must run diagonally from top-left to bottom-right exactly where it is in IMAGE 1, same width, same outline of the whole piece, same framing and the same aspect ratio. Mountains run along the Arabian side parallel to the coast (Hijaz), and on the African side in the lower left (Abyssinian highlands). Background around the piece PURE PLAIN WHITE. Strictly NO text, NO labels, NO letters, NO map pins, NO markers, NO people, NO animals, NO faces, NO buildings."
   }
  ]
 }
