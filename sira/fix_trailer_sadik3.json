@@ -1,0 +1,15 @@
+{
+ "voice_id": "GN4wbsbejSnGSa1AzjH5",
+ "model": "eleven_v3",
+ "out": "sira/assets/trailer_sadik",
+ "snippets": [
+  {
+   "id": "t6c",
+   "text": "Ждём вас в Рамадан."
+  },
+  {
+   "id": "t6d",
+   "text": "[warmly] Мы ждём вас в Рамадан."
+  }
+ ]
+}
