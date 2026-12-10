@@ -4790,6 +4790,25 @@ html.r3-three .rd.r4h{margin-left:76px}html:not(.side-mini).r3-three .rd.r4h{mar
   .smz-les small,.smz-les h2,.smz-les p{text-shadow:none}
 }
 @media (max-width:1100px){ .smz-scene{display:contents} }
+
+/* 10.12: нитка остановок — ровная (кнопка не центрирует содержимое по высоте) */
+.smz-stop{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+/* 10.12: «Мой путь» и «Следующая остановка» — аккуратными карточками поверх картинки */
+@media (min-width:1101px){
+  .smz-scene .smz-my,.smz-scene .smz-next{background:rgba(250,241,229,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(201,162,91,.55);border-radius:22px;padding:16px 20px;box-shadow:0 14px 30px -20px rgba(80,50,20,.55);box-sizing:border-box}
+  .smz-scene .smz-my{left:76%;top:12%;width:32%}
+  .smz-scene .smz-next{left:76%;top:50%;width:32%}
+  .smz-scene .smz-next:not(:disabled):hover{background:rgba(252,246,236,.92)}
+}
+
+/* 10.12: карта путешествия — подписи поверх, по координатам */
+.smz-mapw{position:relative;max-width:560px;margin:0 auto}
+.smz-mapw img{width:100%;height:auto;display:block}
+.smz-pinm{position:absolute;width:0;height:0;pointer-events:none}
+.smz-pinm i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF1C7,#B88A3E 70%);box-shadow:0 0 0 2px #2A2118,0 3px 6px rgba(0,0,0,.4)}
+.smz-pinm b{position:absolute;top:-13px;white-space:nowrap;font:700 clamp(11px,1vw,14px)/1 "Golos Text",sans-serif;color:#2A2118;background:rgba(250,241,229,.95);border:1px solid #C9A25B;border-radius:99px;padding:5px 9px;box-shadow:0 4px 10px -4px rgba(0,0,0,.45)}
+.smz-pinm.r b{left:12px}.smz-pinm.l b{right:12px}
+.smz-pinm.ru b{left:14px;top:-34px}.smz-pinm.rd b{left:14px;top:6px}.smz-pinm.lu b{right:14px;top:-34px}.smz-pinm.ld b{right:14px;top:6px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -8114,6 +8133,8 @@ function adJournal(){
 
 const actor = () => user(S.viewAs || S.me);  // кого показываем
 const realMe = () => user(S.me);
+/* 10.12 (Меля): админ и учитель всегда видят все остановки и игры открытыми — и в «Глазами ребёнка» тоже */
+const skAllOpen = () => { const r=realMe(); return !!r && r.role!=='student'; };
 
 const app = $('#app');
 function go(route, extra={}){ Object.assign(S, extra, {route}); render(); window.scrollTo(0,0); }
@@ -16593,7 +16614,7 @@ function viewSiraPP(me, b){
   const fi=done.findIndex(x=>!x); const cur=fi<0?L.length-1:fi; const l=L[cur];
   const pc=Math.round(nDone/L.length*100); const nx=L[cur+1];
   const nxOpen = nx && (done[cur] || staff);
-  const stops = L.map((x,i)=>{ const open = i===0 || done[i-1] || staff; return `${i?'<i class="pp-dots" aria-hidden="true"></i>':''}<button type="button" class="pp-stop${done[i]?' done':''}${i===cur?' cur':''}" data-act="sk-les" data-i="${i}" ${open?'':'disabled'} aria-label="${i+1}. ${esc(x.t)}">
+  const stops = L.map((x,i)=>{ const open = i===0 || done[i-1] || skAllOpen(); return `${i?'<i class="pp-dots" aria-hidden="true"></i>':''}<button type="button" class="pp-stop${done[i]?' done':''}${i===cur?' cur':''}" data-act="sk-les" data-i="${i}" ${open?'':'disabled'} aria-label="${i+1}. ${esc(x.t)}">
       <span class="pp-si"><img src="${R4SRC(PP+ppIc(x,i)+'.webp')}" alt="" draggable="false">${open?'':`<img class="pp-lk" src="${PP}lock.webp" alt="">`}${done[i]?`<em>${'★'.repeat(done[i])}</em>`:''}</span>
       <span class="pp-sl"><i>${i+1}.</i><b>${esc(x.t)}</b></span></button>`; }).join('');
   const games = ['quiz','order','memory','puzzle'].map(g=>{ const i=L.findIndex((_,k)=>skGameKind(L,k)===g); const open = i>=0 && (done[i] || staff || i===cur);
@@ -16657,7 +16678,7 @@ function viewSiraKids(){
       </div>
     </section>
     <section class="sk-sec" id="sk-path"><div class="sk-sh"><h2>Путь Пророка ﷺ</h2><span>${L.length} ${plural(L.length,'остановка','остановки','остановок')}</span></div>
-      <div class="sk-cards">${L.map((x,i)=>{ const open = i===0 || done[i-1] || staff; return `<button type="button" class="sk-pc ${done[i]?'done':''}" data-act="sk-les" data-i="${i}" ${open?'':'disabled'}><span class="im" style="background-image:url('${skImg(x.place)}')">${done[i]?`<i>${'★'.repeat(done[i])}</i>`:open?'':`<i class="lk">${ICON.lock}</i>`}</span><b>${i+1}. ${esc(x.t)}</b><small>${SK_PLACE[x.place]||''}</small></button>`; }).join('')}</div></section>
+      <div class="sk-cards">${L.map((x,i)=>{ const open = i===0 || done[i-1] || skAllOpen(); return `<button type="button" class="sk-pc ${done[i]?'done':''}" data-act="sk-les" data-i="${i}" ${open?'':'disabled'}><span class="im" style="background-image:url('${skImg(x.place)}')">${done[i]?`<i>${'★'.repeat(done[i])}</i>`:open?'':`<i class="lk">${ICON.lock}</i>`}</span><b>${i+1}. ${esc(x.t)}</b><small>${SK_PLACE[x.place]||''}</small></button>`; }).join('')}</div></section>
     <section class="sk-row3">
       <article class="sk-card" id="sk-games"><div class="sk-sh"><h2>Игры</h2></div><div class="sk-gt">${['quiz','order','memory','puzzle'].map(g=>{ const i=L.findIndex((_,k)=>skGameKind(L,k)===g); return `<button type="button" data-act="sk-les" data-i="${i}" data-part="game" ${i<0?'disabled':''}><span class="gi gi-${g}">${g==='quiz'?'?':g==='order'?'1·2·3':g==='memory'?'◧◨':'▦'}</span><b>${SK_GAME_NAME[g]}</b></button>`; }).join('')}</div>
         <p class="sk-hint">Игра открывается после мультика в каждом уроке.</p></article>
@@ -16674,6 +16695,8 @@ const SMZ = n => R4SRC('img/pp/pp-smz-'+n+'.webp');
 /* остановки по «Карте блока 1»: из макета — 3 (шатры), 6 (камень), 7 (Мекка), 8 (слон), 9 (дом), 10 (весы); остальные сгенерированы в том же стиле */
 const SMZ_ST = {2:'st4',5:'st6',6:'st1',8:'st3',9:'st5'};   /* 8 «Год слона» — Кааба и следы (без слона) */
 const smzStop = (l,i) => SMZ(SMZ_ST[i] || ('m'+String(i+1).padStart(2,'0')));
+/* 10.12: точки на карте — по настоящим координатам (широта/долгота), карта нарисована по реальной береговой линии Красного моря */
+const SMZ_PINS = [['Медина',57.9,8.3,'r'],['Куба',58.0,8.7,'rd'],['Бадр',45.6,13.9,'l'],['Гора Хира',54.1,32.6,'ru'],['Мекка',53.6,33.0,'lu'],['Гора Саур',53.9,33.5,'ld'],['Таиф',61.3,34.2,'r'],['Абиссиния',38.9,89.5,'r']];
 const SMZI = { user: jsv('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>') };
 function viewSiraMZ(me,b){
   const B=SK_BR.m, L=skLessons(b);
@@ -16697,16 +16720,16 @@ function viewSiraMZ(me,b){
       <div class="smz-scene"><img class="smz-bg" src="${SMZ('bg')}" alt="" draggable="false">
       <article class="smz-my"><h3>Мой путь</h3><img class="smz-pin" src="${SMZ('pin')}" alt=""><span class="smz-bar"><i style="--p:${pc}%"></i></span><b class="smz-pc tnum">${pc}%</b>
         <div class="smz-my-f"><span><b class="tnum">${nDone}</b> из ${L.length} ${plural(L.length,'урока','уроков','уроков')}</span><span><b class="tnum">${stars}</b> ${plural(stars,'звезда','звезды','звёзд')}<br><b class="tnum">${L.length-nDone}</b> впереди</span></div></article>
-      ${nx?`<button type="button" class="smz-next" data-act="sk-les" data-i="${cur+1}" ${done[cur]||staff?'':'disabled'}><small>Следующая остановка</small><b>${esc(nx.t)}</b><em>${esc(SK_PLACE[nx.place]||'')} · ${SZT[cur+1].g.length} ${plural(SZT[cur+1].g.length,'игра','игры','игр')}</em>${done[cur]||staff?'':`<img class="smz-lock" src="${SMZ('lock')}" alt="закрыто">`}</button>`:''}</div>
+      ${nx?`<button type="button" class="smz-next" data-act="sk-les" data-i="${cur+1}" ${done[cur]||skAllOpen()?'':'disabled'}><small>Следующая остановка</small><b>${esc(nx.t)}</b><em>${esc(SK_PLACE[nx.place]||'')} · ${SZT[cur+1].g.length} ${plural(SZT[cur+1].g.length,'игра','игры','игр')}</em>${done[cur]||skAllOpen()?'':`<img class="smz-lock" src="${SMZ('lock')}" alt="закрыто">`}</button>`:''}</div>
     </section>
     <section class="smz-path" id="smz-path"><div class="smz-sh"><h2>Путь Пророка <span class="smz-saw" lang="ar">ﷺ</span></h2><span>${L.length} ${plural(L.length,'остановка','остановки','остановок')}</span></div>
-      <div class="smz-track">${L.map((x,i)=>{ const open=i===0||done[i-1]||staff; return `<button type="button" class="smz-stop${done[i]?' done':''}${i===cur?' cur':''}" data-act="sk-les" data-i="${i}" ${open?'':'disabled'}>
+      <div class="smz-track">${L.map((x,i)=>{ const open=i===0||done[i-1]||skAllOpen(); return `<button type="button" class="smz-stop${done[i]?' done':''}${i===cur?' cur':''}" data-act="sk-les" data-i="${i}" ${open?'':'disabled'}>
         <img src="${smzStop(x,i)}" alt="" loading="lazy" draggable="false"><i class="smz-dot"></i><span><em>${i+1}</em> ${esc(x.t)}</span>${done[i]?`<b class="smz-st">${'★'.repeat(done[i])}</b>`:''}</button>`; }).join('')}</div></section>
     <section class="smz-row3">
       <article class="smz-games" id="smz-games"><h2>Игры</h2><div class="smz-gw"><img src="${SMZ('games')}" alt="" draggable="false">
-        <div class="smz-gl">${['quiz','order','pairs','puzzle'].map(g=>{ const [i,gi]=gk(g); return `<button type="button" data-act="sk-les" data-i="${i<0?0:i}" data-g="${gi}" ${i<0||(i>0&&!done[i-1]&&!staff)?'disabled':''}>${SZ_KIND[g]}</button>`; }).join('')}</div></div>
+        <div class="smz-gl">${['quiz','order','pairs','puzzle'].map(g=>{ const [i,gi]=gk(g); return `<button type="button" data-act="sk-les" data-i="${i<0?0:i}" data-g="${gi}" ${i<0||(i>0&&!done[i-1]&&!skAllOpen())?'disabled':''}>${SZ_KIND[g]}</button>`; }).join('')}</div></div>
         <p class="smz-hint">В каждом уроке — фильм, задание дня и игры</p></article>
-      <article class="smz-map" id="smz-map"><h2>Карта путешествия</h2><img src="${SMZ('map')}" alt="Карта: Мекка, Медина, Куба, Бадр, гора Хира, гора Саур, Таиф, Абиссиния" draggable="false"></article>
+      <article class="smz-map" id="smz-map"><h2>Карта путешествия</h2><div class="smz-mapw"><img src="${SMZ('map')}" alt="Карта: Мекка, Медина, Куба, Бадр, гора Хира, гора Саур, Таиф, Абиссиния" draggable="false">${SMZ_PINS.map(([n,x,y,d])=>`<span class="smz-pinm ${d}" style="left:${x}%;top:${y}%"><i></i><b>${n}</b></span>`).join('')}</div></article>
       <article class="smz-aw" id="smz-stats"><h2>Мои награды</h2>
         ${[['med1',nDone,plural(nDone,'фильм','фильма','фильмов')],['med2',nG,plural(nG,'игра','игры','игр')],['med3',stars,plural(stars,'звезда','звезды','звёзд')]].map(([m,n,t])=>`<div class="smz-med"><img src="${SMZ(m)}" alt=""><span><b class="tnum">${n}</b> ${t}</span></div>`).join('')}</article>
     </section>
