@@ -1,16 +1,16 @@
 {
- "try": 12,
+ "try": 13,
  "jobs": [
   {
-   "name": "smz-map2",
+   "name": "smz-map3",
    "models": [
     "google/gemini-2.5-flash-image"
    ],
    "ref": [
-    "images/gen/refsmz/maplayout.png",
+    "images/gen/refsmz/maplayout2.png",
     "images/gen/refsmz/mapstyle.png"
    ],
-   "prompt": "Two reference images. IMAGE 1 is an exact geographic layout: beige = land, teal = sea (the Red Sea between Arabia on the right and Africa on the left), white = empty background. IMAGE 2 is ONLY a style reference. Redraw IMAGE 1 as a realistic miniature 3D relief diorama in exactly the style of IMAGE 2: sandy desert land with rocky brown mountain ridges, a few small palm trees and green shrubs, turquoise sea water with gentle ripples, the whole map as one floating piece with thick rough rocky edges, warm soft light. KEEP THE COASTLINE SHAPE, THE POSITION AND THE PROPORTIONS OF IMAGE 1 EXACTLY: the sea must run diagonally from top-left to bottom-right exactly where it is in IMAGE 1, same width, same outline of the whole piece, same framing and the same aspect ratio. Mountains run along the Arabian side parallel to the coast (Hijaz), and on the African side in the lower left (Abyssinian highlands). Background around the piece PURE PLAIN WHITE. Strictly NO text, NO labels, NO letters, NO map pins, NO markers, NO people, NO animals, NO faces, NO buildings."
+   "prompt": "Two reference images. IMAGE 1 is an exact physical-geography layout seen from above: teal = sea (the Red Sea), light beige = flat sandy desert, brown bands = mountain ranges, olive green area = green highlands, two small bright green dots = the only two palm oases, white = empty background. IMAGE 2 is ONLY a style reference (realistic miniature 3D relief diorama, floating piece with thick rough rocky edges, warm soft light). Redraw IMAGE 1 in the style of IMAGE 2 while KEEPING THE GEOGRAPHY OF IMAGE 1 EXACTLY: same coastline, same sea shape and width, same outline of the whole piece, same framing and aspect ratio. Put rocky brown mountain ridges ONLY where the brown bands are, flat sand desert everywhere that is light beige (no vegetation there at all), green forested highlands only in the olive area, and a small cluster of date palms ONLY at each of the two bright green dots. Turquoise sea water with gentle ripples. Background around the piece PURE PLAIN WHITE. Strictly NO text, NO labels, NO letters, NO map pins, NO markers, NO rivers, NO lakes, NO people, NO animals, NO buildings."
   }
  ]
 }
