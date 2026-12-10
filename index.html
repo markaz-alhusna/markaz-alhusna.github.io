@@ -4926,6 +4926,12 @@ html[data-cab^="rd"] .lvl[data-skin] .level-body .k-card.tj-sky::before{position
 .tj-intro .tjpm-text p{font-size:clamp(18px,2.1vw,24px)}
 .tj-room .tjh-ob svg{width:clamp(80px,9vw,120px);height:clamp(80px,9vw,120px)}.tjh-it{height:clamp(110px,12vw,150px)}
 .tj-fall .ct-field{height:clamp(360px,46vh,480px)}
+
+/* фон урока по стиху */
+#lbody[data-scene]{background-image:var(--scene);background-size:cover;background-position:center bottom;border-radius:28px;padding:16px 12px 26px;margin-top:6px}
+#lbody[data-scene] .tj-intro{background:rgba(255,253,247,.78);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.tji-stage.poem{min-height:0}.tji-stage.poem .tji-poem-l .tj-l{font-size:44px}
+.tj-intro .tjpm-text p{font-size:clamp(20px,2.4vw,28px);font-weight:800}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -8367,6 +8373,7 @@ function runStep(){
   drawSteps(); stepProg(0);
   const st=curLevel().steps[S.level.step];
   const root=freshBody(); try{ root.style.setProperty('--sk-h', JSON.stringify(st.label||STEP_LABEL[st.t]||'Задание')); }catch(_){}
+  const scn=curLevel().scene; if(scn && typeof TJ_SCENE!=='undefined' && TJ_SCENE[scn]){ root.dataset.scene=scn; root.style.setProperty('--scene', `url("data:image/svg+xml;utf8,${encodeURIComponent(TJ_SCENE[scn])}")`); } else { delete root.dataset.scene; root.style.removeProperty('--scene'); }
   STEPS[st.t](root, st, nextStep);
 }
 function nextStep(){
@@ -11916,14 +11923,14 @@ function tjIntro(root, s, next){
     <div class="k-card tj-intro"><div class="tji-row" id="tjr">${L.concat(s.review||[]).map(l=>`<span data-l="${l}" class="${L.includes(l)?'':'old'}">${tjL(l)}</span>`).join('')}</div>
     <div class="tji-stage" id="tjs"></div><p class="tji-cap" id="tjc"></p><div class="tjpm-text" id="tjp"></div></div><div id="tjf"></div>`;
   const stage=$('#tjs',root), cap=$('#tjc',root), pm=$('#tjp',root);
-  const seq=[]; L.forEach(l=>{ seq.push({show:l}, {say:l}, {say:l}, {say:l}, {say:'Повторяй за мной: '+l, wait:3000}, {say:'И давай ещё раз: '+l, wait:3000}); });
+  const seq=[]; L.forEach(l=>{ seq.push({show:l}, {say:l}, {say:l}, {say:'Повторяй за мной: '+l, wait:3000}); });
   if(s.poem) seq.push({poem:1});
   (s.review||[]).forEach(l=>seq.push({show:l, old:1}, {say:'Помнишь меня? Я — '+l+'! Повтори!', wait:3000}));
   let k=0;
   const step=()=>{ if(!alive()) return; if(k>=seq.length) return tjDone(root, s, next);
     const x=seq[k++]; stepProg(k/seq.length);
-    if(x.show){ $$('#tjr span',root).forEach(e=>e.classList.toggle('on', e.dataset.l===x.show)); stage.innerHTML = `<div class="tji-big${x.old?' old':''}">${tjL(x.show,'xl')}</div>`; cap.textContent=''; pm.innerHTML=''; return setTimeout(step, 1200); }
-    if(x.poem){ $$('#tjr span',root).forEach(e=>e.classList.toggle('on', L.includes(e.dataset.l))); stage.innerHTML = `<div class="tji-poem-l">${L.map(l=>`<span class="sway">${tjL(l,'lg')}</span>`).join('')}</div>`; cap.textContent='';
+    if(x.show){ stage.classList.remove('poem'); $$('#tjr span',root).forEach(e=>e.classList.toggle('on', e.dataset.l===x.show)); stage.innerHTML = `<div class="tji-big${x.old?' old':''}">${tjL(x.show,'xl')}</div>`; cap.textContent=''; pm.innerHTML=''; return setTimeout(step, 1200); }
+    if(x.poem){ $$('#tjr span',root).forEach(e=>e.classList.toggle('on', L.includes(e.dataset.l))); stage.innerHTML = `<div class="tji-poem-l">${L.map(l=>`<span class="sway">${tjL(l)}</span>`).join('')}</div>`; stage.classList.add('poem'); cap.textContent='';
       const lines=s.poem.split('\n'); pm.innerHTML = lines.map((t,i)=>`<p data-i="${i}">${esc(t)}</p>`).join(''); let i=0;
       const line=()=>{ if(!alive()) return; $$('#tjp p',root).forEach((p,j)=>p.classList.toggle('on',j===i)); if(i>=lines.length){ $$('#tjp p',root).forEach(p=>p.classList.add('on')); return setTimeout(step, 3000); }
         tjSay(lines[i], ()=>{ i++; setTimeout(line,400); }, 3800); };
@@ -12166,7 +12173,8 @@ function tjMix(root, s, next){
     if(i>=T.length){ root.innerHTML=`<div class="k-card tj-end"><div class="tje-st">★★★</div><p class="k-why">${mix(s.done||'Ма ша Аллах!')}</p></div>`+kNext(); say(s.done||'Ма ша Аллах!'); kGoHint(root);
       root.onclick=e=>{ if(e.target.closest('[data-go]')){ root.onclick=null; stopSay(); next(); } }; return; }
     root.innerHTML=`<div class="tjm-top">${T.map((_,j)=>`<i class="${j<i?'on':j===i?'cur':''}"></i>`).join('')}</div>`; const sub=document.createElement('div'); root.appendChild(sub);
-    const t=T[i]; STEPS[t.t](sub, Object.assign({auto:true, done:'Ма ша Аллах!'}, t), ()=>{ i++; setTimeout(run,300); }); };
+    const t=T[i]; try{ const nm=TJ_TASK_NAME(t); if(nm) root.style.setProperty('--sk-h', JSON.stringify(nm)); }catch(_){}
+    STEPS[t.t](sub, Object.assign({auto:true, done:'Ма ша Аллах!'}, t), ()=>{ i++; setTimeout(run,300); }); };
   run();
 }
 
@@ -12223,53 +12231,55 @@ const tjOpts = (a, pool, n) => shuffle([a, ...shuffle(pool.filter(x=>x!==a)).sli
 const tjRounds = (as, pool, n) => as.map(a=>({ a, opts:tjOpts(a,pool,n) }));
 const TJQ1 = ['ء','ه','ع','ح','غ','خ','ق','ك','ض'];
 const tjDot = (rasm,l,d,say) => ({ rasm, l, name:l, d, say: say || ('Сделаем букву '+l+'. Где её точки? Найди карточку и перетащи наверх.') });
-const TJ_LABEL = st => st.t==='tjintro'?'Знакомство с буквами' : st.t==='tjpaint'?(st.mode==='fill'?'Закрась букву':'Обведи пальчиком') : st.t==='tjpick'?({cards:'Послушай и выбери',balloons:'Шарики',lanterns:'Фонарики',windows:'Быстрые ручки',stream:'Переход через ручей',yn:'Верно — неверно'}[st.skin||'cards']) : st.t==='tjfall'?(st.skin==='rain'?'Дождик':'Корзина букв') : st.t==='dots'?'Точки' : st.t==='archery'?'Стрела' : st.t==='tjstars'?'Звёздное небо' : st.t==='tjshadow'?'Тень' : st.t==='tjpuzzle'?'Пазл' : st.t==='tjhide'?'Прятки' : st.t==='tjchest'?'Сундук четверти' : '';
+const TJ_TASK_NAME = st => st.t==='tjpaint'?(st.mode==='fill'?'Закрась букву':'Обведи пальчиком') : st.t==='tjpick'?({cards:'Послушай и выбери',balloons:'Шарики',lanterns:'Фонарики',windows:'Быстрые ручки',stream:'Переход через ручей',yn:'Верно — неверно'}[st.skin||'cards']) : st.t==='tjfall'?(st.skin==='rain'?'Дождик':'Корзина букв') : st.t==='dots'?'Точки' : st.t==='archery'?'Стрела' : st.t==='tjstars'?'Звёздное небо' : st.t==='tjshadow'?'Тень' : st.t==='tjpuzzle'?'Пазл' : st.t==='tjhide'?'Прятки' : '';
+const TJ_LABEL = st => st.t==='tjintro'?'Знакомство с буквами' : st.t==='tjhide'?'Прятки' : st.t==='tjchest'?'Сундук четверти' : st.t==='tjmix'?(st.name||'Игры') : '';
+/* фон урока — по стиху (без людей и лиц) */
+const TJ_SCENE = {
+  sky:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3FA"/><stop offset="1" stop-color="#EAF6FF"/></linearGradient></defs><rect width="1200" height="800" fill="url(#a)"/><circle cx="1040" cy="120" r="70" fill="#FFE59A"/><g fill="#fff"><ellipse cx="220" cy="170" rx="120" ry="40"/><ellipse cx="290" cy="140" rx="80" ry="50"/><ellipse cx="820" cy="250" rx="140" ry="42"/><ellipse cx="900" cy="220" rx="80" ry="48"/><ellipse cx="520" cy="90" rx="90" ry="30"/></g><g fill="none" stroke="#4C6F8C" stroke-width="5" stroke-linecap="round"><path d="M600 300q18-16 36 0q18-16 36 0"/><path d="M680 340q14-12 28 0q14-12 28 0"/><path d="M380 330q12-10 24 0q12-10 24 0"/></g><path d="M0 700q300-60 600 0t600 0v100H0z" fill="#B9DFA8"/></svg>`,
+  garden:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><rect width="1200" height="800" fill="#EAF6E2"/><path d="M0 620q300-50 600 0t600 0v180H0z" fill="#A9D490"/><g stroke="#7A5A3A" stroke-width="10" fill="none"><path d="M80 800V420"/><path d="M1110 800V430"/></g><g fill="#6DA85A"><circle cx="80" cy="380" r="90"/><circle cx="1110" cy="390" r="100"/></g><g fill="#7B4FA0">${''}<circle cx="60" cy="440" r="12"/><circle cx="80" cy="455" r="12"/><circle cx="100" cy="440" r="12"/><circle cx="70" cy="470" r="12"/><circle cx="90" cy="470" r="12"/><circle cx="80" cy="490" r="12"/></g><g fill="#8B5A3C"><ellipse cx="1080" cy="450" rx="18" ry="22"/><ellipse cx="1130" cy="470" rx="18" ry="22"/><ellipse cx="1100" cy="500" rx="18" ry="22"/></g><g fill="#F2B3C4"><circle cx="300" cy="690" r="10"/><circle cx="700" cy="700" r="10"/><circle cx="920" cy="680" r="10"/></g></svg>`,
+  rain:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><rect width="1200" height="800" fill="#DCE8F2"/><g fill="#fff"><ellipse cx="300" cy="120" rx="170" ry="60"/><ellipse cx="380" cy="80" rx="110" ry="70"/><ellipse cx="880" cy="140" rx="190" ry="62"/><ellipse cx="960" cy="100" rx="110" ry="70"/></g><g stroke="#7FB6E0" stroke-width="5" stroke-linecap="round"><path d="M260 220v30M320 260v30M380 220v30M840 230v30M900 270v30M960 230v30M200 300v30M1020 300v30"/></g><path d="M0 680q300-40 600 0t600 0v120H0z" fill="#A9D490"/><g><g transform="translate(250 690)"><path d="M0 0v-50" stroke="#6E9F5A" stroke-width="5"/><circle cy="-60" r="16" fill="#F28AA5"/></g><g transform="translate(600 700)"><path d="M0 0v-50" stroke="#6E9F5A" stroke-width="5"/><circle cy="-60" r="16" fill="#F6C94B"/></g><g transform="translate(950 690)"><path d="M0 0v-50" stroke="#6E9F5A" stroke-width="5"/><circle cy="-60" r="16" fill="#9B8BE0"/></g></g></svg>`,
+  jug:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><rect width="1200" height="800" fill="#F7EBD9"/><rect y="600" width="1200" height="200" fill="#E6CDA6"/><g transform="translate(110 440)"><path d="M30 0h60l10 40c40 20 40 120-10 150H30C-20 160-20 60 20 40z" fill="#C9784C"/><rect x="38" y="-14" width="44" height="18" rx="6" fill="#A85E36"/><path d="M100 60q40 0 30 60" stroke="#A85E36" stroke-width="10" fill="none"/></g><g transform="translate(960 520)"><path d="M0 0h170l-20 90H20z" fill="#D9A55B"/><path d="M30 0q55-70 110 0" stroke="#B07F3A" stroke-width="8" fill="none"/><g fill="#7E8C3A"><ellipse cx="50" cy="-6" rx="14" ry="10"/><ellipse cx="85" cy="-10" rx="14" ry="10"/><ellipse cx="120" cy="-6" rx="14" ry="10"/></g></g><g fill="#8FA65A"><ellipse cx="600" cy="70" rx="40" ry="14" transform="rotate(-20 600 70)"/><ellipse cx="660" cy="90" rx="40" ry="14" transform="rotate(20 660 90)"/><ellipse cx="540" cy="90" rx="40" ry="14" transform="rotate(20 540 90)"/></g></svg>`,
+  desert:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><rect width="1200" height="800" fill="#FCEBD0"/><circle cx="980" cy="150" r="80" fill="#FFD98A"/><path d="M0 560q250-110 520-20t680-40v300H0z" fill="#EFCB93"/><path d="M0 660q350-90 700 0t500-10v150H0z" fill="#E3B678"/><g fill="none" stroke="#E7C68C" stroke-width="3" opacity=".7"><path d="M80 120l40-40 40 40-40 40z"/><path d="M1080 360l30-30 30 30-30 30z"/></g></svg>`,
+  stars:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><rect width="1200" height="800" fill="#22305A"/><circle cx="1000" cy="130" r="56" fill="#FFF3C4"/><circle cx="1022" cy="118" r="50" fill="#22305A"/><g fill="#FFE9A8">${Array.from({length:40},(_,i)=>`<circle cx="${(i*197)%1200}" cy="${(i*113)%600}" r="${2+i%3}"/>`).join('')}</g><path d="M0 700q300-40 600 0t600 0v100H0z" fill="#3A4A70"/></svg>`,
+  sea:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><rect width="1200" height="800" fill="#DDF1FA"/><rect y="420" width="1200" height="380" fill="#6EC1DE"/><g fill="none" stroke="#fff" stroke-width="5" opacity=".7"><path d="M0 470q50-20 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0"/><path d="M0 560q50-20 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0"/></g><g transform="translate(130 360)"><path d="M0 60h220l-40 50H40z" fill="#A86A3C"/><path d="M110 60V-60l70 110z" fill="#FFF7E6"/><path d="M110 -60V60" stroke="#7A4A2A" stroke-width="6"/></g><g fill="#F2A65A"><path d="M900 640q30-20 60 0q-30 20-60 0zm60 0l20-14v28z"/><path d="M1000 700q30-20 60 0q-30 20-60 0zm60 0l20-14v28z"/><path d="M760 690q24-16 48 0q-24 16-48 0zm48 0l16-11v22z"/></g></svg>`,
+  home:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><rect width="1200" height="800" fill="#FFF3E2"/><path d="M0 640q300-40 600 0t600 0v160H0z" fill="#BFDDA2"/><g transform="translate(940 380)"><rect y="90" width="200" height="170" fill="#F2D3A8"/><path d="M-20 100L100 0l120 100z" fill="#C9784C"/><rect x="80" y="170" width="44" height="90" rx="22" fill="#8C5A36"/><rect x="24" y="130" width="40" height="40" fill="#BFE3FA"/><rect x="140" y="130" width="40" height="40" fill="#BFE3FA"/></g><g transform="translate(130 470)"><path d="M0 170V40" stroke="#7A5A3A" stroke-width="12"/><circle cy="20" r="70" fill="#7DB86A"/><circle cx="-20" cy="10" r="10" fill="#F28A5A"/><circle cx="25" cy="30" r="10" fill="#F28A5A"/></g></svg>`
+};
+/* каждый урок: знакомство + игры, где почти все виды заданий по буквам урока, и ни одно не повторяется */
+const TJ_DOTS1 = { 'غ':['ع','1u'],'خ':['ح','1u'],'ج':['ح','1d'],'ش':['س','3u'],'ي':['ى','2d'],'ن':['ں','1u'],'ض':['ص','1u'],'ق':['ٯ','2u'],'ع':['ع','0'],'ح':['ح','0'] };
+function tjLesson(N, O){   /* N — новые буквы урока, O — пройденные раньше (2–4 штуки для повторения) */
+  const all=N.concat(O), o1=O[0]||N[0], o2=O[1]||o1;
+  const opts=(a,n)=>tjOpts(a,all,n||3);
+  const dotsR = N.filter(l=>TJ_DOTS1[l]).map(l=>tjDot(TJ_DOTS1[l][0],l,TJ_DOTS1[l][1], TJ_DOTS1[l][1]==='0'?('Сделай '+l+'. Нужна ли ей точка?'):null));
+  const A=[ { t:'tjpaint', mode:'trace', items:N },
+    { t:'tjpick', skin:'cards', rounds:N.map(a=>({a,opts:opts(a,3)})).concat([{a:o1,opts:opts(o1,3)}]) },
+    { t:'tjpuzzle', items:N },
+    { t:'tjpick', skin:'balloons', rounds:N.map(a=>({a,opts:opts(a,4)})).concat([{a:o2,opts:opts(o2,4)}]) },
+    { t:'tjshadow', rounds:N.concat([o1]).map(a=>({a,set:opts(a,4)})) },
+    { t:'tjstars', boards:[ Array.from(new Set(N.concat(O))).slice(0,4) ] } ];
+  const B=[ { t:'tjpaint', mode:'fill', items:N },
+    dotsR.length ? { t:'dots', opts:['0','1u','1d','2u','2d','3u'], rounds:dotsR } : { t:'tjpick', skin:'yn', rounds:N.map(a=>({a,show:a})).concat(N.map(a=>({a,show:o1}))) },
+    { t:'tjfall', skin:N.length%2?'rain':'basket', seq:N.map(a=>({a,n:1,others:all.filter(x=>x!==a).slice(0,3)})).concat([{a:o1,n:1,others:all.filter(x=>x!==o1).slice(0,3)}]) },
+    { t:'tjpick', skin:'stream', rounds:N.concat([o2]).map(a=>({a,opts:opts(a,3)})) },
+    { t:'tjpick', skin:'lanterns', lamps:shuffle(N.concat(O)).slice(0,6), rounds:null },
+    { t:'archery', rounds:N.concat([o1]).map(a=>({ say:'Попади в букву '+a, opts:opts(a,3), a })) } ];
+  const lan=B[4]; lan.rounds=lan.lamps.map(a=>({a}));
+  return [ { t:'tjmix', name:'Игры: часть 1', tasks:A, done:'Ма ша Аллах! Первая часть игр пройдена.' }, { t:'tjmix', name:'Игры: часть 2', tasks:B, done:'Ма ша Аллах! Урок пройден.' } ];
+}
 CONTENT['s1-tajweed-1'] = {
   title:'Буквы: 1 четверть', ar:'الْحُرُوفُ',
   levels:[
-    { id:'TJ1L1', tag:'Урок 1', icon:'%ه', name:'Буквы ء и ه', bg:'sky', steps:[
-      { t:'tjintro', letters:['ء','ه'], poem:TJP[1], done:'Ма ша Аллах! Мы познакомились.' },
-      { t:'tjpaint', mode:'trace', items:['ء','ه','ء','ه','ء','ه','ء','ه','ء','ه'], done:'Ма ша Аллах! Все буквы обведены.' },
-      { t:'tjpick', skin:'cards', rounds:tjRounds(['ء','ه','ه','ء','ء','ه','ء','ه','ه','ء'],['ء','ه'],2), done:'Ма ша Аллах! Ты слышишь каждую букву.' },
-    ]},
-    { id:'TJ1L2', tag:'Урок 2', icon:'%ع', name:'Буквы ع и ح', bg:'meadow', steps:[
-      { t:'tjintro', letters:['ع','ح'], poem:TJP[2], review:['ء','ه'], done:'Ма ша Аллах! Мы познакомились.' },
-      { t:'tjpaint', mode:'fill', items:['ع','ح','ع','ء','ح','ع','ه','ح','ء'], done:'Ма ша Аллах! Все буквы закрашены.' },
-      { t:'tjstars', boards:[['ء','ه','ع','ح'],['ع','ح','ء','ه']], done:'Ма ша Аллах! На небе горят все звёзды.' },
-    ]},
-    { id:'TJ1L3', tag:'Урок 3', icon:'%خ', name:'Буквы غ и خ', bg:'water', steps:[
-      { t:'tjintro', letters:['غ','خ'], poem:TJP[3], review:['ع','ح'], done:'Ма ша Аллах! Мы познакомились.' },
-      { t:'dots', opts:['0','1u','1d','2u'], rounds:[ tjDot('ع','غ','1u'), tjDot('ح','خ','1u'), tjDot('ع','ع','0','Сделай ع. Нужна ли ей точка?'), tjDot('ع','غ','1u'), tjDot('ح','خ','1u'),
-        tjDot('ح','ح','0','Сделай ح. Нужна ли ей точка?'), tjDot('ع','غ','1u'), tjDot('ح','خ','1u'), tjDot('ع','ع','0','А теперь сделай ع.') ], done:'Ма ша Аллах! Точки на месте.' },
-      { t:'tjpick', skin:'balloons', rounds:tjRounds(['غ','غ','خ','ع','خ','غ','ء','خ','ه'],['ء','ه','ع','ح','غ','خ'],4), done:'Ма ша Аллах! Все шарики лопнули.' },
-    ]},
-    { id:'TJ1L4', tag:'Урок 4', icon:'%ق', name:'Буквы ق и ك', bg:'gift', steps:[
-      { t:'tjintro', letters:['ق','ك'], poem:TJP[4], review:['غ','خ'], done:'Ма ша Аллах! Мы познакомились.' },
-      { t:'tjshadow', rounds:[['ق',['ق','ك','غ','خ']],['ك',['ك','ق','ع','ه']],['غ',['غ','ع','ق','خ']],['ق',['ق','ك','خ','ح']],['ك',['ك','ق','غ','ء']],['خ',['خ','ح','ك','غ']],['ق',['ق','ك','ع','خ']],['ع',['ع','غ','ق','ه']],['ك',['ك','ق','ح','غ']]].map(([a,set])=>({a,set})), done:'Ма ша Аллах! Все буквы нашли свои тени.' },
-      { t:'tjfall', skin:'basket', seq:[{a:'ق',n:3,others:['ك','غ','خ']},{a:'ك',n:3,others:['ق','ع','ح']},{a:'ه',n:2,others:['ح','ء','ق']},{a:'خ',n:2,others:['ح','غ','ك']}], done:'Ма ша Аллах! Корзинка полная.' },
-    ]},
-    { id:'TJ1L5', tag:'Урок 5', icon:'%ض', name:'Буква ض', bg:'sky', steps:[
-      { t:'tjintro', letters:['ض'], poem:TJP[5], review:['ق','ك'], done:'Ма ша Аллах! Мы познакомились.' },
-      { t:'tjpuzzle', items:['ض','ق','ض','ك','غ','ض','ع','خ','ض'], done:'Ма ша Аллах! Все буквы собраны.' },
-      { t:'archery', rounds:['ض','ء','ض','ه','ع','ض','ح','غ','ض','ق'].map(a=>({ say:'Попади в букву '+a, opts:tjOpts(a,TJQ1,3), a })), done:'Ма ша Аллах! Меткий выстрел!' },
-    ]},
-    { id:'TJ1L6', tag:'Урок 6', icon:'%ع', name:'Закрепление: 9 букв', bg:'meadow', steps:[
+    { id:'TJ1L1', tag:'Урок 1', icon:'%ه', name:'Буквы ء и ه', bg:'sky', scene:'sky', steps:[ { t:'tjintro', letters:['ء','ه'], poem:TJP[1], done:'Ма ша Аллах! Мы познакомились.' }, ...tjLesson(['ء','ه'],[]) ]},
+    { id:'TJ1L2', tag:'Урок 2', icon:'%ع', name:'Буквы ع и ح', bg:'meadow', scene:'garden', steps:[ { t:'tjintro', letters:['ع','ح'], poem:TJP[2], review:['ء','ه'], done:'Ма ша Аллах! Мы познакомились.' }, ...tjLesson(['ع','ح'],['ء','ه']) ]},
+    { id:'TJ1L3', tag:'Урок 3', icon:'%خ', name:'Буквы غ и خ', bg:'water', scene:'rain', steps:[ { t:'tjintro', letters:['غ','خ'], poem:TJP[3], review:['ع','ح'], done:'Ма ша Аллах! Мы познакомились.' }, ...tjLesson(['غ','خ'],['ع','ح','ء','ه']) ]},
+    { id:'TJ1L4', tag:'Урок 4', icon:'%ق', name:'Буквы ق и ك', bg:'gift', scene:'jug', steps:[ { t:'tjintro', letters:['ق','ك'], poem:TJP[4], review:['غ','خ'], done:'Ма ша Аллах! Мы познакомились.' }, ...tjLesson(['ق','ك'],['غ','خ','ع','ه']) ]},
+    { id:'TJ1L5', tag:'Урок 5', icon:'%ض', name:'Буква ض', bg:'sky', scene:'desert', steps:[ { t:'tjintro', letters:['ض'], poem:TJP[5], review:['ق','ك'], done:'Ма ша Аллах! Мы познакомились.' }, ...tjLesson(['ض'],['ق','ك','غ','ع']) ]},
+    { id:'TJ1L6', tag:'Урок 6', icon:'%ع', name:'Закрепление: 9 букв', bg:'meadow', scene:'stars', steps:[
       { t:'tjhide', letters:['ء','ه','ع','ح','غ','خ','ق','ك','ض'], asks:[4,0,7,2,8,5,1,6,3], done:'Ма ша Аллах! Ты нашёл все буквы.' },
-      { t:'tjpick', skin:'windows', rounds:['ء','ء','ع','ع','غ','غ','ق','ق','ض','ض'].map(a=>({a, opts:TJQ1})), done:'Ма ша Аллах! Какие быстрые ручки!' },
-      { t:'tjstars', boards:[['ء','ه','ع','ح','غ'],['خ','ق','ك','ض','ع']], done:'Ма ша Аллах! Все пары найдены.' },
+      { t:'tjmix', name:'Игры: часть 1', tasks:[ { t:'tjpick', skin:'windows', rounds:['ء','ع','غ','ق','ض'].map(a=>({a, opts:TJQ1})) }, { t:'tjstars', boards:[['ء','ه','ع','ح','غ']] }, { t:'tjpaint', mode:'trace', items:['خ','ض'] }, { t:'tjpick', skin:'cards', rounds:[{a:'ح',opts:['ح','ه','خ']},{a:'ك',opts:['ك','ق','ض']}] }, { t:'tjpuzzle', items:['ق'] } ], done:'Ма ша Аллах!' },
+      { t:'tjmix', name:'Игры: часть 2', tasks:[ { t:'tjstars', boards:[['خ','ق','ك','ض','ع']] }, { t:'tjpick', skin:'stream', rounds:['ه','ك','ض','غ'].map(a=>({a,opts:tjOpts(a,TJQ1,3)})) }, { t:'tjpaint', mode:'fill', items:['ع'] }, { t:'tjshadow', rounds:[{a:'ء',set:['ء','ه','ع','ض']}] }, { t:'archery', rounds:['ق','ح','ض'].map(a=>({say:'Попади в букву '+a, opts:tjOpts(a,TJQ1,3), a})) } ], done:'Ма ша Аллах! Первые 9 букв — твои друзья.' },
     ]},
-    { id:'TJ1L7', tag:'Урок 7', icon:'%ن', name:'Буквы ل، ن، ر', bg:'water', steps:[
-      { t:'tjintro', letters:['ل','ن','ر'], poem:TJP[7], review:['ض'], done:'Ма ша Аллах! Мы познакомились.' },
-      { t:'tjpick', skin:'stream', rounds:tjRounds(['ل','ن','ض','ر','ل','ق','ن','ك','ر','ء'],['ل','ن','ر','ض','ق','ك','ء'],3), done:'Ма ша Аллах! Ручей перейдён.' },
-      { t:'tjpick', skin:'lanterns', lamps:['ل','ن','ر','ل','ن','ر','ع','غ','ه','ح'], rounds:['ل','ن','ر','ل','ن','ر','ع','غ','ه','ح'].map(a=>({a})), done:'Ма ша Аллах! Улица освещена.' },
-    ]},
-    { id:'TJ1L8', tag:'Урок 8', icon:'%ش', name:'Буквы ج، ش، ي', bg:'gift', steps:[
-      { t:'tjintro', letters:['ج','ش','ي'], poem:TJP[8], review:['ل','ن','ر'], done:'Ма ша Аллах! Мы познакомились.' },
-      { t:'dots', opts:['1u','1d','2d','3u','0'], rounds:[ tjDot('ح','ج','1d'), tjDot('س','ش','3u'), tjDot('ى','ي','2d'), tjDot('ح','ج','1d'), tjDot('ى','ي','2d'), tjDot('س','ش','3u'),
-        tjDot('ح','خ','1u','А теперь сделай خ.'), tjDot('ع','غ','1u','Сделай غ.'), tjDot('ں','ن','1u','Сделай ن.'), tjDot('ص','ض','1u','Сделай ض.') ], done:'Ма ша Аллах! Все точки на месте.' },
-      { t:'tjfall', skin:'rain', seq:[{a:'ج',n:2,others:['ح','خ','ش']},{a:'ش',n:2,others:['ج','ي','ر']},{a:'ي',n:2,others:['ن','ش','ل']},{a:'ل',n:1,others:['ن','ر']},{a:'ن',n:1,others:['ل','ر']},{a:'ض',n:1,others:['ق','ك']}], done:'Ма ша Аллах! Кувшин полный.' },
-      { t:'tjchest' },
-    ]},
+    { id:'TJ1L7', tag:'Урок 7', icon:'%ن', name:'Буквы ل، ن، ر', bg:'water', scene:'sea', steps:[ { t:'tjintro', letters:['ل','ن','ر'], poem:TJP[7], review:['ض'], done:'Ма ша Аллах! Мы познакомились.' }, ...tjLesson(['ل','ن','ر'],['ض','ق','ك','ء']) ]},
+    { id:'TJ1L8', tag:'Урок 8', icon:'%ش', name:'Буквы ج، ش، ي', bg:'gift', scene:'home', steps:[ { t:'tjintro', letters:['ج','ش','ي'], poem:TJP[8], review:['ل','ن','ر'], done:'Ма ша Аллах! Мы познакомились.' }, ...tjLesson(['ج','ش','ي'],['ل','ن','ر','ض']), { t:'tjchest' } ]},
   ]
 };
 CONTENT['s1-tajweed-1'].levels.forEach(lv=>lv.steps.forEach(st=>{ st.label = st.label || TJ_LABEL(st); }));
