@@ -16405,6 +16405,83 @@
    "text": "Что тако́е фи́тра",
    "lang": "ru",
    "stage": "mzf-q1h"
+  },
+  {
+   "key": "sfx:s_elephant",
+   "text": "A single elephant trumpeting loudly, natural recording, no music",
+   "sfx": true,
+   "dur": 3,
+   "stage": "sira-sfx"
+  },
+  {
+   "key": "sfx:s_birds_flock",
+   "text": "A large flock of birds flapping wings and chirping as they fly overhead, no music",
+   "sfx": true,
+   "dur": 3,
+   "stage": "sira-sfx"
+  },
+  {
+   "key": "sfx:s_camels",
+   "text": "Camels grunting and groaning in a desert caravan with a small caravan bell ringing, no music",
+   "sfx": true,
+   "dur": 3,
+   "stage": "sira-sfx"
+  },
+  {
+   "key": "sfx:s_sheep",
+   "text": "A single sheep bleating, natural farm recording, no music",
+   "sfx": true,
+   "dur": 3,
+   "stage": "sira-sfx"
+  },
+  {
+   "key": "sfx:s_milk_pour",
+   "text": "Milk pouring from a jug into a clay pot, close up, no music",
+   "sfx": true,
+   "dur": 3,
+   "stage": "sira-sfx"
+  },
+  {
+   "key": "sfx:s_donkey",
+   "text": "A donkey braying loudly, natural recording, no music",
+   "sfx": true,
+   "dur": 3,
+   "stage": "sira-sfx"
+  },
+  {
+   "key": "sfx:s_wind",
+   "text": "Dry desert wind blowing over sand dunes, no music",
+   "sfx": true,
+   "dur": 3,
+   "stage": "sira-sfx"
+  },
+  {
+   "key": "sfx:s_market",
+   "text": "Busy old oriental market ambience, distant voices and clinking pottery, no music, no clear words",
+   "sfx": true,
+   "dur": 3,
+   "stage": "sira-sfx"
+  },
+  {
+   "key": "sfx:s_call_echo",
+   "text": "A man shouting a long loud call \"heeey\" from a mountain top with natural echo, no words, no music",
+   "sfx": true,
+   "dur": 3,
+   "stage": "sira-sfx"
+  },
+  {
+   "key": "sfx:s_rooster",
+   "text": "A rooster crowing in the early morning, natural recording, no music",
+   "sfx": true,
+   "dur": 3,
+   "stage": "sira-sfx"
+  },
+  {
+   "key": "sfx:s_wind_cave",
+   "text": "Soft quiet wind blowing inside a small rocky cave, gentle hollow ambience, no music",
+   "sfx": true,
+   "dur": 3,
+   "stage": "sira-sfx"
   }
  ]
 }

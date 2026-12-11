@@ -18,6 +18,18 @@ for(const it of list){
   if(it.parts) continue;
   if(stages.length && !stages.includes(it.stage)) continue;
   if(made>=limit) break;
+  /* 11.12: звуки (не голос) — ElevenLabs Sound Effects, длительность задана: 40 кредитов за секунду */
+  if(it.sfx){
+    const h = crypto.createHash('sha1').update(['sfx',it.text,it.dur].join('|')).digest('hex').slice(0,16);
+    const file = `voice/files/${h}.mp3`;
+    if(only && only!==it.key){ skipped++; continue; }
+    if(!only && fs.existsSync(file)){ index[it.key]=file; skipped++; continue; }
+    const r = await fetch('https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_64', { method:'POST', headers:{'xi-api-key':KEY,'content-type':'application/json','accept':'audio/mpeg'},
+      body: JSON.stringify({ text: it.text, duration_seconds: it.dur || 3, prompt_influence: 0.6 }) });
+    if(!r.ok){ const t=(await r.text().catch(()=>'')).slice(0,300); console.log('Ошибка звука', r.status, it.key, t); failed++; if(r.status===401 || /quota|insufficient|credits/i.test(t)) break; continue; }
+    fs.writeFileSync(file, Buffer.from(await r.arrayBuffer())); index[it.key]=file; made++; fs.writeFileSync(idxPath, JSON.stringify(index));
+    console.log('ok звук', it.key, '→', file); continue;
+  }
   const voice = cfg.voices[it.lang], model = it.model || cfg.models[it.lang], st = it.settings || cfg.settings[it.lang];
   if(!voice){ skipped++; continue; }
   const h = crypto.createHash('sha1').update([it.lang,voice,model,it.text,JSON.stringify(st),it.keepvowel?'kv2':''].join('|')).digest('hex').slice(0,16);
