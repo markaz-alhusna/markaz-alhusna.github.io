@@ -4999,8 +4999,8 @@ html[data-cab^="rd"] .lvl[data-skin] .level-body .k-card.tj-sky::before{position
 .lg-ch{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
 
 /* ===== 11.12: Сира садика — 15 видов игр, в стиле кабинета «Путь Пророка» ===== */
-.srg{--t:#0F4F55;--r:#E53A22;--r2:#C92A16;--be:#F7EBDC;--be2:#EFDCC6;background:#FFF9F1;border-radius:34px;padding:22px clamp(14px,3vw,30px) 26px;box-shadow:0 8px 0 -2px #E4CFB3,0 24px 40px -24px rgba(60,40,20,.45);font-family:Nunito,system-ui,sans-serif;color:#163C40;user-select:none;-webkit-user-select:none;cursor:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><path d="M10 3 L10 31 L17 24 L22 36 L27 34 L22 22 L31 22 Z" fill="%23FFD866" stroke="%230F4F55" stroke-width="2.5" stroke-linejoin="round"/></svg>') 8 4,auto}
-.srg button,.srg .sg-card,.srg .sg-pc,.srg .sg-it{cursor:inherit}
+.srg{--t:#0F4F55;--r:#E53A22;--r2:#C92A16;--be:#F7EBDC;--be2:#EFDCC6;background:#FFF9F1;border-radius:34px;padding:22px clamp(14px,3vw,30px) 26px;box-shadow:0 8px 0 -2px #E4CFB3,0 24px 40px -24px rgba(60,40,20,.45);font-family:Nunito,system-ui,sans-serif;color:#163C40;user-select:none;-webkit-user-select:none}
+.srg .sg-card,.srg .sg-pc,.srg .sg-it{cursor:grab}
 .sg-top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:6px}
 .sg-tt b{display:block;font:900 clamp(22px,2.6vw,30px)/1.15 Nunito,sans-serif;color:var(--t)}
 .sg-tt p{margin:6px 0 0;font:700 clamp(16px,1.7vw,19px)/1.4 Nunito,sans-serif;color:#4F5A5C}
@@ -16021,13 +16021,13 @@ document.addEventListener('click', e=>{
     case 'viewas-sira': if(!isAdmin(realMe())) return; closeModal();   /* 05.12: «Глазами ребёнка» у Сиры — сразу в Сиру, а не в кабинет */
       if(LIVE && SNAP){ clearTimeout(syncTimer); syncTimer=null; syncNow(); }
       sandboxEnter(); S.viewAs = id; S.hubFor = id; S.tq=0; S.teacherCls=null; go('sira'); break;
-    case 'exit-viewas': { const wasG=!!S.ghost; if(wasG){ DB.users=DB.users.filter(u=>!u.ghost); S.ghost=null; S.subj=null; }
+    case 'exit-viewas': { const wasG=!!S.ghost; if(wasG){ DB.users=DB.users.filter(u=>!u.ghost); S.ghost=null; S.subj=null; S.hubFor=null; S.teacherTab='look'; }
       S.viewAs=null; S.courseCtx=null; sandboxExit(); go('home'); toast(wasG?'Вы снова в своём кабинете':'Вы снова в админке. Пробные отметки не сохранены.'); break; }
     case 'ghost-look': { const [lk, sid] = id.split('|'); const me=realMe(); if(!me || !isStaffRole(me.role)) return;
       const c = DB.classes.find(x=>lvlKey(x.id)===lk && (S.teacherCls? true:true)); if(!c) return toast('Нет такого класса');
       const sids = lookSubjects(me.id).filter(x=>x.lk===lk).map(x=>x.sid);
       DB.users=DB.users.filter(u=>!u.ghost); const g={ id:'ghost_'+c.id, role:'student', ghost:true, name:'Ученик', classId:c.id, active:true };
-      DB.users.push(g); sandboxEnter(); S.ghost={ lk, sids }; S.viewAs=g.id; S.subj=sid; S.tq=0; S.courseCtx=null; go('home'); window.scrollTo(0,0); break; }
+      DB.users.push(g); sandboxEnter(); S.ghost={ lk, sids }; S.viewAs=g.id; S.hubFor=g.id; S.subj=sid; S.tq=0; S.courseCtx=null; go('home'); window.scrollTo(0,0); break; }
     case 'modal-close': closeModal(); break;
     case 'f-dep': S.filters.dep = el.dataset.v; S.filters.cls='all'; render(); break;
     case 'student-new': studentModal(null); break;
@@ -17546,6 +17546,8 @@ function srgMount(){
   const stage=root.querySelector('.sg-stage'), why=root.querySelector('.sg-why');
   const dots=()=>root.querySelectorAll('.sg-dots i').forEach((d,k)=>{ d.classList.toggle('on',k===st.r); d.classList.toggle('ok',k<st.r); });
   const wrong=el=>{ st.miss++; sgShake(el); sgSay('common_try_again.mp3'); };
+  /* 11.12 (Меля): рука сразу показывает, что делать (по вариантам или к карточке), а если ребёнок молчит — подсказывает снова */
+  const show=(el,sweep)=>setTimeout(()=>{ if(alive() && el && document.body.contains(el)) pointAt(el,0,sweep); }, 900);
   /* правильный ответ: пояснение, потом «Дальше» */
   const good=(text, file, next)=>{ sgSay(file); why.hidden=false; why.className='sg-why ok';
     why.innerHTML=`<p>${sgT(text||'Молодец!')}</p><button type="button" class="sg-next">Дальше</button>`; const btn=why.querySelector('.sg-next'); btn.onclick=()=>{ sgStop(); why.hidden=true; next(); };
@@ -17565,7 +17567,7 @@ function srgMount(){
     const box=document.createElement('div'); box.className='sg-opts '+cls; box.innerHTML=mix.map(k=>optCard(opts[k],k)).join(''); stage.appendChild(box);
     box.querySelectorAll('.sg-opt').forEach(el=>el.onclick=()=>{ if(box.dataset.done) return; const k=+el.dataset.k;
       if(k===right){ box.dataset.done=1; el.classList.add('sg-ok'); box.querySelectorAll('.sg-opt').forEach(x=>x!==el&&x.classList.add('off')); ok(); } else wrong(el); });
-    tjHint(root, ()=>box.dataset.done?null:box.querySelector(`.sg-opt[data-k="${right}"]`)); };
+    tjHint(root, ()=>box.dataset.done?null:box.querySelector(`.sg-opt[data-k="${right}"]`)); show(box,true); };
 
   function round(){ if(!alive()) return; why.hidden=true; stage.innerHTML=''; const r=R[st.r]; const rf=F+'_r'+(st.r+1); dots();
     switch(G.type){
@@ -17586,7 +17588,7 @@ function srgMount(){
       stage.insertAdjacentHTML('beforeend', `<h3 class="sg-q">${sgT(r.question||'Что лишнее?')}${sgSpk(rf+'_q')}</h3>`); sgSay(rf+'_q');
       const box=document.createElement('div'); box.className='sg-opts four'; box.innerHTML=r.options.map((o,k)=>optCard({img:o},k)).join(''); stage.appendChild(box);
       box.querySelectorAll('.sg-opt').forEach(el=>el.onclick=()=>{ if(box.dataset.done) return; if(+el.dataset.k===r.correct){ box.dataset.done=1; el.classList.add('sg-away'); good(r.explain, rf+'_ok', nextRound); } else wrong(el); });
-      tjHint(root, ()=>box.dataset.done?null:box.querySelector(`[data-k="${r.correct}"]`)); break; }
+      tjHint(root, ()=>box.dataset.done?null:box.querySelector(`[data-k="${r.correct}"]`)); show(box,true); break; }
     case 'missing': {
       stage.insertAdjacentHTML('beforeend', `<h3 class="sg-q">Запомни картинки!</h3><div class="sg-miss">${r.shown.map((o,k)=>`<div class="sg-mc" data-k="${k}"><img src="${sgImg(o)}" alt="" draggable="false"></div>`).join('')}</div><div class="sg-timer"><i></i></div>`);
       sgSay(F+'_intro'); const bar=stage.querySelector('.sg-timer i'); requestAnimationFrame(()=>{ bar.style.transition='width 5s linear'; bar.style.width='0%'; });
@@ -17605,7 +17607,7 @@ function srgMount(){
         if(r.is_true) return good(r.explain, rf+'_ok', nextRound);
         stage.insertAdjacentHTML('beforeend', `<h3 class="sg-q sm">А как правильно?</h3>`); sgSay('common_how_right.mp3');
         choose(r.fix_options, r.fix_correct, rf, ()=>good(r.explain, rf+'_ok', nextRound), 'txt two'); });
-      tjHint(root, ()=>tf.dataset.done?null:tf.querySelector(`[data-v="${r.is_true?1:0}"]`)); break; }
+      tjHint(root, ()=>tf.dataset.done?null:tf.querySelector(`[data-v="${r.is_true?1:0}"]`)); show(tf,true); break; }
     case 'puzzle': {
       const n=r.pieces===6?6:4, cols=n===6?3:2, rows=2; const mix=sgMix(n, seed+st.r*7);
       stage.insertAdjacentHTML('beforeend', `<div class="sg-pz" style="--c:${cols};--rw:${rows}"><div class="sg-pzb" style="background-image:url('${sgImg(r.img)}')">${Array.from({length:n},(_,k)=>`<i data-k="${k}"></i>`).join('')}</div>
@@ -17615,7 +17617,7 @@ function srgMount(){
         if(sgIn(x,y,cell,30)){ cell.style.backgroundImage=pc.style.backgroundImage; cell.style.backgroundSize=pc.style.backgroundSize; cell.style.backgroundPosition=pc.style.backgroundPosition; cell.classList.add('on'); pc.remove(); placed++;
           if(placed===n){ board.classList.add('done'); good(r.voice, rf+'_ok', nextRound); } return true; }
         const other=[...board.querySelectorAll('i')].find(c=>sgIn(x,y,c)); if(other) st.miss+=0; return false; } }));
-      tjHint(root, ()=>stage.querySelector('.sg-pc')); break; }
+      tjHint(root, ()=>stage.querySelector('.sg-pc')); show(stage.querySelector('.sg-pc')); break; }
     }
   }
   /* игры без раундов: всё на одном экране */
@@ -17627,7 +17629,7 @@ function srgMount(){
       stage.querySelectorAll('.sg-card').forEach(c=>sgDrag(c,{ tap:()=>sgSay(F+'_card'+(+c.dataset.k+1)), drop:(x,y)=>{ const k=+c.dataset.k; const slot=[...stage.querySelectorAll('.sg-slot')].find(s=>sgIn(x,y,s,16)); if(!slot) return false;
         if(+slot.dataset.k!==k || slot.classList.contains('on')){ wrong(c); return false; }
         slot.classList.add('on'); slot.appendChild(c); c.style.transition='none'; c.style.transform=''; c.classList.add('fixed'); sgSay(F+'_card'+(k+1)); got++; if(got===C.length) setTimeout(finish,900); return true; } }));
-      tjHint(root, ()=>{ const c=[...stage.querySelectorAll('.sg-pile .sg-card')].sort((a,b)=>a.dataset.k-b.dataset.k)[0]; return c; });
+      tjHint(root, ()=>{ const c=[...stage.querySelectorAll('.sg-pile .sg-card')].sort((a,b)=>a.dataset.k-b.dataset.k)[0]; return c; }); show(stage.querySelector('.sg-pile'),true);
     }
     if(G.type==='pairs'){ const P=G.pairs, mix=sgMix(P.length, seed); let sel=null, n=0; const cols=['#2E9E66','#3A92D6','#E0A53A','#C84E8C','#8A63D2'];
       stage.innerHTML=`<div class="sg-pairs"><div class="sg-pl">${P.map((p,k)=>`<button type="button" class="sg-opt pl${p.left.img?'':' txt'}" data-k="${k}">${p.left.img?`<img src="${sgImg(p.left.img)}" alt="">`:''}<span>${sgT(p.left.text)}</span></button>`).join('')}</div>
@@ -17636,7 +17638,7 @@ function srgMount(){
       stage.querySelectorAll('.pr').forEach(el=>el.onclick=()=>{ if(el.classList.contains('done')) return; const k=+el.dataset.k; if(sel==null){ sgSay(F+'_pair'+(k+1)+'_right'); return; }
         if(k!==sel) return wrong(el); const l=stage.querySelector(`.pl[data-k="${k}"]`); [l,el].forEach(x=>{ x.classList.remove('sel'); x.classList.add('done'); x.style.setProperty('--pc',cols[n%cols.length]); x.dataset.n=n+1; }); n++; sel=null;
         sgSay(F+'_pair'+(k+1)+'_ok'); if(n===P.length) setTimeout(finish,900); });
-      tjHint(root, ()=>{ if(sel==null) return stage.querySelector('.pl:not(.done)'); return stage.querySelector(`.pr[data-k="${sel}"]`); });
+      tjHint(root, ()=>{ if(sel==null) return stage.querySelector('.pl:not(.done)'); return stage.querySelector(`.pr[data-k="${sel}"]`); }); show(stage.querySelector('.pl'));
     }
     if(G.type==='memory'){ const C=G.cards; const deck=sgMix(C.length*2, seed).map(x=>x%C.length); let open=[], n=0, lock=false;
       stage.innerHTML=`<div class="sg-mem">${deck.map((k,p)=>`<button type="button" class="sg-mm" data-k="${k}" data-p="${p}"><i class="bk"></i><img src="${sgImg(C[k].img)}" alt="" draggable="false"></button>`).join('')}</div>`;
@@ -17644,15 +17646,15 @@ function srgMount(){
         if(open.length<2) return; const [a,c]=open; open=[];
         if(a.dataset.k===c.dataset.k){ a.classList.add('ok'); c.classList.add('ok'); n++; sgSay(F+'_card'+(+a.dataset.k+1)+'_ok'); if(n===C.length) setTimeout(finish,1200); }
         else { lock=true; setTimeout(()=>{ a.classList.remove('op'); c.classList.remove('op'); lock=false; }, 1000); } });
-      tjHint(root, ()=>stage.querySelector('.sg-mm:not(.op)'));
+      tjHint(root, ()=>stage.querySelector('.sg-mm:not(.op)')); show(stage.querySelector('.sg-mem'),true);
     }
     if(G.type==='baskets'){ const I=G.items; let k=0;
       stage.innerHTML=`<div class="sg-bk"><div class="sg-card-at"></div><div class="sg-bks"><div class="sg-bkt" data-s="L"><span>${sgT(G.left)}</span>${sgSpk(F+'_left')}<i></i></div><div class="sg-bkt" data-s="R"><span>${sgT(G.right)}</span>${sgSpk(F+'_right')}<i></i></div></div></div>`;
       const at=stage.querySelector('.sg-card-at');
-      const show=()=>{ if(k>=I.length) return setTimeout(finish,600); const it=I[k]; at.innerHTML=`<div class="sg-card big"><img src="${sgImg(it.img)}" alt="" draggable="false"><span>${sgT(it.text)}</span></div>`; sgSay(F+'_item'+(k+1));
+      const showC=()=>{ if(k>=I.length) return setTimeout(finish,600); const it=I[k]; at.innerHTML=`<div class="sg-card big"><img src="${sgImg(it.img)}" alt="" draggable="false"><span>${sgT(it.text)}</span></div>`; sgSay(F+'_item'+(k+1));
         const c=at.firstChild; sgDrag(c,{ tap:()=>sgSay(F+'_item'+(k+1)), drop:(x,y)=>{ const bk=[...stage.querySelectorAll('.sg-bkt')].find(b=>sgIn(x,y,b,20)); if(!bk) return false;
-          if(bk.dataset.s!==it.side){ wrong(c); return false; } bk.classList.add('got'); const m=document.createElement('img'); m.src=sgImg(it.img); bk.querySelector('i').appendChild(m); c.remove(); k++; setTimeout(show,350); return true; } }); };
-      show(); tjHint(root, ()=>stage.querySelector('.sg-card-at .sg-card'));
+          if(bk.dataset.s!==it.side){ wrong(c); return false; } bk.classList.add('got'); const m=document.createElement('img'); m.src=sgImg(it.img); bk.querySelector('i').appendChild(m); c.remove(); k++; setTimeout(showC,350); return true; } }); };
+      showC(); tjHint(root, ()=>stage.querySelector('.sg-card-at .sg-card')); setTimeout(()=>{ const c=stage.querySelector('.sg-card-at .sg-card'); c && pointAt(c,0); },900);
     }
     if(G.type==='place'){ const I=G.items; let n=0; const mix=sgMix(I.length, seed);
       stage.innerHTML=`<div class="sg-place"><div class="sg-bg" style="background-image:url('${sgImg(G.background)}')">${I.map((it,k)=>`<i class="sg-spot" data-k="${k}" style="left:${it.x}%;top:${it.y}%"></i>`).join('')}</div>
@@ -17661,7 +17663,7 @@ function srgMount(){
       stage.querySelectorAll('.sg-it').forEach(el=>sgDrag(el,{ drop:(x,y)=>{ const k=+el.dataset.k, it=I[k]; const r=bg.getBoundingClientRect(); const px=(x-r.left)/r.width*100, py=(y-r.top)/r.height*100;
         if(Math.hypot(px-it.x,(py-it.y)*r.height/r.width)>14){ if(sgIn(x,y,bg)) wrong(el); return false; }
         const spot=bg.querySelector(`.sg-spot[data-k="${k}"]`); spot.classList.add('on'); spot.innerHTML=`<img src="${sgImg(it.img)}" alt="">`; el.remove(); sgSay(F+'_item'+(k+1)+'_ok'); n++; if(n===I.length) setTimeout(finish,900); return true; } }));
-      tjHint(root, ()=>stage.querySelector('.sg-it'));
+      tjHint(root, ()=>stage.querySelector('.sg-it')); show(stage.querySelector('.sg-it'));
     }
   }
   /* дорога: верблюд идёт по точкам карты */
@@ -17676,7 +17678,7 @@ function srgMount(){
         pts.push(r.point); pl.setAttribute('points', pts.map(p=>p.x+','+p.y).join(' ')); put(r.point);
         const lb=document.createElement('span'); lb.className='sg-lbl'; lb.style.left=r.point.x+'%'; lb.style.top=r.point.y+'%'; lb.innerHTML=sgT(typeof opts[r.correct]==='string'?opts[r.correct]:opts[r.correct].text); map.appendChild(lb);
         good(r.explain, rf+'_ok', ()=>{ st.r++; if(st.r>=R.length) return finish(); step(); }); });
-      tjHint(root, ()=>box.dataset.done?null:box.querySelector(`[data-k="${r.correct}"]`)); };
+      tjHint(root, ()=>box.dataset.done?null:box.querySelector(`[data-k="${r.correct}"]`)); show(box,true); };
     step(); }
   sgSay(F+'_intro', ()=>{});
   if(G.type==='route') route(); else if(['memory','order','baskets','place','pairs'].includes(G.type)) whole(); else round();
