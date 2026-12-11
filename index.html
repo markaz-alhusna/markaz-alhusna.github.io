@@ -4990,6 +4990,13 @@ html[data-cab^="rd"] .lvl[data-skin] .level-body .k-card.tj-sky::before{position
 .tj-sky .tj-bal i{height:46px;background:#B9A9A0}
 .tj-sky .tj-bal.pop-b{opacity:0;transition:opacity .25s}
 .tj-sky .tj-bal.pop-b .tj-l{transform:scale(1.5);transition:transform .25s}
+
+/* 11.12: просмотр глазами ученика — выбор предметов в карточке учителя */
+.lg-list{display:grid;gap:6px;max-height:260px;overflow:auto;padding:4px 2px}
+.lg-list details{border:1px solid var(--line,#e6e0d6);border-radius:12px;padding:8px 12px;background:#fff}
+.lg-list summary{cursor:pointer;font-weight:700}
+.lg-row{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px}
+.lg-ch{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -7716,7 +7723,9 @@ const PROGRAM = {
   PROGRAM.b1 = [ sb('m1','osn'), sb('m1','adab') ];
   PROGRAM.b2 = [ sb('m2','osn'), sb('m2','fiqh') ];
   PROGRAM.b3 = [ sb('m3','osn'), { id:'sahaba', name:'Истории сподвижников', fmt:'1 раз в неделю, онлайн', q:[] } ]; }
-const subjectsFor = classId => PROGRAM[lvlKey(classId)] || [{ id:'osn', name:'Основы религии', ic:'@book', q:[] }];
+const subjectsFor0 = classId => PROGRAM[lvlKey(classId)] || [{ id:'osn', name:'Основы религии', ic:'@book', q:[] }];
+const subjectsFor = classId => { const L = subjectsFor0(classId); const a = S && S.ghost && S.viewAs ? user(S.viewAs) : null;
+  return a && a.ghost && a.classId===classId ? L.filter(x=>S.ghost.sids.includes(x.id)) : L; };
 const curSubj = classId => { const L=subjectsFor(classId); return L.find(x=>x.id===S.subj) || L[0]; };
 const lvlC = classId => String(lvlKey(classId)||'').replace(/^b/,'m');
 const contentFor = (classId, qi, subjId) => CONTENT[lvlC(classId) + (subjId && subjId!=='osn' ? '-'+subjId : '') + '-' + (qi+1)];
@@ -7742,6 +7751,7 @@ function programList(c, qi, mz){
    Управляют админ (все классы) и учитель (свои группы и свои предметы). --- */
 const ACC_MODES = [['seq','По порядку','Следующий урок открывается, когда пройден предыдущий'],['all','Все сразу','Все уроки четверти открыты'],['manual','Учитель открывает','Ученицы видят только те уроки, которые открыл учитель']];
 DB.access = {};
+DB.viewGrants = {};   /* 11.12: учителю — посмотреть предмет глазами ученика: { teacherId: ['m2|fiqh', ...] } */
 function acc(cid, sid){
   DB.access[cid] = DB.access[cid] || {};
   if(!DB.access[cid][sid]){
@@ -8210,7 +8220,7 @@ function afterRender(){
   if(S.route==='home' && S.me){ const a=actor(); if(a && a.role==='student' && (cls(a.classId)||{}).dep==='s') pointAt($('.node.current .node-btn'), 900); }
   r3RailMount();
 }
-const adminPrev = () => !!S.viewAs && isAdmin(realMe()) && !!actor() && actor().role==='student';
+const adminPrev = () => !!S.viewAs && (isAdmin(realMe()) || !!S.ghost) && !!actor() && actor().role==='student';
 const sandboxTeacher = () => !!S.viewAs && isAdmin(realMe()) && !!actor() && actor().role==='teacher';
 /* «Посмотреть как»: всё, что меняется в этом режиме, после выхода откатывается */
 let SANDBOX = null;
@@ -8223,6 +8233,8 @@ function sandboxExit(){
 function viewAsBar(){
   if(!S.viewAs) return '';
   const a = actor();
+  if(a.ghost) return `<div class="viewas" role="status">${ICON.eye}<span>Вы смотрите урок <b>глазами ученика</b>. Всё открыто, ответы и звёзды не сохраняются.</span>
+  <button class="btn btn-sm" data-act="exit-viewas">Вернуться в кабинет</button></div>`;
   const roleName = a.role==='teacher' ? 'учитель' : 'ученик';
   return `<div class="viewas" role="status">${ICON.eye}<span>Вы смотрите как <b>${esc(a.name)}</b> (${roleName}). ${a.role==='student'?'Для проверки открыты все четверти, уроки и задания. ':'Можно отмечать журнал и пробовать всё, как учитель. '}Ничего не сохраняется.</span>
   <button class="btn btn-sm" data-act="exit-viewas">Вернуться в админку</button></div>`;
@@ -14105,6 +14117,8 @@ function viewTeacher(){
     body = `<div class="main-head"><div class="t"><small>Учёба</small><h1>Доступ к урокам</h1><p>Открывайте четверти и уроки для своих групп. Ученицы сразу видят изменения.</p></div></div>
       ${my.length?`<div class="toolbar"><div class="seg" role="group" aria-label="Группа">${tabs}</div></div>${subjs.length?accessPanel(c.id, subjs, S.accSubj):'<div class="box empty">В этой группе у вас нет предметов из программы платформы.</div>'}`
       :'<div class="box empty">У вас пока нет групп в расписании.</div>'}`;
+  } else if(S.teacherTab==='look'){
+    body = tLookView(me);
   } else if(S.teacherTab==='courses'){
     body = tCourses();
   } else if(S.teacherTab==='recs'){
@@ -15651,6 +15665,27 @@ function adTeachers(){
           <button class="icon-btn" data-act="teacher-del" data-id="${t.id}" aria-label="Удалить">${ICON.trash}</button></div></td></tr>`;}).join(''):`<tr><td colspan="4"><div class="empty">Учителей пока нет.</div></td></tr>`}</tbody>
     </table></div>`;
 }
+/* 11.12 (Меля): учитель может посмотреть уроки глазами ученика — свои предметы + те, что выдал админ */
+const LK_NAME = k => ({s:'Садик',m:'Мадраса',b:'Мадраса · мальчики'}[k[0]]||k) + ' · ' + k.slice(1) + ' класс';
+function lookSubjects(tid){
+  const out=[], seen=new Set(); const add=(lk,sid,own)=>{ const key=lk+'|'+sid; if(seen.has(key)) return; const c=DB.classes.find(x=>lvlKey(x.id)===lk); if(!c) return;
+    const sb=subjectsFor0(c.id).find(x=>x.id===sid); if(!sb) return; seen.add(key); out.push({lk,sid,name:sb.name,ic:sb.ic,own}); };
+  teacherClasses(tid).forEach(c=>teacherSubjects(tid,c.id).forEach(x=>add(lvlKey(c.id),x.id,true)));
+  ((DB.viewGrants||{})[tid]||[]).forEach(k=>{ const [lk,sid]=k.split('|'); add(lk,sid,false); });
+  return out;
+}
+function tLookView(me){
+  const L = lookSubjects(me.id); const by={}; L.forEach(x=>(by[x.lk]=by[x.lk]||[]).push(x));
+  return `<div class="main-head"><div class="t"><small>Учёба</small><h1>Глазами ученика</h1><p>Откройте предмет и пройдите уроки так, как их видит ученик. Всё открыто, ответы и звёзды не сохраняются.</p></div></div>
+  ${L.length? Object.keys(by).sort().map(lk=>`<section class="box" style="margin-bottom:14px"><h3 style="margin:0 0 10px">${esc(LK_NAME(lk))}</h3><div style="display:flex;gap:10px;flex-wrap:wrap">${by[lk].map(x=>`<button class="btn btn-soft" data-act="ghost-look" data-id="${x.lk}|${x.sid}">${ICON.eye} ${esc(x.name)}</button>`).join('')}</div></section>`).join('')
+    : '<div class="box empty">Пока нет предметов. Админ может открыть вам просмотр в карточке учителя.</div>'}`;
+}
+function lookGrantField(t){
+  const g = new Set(((DB.viewGrants||{})[t?t.id:'']||[]));
+  const lks=[...new Set(DB.classes.map(c=>lvlKey(c.id)))].filter(k=>PROGRAM[k]).sort();
+  return `<div class="field"><label>Смотреть уроки как ученик</label><p class="hint" style="margin:0 0 6px">Свои предметы учитель видит и так. Здесь можно открыть другие — только для просмотра.</p>
+    <div class="lg-list">${lks.map(lk=>{ const c=DB.classes.find(x=>lvlKey(x.id)===lk); return `<details${subjectsFor0(c.id).some(x=>g.has(lk+'|'+x.id))?' open':''}><summary>${esc(LK_NAME(lk))}</summary><div class="lg-row">${subjectsFor0(c.id).map(x=>`<label class="lg-ch"><input type="checkbox" class="t-look" value="${lk}|${x.id}"${g.has(lk+'|'+x.id)?' checked':''}> ${esc(x.name)}</label>`).join('')}</div></details>`; }).join('')}</div></div>`;
+}
 function teacherModal(t){
   const mine = t ? teacherClasses(t.id).map(c=>c.id) : [];
   openModal(`<form class="modal" data-form="teacher" data-id="${t?t.id:''}" novalidate>
@@ -15658,6 +15693,7 @@ function teacherModal(t){
     <div class="field"><label for="t-name">Имя</label><input class="input" id="t-name" maxlength="80" value="${esc(t?t.name:'')}" placeholder="Например, Хадиджа Магомедовна"></div>
     <div class="field"><label for="t-email">Почта</label><input class="input" id="t-email" type="email" maxlength="120" value="${esc(t?t.email:'')}" placeholder="name@al-husna.ru"></div>
     <div class="field"><label>Группы</label><p class="hint" style="margin:0">${mine.length?mine.map(id=>esc(className(cls(id)))).join('<br>'):'Пока нет уроков.'}<br>Группы учителя берутся из расписания: добавьте ей уроки в разделе «Расписание».</p></div>
+    ${lookGrantField(t)}
     <div class="err" id="m-err" role="alert"></div>
     <div class="modal-foot"><button type="button" class="btn btn-soft" data-act="modal-close">Отмена</button><button class="btn btn-primary" type="submit">${t?'Сохранить':'Добавить'}</button></div>
   </form>`);
@@ -15821,7 +15857,13 @@ document.addEventListener('click', e=>{
     case 'viewas-sira': if(!isAdmin(realMe())) return; closeModal();   /* 05.12: «Глазами ребёнка» у Сиры — сразу в Сиру, а не в кабинет */
       if(LIVE && SNAP){ clearTimeout(syncTimer); syncTimer=null; syncNow(); }
       sandboxEnter(); S.viewAs = id; S.hubFor = id; S.tq=0; S.teacherCls=null; go('sira'); break;
-    case 'exit-viewas': S.viewAs=null; S.courseCtx=null; sandboxExit(); go('home'); toast('Вы снова в админке. Пробные отметки не сохранены.'); break;
+    case 'exit-viewas': { const wasG=!!S.ghost; if(wasG){ DB.users=DB.users.filter(u=>!u.ghost); S.ghost=null; S.subj=null; }
+      S.viewAs=null; S.courseCtx=null; sandboxExit(); go('home'); toast(wasG?'Вы снова в своём кабинете':'Вы снова в админке. Пробные отметки не сохранены.'); break; }
+    case 'ghost-look': { const [lk, sid] = id.split('|'); const me=realMe(); if(!me || !isStaffRole(me.role)) return;
+      const c = DB.classes.find(x=>lvlKey(x.id)===lk && (S.teacherCls? true:true)); if(!c) return toast('Нет такого класса');
+      const sids = lookSubjects(me.id).filter(x=>x.lk===lk).map(x=>x.sid);
+      DB.users=DB.users.filter(u=>!u.ghost); const g={ id:'ghost_'+c.id, role:'student', ghost:true, name:'Ученик', classId:c.id, active:true };
+      DB.users.push(g); sandboxEnter(); S.ghost={ lk, sids }; S.viewAs=g.id; S.subj=sid; S.tq=0; S.courseCtx=null; go('home'); window.scrollTo(0,0); break; }
     case 'modal-close': closeModal(); break;
     case 'f-dep': S.filters.dep = el.dataset.v; S.filters.cls='all'; render(); break;
     case 'student-new': studentModal(null); break;
@@ -15917,6 +15959,7 @@ document.addEventListener('submit', e=>{
     if(emailTaken(email,id)) return err.textContent='Эта почта уже есть в журнале.';
     let tid=id;
     if(id) Object.assign(user(id),{name,email}); else { tid=uid('t'); DB.users.push({id:tid,role:'teacher',name,email,active:true}); }
+    { const gl=$$('.t-look').filter(x=>x.checked).map(x=>x.value); DB.viewGrants=DB.viewGrants||{}; if(gl.length) DB.viewGrants[tid]=gl; else delete DB.viewGrants[tid]; }
     closeModal(); render(); toast(id?'Изменения сохранены':'Учитель добавлен');
   }
   if(t==='sched'){
@@ -15993,7 +16036,7 @@ const SB = {
     if(!r.ok){ const t=await r.text(); throw Object.assign(new Error(t||('HTTP '+r.status)), {status:r.status}); } },
 };
 
-const SCHOOL_KEYS = ['classes','subjects','schedule','holidays','quarters','access','cancels','courses','news','siraKids'].filter(k=>k!=='courses' || COURSES_ON);
+const SCHOOL_KEYS = ['classes','subjects','schedule','holidays','quarters','access','cancels','courses','news','siraKids','viewGrants'].filter(k=>k!=='courses' || COURSES_ON);
 const clone = x => x===undefined ? undefined : JSON.parse(JSON.stringify(x));
 let SEED = null, SNAP = null, lastLoad = 0;
 const isStaffRole = r => r==='owner' || r==='admin' || r==='teacher';
@@ -16007,7 +16050,7 @@ function takeState(){
   SCHOOL_KEYS.forEach(k => { st.school[k] = JSON.stringify(DB[k]); });
   DB.users.forEach(u => { if(u.email) st.members[u.id] = JSON.stringify(memRow(u)); });
   Object.keys(DB.journal).forEach(k => { st.journal[k] = JSON.stringify(DB.journal[k]); });
-  DB.users.forEach(u => { if(u.role==='student' && (DB.progress[u.id] || u.last)) st.progress[u.id] = JSON.stringify(progRow(u)); });
+  DB.users.forEach(u => { if(u.role==='student' && !u.ghost && (DB.progress[u.id] || u.last)) st.progress[u.id] = JSON.stringify(progRow(u)); });
   return st;
 }
 function defaultQuarters(c){
@@ -16865,7 +16908,7 @@ Object.assign(JI, {
 const T_TABS = [
   ['home','Главная','home'],['schedule','Расписание','cal'],['classes','Классы и ученики','users'],['games','Задания','check'],
   ['grades','Оценки и успеваемость','chart'],['notes','Заметки ученикам','mail'],['journal','Посещаемость','calok'],['recs','Хранилище','box'],['access','Доступ','unlock'],
-  ['materials','Учебные материалы','note'],['courses','Мои курсы','layers'],['profile','Профиль','user'],['settings','Настройки','gear']
+  ['look','Глазами ученика','eye'],['materials','Учебные материалы','note'],['courses','Мои курсы','layers'],['profile','Профиль','user'],['settings','Настройки','gear']
 ];
 let TDATA_OK = false;
 function tSave(me){
