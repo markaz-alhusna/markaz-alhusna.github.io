@@ -4958,6 +4958,140 @@ html[data-cab^="rd"] .lvl[data-skin] .level-body .k-card.tj-sky::before{position
 .tja.tw{width:6px;height:6px;border-radius:50%;background:#FFF3C4;box-shadow:0 0 10px 3px rgba(255,243,196,.9);animation:tjTw 1.8s ease-in-out infinite}.tja.t1{left:12%;top:18%}.tja.t2{left:34%;top:40%;animation-delay:.5s}.tja.t3{left:70%;top:15%;animation-delay:1s}.tja.t4{left:86%;top:45%;animation-delay:1.4s}
 .tja.wv{left:-50%;right:-50%;bottom:8%;height:26px;background:radial-gradient(circle at 20px -6px,transparent 18px,rgba(255,255,255,.7) 19px 22px,transparent 23px) 0 0/40px 26px repeat-x;animation:tjWave 4s linear infinite}.tja.w2{bottom:22%;opacity:.6;animation-duration:6s}
 @keyframes tjWave{to{transform:translateX(40px)}}
+/* ===== 15.12: таджвид садика 1 класс — все четверти: объёмные буквы, фонарики, новые игры ===== */
+.tj-l{position:relative}
+.tj-l .tjp3{display:block;width:auto;max-width:none;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.tj-l.im{padding:.12em .16em;background:linear-gradient(165deg,#fff -30%,var(--c1) 55%);box-shadow:0 .05em 0 color-mix(in srgb,var(--c2) 28%,#fff),0 .16em .22em -.1em color-mix(in srgb,var(--c2) 55%,transparent),inset 0 .03em .05em #fff}
+.tj-l.im{box-sizing:border-box;height:1.45em;min-width:1.45em}.tj-l.im .tjp3{max-height:1.26em}
+.tj-l.im.hr{height:1.95em;min-width:1.6em;padding:.1em .14em}.tj-l.im.hr .tjp3{max-height:1.7em}
+.tj-l.im.wd{height:1.75em;min-width:1.8em;padding:.1em .22em}.tj-l.im.wd .tjp3{max-height:1.5em}
+#lbody.tjv .k-ask p .ar{display:inline-block;font-size:1.65em;line-height:1.55;vertical-align:middle}
+.tj-card{background:none;box-shadow:none;padding:6px!important;display:grid;place-items:center}.tj-card:hover{transform:translateY(-3px)}
+.tj-card.ok{box-shadow:none}.tj-card.ok .tj-l{box-shadow:0 0 0 5px #7CCB8F,0 0 26px rgba(124,203,143,.7)}
+.tjf-it.drop .tj-l,.tj-bal .tj-l,.tjst-stone .tj-l{background:none;box-shadow:none}
+.tjf-it.drop .tj-l.im{width:76px;height:88px;box-sizing:border-box;padding:22px 4px 4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 88'%3E%3Cdefs%3E%3CradialGradient id='a' cx='.38' cy='.45' r='.7'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.5' stop-color='%23D3EBFF'/%3E%3Cstop offset='1' stop-color='%2386C3F2'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M38 2c6 14 32 30 32 52a32 32 0 0 1-64 0C6 32 32 16 38 2z' fill='url(%23a)'/%3E%3C/svg%3E") center/100% 100% no-repeat;border-radius:0}
+.tjst-stone .tj-l.im{height:auto;min-width:0;padding:0}.tjst-stone .tj-l.wd{font-size:30px}
+.tjst-col.cur .tjst-stone{min-width:78px;width:auto;padding:0 10px}
+
+/* фонарики: вечернее тёплое небо, нарядные фонари на цепочках */
+.tj-street{position:relative;gap:14px 18px!important;padding:0 22px 30px!important;background:linear-gradient(#A9B4EE 0,#D9C3EC 45%,#FFE0C9 100%)!important}
+.tj-street::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:radial-gradient(60% 100% at 20% 100%,#F7B9A6 98%,transparent),radial-gradient(60% 100% at 80% 100%,#E7A6C4 98%,transparent);opacity:.75;pointer-events:none}
+.tj-lamp{position:relative;z-index:1;width:104px!important;height:166px;padding:0;background:none}
+.tj-lamp>svg{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 0;pointer-events:none}
+.tj-lamp>i{display:none}
+.tj-lamp .tj-l.im,.tj-lamp .tj-l{position:absolute;left:50%;top:96px;transform:translate(-50%,-50%);width:auto;height:auto;min-width:0;padding:0;background:none!important;box-shadow:none!important;font-size:42px}
+.tj-lamp .tj-l.wd{font-size:34px}
+.tj-lamp .gl{opacity:0;transition:opacity .5s}.tj-lamp.lit .gl{opacity:1}.tj-lamp.lit{filter:drop-shadow(0 0 16px rgba(255,208,96,.95))}
+.tj-lamp.pop{animation:tjSwing 1s ease}@keyframes tjSwing{30%{transform:rotate(6deg)}65%{transform:rotate(-5deg)}}
+
+/* общее для новых игр */
+#lbody .k-card.tjx{display:grid!important;grid-template-columns:minmax(0,1fr);justify-items:center;gap:18px;padding:0 14px 24px!important;box-sizing:border-box;width:100%;max-width:760px;margin-left:auto;margin-right:auto}
+.tjx-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center}
+.tjx-row .tj-l,.tjx .tj-l.md{font-size:clamp(42px,9vw,60px)}
+.tjx button{font:inherit;color:inherit}
+.tjg{border:0;background:none;padding:0;cursor:grab;touch-action:none;position:relative;z-index:2;border-radius:20px}.tjg.drag{z-index:9;cursor:grabbing;filter:drop-shadow(0 12px 12px rgba(40,40,70,.3))}
+.tjg.sel .tj-l,.tjg.sel>.hc{outline:4px solid #7FB4EE;outline-offset:2px}.tjg.gone{visibility:hidden}.tjg.ok .tj-l{box-shadow:0 0 0 4px #7CCB8F}
+.tj-slot{display:grid;place-items:center;min-width:74px;min-height:78px;border:3px dashed #C9BFE6;border-radius:20px;background:rgba(255,255,255,.65);transition:.25s}.tj-slot.cur{border-color:#E3B341;background:#FFF9E6}.tj-slot.ok{border-color:transparent;background:none}
+.tjx-end{display:grid;place-items:center;font-size:clamp(60px,14vw,96px);animation:tjIn .5s ease}.tjx-end .tj-l{font-size:inherit}
+.tjx-join{display:inline-flex;direction:rtl;align-items:center;font:700 1em/1.9 Amiri,'Noto Naskh Arabic',serif}
+
+html[data-cab^="rd"] .lvl[data-skin] .level-body .k-card.tjx::before{margin:0 -14px 2px!important;width:auto}
+
+/* огласовки */
+.hc{display:grid;justify-items:center;gap:2px;width:104px;padding:10px 6px 8px;border-radius:22px;background:linear-gradient(165deg,#fff,#FFF3D6);box-shadow:0 5px 0 #F1DDAE,0 14px 18px -12px rgba(120,90,20,.5)}
+.hc svg{width:74px;height:82px}.hc small{font:800 14px Nunito,sans-serif;color:#6A5626}
+.hp{position:relative;display:grid;justify-items:center;gap:8px}.hp .sl{width:96px;height:46px;border:3px dashed #C9BFE6;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.7)}.hp.one-top .sl.b,.hp.one-bot .sl.t{visibility:hidden}
+.hp .tj-l{font-size:clamp(90px,22vw,130px)}.hp.full .sl{visibility:hidden}
+.hi-stage{position:relative;min-height:250px;display:grid;place-items:center;width:100%}.hi-stage .tj-l{font-size:clamp(110px,26vw,160px)}
+.hi-fly{position:absolute;left:50%;width:130px;margin-left:-65px;animation:hiTop 1.5s ease both}.hi-fly.t{top:0}.hi-fly.b{bottom:0;animation-name:hiBot}.hi-fly svg{width:130px;height:60px}
+@keyframes hiTop{0%{transform:translateY(-70px);opacity:0}60%{opacity:1}100%{transform:translateY(16px);opacity:1}}@keyframes hiBot{0%{transform:translateY(70px);opacity:0}60%{opacity:1}100%{transform:translateY(-16px);opacity:1}}
+.hi-eq{display:flex;gap:10px;align-items:center;direction:rtl;font:900 26px Nunito,sans-serif;color:#7A6A9A;min-height:64px}.hi-eq .tj-l{font-size:38px}.hi-eq svg{width:46px;height:52px}
+.hi-rep{font:800 clamp(18px,2.4vw,24px) Nunito,sans-serif;color:#2E7D5B;margin:0;min-height:1.4em}
+
+/* домики */
+.tjo-hs{display:flex;gap:clamp(8px,3vw,26px);justify-content:center;width:100%}
+.tjo-h{flex:1 1 0;max-width:210px;min-width:0;position:relative;display:grid;justify-items:center;cursor:pointer;border:0;background:none;padding:0}
+.tjo-h .rf{position:relative;width:100%;height:auto;aspect-ratio:200/104;display:grid;place-items:end center}.tjo-h .rf::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 104'%3E%3Cpath d='M14 100L92 10q8-8 16 0l78 90q4 4-2 4H16q-6 0-2-4z' fill='%23F58FA8'/%3E%3Cpath d='M22 92L94 14q6-6 12 0l8 9-70 73z' fill='%23fff' opacity='.28'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.tjo-h .rf>*{position:relative;z-index:1}.tjo-h:nth-child(2) .rf::before{filter:hue-rotate(200deg)}.tjo-h:nth-child(3) .rf::before{filter:hue-rotate(80deg)}
+.tjo-h .rf .tj-l{font-size:clamp(28px,6vw,40px);margin-bottom:4px}.tjo-h .rf svg{width:clamp(40px,11vw,62px);height:auto;margin-bottom:2px}
+.tjo-h .bd{width:88%;min-height:128px;border-radius:0 0 22px 22px;background:linear-gradient(#FFF7E8,#FCE5C6);box-shadow:inset 0 -8px 0 rgba(200,150,90,.18);display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-content:flex-start;padding:10px 6px}.tjo-h .bd .tj-l{font-size:26px}
+.tjo-h .bd{direction:rtl}.tjo-h small{font:800 13px Nunito,sans-serif;color:#7A5A3A;width:100%;text-align:center}
+
+/* лабиринт */
+.tjz{box-sizing:border-box;max-width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:min(100%,430px);touch-action:none;background:linear-gradient(#CFEBD3,#B4DDC0);padding:12px;border-radius:26px;box-shadow:inset 0 0 0 4px rgba(255,255,255,.6)}
+.tjz-c{aspect-ratio:1;border-radius:16px;background:rgba(255,255,255,.78);display:grid;place-items:center;position:relative}.tjz-c .tj-l.im{min-width:0;height:auto;font-size:clamp(26px,6.2vw,36px);background:none;box-shadow:none;padding:0}
+.tjz-c.on{background:#FFE9A8}.tjz-c.bgn::after,.tjz-c.fin::after{content:"";position:absolute;inset:0;border-radius:16px;border:4px solid #F2A65A}.tjz-c.fin::after{border-color:#58B779;border-style:dashed}
+.tjz-b{position:absolute;right:-5px;bottom:-5px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#FF9DB4 35%,#E0527A);box-shadow:0 5px 8px -3px rgba(120,20,60,.6);z-index:3}
+
+/* стройка */
+.tjd{position:relative;width:min(86%,320px);display:grid;justify-items:center}.tjd-rf{width:112%;height:74px;background:#F58FA8;clip-path:polygon(50% 0,100% 100%,0 100%);opacity:.18;transition:.6s}.tjd.done .tjd-rf{opacity:1}
+.tjd-w{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;padding:8px;background:#F7EBDD;border-radius:6px 6px 14px 14px;box-sizing:border-box}.tjd-s{height:66px;border-radius:12px;border:3px dashed #DDBB98;display:grid;place-items:center}.tjd-s.cur{border-color:#E3B341;background:#FFF9E6}.tjd-s.ok{border:0}
+.tjd-s .tj-l.im,.tj-brick .tj-l.im{width:100%;height:100%;box-sizing:border-box;font-size:34px;border-radius:12px;background:linear-gradient(#F9B98F,#EE9867);box-shadow:inset 0 3px 0 rgba(255,255,255,.5),inset 0 -5px 0 rgba(150,70,30,.2)}
+.tj-brick{width:98px;height:66px}
+.tjd-door{position:absolute;bottom:0;left:50%;width:64px;height:92px;margin-left:-32px;border-radius:34px 34px 0 0;background:linear-gradient(90deg,#8FD0B4,#5FB592);transform-origin:0 50%;opacity:0;transition:opacity .4s,transform 1s .5s}.tjd.done .tjd-door{opacity:1;transform:perspective(300px) rotateY(-58deg)}.tjd.done::after{content:"";position:absolute;bottom:0;left:50%;width:64px;height:92px;margin-left:-32px;border-radius:34px 34px 0 0;background:radial-gradient(#FFF3C0,#FFD978);z-index:0}.tjd.done .tjd-door{z-index:1}
+
+/* память: пары */
+.tjm{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%;max-width:560px}.tjm-c{aspect-ratio:1;border:0;padding:0;border-radius:20px;cursor:pointer;background:linear-gradient(160deg,#C9B6F2,#A98BEA);box-shadow:0 6px 0 #8F72D0;display:grid;place-items:center;position:relative;min-width:0}
+.tjm-c::before{content:"";width:44%;height:44%;background:#FFE39A;clip-path:polygon(50% 0,61% 36%,98% 36%,68% 58%,79% 94%,50% 72%,21% 94%,32% 58%,2% 36%,39% 36%)}
+.tjm-c>span{display:none}.tjm-c.on{background:#FFFDF7;box-shadow:0 6px 0 #EADFC6}.tjm-c.on::before{display:none}.tjm-c.on>span{display:grid;place-items:center}.tjm-c .tj-l{font-size:clamp(30px,7.5vw,48px)}.tjm-c.ok{box-shadow:0 0 0 4px #7CCB8F}
+.tj-spl{display:flex;direction:rtl;align-items:center;gap:4px;font:900 20px Nunito,sans-serif;color:#7A6A9A}.tj-spl svg{width:38px;height:44px}.tjm-c .tj-spl .tj-l{font-size:clamp(22px,5vw,32px)}.tjm-c .tj-spl svg{width:clamp(22px,5vw,32px);height:auto}
+
+/* запись: эхо и лесенка */
+.tjr-mic{border:0;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#B9F0C9,#4DBB78 60%,#2F9A5B);color:#fff!important;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 0 #247A48,0 20px 24px -12px rgba(20,90,50,.6)}.tjr-mic svg{width:50px;height:50px}
+.tjr-mic.rec{background:radial-gradient(circle at 34% 28%,#FFC9C2,#EF6D5E 60%,#D04B3D);box-shadow:0 8px 0 #A93A2E;animation:tjRec 1.2s infinite}@keyframes tjRec{50%{transform:scale(1.06)}}
+.tjr-t{margin:0;font:800 17px Nunito,sans-serif;color:#4A5568;text-align:center}
+.tjr-w{display:flex;direction:rtl;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;font:900 30px Nunito,sans-serif;color:#8A7AB0;min-height:120px}.tjr-w .tj-l{font-size:clamp(40px,11vw,66px)}.tjr-w .tj-l.big{font-size:clamp(56px,15vw,92px)}.tjr-w>*{animation:tjIn .4s ease both}
+.tjl{display:flex;flex-direction:column-reverse;gap:6px;width:min(100%,420px);position:relative}.tjl b{display:flex;align-items:center;justify-content:center;height:38px;border-radius:12px;background:linear-gradient(#FCE3BF,#F3C78E);box-shadow:0 4px 0 #DDA968;margin-right:calc(var(--i)*9px);margin-left:calc(var(--i)*9px);opacity:.55;transition:.3s}.tjl b .tj-l,.tjl b .tj-l.im{font-size:22px;height:auto!important;background:none;box-shadow:none;padding:0}
+.tjl b.on{opacity:1;background:linear-gradient(#FFF3C0,#FFDC7A);box-shadow:0 4px 0 #E0B13E;transform:scale(1.04)}.tjl b.ok{opacity:1;background:linear-gradient(#D6F5DC,#A4DFB4);box-shadow:0 4px 0 #74BF8A}.tjl-star{text-align:center;font-size:40px;line-height:1;color:#F2C037;text-shadow:0 3px 0 #D79E17;order:99}
+
+.tjl~.tjr-mic{width:92px;height:92px}
+/* три наряда */
+.tj3{border:0;background:none;padding:0;cursor:pointer;display:grid;justify-items:center;gap:8px}.tj3 .tj-l{font-size:clamp(52px,12vw,78px)}.tj3 small{font:800 14px Nunito,sans-serif;color:#5C5470}.tj3.hl .tj-l{box-shadow:0 0 0 5px #FFD866}.tj3.ok .tj-l{box-shadow:0 0 0 5px #7CCB8F}
+
+/* поезд */
+.tjt{display:flex;direction:rtl;flex-wrap:wrap;gap:20px 26px;justify-content:center;align-items:flex-end;padding:10px 0 16px;width:100%;border-bottom:6px dotted #C9BFA8}
+.tjt-g{display:flex;direction:rtl;gap:4px;align-items:flex-end;opacity:.5;transition:.3s}.tjt-g.cur,.tjt-g.ok{opacity:1}
+.tjt-v{position:relative;border:0;padding:8px 4px 10px;width:82px;height:92px;border-radius:16px 16px 10px 10px;display:grid;place-items:center;cursor:pointer;background:linear-gradient(#BFE0FF,#8CC0F2);box-shadow:inset 0 4px 0 rgba(255,255,255,.55),0 4px 0 #6FA5DA}
+.tjt-g:nth-of-type(3n+2) .tjt-v{background:linear-gradient(#FFD2DC,#F8A4B8);box-shadow:inset 0 4px 0 rgba(255,255,255,.55),0 4px 0 #DD859B}.tjt-g:nth-of-type(3n) .tjt-v{background:linear-gradient(#D5F0CF,#A5D89B);box-shadow:inset 0 4px 0 rgba(255,255,255,.55),0 4px 0 #82BB77}
+.tjt-v::before,.tjt-v::after{content:"";position:absolute;bottom:-13px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,#FFE39A 30%,#7A6A9A 34%)}.tjt-v::before{left:12px}.tjt-v::after{right:12px}
+.tjt-v .tj-l{font-size:34px!important;height:74px!important;min-width:66px!important;background:rgba(255,255,255,.88);box-shadow:none;border-radius:12px}.tjt-v.hl{transform:translateY(-8px);filter:brightness(1.08)}.tjt-v{transition:transform .25s}.tjt-v.ok .tj-l{box-shadow:0 0 0 4px #7CCB8F}
+.tjt-loc{width:112px;height:100px;flex:none;margin-bottom:-13px}.tjt-loc svg{width:100%;height:100%}
+.tjt.go{animation:tjGo 1.6s ease-in forwards}@keyframes tjGo{to{transform:translateX(-130%)}}.k-card.tjx.clip{overflow:hidden}
+.tjx-wd{min-height:84px;display:grid;place-items:center}.tjx-wd .tj-l{font-size:clamp(48px,12vw,72px)}.tjx-wd.pale{opacity:.28}
+
+/* бусы */
+.tjbd{display:flex;direction:rtl;align-items:center;gap:8px;position:relative;padding:6px 20px}.tjbd::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;background:#D9B46A;border-radius:4px}.tjbd .tj-slot{border-radius:50%;width:88px;height:88px;min-width:0;min-height:0;background:#FFFDF7;z-index:1}
+.bead .tj-l.im{border-radius:50%;width:84px;height:84px;box-sizing:border-box;background:radial-gradient(circle at 34% 26%,#fff,var(--c1) 45%,color-mix(in srgb,var(--c2) 35%,#fff))!important}.tjbd .tj-l.im{border-radius:50%;width:84px;height:84px;box-sizing:border-box;background:radial-gradient(circle at 34% 26%,#fff,var(--c1) 45%,color-mix(in srgb,var(--c2) 35%,#fff))}
+
+/* охота */
+.tjh{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;direction:rtl}.tjh-w{display:inline-flex;direction:rtl;padding:4px 18px 10px;border-radius:24px;background:linear-gradient(165deg,#fff,#EAF3FF);box-shadow:0 6px 0 #D3E2F5}
+.tjh-b{border:0;background:none;padding:0;margin:0;cursor:pointer;font:700 clamp(48px,12vw,74px)/1.75 Amiri,'Noto Naskh Arabic',serif!important;color:#35507A!important;border-radius:12px}.tjh-b.ok{color:#E0527A!important;background:#FFE9F0}
+
+/* соедини */
+.tjc2{position:relative;display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:14px;width:100%;max-width:540px;touch-action:none}.tjc2>svg.ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.tjc2 button{border:0;padding:10px 14px;min-height:78px;border-radius:22px;background:linear-gradient(165deg,#fff,#F2ECFF);box-shadow:0 5px 0 #DDD0F7;display:grid;place-items:center;cursor:pointer;position:relative;z-index:2;touch-action:none}.tjc2 button.sel{box-shadow:0 0 0 4px #7FB4EE}.tjc2 button.ok{background:#E2F6E6;box-shadow:0 5px 0 #A9DDB5}.tjc2 .tj-l.im{height:auto;min-width:0;font-size:36px;background:none;box-shadow:none;padding:0}.tjc2 .tj-spl .tj-l{font-size:30px}
+
+.tj-spl .tj-l.im{height:auto;min-width:0}.tjn .tj-l.hr{font-size:clamp(44px,11vw,64px)}
+/* ручеёк */
+.tjb2{width:100%;border-radius:26px;overflow:hidden;background:linear-gradient(#DDF1FF,#FFF6E2)}.tjb2 svg{display:block;width:100%;height:auto}.tjb2 .wt{transition:stroke-dashoffset 1s ease}.tjb2 .fl .op{transform:scale(0);transform-box:fill-box;transform-origin:50% 50%;transition:transform .8s ease}.tjb2.done .fl .op{transform:scale(1)}
+
+/* карта остановок */
+.tjmp{width:100%;max-width:640px;position:relative}.tjmp svg{width:100%;height:auto;display:block}
+.tjmp .nd.cur circle.bg{animation:tjNd 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes tjNd{50%{transform:scale(1.14)}}
+.tjn{border:0;background:none;padding:0;cursor:pointer}.tjn .tj-l{font-size:clamp(50px,12vw,76px)}.tjn.ok .tj-l{box-shadow:0 0 0 5px #7CCB8F,0 0 26px rgba(124,203,143,.7)}
+.tj-miss .q{width:clamp(70px,18vw,104px);height:clamp(78px,19vw,112px);border-radius:24px;border:4px dashed #E3B341;background:#FFF9E6;display:grid;place-items:center;font:900 48px Nunito,sans-serif;color:#E3B341}.tj-miss .tjx-row{direction:rtl}.tj-miss .r1 .tj-l{font-size:clamp(50px,13vw,80px)}
+@media (max-width:560px){ .tj-lamp{width:86px!important;height:138px}.tj-lamp .tj-l,.tj-lamp.lit .tj-l{top:80px;font-size:34px}.tj-lamp .tj-l.wd{font-size:28px}
+  .tjt-v{width:76px}.tjt-loc{width:92px}.tjm{gap:8px}.hc{width:92px}.hc svg{width:62px;height:70px}.tjx-row{gap:10px}.tjbd .tj-slot,.bead .tj-l.im,.tjbd .tj-l.im{width:76px;height:76px}.tj-brick{width:84px} }
+@media (prefers-reduced-motion:reduce){ .tjt.go{animation:none;opacity:0} }
+/* прежние игры — тоже аккуратнее: домик с окошками, кувшин, ручей */
+#lbody .k-card.tj-house{padding:0 22px 24px!important;background:linear-gradient(#DDF0FF,#FFF3DF)!important;max-width:520px}
+.tj-roof{width:100%!important;height:74px;margin:6px 0 -2px;background:linear-gradient(#FBA3B7,#F08199);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.tj-wins{margin:0 18px;padding:16px;gap:14px;background:linear-gradient(#FFF7E8,#FBE0BC);border-radius:0 0 24px 24px;box-shadow:inset 0 -8px 0 rgba(200,150,90,.2)}
+.tj-win{border:5px solid #fff;border-radius:18px;background:linear-gradient(#A9D3F5,#7FB6E6);box-shadow:0 4px 0 #E6C293,inset 0 6px 10px -4px rgba(30,70,120,.35)}.tj-win span{display:grid;place-items:center;height:100%}.tj-win .tj-l.im{height:88px;max-height:100%;font-size:42px}.tj-win .tj-l.im .tjp3{max-height:74px}
+.tjf-jug{width:104px;height:112px;border-radius:0;box-shadow:none;background:linear-gradient(90deg,#F2C79A,#DDA06A);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 112'%3E%3Cpath d='M28 4h48q6 0 6 6t-8 8q-2 12 12 26 16 18 10 44-4 22-24 22H32Q12 110 8 88 2 62 18 44 32 30 30 18 22 16 22 10t6-6z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 112'%3E%3Cpath d='M28 4h48q6 0 6 6t-8 8q-2 12 12 26 16 18 10 44-4 22-24 22H32Q12 110 8 88 2 62 18 44 32 30 30 18 22 16 22 10t6-6z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.tjst-bank:first-of-type{border-radius:24px 0 0 24px}.tjst-bank.r{border-radius:0 24px 24px 0}.tjst-bank{background:linear-gradient(#D6EBC2,#B9DBA3)}.tjst-bank,.tjst-bank.r{flex:0 0 40px;width:40px}
+.tjst-water{background:linear-gradient(90deg,#A9DBF5,#8CCBEF)}.tjst-col{opacity:.62}
+@media (max-width:560px){.tj-win{height:88px}.tj-wins{margin:0 6px;padding:12px;gap:10px}}
 .tji-scene .tji-row{position:absolute;top:10px;left:0;right:0;z-index:3}
 #lbody .k-card[class*="tj-"]{max-width:900px}
 .tj-l.lg{font-size:clamp(64px,7vw,104px)}
@@ -5227,7 +5361,10 @@ const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 const uid = p => p + Math.random().toString(36).slice(2,8);
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/* 15.12: при копировании в почту попадают невидимые знаки, а с русской клавиатуры — буквы-двойники (а, е, о, с…): глазом не видно, а письмо не уходит */
+const EMAIL_TW = {'а':'a','в':'b','с':'c','е':'e','ё':'e','н':'h','к':'k','м':'m','о':'o','р':'p','т':'t','х':'x','у':'y','і':'i','ј':'j','ѕ':'s'};
+const cleanEmail = v => String(v||'').normalize('NFKC').replace(/^\s*mailto:/i,'').replace(/[\s\u00AD\u034F\u061C\u115F\u1160\u17B4\u17B5\u180B-\u180E\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFE00-\uFE0F\uFEFF<>"',;]/g,'').toLowerCase().replace(/[а-яёіјѕ]/g, c=>EMAIL_TW[c]||c).replace(/\.+$/,'');
+const EMAIL_RE = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.[a-z0-9-]{2,}$/;
 const LIVE = !!(window.ALH_CFG && window.ALH_CFG.url);
 try{ const c0=localStorage.getItem('alh-cab'); if(c0) document.documentElement.dataset.cab=c0; }catch(_){}   /* 05.12: экран загрузки сразу в стиле последнего кабинета */
 const CODE_LEN = LIVE ? ((window.ALH_CFG.codeLen)||8) : 6;   // длина кода из письма   // рабочая версия с базой; без настроек — демо
@@ -6267,581 +6404,7 @@ Object.assign(AYAH, {
    Буквы сами рассказывают о себе (шаг «история»). Голоса букв — записи устазы (VOICE.files). */
 const TJ_SAY_HOUSE = 'Где живёт буква? Нажми на её этаж в домике.';
 /* 1 четверть — пересобрана 10.12 по ТЗ устазы: см. «ТАДЖВИД САДИКА · 1 год — игры» ниже */
-CONTENT['s1-tajweed-2'] = {
-  title:'Кончик языка и губы', ar:'طَرَفُ اللِّسَانِ وَالشَّفَتَانِ',
-  levels:[
-    { id:'TJ2L1', tag:'Урок 1', icon:'%ط', name:'Буквы ط، د، ت', bg:'sky', steps:[
-      { t:'story', house:'lisan', bg:'sky', beats:[
-        { floor:4, line:'Снова идём на кончик язычка! Сегодня здесь новые соседи.' },
-        { who:'ط', floor:4, line:'Я буква ط! Кончик языка прижимается к бугорку за верхними зубками, и я звучу толсто и твёрдо.' },
-        { who:'ط', floor:4, home:4, line:'Я толстая буква, говорю полным ротиком!' },
-        { who:'د', floor:4, line:'Я буква د. Язычок там же, а звук мягкий.' },
-        { who:'د', floor:4, home:4, line:'Я тоже живу на кончике языка.' },
-        { who:'ت', floor:4, line:'А я буква ت, тоненькая сестричка буквы ط.' },
-        { who:'ت', floor:4, home:4, line:'Не путай нас: ط толстая, а я тонкая!' },
-      ]},
-      { t:'tapone', rounds:[
-        { say:'Нажми на толстую букву ط.', opts:[['%ت','ت'],['%ط','ط'],['%د','د']], a:1 },
-        { say:'Нажми на тонкую букву ت.', opts:[['%ط','ط'],['%د','د'],['%ت','ت']], a:2 },
-        { say:'Нажми на букву د.', opts:[['%د','د'],['%ت','ت']], a:0 },
-      ]},
-      { t:'dots', rounds:[
-        { rasm:'ٮ', l:'ت', name:'ت', d:'2u', opts:['1u','2u','1d'] },
-        { rasm:'ں', l:'ن', name:'ن', d:'1u', opts:['1u','2u','0'] },
-        { rasm:'ى', l:'ي', name:'ي', d:'2d', opts:['1d','2d','2u'] },
-      ], done:'Ма ша Аллах! Все точки на месте.' },
-      { t:'archery', rounds:[
-        { say:'Попади в букву د!', opts:['ت','د','ط'], a:'د' },
-        { say:'Попади в тонкую букву ت!', opts:['ط','ت','د'], a:'ت' },
-      ], done:'Ма ша Аллах! ط, د и ت живут на кончике языка.' },
-    ]},
-
-    { id:'TJ2L2', tag:'Урок 2', icon:'@star2', name:'Закрепляем буквы', bg:'meadow', steps:[
-      { t:'story', house:'halq', bg:'meadow', beats:[
-        { line:'Сегодня повторяем! Буквы из горлышка и с язычка пришли поиграть.' },
-      ]},
-      { t:'housesort', say:'Эта буква живёт в горлышке или на язычке? Нажми на её домик.', houses:['halq','lisan'], whole:true,
-        items:[ ['ع','ع','halq'], ['ط','ط','lisan'], ['ه','ه','halq'], ['د','د','lisan'], ['خ','خ','halq'], ['ت','ت','lisan'] ],
-        done:'Ма ша Аллах! Все буквы дома.' },
-      { t:'memory', say:'Найди одинаковые буквы!', letters:[['ط','ط'],['ت','ت'],['د','د'],['غ','غ']], done:'Ма ша Аллах! Все пары найдены.' },
-      { t:'oddone', bg:'meadow', rounds:[
-        { say:'Кто лишний? Одна буква живёт не на кончике языка.', opts:['ط','د','ت','ع'], a:'ع', why:'ع живёт в середине горла, а ط, د и ت — на кончике языка.' },
-        { say:'Кто лишний? Одна буква тонкая, а остальные толстые.', opts:['ط','ق','ت','خ'], a:'ت', why:'ت тоненькая, а ط, ق и خ — толстые.' },
-      ], done:'Ма ша Аллах! Ты всё замечаешь.' },
-    ]},
-
-    { id:'TJ2L3', tag:'Урок 3', icon:'%س', name:'Буквы ص، س، ز', bg:'water', steps:[
-      { t:'story', house:'lisan', bg:'water', beats:[
-        { floor:4, line:'На кончике языка живут ещё три буквы-свистульки!' },
-        { who:'ص', floor:4, line:'Я буква ص! Кончик языка у нижних зубок, а звук толстый, со свистом.' },
-        { who:'ص', floor:4, home:4, line:'Я толстая свистулька!' },
-        { who:'س', floor:4, line:'Я буква س. Я свищу тонко, как маленький свисток.' },
-        { who:'س', floor:4, home:4, line:'Бегу к сестричке!' },
-        { who:'ز', floor:4, line:'А я буква ز. Я звеню, как пчёлка.' },
-        { who:'ز', floor:4, home:4, line:'Мы три буквы-свистульки!' },
-      ]},
-      { t:'tapone', rounds:[
-        { say:'Нажми на толстую свистульку ص.', opts:[['%س','س'],['%ص','ص'],['%ز','ز']], a:1 },
-        { say:'Нажми на букву ز, которая звенит, как пчёлка.', opts:[['%ز','ز'],['%س','س']], a:0 },
-      ]},
-      { t:'dots', rounds:[
-        { rasm:'ر', l:'ز', name:'ز', d:'1u', opts:['0','1u','2u'] },
-        { rasm:'س', l:'ش', name:'ش', d:'3u', opts:['0','2u','3u'] },
-        { rasm:'ص', l:'ض', name:'ض', d:'1u', opts:['0','1u','1d'] },
-      ], done:'Ма ша Аллах! Точки на месте.' },
-      { t:'catch', say:'Лови в корзинку только букву س!', target:'س', others:['ص','ز','ش'], need:5, done:'Ма ша Аллах! Все буквы س пойманы.' },
-    ]},
-
-    { id:'TJ2L4', tag:'Урок 4', icon:'%ث', name:'Буквы ظ، ذ، ث', bg:'gift', steps:[
-      { t:'story', house:'lisan', bg:'gift', beats:[
-        { floor:4, line:'А эти три буквы любят выглядывать! Кончик языка чуть-чуть показывается и касается краешков верхних зубок.' },
-        { who:'ظ', floor:4, line:'Я буква ظ. Язычок выглянул, а звук толстый.' },
-        { who:'ظ', floor:4, home:4, line:'Я толстая буква!' },
-        { who:'ذ', floor:4, line:'Я буква ذ. Язычок между зубками, а звук звонкий и тонкий.' },
-        { who:'ذ', floor:4, home:4, line:'Я живу на кончике языка.' },
-        { who:'ث', floor:4, line:'А я буква ث. Язычок тоже между зубками, а я тихо шепчу.' },
-        { who:'ث', floor:4, home:4, line:'Посмотри в зеркальце: видно кончик язычка?' },
-      ]},
-      { t:'tapone', rounds:[
-        { say:'Нажми на толстую букву ظ.', opts:[['%ذ','ذ'],['%ظ','ظ'],['%ث','ث']], a:1 },
-        { say:'Нажми на букву ث, которая тихо шепчет.', opts:[['%ث','ث'],['%ذ','ذ']], a:0 },
-      ]},
-      { t:'dots', rounds:[
-        { rasm:'د', l:'ذ', name:'ذ', d:'1u', opts:['0','1u','1d'] },
-        { rasm:'ط', l:'ظ', name:'ظ', d:'1u', opts:['0','1u','2u'] },
-        { rasm:'ٮ', l:'ث', name:'ث', d:'3u', opts:['2u','3u','1d'] },
-      ], done:'Ма ша Аллах! Все точки на месте.' },
-      { t:'river', hero:'ث', rows:[
-        { say:'Помоги букве ث перейти речку! Прыгай на ذ.', opts:['ذ','ز'], a:'ذ' },
-        { say:'Теперь на толстую букву ظ.', opts:['ظ','ط'], a:'ظ' },
-        { say:'И на саму букву ث!', opts:['س','ث'], a:'ث' },
-      ], done:'Ма ша Аллах! ظ, ذ и ث любят выглядывать между зубками.' },
-    ]},
-
-    { id:'TJ2L5', tag:'Урок 5', icon:'%ف', name:'Буквы ف и و', bg:'sky', steps:[
-      { t:'story', house:'shafa', bg:'sky', beats:[
-        { line:'Новый домик — губы! Здесь живут буквы, которые мы говорим губками.' },
-        { who:'ف', floor:2, line:'Я буква ف! Нижняя губка касается верхних зубок, и воздух выходит.' },
-        { who:'ف', floor:2, home:2, line:'Мой этаж — губка и зубки.' },
-        { who:'و', floor:1, line:'А я буква و. Губки становятся кружочком, как трубочка.' },
-        { who:'و', floor:1, home:1, line:'Я живу на этаже «обе губки».' },
-      ]},
-      { t:'tapone', rounds:[
-        { say:'Нажми на букву ف.', opts:[['%و','و'],['%ف','ف'],['%ق','ق']], a:1 },
-        { say:'Нажми на букву و.', opts:[['%و','و'],['%ف','ف']], a:0 },
-      ]},
-      { t:'housesort', say:'В каком домике живёт буква? Горлышко, язычок или губы?', houses:['halq','lisan','shafa'], whole:true,
-        items:[ ['ف','ف','shafa'], ['ع','ع','halq'], ['ت','ت','lisan'], ['و','و','shafa'], ['ق','ق','lisan'], ['خ','خ','halq'] ],
-        done:'Ма ша Аллах! Все буквы нашли свои домики.' },
-      { t:'catch', say:'Лови в корзинку только букву ف!', target:'ف', others:['و','ق','ث'], need:5, done:'Ма ша Аллах! Все буквы ف пойманы.' },
-    ]},
-
-    { id:'TJ2L6', tag:'Урок 6', icon:'%م', name:'Буквы ب и م', bg:'meadow', steps:[
-      { t:'story', house:'shafa', bg:'meadow', beats:[
-        { floor:1, line:'На этаже «обе губки» живут ещё две буквы.' },
-        { who:'ب', floor:1, line:'Я буква ب! Губки сжимаются и раскрываются.' },
-        { who:'ب', floor:1, home:1, line:'Я живу рядом с و.' },
-        { who:'م', floor:1, line:'Я буква م. Губки сомкнуты, а звук идёт в носик.' },
-        { who:'م', floor:1, home:1, line:'Теперь домик губ полный: ف, و, ب и م!' },
-      ]},
-      { t:'tapone', rounds:[
-        { say:'Нажми на букву ب.', opts:[['%م','م'],['%ب','ب'],['%ف','ف']], a:1 },
-        { say:'Нажми на букву م.', opts:[['%م','م'],['%و','و'],['%ب','ب']], a:0 },
-      ]},
-      { t:'dots', rounds:[
-        { rasm:'ٮ', l:'ب', name:'ب', d:'1d', opts:['1u','1d','2d'] },
-        { rasm:'ڡ', l:'ف', name:'ف', d:'1u', opts:['1u','2u','1d'] },
-        { rasm:'ٯ', l:'ق', name:'ق', d:'2u', opts:['1u','2u','0'] },
-      ], done:'Ма ша Аллах! Точки на месте.' },
-      { t:'readaloud', say:'Прочитай вслух все буквы губ. Нажми на кнопку и читай.', items:['ف','و','ب','م'], done:'Ма ша Аллах! ب и م живут на губках.' },
-    ]},
-
-    { id:'TJ2L7', tag:'Урок 7', icon:'@star2', name:'Повторяем все буквы', bg:'water', steps:[
-      { t:'story', house:'shafa', bg:'water', beats:[
-        { line:'Все буквы в сборе! У нас три домика: горлышко, язычок и губы.' },
-        { line:'Сейчас буквы перепутались. Помоги каждой найти свой домик!' },
-      ]},
-      { t:'housesort', say:'В каком домике живёт буква?', houses:['halq','lisan','shafa'], whole:true,
-        items:[ ['م','م','shafa'], ['ح','ح','halq'], ['س','س','lisan'], ['ب','ب','shafa'], ['غ','غ','halq'], ['ل','ل','lisan'], ['ء','ء','halq'], ['ظ','ظ','lisan'] ],
-        done:'Ма ша Аллах! Все буквы дома.' },
-      { t:'oddone', bg:'water', rounds:[
-        { say:'Кто лишний? Одна буква живёт не на губах.', opts:['ب','م','و','س'], a:'س', why:'س живёт на кончике языка, а ب, م и و — на губах.' },
-        { say:'А здесь? Одна буква живёт не в горлышке.', opts:['غ','خ','ف','ح'], a:'ف', why:'ف живёт на губах, а غ, خ и ح — в горлышке.' },
-      ], done:'Ма ша Аллах!' },
-      { t:'river', hero:'م', rows:[
-        { say:'Помоги م перейти речку! Прыгай на букву губ.', opts:['ب','ط'], a:'ب' },
-        { say:'Теперь на букву горлышка.', opts:['ع','ل'], a:'ع' },
-        { say:'Теперь на букву языка.', opts:['و','ص'], a:'ص' },
-        { say:'И на букву ف.', opts:['ف','ق'], a:'ف' },
-      ], done:'Ма ша Аллах! م дома!' },
-    ]},
-
-    { id:'TJ2L8', tag:'Урок 8', icon:'@star2', name:'Повторяем все буквы', bg:'final', steps:[
-      { t:'story', house:'lisan', bg:'final', beats:[
-        { line:'Последний урок четверти! Самый большой домик — язычок. Вспомним, на каком этаже кто живёт.' },
-      ]},
-      { t:'housesort', say:'Где живёт буква на язычке? Нажми на её этаж.', houses:['lisan'],
-        items:[ ['ض','ض','lisan:3'], ['ق','ق','lisan:1'], ['ش','ش','lisan:2'], ['ط','ط','lisan:4'], ['ج','ج','lisan:2'], ['ك','ك','lisan:1'] ],
-        done:'Ма ша Аллах! Все буквы язычка дома.' },
-      { t:'archery', rounds:[
-        { say:'Попади в букву ز!', opts:['ز','ذ','ر'], a:'ز' },
-        { say:'Попади в букву ف!', opts:['ق','ف','غ'], a:'ف' },
-        { say:'Попади в букву ص!', opts:['س','ص','ث'], a:'ص' },
-      ], done:'Ма ша Аллах! Меткий выстрел!' },
-      { t:'readaloud', say:'Прочитай вслух буквы из разных домиков. Нажми на кнопку и читай.', items:['ع','ق','ض','ط','ص','ظ','ف','م'], done:'Ма ша Аллах! Вторая четверть пройдена!' },
-    ]},
-  ]
-};
-
-/* ---------------- 3 четверть: огласовки фатха и кясра ----------------
-   Без русских звуков и транскрипции: огласовку объясняем через ротик.
-   Фатха — палочка сверху: приоткрой ротик. Кясра — палочка снизу: улыбнись. Дамма — губки трубочкой. */
-CONTENT['s1-tajweed-3'] = {
-  title:'Огласовки: фатха и кясра', ar:'الْفَتْحَةُ وَالْكَسْرَةُ',
-  levels:[
-    { id:'TJ3L1', tag:'Урок 1', icon:'%بَ', name:'Фатха: знакомство', bg:'sky', steps:[
-      { t:'story', house:'none', bg:'sky', beats:[
-        { line:'Буквы любят надевать огласовки. Огласовка подсказывает, как прочитать букву.' },
-        { who:'ب', line:'Я буква ب. Без огласовки я не знаю, как мне прозвучать.' },
-        { who:'بَ', lips:'a', line:'Смотри! Сверху появилась маленькая палочка — это фатха. Когда видишь фатху, приоткрой ротик!' },
-        { who:'تَ', lips:'a', line:'Я буква ت с фатхой. Ротик приоткрыт!' },
-        { who:'نَ', lips:'a', line:'И я, ن, тоже надела фатху.' },
-        { lips:'a', line:'Фатха — палочка сверху. Увидел фатху — приоткрой ротик!' },
-      ]},
-      { t:'tapone', rounds:[
-        { say:'Где буква с фатхой?', opts:[['%ب'],['%بَ']], a:1 },
-        { say:'Найди букву ت с фатхой.', opts:[['%تَ'],['%نَ'],['%بَ']], a:0 },
-      ]},
-      { t:'train', say:'Поезд фатхи!', marks:['a'], rounds:[
-        { say:'Надень фатху на каждую букву. Ротик приоткрыт!', cars:[['ب','a'],['ت','a']] },
-        { say:'Ещё вагончики: ن, م и ل. Надень на них фатху!', cars:[['ن','a'],['م','a'],['ل','a']] },
-      ], done:'Ма ша Аллах! Поезд фатхи поехал!' },
-      { t:'catch', say:'Лови в корзинку только ب с фатхой!', target:'بَ', others:['ب','تَ','نَ'], need:5, done:'Ма ша Аллах! Корзинка полная.' },
-    ]},
-
-    { id:'TJ3L2', tag:'Урок 2', icon:'%مَ', name:'Фатха: читаем слоги', bg:'meadow', steps:[
-      { t:'story', house:'none', bg:'meadow', beats:[
-        { who:'مَ', lips:'a', line:'Я буква م с фатхой. Губки сначала сомкнуты, а потом ротик приоткрывается.' },
-        { who:'لَ', lips:'a', line:'Я буква ل с фатхой. Кончик язычка наверху, а ротик приоткрыт.' },
-        { who:'رَ', lips:'a', line:'А я буква ر с фатхой. Давай читать нас вместе!' },
-      ]},
-      { t:'memory', say:'Найди одинаковые карточки!', letters:[['بَ','ب с фатхой'],['مَ','م с фатхой'],['رَ','ر с фатхой']], done:'Ма ша Аллах! Все пары найдены.' },
-      { t:'river', hero:'مَ', rows:[
-        { say:'Переправа! Прыгай на م с фатхой.', opts:['مَ','بَ'], a:'مَ' },
-        { say:'Теперь на ر с фатхой.', opts:['لَ','رَ'], a:'رَ' },
-        { say:'Теперь на ل с фатхой.', opts:['لَ','نَ'], a:'لَ' },
-      ], done:'Ма ша Аллах! Ты читаешь слоги с фатхой.' },
-      { t:'train', say:'Поезд фатхи!', marks:['a'], rounds:[
-        { say:'Надень фатху на ف, د и س.', cars:[['ف','a'],['د','a'],['س','a']] },
-      ], done:'Ма ша Аллах! Поезд поехал!' },
-    ]},
-
-    { id:'TJ3L3', tag:'Урок 3', icon:'%عَ', name:'Фатха и буквы горла', bg:'water', steps:[
-      { t:'story', house:'halq', bg:'water', beats:[
-        { line:'Буквы горлышка тоже надевают фатху!' },
-        { who:'أَ', floor:1, lips:'a', line:'Я буква ء с фатхой. Звук идёт из глубины горлышка, а ротик приоткрыт.' },
-        { who:'هَ', floor:1, lips:'a', line:'Я буква ه с фатхой. Я как тёплый выдох с приоткрытым ротиком.' },
-        { who:'عَ', floor:2, lips:'a', line:'Я буква ع с фатхой. Я звучу из середины горлышка.' },
-        { who:'خَ', floor:3, lips:'a', line:'А я буква خ с фатхой. Я звучу из начала горла, толсто и твёрдо.' },
-      ]},
-      { t:'tapone', rounds:[
-        { say:'Найди ع с фатхой.', opts:[['%حَ'],['%عَ'],['%أَ']], a:1 },
-        { say:'Найди ء с фатхой.', opts:[['%أَ'],['%هَ']], a:0 },
-      ]},
-      { t:'train', say:'Поезд горлышка!', marks:['a'], rounds:[
-        { say:'Надень фатху на буквы горлышка: ء, ه и ع.', cars:[['أ','a'],['ه','a'],['ع','a']] },
-      ], done:'Ма ша Аллах! Поезд поехал!' },
-      { t:'readaloud', say:'Прочитай вслух буквы горлышка с фатхой. Нажми на кнопку и читай.', items:['أَ','هَ','عَ','حَ','غَ','خَ'], done:'Ма ша Аллах! Учитель послушает твоё чтение.' },
-    ]},
-
-    { id:'TJ3L4', tag:'Урок 4', icon:'@star2', name:'Фатха: закрепление', bg:'gift', steps:[
-      { t:'story', house:'none', bg:'gift', beats:[
-        { lips:'a', line:'Сегодня закрепляем фатху. Вспомни: фатха — палочка сверху. Увидел её — приоткрой ротик!' },
-      ]},
-      { t:'train', say:'Поезд фатхи!', marks:['a'], rounds:[
-        { say:'Надень фатху на ك, ت и ب.', cars:[['ك','a'],['ت','a'],['ب','a']] },
-        { say:'Надень фатху на ج, ش и ي.', cars:[['ج','a'],['ش','a'],['ي','a']] },
-      ], done:'Ма ша Аллах! Два поезда уехали!' },
-      { t:'memory', say:'Найди одинаковые карточки!', letters:[['كَ','ك с фатхой'],['جَ','ج с фатхой'],['شَ','ش с фатхой'],['يَ','ي с фатхой']], done:'Ма ша Аллах! Все пары найдены.' },
-      { t:'readaloud', say:'Прочитай вслух слоги с фатхой. Нажми на кнопку и читай.', items:['كَ','تَ','بَ','جَ','شَ','يَ'], done:'Ма ша Аллах! Ты знаешь фатху!' },
-    ]},
-
-    { id:'TJ3L5', tag:'Урок 5', icon:'%بِ', name:'Кясра: знакомство', bg:'sky', steps:[
-      { t:'story', house:'none', bg:'sky', beats:[
-        { line:'К нам пришла новая огласовка!' },
-        { who:'ب', line:'Это снова я, ب. Сегодня палочка будет не сверху, а снизу.' },
-        { who:'بِ', lips:'i', line:'Палочка снизу — это кясра. Когда видишь кясру, улыбнись!' },
-        { who:'تِ', lips:'i', line:'Я буква ت с кясрой. Улыбаемся!' },
-        { who:'نِ', lips:'i', line:'И я, ن, надела кясру.' },
-        { lips:'i', line:'Кясра — палочка снизу. Увидел кясру — улыбнись!' },
-      ]},
-      { t:'tapone', rounds:[
-        { say:'Где буква с кясрой?', opts:[['%بَ'],['%بِ']], a:1 },
-        { say:'Найди ن с кясрой.', opts:[['%نَ'],['%تِ'],['%نِ']], a:2 },
-      ]},
-      { t:'train', say:'Поезд кясры!', marks:['i'], rounds:[
-        { say:'Надень кясру на ب и ت. Улыбнись!', cars:[['ب','i'],['ت','i']] },
-        { say:'Надень кясру на ن, م и ل.', cars:[['ن','i'],['م','i'],['ل','i']] },
-      ], done:'Ма ша Аллах! Поезд кясры поехал!' },
-      { t:'catch', say:'Лови в корзинку только ب с кясрой!', target:'بِ', others:['بَ','تِ','ب'], need:5, done:'Ма ша Аллах! Корзинка полная.' },
-    ]},
-
-    { id:'TJ3L6', tag:'Урок 6', icon:'%مِ', name:'Кясра или фатха?', bg:'meadow', steps:[
-      { t:'story', house:'none', bg:'meadow', beats:[
-        { who:'مَ', lips:'a', line:'Палочка сверху — это фатха. Приоткрой ротик!' },
-        { who:'مِ', lips:'i', line:'Палочка снизу — это кясра. Улыбнись! Смотри, куда спряталась палочка.' },
-      ]},
-      { t:'sortkid', say:'Палочка сверху или снизу? Разложи слоги.', bins:[ {id:'a',pic:'&a',label:'Фатха: приоткрой ротик'}, {id:'i',pic:'&i',label:'Кясра: улыбнись'} ],
-        items:[ ['%بَ','','a'], ['%مِ','','i'], ['%رَ','','a'], ['%تِ','','i'], ['%لِ','','i'], ['%نَ','','a'] ] },
-      { t:'archery', rounds:[
-        { say:'Попади в م с кясрой!', opts:['مَ','مِ','بِ'], a:'مِ' },
-        { say:'Попади в ر с фатхой!', opts:['رِ','رَ','لَ'], a:'رَ' },
-      ], done:'Ма ша Аллах! Меткий читатель!' },
-      { t:'river', hero:'مِ', rows:[
-        { say:'Переправа! Прыгай на م с кясрой.', opts:['مَ','مِ'], a:'مِ' },
-        { say:'Теперь на ن с фатхой.', opts:['نَ','نِ'], a:'نَ' },
-        { say:'Теперь на ت с кясрой.', opts:['تِ','تَ'], a:'تِ' },
-        { say:'И на ب с фатхой.', opts:['بِ','بَ'], a:'بَ' },
-      ], done:'Ма ша Аллах! Меткий читатель!' },
-    ]},
-
-    { id:'TJ3L7', tag:'Урок 7', icon:'%فِ', name:'Кясра: читаем слоги', bg:'water', steps:[
-      { t:'story', house:'none', bg:'water', beats:[
-        { who:'فِ', lips:'i', line:'Я буква ف с кясрой. Нижняя губка касается зубок, и улыбаемся!' },
-        { who:'سِ', lips:'i', line:'Я буква س с кясрой. Улыбнись!' },
-        { who:'دِ', lips:'i', line:'А я буква د с кясрой. Собирай нас в поезд!' },
-      ]},
-      { t:'train', say:'Поезд огласовок!', marks:['a','i'], rounds:[
-        { say:'ف надевает кясру, а س — фатху.', cars:[['ف','i'],['س','a']] },
-        { say:'د с кясрой, ن с фатхой, ر с кясрой.', cars:[['د','i'],['ن','a'],['ر','i']] },
-      ], done:'Ма ша Аллах! Ты собрал целый поезд!' },
-      { t:'memory', say:'Найди одинаковые карточки!', letters:[['فِ','ف с кясрой'],['سِ','س с кясрой'],['دَ','د с фатхой'],['كِ','ك с кясрой']], done:'Ма ша Аллах! Все пары найдены.' },
-      { t:'readaloud', say:'Прочитай вслух слоги с кясрой. Нажми на кнопку и читай.', items:['فِ','سِ','دِ','كِ','مِ','لِ'], done:'Ма ша Аллах! Учитель послушает твоё чтение.' },
-    ]},
-
-    { id:'TJ3L8', tag:'Урок 8', icon:'@star2', name:'Фатха и кясра', bg:'final', steps:[
-      { t:'story', house:'none', bg:'final', beats:[
-        { lips:'a', line:'Последний урок четверти! Палочка сверху — приоткрой ротик.' },
-        { lips:'i', line:'Палочка снизу — улыбнись. Поехали!' },
-      ]},
-      { t:'train', say:'Большой поезд!', marks:['a','i'], rounds:[
-        { say:'ب с фатхой, ت с кясрой, م с фатхой.', cars:[['ب','a'],['ت','i'],['م','a']] },
-        { say:'ل с кясрой, ر с фатхой, ن с кясрой.', cars:[['ل','i'],['ر','a'],['ن','i']] },
-      ], done:'Ма ша Аллах! Поезда уехали!' },
-      { t:'catch', say:'Лови в корзинку только ك с кясрой!', target:'كِ', others:['كَ','قِ','تِ'], need:5, done:'Ма ша Аллах! Корзинка полная.' },
-      { t:'readaloud', say:'Прочитай вслух слоги с фатхой и кясрой. Нажми на кнопку и читай.', items:['بَ','تِ','مَ','لِ','رَ','نِ'], done:'Ма ша Аллах! Третья четверть пройдена!' },
-    ]},
-  ]
-};
-
-/* ---------------- 4 четверть: дамма ---------------- */
-CONTENT['s1-tajweed-4'] = {
-  title:'Огласовка дамма', ar:'الضَّمَّةُ',
-  levels:[
-    { id:'TJ4L1', tag:'Урок 1', icon:'%رِ', name:'Фатха и кясра: повторяем', bg:'sky', steps:[
-      { t:'story', house:'none', bg:'sky', beats:[
-        { line:'Вспомним наших друзей — огласовки!' },
-        { who:'رَ', lips:'a', line:'Палочка сверху — фатха. Приоткрой ротик!' },
-        { who:'رِ', lips:'i', line:'Палочка снизу — кясра. Улыбнись!' },
-      ]},
-      { t:'sortkid', say:'Палочка сверху или снизу? Разложи слоги.', bins:[ {id:'a',pic:'&a',label:'Фатха: приоткрой ротик'}, {id:'i',pic:'&i',label:'Кясра: улыбнись'} ],
-        items:[ ['%سَ','','a'], ['%سِ','','i'], ['%كَ','','a'], ['%كِ','','i'], ['%دِ','','i'], ['%دَ','','a'] ] },
-      { t:'train', say:'Поезд огласовок!', marks:['a','i'], rounds:[
-        { say:'ر с фатхой, س с кясрой, م с фатхой.', cars:[['ر','a'],['س','i'],['م','a']] },
-        { say:'ق с кясрой, ل с фатхой, ب с кясрой.', cars:[['ق','i'],['ل','a'],['ب','i']] },
-      ], done:'Ма ша Аллах! Поезда уехали!' },
-      { t:'readaloud', say:'Прочитай вслух слоги. Смотри, где палочка. Нажми на кнопку и читай.', items:['رَ','سِ','مَ','قِ','لَ','بِ'], done:'Ма ша Аллах! Учитель послушает твоё чтение.' },
-    ]},
-
-    { id:'TJ4L2', tag:'Урок 2', icon:'%بُ', name:'Дамма: знакомство', bg:'meadow', steps:[
-      { t:'story', house:'none', bg:'meadow', beats:[
-        { line:'Сегодня к нам придёт третья огласовка!' },
-        { who:'ب', line:'Это я, ب. Что же я сегодня надену?' },
-        { who:'بُ', lips:'u', line:'Над буквой маленькая запятая — это дамма. Когда видишь дамму, сделай губки трубочкой!' },
-        { who:'تُ', lips:'u', line:'Я буква ت с даммой. Губки трубочкой!' },
-        { who:'نُ', lips:'u', line:'И я, ن, надела дамму.' },
-        { lips:'u', line:'Дамма — запятая сверху. Увидел дамму — губки трубочкой!' },
-      ]},
-      { t:'tapone', rounds:[
-        { say:'Где буква с даммой?', opts:[['%بَ'],['%بِ'],['%بُ']], a:2 },
-        { say:'Найди ت с даммой.', opts:[['%تُ'],['%تَ'],['%نُ']], a:0 },
-      ]},
-      { t:'train', say:'Поезд даммы!', marks:['u'], rounds:[
-        { say:'Надень дамму на ب и ت. Губки трубочкой!', cars:[['ب','u'],['ت','u']] },
-        { say:'Надень дамму на ن, م и ل.', cars:[['ن','u'],['م','u'],['ل','u']] },
-      ], done:'Ма ша Аллах! Поезд даммы поехал!' },
-      { t:'catch', say:'Лови в корзинку только ب с даммой!', target:'بُ', others:['بَ','بِ','تُ'], need:5, done:'Ма ша Аллах! Корзинка полная.' },
-    ]},
-
-    { id:'TJ4L3', tag:'Урок 3', icon:'%مُ', name:'Дамма: читаем слоги', bg:'water', steps:[
-      { t:'story', house:'none', bg:'water', beats:[
-        { who:'مُ', lips:'u', line:'Я буква م с даммой. Губки сначала сомкнуты, а потом трубочкой.' },
-        { who:'رُ', lips:'u', line:'Я буква ر с даммой. Кончик язычка стучит, а губки трубочкой.' },
-        { who:'لُ', lips:'u', line:'А я буква ل с даммой. Читай нас вместе!' },
-      ]},
-      { t:'memory', say:'Найди одинаковые карточки!', letters:[['مُ','م с даммой'],['رُ','ر с даммой'],['لُ','ل с даммой']], done:'Ма ша Аллах! Все пары найдены.' },
-      { t:'river', hero:'مُ', rows:[
-        { say:'Переправа! Прыгай на م с даммой.', opts:['مُ','مَ'], a:'مُ' },
-        { say:'Теперь на ر с даммой.', opts:['رِ','رُ'], a:'رُ' },
-        { say:'И на ل с даммой.', opts:['لُ','نُ'], a:'لُ' },
-      ], done:'Ма ша Аллах! Ты читаешь слоги с даммой.' },
-      { t:'train', say:'Поезд даммы!', marks:['u'], rounds:[
-        { say:'Надень дамму на ف, د и س.', cars:[['ف','u'],['د','u'],['س','u']] },
-      ], done:'Ма ша Аллах! Поезд поехал!' },
-    ]},
-
-    { id:'TJ4L4', tag:'Урок 4', icon:'%عُ', name:'Дамма и буквы горла', bg:'gift', steps:[
-      { t:'story', house:'halq', bg:'gift', beats:[
-        { line:'Буквы горлышка тоже надевают дамму!' },
-        { who:'أُ', floor:1, lips:'u', line:'Я буква ء с даммой. Звук идёт из глубины горлышка, а губки трубочкой.' },
-        { who:'هُ', floor:1, lips:'u', line:'Я буква ه с даммой: тёплый выдох и губки трубочкой.' },
-        { who:'عُ', floor:2, lips:'u', line:'Я буква ع с даммой. Я звучу из середины горлышка.' },
-        { who:'خُ', floor:3, lips:'u', line:'А я буква خ с даммой. Я звучу из начала горла, толсто и твёрдо.' },
-      ]},
-      { t:'tapone', rounds:[
-        { say:'Найди ع с даммой.', opts:[['%حُ'],['%عُ'],['%عَ']], a:1 },
-        { say:'Найди ء с даммой.', opts:[['%أُ'],['%أَ']], a:0 },
-      ]},
-      { t:'train', say:'Поезд горлышка!', marks:['u'], rounds:[
-        { say:'Надень дамму на буквы горлышка: ء, ه и ع.', cars:[['أ','u'],['ه','u'],['ع','u']] },
-      ], done:'Ма ша Аллах! Поезд поехал!' },
-      { t:'readaloud', say:'Прочитай вслух буквы горлышка с даммой. Нажми на кнопку и читай.', items:['أُ','هُ','عُ','حُ','غُ','خُ'], done:'Ма ша Аллах! Учитель послушает твоё чтение.' },
-    ]},
-
-    { id:'TJ4L5', tag:'Урок 5', icon:'%كُ', name:'Дамма или фатха?', bg:'sky', steps:[
-      { t:'story', house:'none', bg:'sky', beats:[
-        { who:'كَ', lips:'a', line:'Палочка сверху — фатха. Приоткрой ротик!' },
-        { who:'كُ', lips:'u', line:'Запятая сверху — дамма. Губки трубочкой! Смотри внимательно: обе сверху, но они разные.' },
-      ]},
-      { t:'sortkid', say:'Палочка или запятая? Разложи слоги.', bins:[ {id:'a',pic:'&a',label:'Фатха: приоткрой ротик'}, {id:'u',pic:'&u',label:'Дамма: губки трубочкой'} ],
-        items:[ ['%كَ','','a'], ['%كُ','','u'], ['%دُ','','u'], ['%دَ','','a'], ['%سُ','','u'], ['%سَ','','a'] ] },
-      { t:'archery', rounds:[
-        { say:'Попади в ك с даммой!', opts:['كَ','كُ','قُ'], a:'كُ' },
-        { say:'Попади в د с фатхой!', opts:['دُ','دَ','ذَ'], a:'دَ' },
-      ], done:'Ма ша Аллах! Меткий читатель!' },
-      { t:'oddone', bg:'sky', rounds:[
-        { say:'Кто лишний? У одного слога нет даммы.', opts:['بُ','تُ','نَ','مُ'], a:'نَ', why:'У ن фатха, а у остальных — дамма.' },
-        { say:'А здесь кто лишний?', opts:['سُ','سِ','شُ','صُ'], a:'سِ', why:'У س здесь кясра, а у остальных — дамма.' },
-      ], done:'Ма ша Аллах! Ты всё замечаешь.' },
-    ]},
-
-    { id:'TJ4L6', tag:'Урок 6', icon:'%جُ', name:'Три огласовки', bg:'meadow', steps:[
-      { t:'story', house:'none', bg:'meadow', beats:[
-        { who:'جَ', lips:'a', line:'ج с фатхой — приоткрой ротик.' },
-        { who:'جِ', lips:'i', line:'ج с кясрой — улыбнись.' },
-        { who:'جُ', lips:'u', line:'ج с даммой — губки трубочкой. Три огласовки — три подсказки для ротика!' },
-      ]},
-      { t:'sortkid', say:'Какая огласовка? Разложи слоги.', bins:[ {id:'a',pic:'&a',label:'Фатха'}, {id:'i',pic:'&i',label:'Кясра'}, {id:'u',pic:'&u',label:'Дамма'} ],
-        items:[ ['%شَ','','a'], ['%شِ','','i'], ['%شُ','','u'], ['%يُ','','u'], ['%يَ','','a'], ['%يِ','','i'] ] },
-      { t:'train', say:'Поезд огласовок!', marks:['a','i','u'], rounds:[
-        { say:'ش с даммой, ي с фатхой, ج с кясрой.', cars:[['ش','u'],['ي','a'],['ج','i']] },
-        { say:'ذ с фатхой, ع с даммой, ب с кясрой.', cars:[['ذ','a'],['ع','u'],['ب','i']] },
-      ], done:'Ма ша Аллах! Поезда уехали!' },
-      { t:'catch', say:'Лови в корзинку только ش с даммой!', target:'شُ', others:['شَ','شِ','سُ'], need:5, done:'Ма ша Аллах! Корзинка полная.' },
-    ]},
-
-    { id:'TJ4L7', tag:'Урок 7', icon:'@book', name:'Читаем с огласовками', bg:'water', steps:[
-      { t:'story', house:'none', bg:'water', beats:[
-        { line:'Теперь буквы с огласовками встают рядом — и получается слово!' },
-        { who:'كَتَبَ', lips:'a', line:'ق, ت и ب — все с фатхой. Три раза приоткрой ротик, и слово готово! Это слово значит «написал».' },
-        { who:'جَلَسَ', lips:'a', line:'А это слово значит «сел». Читай по слогам, не торопись.' },
-      ]},
-      { t:'train', say:'Поезд-слово!', marks:['a'], rounds:[
-        { say:'Собери слово «написал»: ق, ت и ب — с фатхой.', cars:[['ك','a'],['ت','a'],['ب','a']], word:true },
-        { say:'Собери слово «сел»: ج, ل и س — с фатхой.', cars:[['ج','a'],['ل','a'],['س','a']], word:true },
-      ], done:'Ма ша Аллах! Ты собрал целые слова!' },
-      { t:'tapone', rounds:[
-        { say:'Найди слово «написал».', opts:[['%جَلَسَ'],['%كَتَبَ']], a:1 },
-        { say:'Найди слово «сел».', opts:[['%جَلَسَ'],['%ذَهَبَ']], a:0 },
-      ]},
-      { t:'readaloud', say:'Прочитай вслух слова по слогам. Нажми на кнопку и читай.', items:['كَتَبَ','جَلَسَ','ذَهَبَ','فَتَحَ'], done:'Ма ша Аллах! Учитель послушает твоё чтение.' },
-    ]},
-
-    { id:'TJ4L8', tag:'Урок 8', icon:'@star2', name:'Читаем с огласовками', bg:'final', steps:[
-      { t:'story', house:'none', bg:'final', beats:[
-        { line:'Последний урок четверти! Читаем слова, где есть разные огласовки.' },
-        { who:'سَمِعَ', lips:'i', line:'س с фатхой, م с кясрой, ع с фатхой. Это слово значит «услышал».' },
-        { who:'رُسُلُ', lips:'u', line:'ر, س и ل — все с даммой. Это слово значит «посланники».' },
-      ]},
-      { t:'train', say:'Поезд-слово!', marks:['a','i','u'], rounds:[
-        { say:'Собери слово «услышал»: س с фатхой, م с кясрой, ع с фатхой.', cars:[['س','a'],['م','i'],['ع','a']], word:true },
-        { say:'Собери слово «посланники»: ر, س и ل — с даммой.', cars:[['ر','u'],['س','u'],['ل','u']], word:true },
-      ], done:'Ма ша Аллах! Слова готовы!' },
-      { t:'river', hero:'سَ', rows:[
-        { say:'Переправа! Прыгай на слог с даммой.', opts:['بُ','بَ'], a:'بُ' },
-        { say:'Теперь на слог с кясрой.', opts:['تِ','تُ'], a:'تِ' },
-        { say:'И на слог с фатхой.', opts:['مَ','مِ'], a:'مَ' },
-      ], done:'Ма ша Аллах! Меткий читатель!' },
-      { t:'readaloud', say:'Прочитай вслух слова. Нажми на кнопку и читай.', items:['سَمِعَ','رُسُلُ','عَلِمَ','خَلَقَ'], done:'Ма ша Аллах! Четвёртая четверть пройдена!' },
-    ]},
-  ]
-};
-
-/* ---------------- 5 четверть: читаем слова и танвин ---------------- */
-CONTENT['s1-tajweed-5'] = {
-  title:'Читаем слова и танвин', ar:'التَّنْوِينُ',
-  levels:[
-    { id:'TJ5L1', tag:'Урок 1', icon:'@book', name:'Читаем слова', bg:'sky', steps:[
-      { t:'story', house:'none', bg:'sky', beats:[
-        { who:'ذَهَبَ', lips:'a', line:'ذ, ه и ب — все с фатхой. Это слово значит «ушёл».' },
-        { who:'فَتَحَ', lips:'a', line:'А это слово «открыл». Читай по слогам, не торопись.' },
-      ]},
-      { t:'train', say:'Поезд-слово!', marks:['a'], rounds:[
-        { say:'Собери слово «ушёл».', cars:[['ذ','a'],['ه','a'],['ب','a']], word:true },
-        { say:'Собери слово «открыл».', cars:[['ف','a'],['ت','a'],['ح','a']], word:true },
-      ], done:'Ма ша Аллах! Слова готовы!' },
-      { t:'memory', say:'Найди одинаковые слова!', letters:[['ذَهَبَ','ушёл'],['فَتَحَ','открыл'],['كَتَبَ','написал']], done:'Ма ша Аллах! Все пары найдены.' },
-      { t:'readaloud', say:'Прочитай вслух слова. Нажми на кнопку и читай.', items:['ذَهَبَ','فَتَحَ','كَتَبَ','جَلَسَ'], done:'Ма ша Аллах! Учитель послушает твоё чтение.' },
-    ]},
-
-    { id:'TJ5L2', tag:'Урок 2', icon:'%شَرِبَ', name:'Слова с кясрой', bg:'meadow', steps:[
-      { t:'story', house:'none', bg:'meadow', beats:[
-        { who:'عَلِمَ', lips:'i', line:'Это слово «узнал». ع с фатхой, ل с кясрой, م с фатхой.' },
-        { who:'شَرِبَ', lips:'i', line:'А это «выпил». Где здесь улыбка? Под буквой ر!' },
-      ]},
-      { t:'train', say:'Поезд-слово!', marks:['a','i'], rounds:[
-        { say:'Собери слово «узнал».', cars:[['ع','a'],['ل','i'],['م','a']], word:true },
-        { say:'Собери слово «выпил».', cars:[['ش','a'],['ر','i'],['ب','a']], word:true },
-      ], done:'Ма ша Аллах! Слова готовы!' },
-      { t:'oddone', bg:'meadow', rounds:[
-        { say:'Кто лишний? В одном слове есть кясра.', opts:['كَتَبَ','ذَهَبَ','شَرِبَ','فَتَحَ'], a:'شَرِبَ', why:'В слове «выпил» под буквой ر кясра, а в остальных словах только фатхи.' },
-      ], done:'Ма ша Аллах! Ты всё замечаешь.' },
-      { t:'readaloud', say:'Прочитай вслух слова. Нажми на кнопку и читай.', items:['عَلِمَ','شَرِبَ','سَمِعَ'], done:'Ма ша Аллах! Учитель послушает твоё чтение.' },
-    ]},
-
-    { id:'TJ5L3', tag:'Урок 3', icon:'%أُذُنُ', name:'Слова с даммой', bg:'water', steps:[
-      { t:'story', house:'none', bg:'water', beats:[
-        { who:'أُذُنُ', lips:'u', line:'ء, ذ и ن — все с даммой. Это слово «ухо». Три раза губки трубочкой!' },
-        { who:'كُتُبُ', lips:'u', line:'А это слово «книги».' },
-      ]},
-      { t:'train', say:'Поезд-слово!', marks:['u'], rounds:[
-        { say:'Собери слово «ухо».', cars:[['أ','u'],['ذ','u'],['ن','u']], word:true },
-        { say:'Собери слово «книги».', cars:[['ك','u'],['ت','u'],['ب','u']], word:true },
-      ], done:'Ма ша Аллах! Слова готовы!' },
-      { t:'tapone', rounds:[
-        { say:'Найди слово «книги». Буквы одинаковые, а огласовки разные!', opts:[['%كَتَبَ'],['%كُتُبُ']], a:1 },
-        { say:'А теперь найди слово «написал».', opts:[['%كُتُبُ'],['%كَتَبَ']], a:1 },
-      ]},
-      { t:'readaloud', say:'Прочитай вслух слова. Нажми на кнопку и читай.', items:['أُذُنُ','كُتُبُ','رُسُلُ'], done:'Ма ша Аллах! Учитель послушает твоё чтение.' },
-    ]},
-
-    { id:'TJ5L4', tag:'Урок 4', icon:'%خَلَقَ', name:'Читаем разные слова', bg:'gift', steps:[
-      { t:'story', house:'none', bg:'gift', beats:[
-        { line:'Смотри на огласовки и читай смело!' },
-        { who:'خَلَقَ', lips:'a', line:'Это слово «сотворил». Аллах сотворил всё!' },
-      ]},
-      { t:'train', say:'Поезд-слово!', marks:['a','i','u'], rounds:[
-        { say:'Собери слово «сотворил».', cars:[['خ','a'],['ل','a'],['ق','a']], word:true },
-        { say:'Собери слово «услышал».', cars:[['س','a'],['م','i'],['ع','a']], word:true },
-      ], done:'Ма ша Аллах! Слова готовы!' },
-      { t:'memory', say:'Найди одинаковые слова!', letters:[['خَلَقَ','сотворил'],['سَمِعَ','услышал'],['أُذُنُ','ухо'],['كُتُبُ','книги']], done:'Ма ша Аллах! Все пары найдены.' },
-      { t:'readaloud', say:'Прочитай вслух слова. Нажми на кнопку и читай.', items:['خَلَقَ','سَمِعَ','أُذُنُ','عَلِمَ','شَرِبَ','كُتُبُ'], done:'Ма ша Аллах! Учитель послушает твоё чтение.' },
-    ]},
-
-    { id:'TJ5L5', tag:'Урок 5', icon:'%بٌ', name:'Танвин: знакомство', bg:'sky', steps:[
-      { t:'story', house:'none', bg:'sky', beats:[
-        { line:'Иногда огласовка удваивается. Это танвин!' },
-        { who:'بً', lips:'a', line:'Две палочки сверху — танвин фатха. Ротик приоткрыт, а в конце тихонько звучит ن.' },
-        { who:'بٍ', lips:'i', line:'Две палочки снизу — танвин кясра. Улыбнись, и в конце звучит ن.' },
-        { who:'بٌ', lips:'u', line:'Две запятые сверху — танвин дамма. Губки трубочкой, и в конце звучит ن.' },
-      ]},
-      { t:'tapone', rounds:[
-        { say:'Где танвин — две палочки сверху?', opts:[['%بَ'],['%بً']], a:1 },
-        { say:'Где танвин дамма — две запятые?', opts:[['%بُ'],['%بٌ'],['%بٍ']], a:1 },
-      ]},
-      { t:'sortkid', say:'Одна огласовка или танвин? Разложи слоги.', bins:[ {id:'one',pic:'%بَ',label:'Одна огласовка'}, {id:'two',pic:'%بً',label:'Танвин'} ],
-        items:[ ['%تَ','','one'], ['%تً','','two'], ['%نٍ','','two'], ['%نِ','','one'], ['%مُ','','one'], ['%مٌ','','two'] ] },
-      { t:'catch', say:'Лови в корзинку только ب с танвином дамма!', target:'بٌ', others:['بُ','بً','بٍ'], need:5, done:'Ма ша Аллах! Корзинка полная.' },
-    ]},
-
-    { id:'TJ5L6', tag:'Урок 6', icon:'%قَمَرٌ', name:'Танвин в словах', bg:'meadow', steps:[
-      { t:'story', house:'none', bg:'meadow', beats:[
-        { who:'قَمَرٌ', lips:'u', line:'ق и م с фатхой, а ر с танвином дамма. Это слово «луна». В конце тихонько звучит ن.' },
-        { who:'قَلَمٌ', lips:'u', line:'А это слово «ручка». Где здесь танвин? На последней букве!' },
-      ]},
-      { t:'train', say:'Поезд-слово!', marks:['a','un'], rounds:[
-        { say:'Собери слово «луна»: в конце — танвин дамма.', cars:[['ق','a'],['م','a'],['ر','un']], word:true },
-        { say:'Собери слово «гора».', cars:[['ج','a'],['ب','a'],['ل','un']], word:true },
-      ], done:'Ма ша Аллах! Слова готовы!' },
-      { t:'tapone', rounds:[
-        { say:'Найди слово «луна».', opts:[['%قَلَمٌ'],['%قَمَرٌ']], a:1 },
-        { say:'Найди слово «ручка».', opts:[['%قَلَمٌ'],['%جَبَلٌ']], a:0 },
-      ]},
-      { t:'readaloud', say:'Прочитай вслух слова с танвином. Нажми на кнопку и читай.', items:['قَمَرٌ','قَلَمٌ','جَبَلٌ','أَسَدٌ'], done:'Ма ша Аллах! Учитель послушает твоё чтение.' },
-    ]},
-
-    { id:'TJ5L7', tag:'Урок 7', icon:'@star2', name:'Закрепление', bg:'water', steps:[
-      { t:'story', house:'none', bg:'water', beats:[
-        { line:'Мы знаем фатху, кясру, дамму и танвин. Давай повторим всё вместе!' },
-      ]},
-      { t:'sortkid', say:'Какая огласовка? Разложи слоги.', bins:[ {id:'a',pic:'&a',label:'Фатха'}, {id:'i',pic:'&i',label:'Кясра'}, {id:'u',pic:'&u',label:'Дамма'} ],
-        items:[ ['%فَ','','a'], ['%زِ','','i'], ['%طُ','','u'], ['%صَ','','a'], ['%ظِ','','i'], ['%ثُ','','u'] ] },
-      { t:'train', say:'Поезд-слово!', marks:['a','un'], rounds:[
-        { say:'Собери слово «лев».', cars:[['أ','a'],['س','a'],['د','un']], word:true },
-        { say:'Собери слово «конь».', cars:[['ف','a'],['ر','a'],['س','un']], word:true },
-      ], done:'Ма ша Аллах! Слова готовы!' },
-      { t:'memory', say:'Найди одинаковые слова!', letters:[['أَسَدٌ','лев'],['قَمَرٌ','луна'],['جَبَلٌ','гора']], done:'Ма ша Аллах! Все пары найдены.' },
-    ]},
-
-    { id:'TJ5L8', tag:'Урок 8', icon:'@star2', name:'Экзамен', bg:'final', steps:[
-      { t:'story', house:'none', bg:'final', beats:[
-        { line:'Сегодня большой экзамен! Покажи, чему ты научился за год.' },
-        { line:'Не торопись и смотри на огласовки. У тебя всё получится, ин ша Аллах!' },
-      ]},
-      { t:'tapone', rounds:[
-        { say:'Где дамма?', opts:[['%سَ'],['%سُ'],['%سِ']], a:1 },
-        { say:'Где танвин?', opts:[['%مٌ'],['%مُ']], a:0 },
-        { say:'Найди слово «книги».', opts:[['%كَتَبَ'],['%كُتُبُ']], a:1 },
-      ]},
-      { t:'train', say:'Поезд-слово!', marks:['a','i','u'], rounds:[
-        { say:'Собери слово «сотворил».', cars:[['خ','a'],['ل','a'],['ق','a']], word:true },
-        { say:'Собери слово «ухо».', cars:[['أ','u'],['ذ','u'],['ن','u']], word:true },
-      ], done:'Ма ша Аллах! Слова готовы!' },
-      { t:'readaloud', say:'Прочитай вслух все слова для учителя. Нажми на кнопку и читай.', items:['كَتَبَ','عَلِمَ','أُذُنُ','قَمَرٌ','جَبَلٌ','سَمِعَ'], done:'Ма ша Аллах! Ты прошёл весь первый год таджвида. Пусть Аллах сделает тебя из людей Корана!' },
-    ]},
-  ]
-};
-
+/* 2–5 четверть — по ТЗ устазы, см. «ТАДЖВИД САДИКА · 1 год, 2–5 четверть» ниже (15.12) */
 /* ============== САДИК 2 · ТАДЖВИД · 1 четверть: тянем звук (мадд) ============== */
 CONTENT['s2-tajweed-1'] = {
   title:'Тянем звук', ar:'الْمَدُّ',
@@ -8455,9 +8018,9 @@ function viewCode(){
   </section></main>`;
 }
 function submitEmail(email){
-  email = email.trim().toLowerCase();
+  email = cleanEmail(email);
   S.loginEmail = email; S.loginErr=''; S.codeErr=''; S.attempts=0;
-  if(!EMAIL_RE.test(email)){ S.loginErr='Проверьте почту: похоже, в ней ошибка.'; render(); return; }
+  if(!EMAIL_RE.test(email)){ S.loginErr='Проверьте почту: в ней лишний знак или русская буква. Лучше сотрите и наберите заново.'; render(); return; }
   if(LIVE) return liveSendCode(email);
   const u = DB.users.find(x => x.email.toLowerCase()===email);
   if(!u || !u.active){ S.loginErr='Доступ закрыт. Этой почты нет в журнале школы. Обратитесь к администратору AL-HUSNA.'; render(); return; }
@@ -8610,7 +8173,7 @@ function runStep(){
   drawSteps(); stepProg(0);
   const st=curLevel().steps[S.level.step];
   const root=freshBody(); try{ root.style.setProperty('--sk-h', JSON.stringify(st.label||STEP_LABEL[st.t]||'Задание')); }catch(_){}
-  window.TJ_QUIET = /^TJ1L/.test(curLevel().id||''); { const lb=document.getElementById('lbody'); if(lb) lb.classList.toggle('tjv', /^TJ/.test(curLevel().id||'')); }   /* 10.12 (Меля): в таджвиде садика пока без озвучки букв и без похвалы */
+  window.TJ_QUIET = /^TJ[1-5]L/.test(curLevel().id||''); { const lb=document.getElementById('lbody'); if(lb) lb.classList.toggle('tjv', /^TJ/.test(curLevel().id||'')); }   /* 10.12 (Меля): в таджвиде садика пока без озвучки букв и без похвалы */
   STEPS[st.t](root, st, nextStep);
 }
 function nextStep(){
@@ -9502,7 +9065,7 @@ const LET_COL = {
   'ص':['#FFD9EC','#C84E8C'], 'س':['#FFE4F2','#E077B0'], 'ز':['#FFF3C9','#E6BE2A'], 'ظ':['#F9D9D9','#C2464B'], 'ذ':['#FFE9E0','#E5865F'], 'ث':['#FFF0E3','#E8A169'],
   'ف':['#EDE3FF','#8A63D2'], 'و':['#E3E7FF','#5C6FD6'], 'ب':['#F1E0FF','#A35AD1'], 'م':['#FFE0FA','#C257B8'], 'ا':['#FFF1C9','#E0A53A'], 'أ':['#CFF3EE','#2BA59E'], 'إ':['#CFF3EE','#2BA59E'],
 };
-const baseLet = s => (String(s).match(/[ء-ي]/)||[''])[0];
+const baseLet = s => (String(s).match(/[ء-غف-ي]/)||[''])[0];
 const letVars = s => { const c = LET_COL[baseLet(s)]; return c ? `--c1:${c[0]};--c2:${c[1]}` : ''; };
 const arBase = l => String(l).replace(/[\u064B-\u0652\u0670\u0640]/g,'').length;
 const letTile = (l, cls='') => `<span class="k-let ${cls}${arBase(l)>=2?' wide':''}" lang="ar" style="${letVars(l)}">${l}</span>`;
@@ -9898,7 +9461,7 @@ function kArch(root, s, next){
   const draw = ()=>{ const r=s.rounds[k]; busy=false; pull=null;
     const tg = shuffle(r.opts).map((l,i)=>({l, y:90+i*95, sp:.45+i*.12, ph:i*1.7, x0:0}));
     root.innerHTML = kAsk(r.say) + `<div class="k-card k-arch"><svg viewBox="0 0 ${W} ${Hh}" id="arc" aria-label="Тир">
-      <g id="tgs">${tg.map((t,i)=>`<g class="tg" data-l="${t.l}" data-i="${i}"><circle r="38" fill="#FFFDF7" stroke="#E0A53A" stroke-width="6"/><circle r="27" fill="#7FC9C4"/><circle r="17" fill="#FFFDF7"/><text y="16" text-anchor="middle" font-size="50" font-family="Amiri,'Noto Naskh Arabic',serif" fill="#14315C">${t.l}</text></g>`).join('')}</g>
+      <g id="tgs">${tg.map((t,i)=>`<g class="tg" data-l="${t.l}" data-i="${i}"><circle r="38" fill="#FFFDF7" stroke="#E0A53A" stroke-width="6"/><circle r="27" fill="#7FC9C4"/><circle r="17" fill="#FFFDF7"/>${arBase(t.l)>1?'<rect x="-50" y="-31" width="100" height="62" rx="28" fill="#FFFDF7" stroke="#E0A53A" stroke-width="5"/>':''}<text y="${arBase(t.l)>1?11:16}" text-anchor="middle" font-size="${arBase(t.l)>1?36:50}" font-family="Amiri,'Noto Naskh Arabic',serif" fill="#14315C">${t.l}</text></g>`).join('')}</g>
       <line id="aim" x1="${BOW.x}" y1="${BOW.y}" x2="${BOW.x}" y2="${BOW.y}" stroke="#E0A53A" stroke-width="3" stroke-dasharray="4 8" opacity="0"/>
       <g id="arrow" transform="translate(${BOW.x} ${BOW.y})"><line x1="0" y1="0" x2="0" y2="-54" stroke="#8A5A2B" stroke-width="5" stroke-linecap="round"/><path d="M0 -66 L-9 -50 L9 -50Z" fill="#7C8EA3"/><path d="M-7 4 L0 -8 L7 4" fill="#E06B5E"/></g>
       <g id="bow" transform="translate(${BOW.x} ${BOW.y})"><path d="M-70 -6 Q0 -78 70 -6" fill="none" stroke="#B9783A" stroke-width="10" stroke-linecap="round"/><path id="str" d="M-70 -6 L0 -6 L70 -6" fill="none" stroke="#FFFDF7" stroke-width="3"/></g>
@@ -12140,7 +11703,33 @@ const TJN = { 'ء':'Хамза','ه':'Ха','ع':'Айн','ح':'Ха','غ':'Го
   'ط':'То','د':'Даль','ت':'Та','ص':'Сод','س':'Син','ز':'Зай','ظ':'Зо','ذ':'Заль','ث':'Са','ف':'Фа','و':'Вав','ب':'Ба','م':'Мим' };
 const TJ_NOJOIN = new Set(['ء','ر','ز','د','ذ','و','ا']);
 const tjN = l => l;   /* 10.12 (Меля): названия букв русскими буквами нигде не пишем — только сама буква; голос произносит её запись */
-const tjL = (l, cls='') => `<span class="tj-l ${cls}" style="${letVars(l)}" lang="ar">${l}</span>`;
+/* ===== 15.12: объёмные буквы — рисуются в браузере: утолщаем знак шрифта, строим «выпуклость» и освещаем, как буквы имени в кабинете.
+   Картинки не нужны: так рисуется любая буква, слог и слово. Пока шрифт не загрузился — обычный текст. ===== */
+const TJP3 = { m:new Map(), ok:false };
+function tjFontReady(){ if(TJP3.ok) return true; try{ TJP3.ok = document.fonts.check('bold 160px Amiri','بَ') && [...document.fonts].some(f=>/Amiri/.test(f.family) && f.status==='loaded'); }catch(_){ TJP3.ok=false; }
+  if(!TJP3.ok && !TJP3.w && (TJP3.n=(TJP3.n||0)+1)<30){ TJP3.w=1; const again=()=>{ TJP3.w=0; if(tjFontReady()) document.querySelectorAll('.tj-l[data-p3]:not(.im)').forEach(e=>{ const h=tjP3img(e.dataset.p3, e.dataset.c||''); if(h){ e.innerHTML=h; e.classList.add('im'); } }); };
+    try{ document.fonts.load('bold 160px Amiri','بَ').then(()=>setTimeout(again,250), ()=>setTimeout(again,2000)); }catch(_){} }
+  return TJP3.ok; }
+function tjP3img(t, col){ const c=col||(LET_COL[baseLet(t)]||['','#E0A53A'])[1], key=t+c; let r=TJP3.m.get(key);
+  if(!r){ const F=160, cv=document.createElement('canvas'); let g=cv.getContext('2d'); const font='bold '+F+'px Amiri'; g.font=font; const W0=Math.ceil(g.measureText(t).width+120), H0=420; cv.width=W0; cv.height=H0; g=cv.getContext('2d',{willReadFrequently:true});
+    g.font=font; g.textAlign='center'; g.textBaseline='alphabetic'; g.lineJoin='round'; g.lineCap='round'; g.lineWidth=4; g.fillText(t,W0/2,240); g.strokeText(t,W0/2,240);
+    const d=g.getImageData(0,0,W0,H0).data; let x0=W0,y0=H0,x1=0,y1=0; for(let y=0;y<H0;y++) for(let x=0;x<W0;x++) if(d[(y*W0+x)*4+3]>30){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
+    if(x1<=x0) return ''; const P=10; x0-=P; y0-=P; const W=x1-x0+P, H=y1-y0+P+6; const a=new Float32Array(W*H);
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const X=x+x0,Y=y+y0; if(X>=0&&Y>=0&&X<W0&&Y<H0) a[y*W+x]=d[(Y*W0+X)*4+3]/255; }
+    const blur=(src,r)=>{ let s=src; for(let p=0;p<2;p++){ const o=new Float32Array(W*H), n=2*r+1; for(let y=0;y<H;y++){ let q=0; for(let x=-r;x<=r;x++) q+=s[y*W+Math.max(0,Math.min(W-1,x))]; for(let x=0;x<W;x++){ o[y*W+x]=q/n; q+=s[y*W+Math.min(W-1,x+r+1)]-s[y*W+Math.max(0,x-r)]; } }
+        const v=new Float32Array(W*H); for(let x=0;x<W;x++){ let q=0; for(let y=-r;y<=r;y++) q+=o[Math.max(0,Math.min(H-1,y))*W+x]; for(let y=0;y<H;y++){ v[y*W+x]=q/n; q+=o[Math.min(H-1,y+r+1)*W+x]-o[Math.max(0,y-r)*W+x]; } } s=v; } return s; };
+    const b1=blur(a,3), b2=blur(a,6), h=new Float32Array(W*H); for(let i=0;i<h.length;i++) h[i]=a[i]*Math.sqrt(Math.max(0,.45*b1[i]+.55*b2[i])); const hs=blur(h,2);
+    const n=parseInt(c.slice(1),16), C=[n>>16,(n>>8)&255,n&255].map(v=>v+(255-v)*.16); const o=document.createElement('canvas'); o.width=W; o.height=H; const og=o.getContext('2d'), im=og.createImageData(W,H);
+    for(let y=1;y<H-1;y++) for(let x=1;x<W-1;x++){ const i=y*W+x; if(a[i]<.01) continue; let nx=(hs[i-1]-hs[i+1])*15, ny=(hs[i-W]-hs[i+W])*15; const l=1/Math.sqrt(nx*nx+ny*ny+1); nx*=l; ny*=l; const nz=l;
+      const df=Math.max(0,-.36*nx-.62*ny+.70*nz), sp=Math.pow(Math.max(0,-.24*nx-.42*ny+.875*nz),26)*Math.min(1,Math.hypot(nx,ny)*2.2); const k=.60+.56*df;
+      for(let q=0;q<3;q++) im.data[i*4+q]=Math.min(255,C[q]*k+sp*150); im.data[i*4+3]=a[i]*255; }
+    og.putImageData(im,0,0); r={ u:o.toDataURL(), h:H/F }; TJP3.m.set(key,r); }
+  const n=arBase(t), k=n>=3?.74:n===2?.86:1; return `<img class="tjp3" alt="" draggable="false" src="${r.u}" style="height:${(r.h*k).toFixed(3)}em">`; }
+const tjL = (l, cls='', col='') => { const im=tjFontReady()?tjP3img(l,col):''; return `<span class="tj-l ${cls}${im?' im':''}${arBase(l)>1?' wd':HARAKAT_RE.test(l)?' hr':''}" data-p3="${l}"${col?` data-c="${col}"`:''} style="${letVars(l)}" lang="ar" role="img" aria-label="${l}">${im||l}</span>`; };
+const TJ_LANTERN = `<svg viewBox="0 0 104 166" aria-hidden="true"><defs><linearGradient id="lnA" x1="0" x2="1"><stop offset="0" stop-color="#FFD98C"/><stop offset=".5" stop-color="#F2B64E"/><stop offset="1" stop-color="#D8922F"/></linearGradient><radialGradient id="lnG" cx=".5" cy=".5" r=".62"><stop offset="0" stop-color="#FFFBE6"/><stop offset=".6" stop-color="#FFE48F"/><stop offset="1" stop-color="#FFC545"/></radialGradient><linearGradient id="lnB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6E3F8"/></linearGradient></defs>
+  <path d="M52 0v22" stroke="#B98A3A" stroke-width="4" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="52" cy="25" r="6" fill="none" stroke="url(#lnA)" stroke-width="4"/><path d="M52 30c10 4 26 12 30 24H22c4-12 20-20 30-24z" fill="url(#lnA)"/><rect x="16" y="52" width="72" height="9" rx="4.5" fill="url(#lnA)"/>
+  <path d="M20 61h64l6 36-8 36H22l-8-36z" fill="url(#lnB)"/><path class="gl" d="M20 61h64l6 36-8 36H22l-8-36z" fill="url(#lnG)"/><path d="M20 61h64l6 36-8 36H22l-8-36z" fill="none" stroke="url(#lnA)" stroke-width="5" stroke-linejoin="round"/><path d="M26 68l-5 28 6 24" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/>
+  <rect x="18" y="131" width="68" height="9" rx="4.5" fill="url(#lnA)"/><path d="M34 140h36l-10 12H44z" fill="url(#lnA)"/><circle cx="52" cy="157" r="5" fill="url(#lnA)"/></svg>`;
 const TJ_OK = () => kPraise();
 /* голос + минимальное время на экране: без записи фраза не должна «мелькать» */
 function tjSay(text, cb, min){ const words=String(Array.isArray(text)?text.join(' '):text).split(/\s+/).length; const need=Math.max(min||0, 700+words*380);
@@ -12334,7 +11923,7 @@ function tjBalloons(root, r, isBusy){
     const c=COLS[Math.floor(Math.random()*COLS.length)], sz=0.85+Math.random()*0.3;
     let x; for(let t=0;t<8;t++){ x=8+Math.random()*84; if(!list.some(o=>Math.abs(o.x-x)<13 && o.y>H-260)) break; }
     const b=document.createElement('button'); b.className='tj-bal'; b.dataset.l=l;
-    b.style.cssText=`left:${x}%;--b1:${c[0]};--b2:${c[1]};--b3:${c[2]};--s:${sz}`; b.innerHTML=tjL(l)+'<i></i>';
+    b.style.cssText=`left:${x}%;--b1:${c[0]};--b2:${c[1]};--b3:${c[2]};--s:${sz}`; b.innerHTML=tjL(l,'',c[2])+'<i></i>';
     sky.appendChild(b); const o={b,l,x,y:y0==null?H+10:y0,v:(38+Math.random()*26)*(W<500?0.8:1),w:Math.random()*6.28}; list.push(o); return o; };
   const frame=now=>{ if(stopped||!alive()) return; const dt=Math.min(60,now-last)/1000; last=now; const H=sky.clientHeight;
     if(!isBusy()){ spawnT-=dt; if(spawnT<=0 && list.length<8){ add(); spawnT=0.9+Math.random()*0.6; } }
@@ -12344,7 +11933,7 @@ function tjBalloons(root, r, isBusy){
     raf=requestAnimationFrame(frame); };
   /* сразу несколько шариков уже в небе, среди них нужный */
   const H0=sky.clientHeight||340; [0.15,0.45,0.75,0.3,0.6].forEach(f=>add(H0*f));
-  if(!list.some(o=>o.l===r.a)) list[1].b.dataset.l=r.a, list[1].l=r.a, list[1].b.innerHTML=tjL(r.a)+'<i></i>';
+  if(!list.some(o=>o.l===r.a)) list[1].b.dataset.l=r.a, list[1].l=r.a, list[1].b.innerHTML=tjL(r.a,'','#7A2140')+'<i></i>';
   raf=requestAnimationFrame(frame);
   root._balStop=()=>{ stopped=true; cancelAnimationFrame(raf); root._balStop=null; };
 }
@@ -12354,14 +11943,14 @@ function tjPick(root, s, next){
   let k=0, wrong=0, busy=false, timer=null; const alive=()=>document.body.contains(root); const R=s.rounds; const skin=s.skin||'cards'; const lit=[];
   const ask = r => r.say || ({stream:'Наступи на камушек с буквой ', cards:'Нажми на букву ', balloons:'Лопни шарик с буквой ', lanterns:'Зажги фонарик с буквой ', windows:'Нажми на букву '}[skin]||'')+(skin==='yn'?'Это '+tjN(r.a)+'?':tjN(r.a)) + (skin==='windows'?', когда она выглянет':'');
   const draw=()=>{ clearInterval(timer); if(root._balStop) root._balStop(); if(!alive()) return; const r=R[k]; wrong=0; busy=false; const cnt = R.length>1 ? tjCnt(R.length,k) : '';
-    if(skin==='lanterns'){ root.innerHTML = kAsk(ask(r)) + `<div class="k-card tj-street">${s.lamps.map((l,i)=>`<button class="tj-lamp${lit.includes(i)?' lit':''}" data-l="${l}" data-i="${i}"><i></i>${tjL(l)}</button>`).join('')}</div>${cnt}<div id="tjf"></div>`; }
+    if(skin==='lanterns'){ root.innerHTML = kAsk(ask(r)) + `<div class="k-card tj-street">${s.lamps.map((l,i)=>`<button class="tj-lamp${lit.includes(i)?' lit':''}" data-l="${l}" data-i="${i}">${TJ_LANTERN}${tjL(l)}</button>`).join('')}</div>${cnt}<div id="tjf"></div>`; }
     else if(skin==='balloons'){ root.innerHTML = kAsk(ask(r)) + `<div class="k-card tj-sky"></div>${cnt}<div id="tjf"></div>`; tjBalloons(root, r, ()=>busy); }
     else if(skin==='windows'){ root.innerHTML = kAsk(ask(r)) + `<div class="k-card tj-house"><div class="tj-roof"></div><div class="tj-wins">${Array.from({length:6},(_,i)=>`<button class="tj-win" data-w="${i}"><span></span></button>`).join('')}</div></div>${cnt}<div id="tjf"></div>`;
       let tick=0; const peek=()=>{ if(!alive()||busy) return clearInterval(timer); $$('.tj-win',root).forEach(w=>{ w.classList.remove('up'); w.dataset.l=''; });
         const l = (tick%3===1) ? r.a : r.opts[Math.floor(Math.random()*r.opts.length)]; tick++;
         const w=$$('.tj-win',root)[Math.floor(Math.random()*6)]; w.dataset.l=l; w.querySelector('span').innerHTML=tjL(l); w.classList.add('up'); };
       setTimeout(peek,1200); timer=setInterval(peek, 2200); }
-    else if(skin==='stream'){ root.innerHTML = kAsk(ask(r)) + `<div class="k-card tj-stream"><div class="tjst-bank">${TJ_FOOT}</div><div class="tjst-water">${R.map((rr,i)=>i<k-2||i>k+2?'':`<div class="tjst-col${i===k?' cur':''}">${(rr._o=rr._o||shuffle(rr.opts)).map(l=>`<button class="tjst-stone${i<k&&l===rr.a?' step':''}" ${i===k?`data-l="${l}"`:'disabled'}>${tjL(l)}${i<k&&l===rr.a?`<i class="tjst-print">${TJ_FOOT}</i>`:''}</button>`).join('')}</div>`).join('')}</div><div class="tjst-bank r"></div></div>${cnt}<div id="tjf"></div>`; }
+    else if(skin==='stream'){ root.innerHTML = kAsk(ask(r)) + `<div class="k-card tj-stream"><div class="tjst-bank">${TJ_FOOT}</div><div class="tjst-water">${R.map((rr,i)=>i<k-2||i>k+2?'':`<div class="tjst-col${i===k?' cur':''}">${(rr._o=rr._o||shuffle(rr.opts)).map(l=>`<button class="tjst-stone${i<k&&l===rr.a?' step':''}" ${i===k?`data-l="${l}"`:'disabled'}>${tjL(l,'','#2F5DA8')}${i<k&&l===rr.a?`<i class="tjst-print">${TJ_FOOT}</i>`:''}</button>`).join('')}</div>`).join('')}</div><div class="tjst-bank r"></div></div>${cnt}<div id="tjf"></div>`; }
     else if(skin==='yn'){ root.innerHTML = kAsk(ask(r)) + `<div class="k-card tj-yn">${tjL(r.show,'xl')}</div><div class="k-yn-btns"><button class="k-yes" data-yn="1" aria-label="Да">${ICON.check}</button><button class="k-no" data-yn="0" aria-label="Нет">${ICON.x}</button></div>${cnt}<div id="tjf"></div>`; }
     else { const opts=shuffle(r.opts); root.innerHTML = kAsk(ask(r)) + `<div class="k-card tj-cards">${opts.map(l=>`<button class="tj-card" data-l="${l}">${tjL(l,'lg')}</button>`).join('')}</div>${cnt}<div id="tjf"></div>`; }
     say(ask(r)); tjHint(root, ()=> skin==='yn' ? $(r.show===r.a?'.k-yes':'.k-no',root) : $(`[data-l="${r.a}"]:not(.lit)`,root));
@@ -12623,6 +12212,324 @@ CONTENT['s1-tajweed-1'] = {
   ]
 };
 CONTENT['s1-tajweed-1'].levels.forEach(lv=>lv.steps.forEach(st=>{ st.label = st.label || TJ_LABEL(st); }));
+
+/* ===== 15.12: ТАДЖВИД САДИКА · 1 год, 2–5 четверть — игры раздела 4 и 5 ТЗ устазы =====
+   Пока без голоса: задание написано на экране. Когда устаза запишет буквы, говорим через say()/ar. */
+TJ_NOJOIN.add('أ'); TJ_NOJOIN.add('إ'); TJ_NOJOIN.add('آ');
+const HF='َ', HK='ِ', HD='ُ', TD='ٌ', TK='ٍ';
+const tjHarOf = t => (String(t).match(/[ً-ِ]/)||[''])[0];
+const tjHarName = h => ({[HF]:'Фатха',[HK]:'Кясра',[HD]:'Дамма',[TD]:'Танвин дамма',[TK]:'Танвин кясра'})[h]||'';
+const tjSplit = w => String(w).match(/[ء-ي][ً-ْ]*/g)||[];                       /* слоги отдельно: كَ تَ بَ */
+const tjParts = w => { const S0=tjSplit(w); return S0.map((p,i)=>(i&&!TJ_NOJOIN.has(S0[i-1][0])?'ـ':'')+p+(i<S0.length-1&&!TJ_NOJOIN.has(p[0])&&p[0]!=='ء'?'ـ':'')); };   /* как пишутся в слове: كَـ ـتَـ ـبَ */
+const tjUniq = a => [...new Set(a)];
+const tjPad = (a,n) => { const o=a.slice(); let i=0; while(o.length<n) o.push(a[i++%a.length]); return o.slice(0,n); };
+const tjHead = (root, ask, body, n, k) => { root.innerHTML = kAsk(ask) + `<div class="k-card tjx ${body[0]}">${body[1]}${n>1?tjCnt(n,k):''}</div><div id="tjf"></div>`; };
+const tjAlive = root => () => document.body.contains(root);
+/* значок огласовки: пунктирный кружок — место буквы, огласовка над ним или под ним */
+const tjHarSvg = (h, bare) => { const bar=(y,c)=>`<rect x="20" y="${y}" width="34" height="9" rx="4.5" fill="${c}" transform="rotate(-18 37 ${y+4.5})"/>`, dm=(x,y,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M20 10a7.5 6.5 0 1 0-7.5 6.5q7.5 0 7.5-6.5 1 13-17 17" fill="none" stroke="${c}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  const A='#E0527A', B='#3A92D6', D='#8A63D2'; const top=h===HF||h===HD||h===TD; const m=h===HF?bar(6,A):h===HK?bar(bare?6:66,B):h===HD?dm(24,bare?0:1,D,1.02):h===TD?dm(10,1,D,.95)+dm(38,1,D,.95):h===TK?bar(bare?1:60,B)+bar(bare?14:72,B):'';
+  return bare?`<svg viewBox="0 0 74 30" aria-hidden="true">${m}</svg>`:`<svg viewBox="0 0 74 84" aria-hidden="true"><circle cx="37" cy="${top?58:26}" r="21" fill="#fff" stroke="#C9BFE6" stroke-width="3" stroke-dasharray="6 6"/>${m}</svg>`; };
+const tjHarCard = h => `<span class="hc">${tjHarSvg(h)}<small>${tjHarName(h)}</small></span>`;
+/* слог «по частям»: буква + огласовка (пока нет голоса — вместо динамика) */
+const tjSpl = t => { const P=tjSplit(t); return `<span class="tj-spl">${P.length>1?P.map(p=>tjL(p)).join(''):tjL(P[0][0])+'<i style="font-style:normal">+</i>'+tjHarSvg(tjHarOf(t))}</span>`; };
+
+/* перетаскивание + простое нажатие: cb(элемент под пальцем, двигали ли) */
+function tjGrab(el, cb, can){ let st=null, mv=false, q=null;
+  el.addEventListener('pointerdown', e=>{ if(el.disabled || (can && !can())) return; st=[e.clientX,e.clientY]; mv=false; try{ el.setPointerCapture(e.pointerId); }catch(_){} });
+  el.addEventListener('pointermove', e=>{ if(!st) return; const p=[e.clientX-st[0],e.clientY-st[1]]; if(Math.abs(p[0])+Math.abs(p[1])>8){ mv=true; el.classList.add('drag'); } if(!mv) return; const was=q; q=p; if(!was) requestAnimationFrame(()=>{ if(st&&q) el.style.transform=`translate3d(${q[0]}px,${q[1]}px,0)`; q=null; }); });
+  const up=e=>{ if(!st) return; st=null; q=null; el.classList.remove('drag'); let u=null; if(mv && e.type==='pointerup'){ el.style.visibility='hidden'; u=document.elementFromPoint(e.clientX,e.clientY); el.style.visibility=''; } el.style.transform=''; if(e.type==='pointerup') cb(u, mv); };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); }
+const tjBad = (root, el, n, sel) => { S.level.mistakes++; el && shakeEl(el); if(n>=3 && sel){ const t=typeof sel==='function'?sel():$(sel,root); if(t){ t.classList.add('tj-hint'); pointAt(t,300); } } };
+
+/* 4.21 Сортировка по домикам. boards:[{h:[{r:'крыша',k}], c:[[текст,k]…]}] */
+function tjSort(root, s, next){ let b=0, put=0, all=0, wrong=0, sel=null; const alive=tjAlive(root), tot=s.boards.reduce((a,x)=>a+x.c.length,0);
+  const say0=s.say||'Отнеси каждую букву в её домик';
+  const draw=()=>{ const B=s.boards[b]; put=0; sel=null; tjHead(root, say0, ['', `<div class="tjo-hs">${B.h.map(h=>`<div class="tjo-h" data-k="${h.k}"><div class="rf">${h.r.startsWith('<')?h.r:tjL(h.r)}</div><div class="bd"></div>${h.n?`<small>${h.n}</small>`:''}</div>`).join('')}</div>
+      <div class="tjx-row">${shuffle(B.c).map(c=>`<button class="tjg" data-k="${c[1]}" data-t="${c[0]}">${tjL(c[0])}</button>`).join('')}</div>`], tot, all); say(say0);
+    $$('.tjg',root).forEach(el=>tjGrab(el,(u,mv)=>{ if(mv){ const h=u&&u.closest&&u.closest('.tjo-h'); if(h) go(el,h); } else { $$('.tjg.sel',root).forEach(x=>x.classList.remove('sel')); el.classList.add('sel'); sel=el; } }, ()=>!el.classList.contains('gone')));
+    $$('.tjo-h',root).forEach(h=>h.addEventListener('click',()=>{ if(sel) go(sel,h); }));
+    tjHint(root, ()=>sel?$(`.tjo-h[data-k="${sel.dataset.k}"]`,root):$('.tjg:not(.gone)',root)); };
+  const go=(el,h)=>{ if(el.classList.contains('gone')) return; if(el.dataset.k!==h.dataset.k){ wrong++; return tjBad(root, el, wrong, `.tjo-h[data-k="${el.dataset.k}"]`); }
+    wrong=0; sel=null; el.classList.add('gone'); el.classList.remove('sel'); $('.bd',h).insertAdjacentHTML('beforeend', tjL(el.dataset.t,'pop')); put++; all++; const d=$$('.tj-cnt i',root)[all-1]; d&&d.classList.add('on'); stepProg(all/tot); say(TJ_OK());
+    if(put===s.boards[b].c.length) setTimeout(()=>{ if(!alive()) return; b++; b<s.boards.length?draw():tjDone(root,s,next); }, 1100); };
+  kBind(root, ()=>say0, ()=>{}); draw(); }
+
+/* 4.17 Лабиринт: rounds:[{a, others}] — ведём шарик по клеткам с нужной буквой */
+function tjMaze(root, s, next){ let k=0; const N=5, alive=tjAlive(root); const ask=()=>'Проведи шарик к выходу. Иди только по '+(arBase(s.rounds[k].a)>1?'слову ':tjHarOf(s.rounds[k].a)?'слогу ':'букве ')+s.rounds[k].a;
+  const draw=()=>{ const r=s.rounds[k]; let x=N-1,y=0; const path=[[x,y]]; let last=''; while(x>0||y<N-1){ const d = x===0?'d':y===N-1?'l':(last&&Math.random()<.35?last:Math.random()<.5?'d':'l'); last=d; d==='d'?y++:x--; path.push([x,y]); }
+    const on=new Set(path.map(p=>p.join())); const cells=[]; for(let j=0;j<N;j++) for(let i=0;i<N;i++){ const q=i+','+j; cells.push(`<div class="tjz-c${q===path[0].join()?' bgn on':q===path[path.length-1].join()?' fin':''}" data-q="${q}" data-l="${on.has(q)?1:0}">${tjL(on.has(q)?r.a:pick(r.others))}</div>`); }
+    tjHead(root, ask(), ['', `<div class="tjz">${cells.join('')}</div>`], s.rounds.length, k); say(ask());
+    const G=$('.tjz',root), ball=document.createElement('i'); ball.className='tjz-b'; const at=q=>$(`.tjz-c[data-q="${q}"]`,root); let i=0, on2=false, busy=false, lastBad='', wrong=0; at(path[0].join()).appendChild(ball);
+    const tryQ=c=>{ if(busy||!c) return; const [cx,cy]=c.dataset.q.split(',').map(Number), [px,py]=path[i]; if(Math.abs(cx-px)+Math.abs(cy-py)!==1) return;
+      if(i+1<path.length && path[i+1].join()===c.dataset.q){ i++; lastBad=''; c.classList.add('on'); c.appendChild(ball); stepProg((k+i/path.length)/s.rounds.length); if(i===path.length-1){ busy=true; say(TJ_OK()); setTimeout(()=>{ if(!alive()) return; k++; if(k<s.rounds.length) draw(); else { k--; tjDone(root,s,next); } }, 1100); } }
+      else if(c.dataset.l==='0' && lastBad!==c.dataset.q){ lastBad=c.dataset.q; wrong++; tjBad(root, c, wrong, ()=>at(path[i+1].join())); } };
+    const ev=e=>{ const u=document.elementFromPoint(e.clientX,e.clientY); tryQ(u&&u.closest&&u.closest('.tjz-c')); };
+    G.addEventListener('pointerdown', e=>{ on2=true; ev(e); }); G.addEventListener('pointermove', e=>{ if(on2) ev(e); }); ['pointerup','pointercancel','pointerleave'].forEach(t=>G.addEventListener(t,()=>{ on2=false; }));
+    tjHint(root, ()=>busy?null:at(path[Math.min(i+1,path.length-1)].join())); };
+  kBind(root, ask, ()=>{}); draw(); }
+
+/* 4.18 Строим дом: seq — какие кирпичики класть (9 мест, три ряда снизу вверх) */
+function tjBuild(root, s, next){ let k=0, wrong=0; const alive=tjAlive(root), n=s.seq.length; const ask=()=>'Клади в стену только кирпичики с буквой '+s.seq[Math.min(k,n-1)];
+  const R=Math.ceil(n/3), cellOf=i=>(R-1-Math.floor(i/3))*3+i%3;
+  root.innerHTML = kAsk(ask()) + `<div class="k-card tjx"><div class="tjd"><div class="tjd-rf"></div><div class="tjd-w">${Array.from({length:R*3},(_,i)=>`<div class="tjd-s" data-i="${i}"></div>`).join('')}</div><div class="tjd-door"></div></div><div class="tjx-row" id="tjbr"></div></div><div id="tjf"></div>`;
+  const pile=()=>{ const a=s.seq[k]; $('.k-ask p',root).innerHTML=mix(ask()); $$('.tjd-s',root).forEach(x=>x.classList.toggle('cur', +x.dataset.i===cellOf(k))); const o=shuffle([a,a,...shuffle(s.pool.filter(x=>x!==a)).slice(0,3)]);
+    $('#tjbr',root).innerHTML=o.map(l=>`<button class="tjg tj-brick" data-l="${l}">${tjL(l)}</button>`).join(''); $$('.tjg',root).forEach(el=>tjGrab(el,(u,mv)=>{ if(mv && !(u&&u.closest&&u.closest('.tjd'))) return; put(el); })); };
+  const put=el=>{ if(k>=n) return; if(el.dataset.l!==s.seq[k]){ wrong++; return tjBad(root, el, wrong, `.tjg[data-l="${s.seq[k]}"]`); } wrong=0; const c=$(`.tjd-s[data-i="${cellOf(k)}"]`,root); c.className='tjd-s ok pop'; c.innerHTML=tjL(s.seq[k]); k++; stepProg(k/n); say(TJ_OK());
+    if(k<n) pile(); else { $('#tjbr',root).innerHTML=''; $('.tjd',root).classList.add('done'); setTimeout(()=>alive()&&tjDone(root,s,next), 1900); } };
+  kBind(root, ask, ()=>{}); say(ask()); pile(); tjHint(root, ()=>k<n?$(`.tjg[data-l="${s.seq[k]}"]`,root):null); }
+
+/* 4.20 Чего не хватает? rounds:[{row:[…], i, opts}] или {word} — в слове пропал слог */
+function tjMiss(root, s, next){ let k=0, wrong=0, hid=false, busy=false; const alive=tjAlive(root); const ask=()=>!hid?'Посмотри и запомни':s.word?'Какой слог пропал?':'Какой буквы не хватает?';
+  const draw=()=>{ const r=s.rounds[k]; hid=false; busy=false; wrong=0; const my=k; const paint=()=>tjHead(root, ask(), ['tj-miss', `<div class="tjx-row r1">${r.row.map((l,i)=>hid&&i===r.i?'<span class="q">?</span>':tjL(l)).join('')}</div><div class="tjx-row" style="min-height:96px">${hid?shuffle(r.opts).map(l=>`<button class="tjn" data-l="${l}">${tjL(l)}</button>`).join(''):''}</div>`], s.rounds.length, k);
+    paint(); say(ask()); setTimeout(()=>{ if(!alive()||k!==my) return; hid=true; paint(); say(ask()); }, 3200); };
+  kBind(root, ask, e=>{ const b=e.target.closest('.tjn'); if(!b||busy||!hid) return; const r=s.rounds[k]; if(b.dataset.l!==r.row[r.i]){ wrong++; return tjBad(root,b,wrong,`.tjn[data-l="${r.row[r.i]}"]`); }
+    busy=true; b.classList.add('ok'); $('.q',root).outerHTML=tjL(r.row[r.i],'pop'); stepProg((k+1)/s.rounds.length); say(TJ_OK()); setTimeout(()=>{ if(!alive()) return; k++; if(k<s.rounds.length) draw(); else { k--; tjDone(root,s,next); } },1300); });
+  draw(); tjHint(root, ()=>hid&&!busy?$(`.tjn[data-l="${s.rounds[k].row[s.rounds[k].i]}"]`,root):null); }
+
+/* 4.6 Найди пару — карточки рубашкой вверх; пара может быть «братиком» или слогом в другом виде. boards:[[[a,b,вид]…]] */
+function tjMem(root, s, next){ let b=0, all=0; const alive=tjAlive(root), tot=s.boards.reduce((a,x)=>a+x.length,0); const a0=s.say||'Открывай по две карточки и ищи пару';
+  const draw=()=>{ let open=[], lock=false, f=0; const B=s.boards[b]; const C=shuffle(B.flatMap((p,i)=>[{i,h:tjL(p[0])},{i,h:p[2]==='spl'?tjSpl(p[1]):tjL(p[1])}]));
+    tjHead(root, a0, ['', `<div class="tjm">${C.map((c,i)=>`<button class="tjm-c" data-n="${i}" aria-label="Карточка"><span>${c.h}</span></button>`).join('')}</div>`], tot, all); say(a0);
+    $$('.tjm-c',root).forEach(el=>el.addEventListener('click',()=>{ if(lock||el.classList.contains('on')) return; el.classList.add('on'); open.push(el); if(open.length<2) return; lock=true; const [x,y]=open; open=[];
+      if(C[x.dataset.n].i===C[y.dataset.n].i) setTimeout(()=>{ x.classList.add('ok'); y.classList.add('ok'); lock=false; f++; all++; const d=$$('.tj-cnt i',root)[all-1]; d&&d.classList.add('on'); stepProg(all/tot); say(TJ_OK()); if(f===B.length) setTimeout(()=>{ if(!alive()) return; b++; b<s.boards.length?draw():tjDone(root,s,next); },900); },350);
+      else { S.level.mistakes+=.5; setTimeout(()=>{ x.classList.remove('on'); y.classList.remove('on'); lock=false; },1300); } })); };
+  kBind(root, ()=>a0, ()=>{}); draw(); tjHint(root, '.tjm-c:not(.ok):not(.on)'); }
+
+/* 5.1 Знакомство с огласовкой: буква выходит вперёд, огласовка прилетает, слог готов */
+function tjHarIntro(root, s, next){ const alive=tjAlive(root); const nm=({[HF]:'Это фатха. Она садится на букву сверху, как шапочка',[HK]:'Это кясра. Она ложится под букву, как коврик',[HD]:'Это дамма. Она садится на букву сверху, как крючок'})[s.h]||'Это танвин: две одинаковые огласовки на одной букве';
+  const bot=h=>h===HK||h===TK; let k=0; root.innerHTML=kAsk(nm)+`<div class="k-card tjx"><div class="hi-stage"></div><div class="hi-eq"></div><p class="hi-rep"></p>${tjCnt(s.syl.length,0)}</div><div id="tjf"></div>`; say(nm);
+  const st=$('.hi-stage',root), eq=$('.hi-eq',root), rp=$('.hi-rep',root);
+  const step=()=>{ if(!alive()) return; if(k>=s.syl.length) return tjDone(root,s,next); const t=s.syl[k], h=tjHarOf(t), tan=h===TD||h===TK, one=h===TD?HD:HK, base=tan?t[0]+one:t[0];
+    $$('.tj-cnt i',root).forEach((d,i)=>d.classList.toggle('on',i<k)); st.innerHTML=`<div class="tji-big">${tjL(base)}</div>`; eq.innerHTML=''; rp.textContent='';
+    setTimeout(()=>{ if(!alive()) return; st.insertAdjacentHTML('beforeend',`<i class="hi-fly ${bot(h)?'b':'t'}">${tjHarSvg(tan?one:h,1)}</i>`);
+      setTimeout(()=>{ if(!alive()) return; st.innerHTML=`<div class="tji-big pulse">${tjL(t)}</div>`; eq.innerHTML=tjL(base)+'<span>+</span>'+tjHarSvg(tan?one:h)+'<span>=</span>'+tjL(t);
+        setTimeout(()=>{ if(!alive()) return; rp.textContent='Повторяй!'; k++; stepProg(k/s.syl.length); setTimeout(step, 2600); }, 900); }, 1500); }, 900); };
+  kBind(root, ()=>nm, ()=>{}); setTimeout(step, 1400); }
+
+/* 5.2 Шапочка, коврик, крючок. rounds:[слог], hs:[огласовки на выбор] */
+function tjHar(root, s, next){ let k=0, wrong=0, busy=false; const alive=tjAlive(root); const ask=()=>s.hs.length===1?({[HF]:'Надень на букву шапочку — фатху',[HK]:'Подстели под букву коврик — кясру',[HD]:'Повесь на букву крючок — дамму'})[s.hs[0]]:'Сделай слог '+s.rounds[Math.min(k,s.rounds.length-1)];
+  const draw=()=>{ const t=s.rounds[k], h=tjHarOf(t); busy=false; wrong=0; const c1=s.hs.length===1?(h===HK?'one-bot':'one-top'):''; tjHead(root, ask(), ['', `<div class="hp ${c1}"><div class="sl t" data-p="t"></div>${tjL(t[0])}<div class="sl b" data-p="b"></div></div><div class="tjx-row">${shuffle(s.hs).map(x=>`<button class="tjg" data-h="${x}">${tjHarCard(x)}</button>`).join('')}</div>`], s.rounds.length, k); say(ask());
+    $$('.tjg',root).forEach(el=>tjGrab(el,(u,mv)=>{ if(busy) return; const hp=u&&u.closest&&u.closest('.hp'); if(mv&&!hp) return; const sl=u&&u.closest&&u.closest('.sl'); const pos=x=>x===HK?'b':'t';
+      if(el.dataset.h!==h || (mv&&sl&&sl.dataset.p!==pos(h))){ wrong++; return tjBad(root,el,wrong,`.tjg[data-h="${h}"]`); }
+      busy=true; el.classList.add('gone'); const H=$('.hp',root); H.classList.add('full'); $('.tj-l',H).outerHTML=tjL(t,'pop'); say(TJ_OK()); stepProg((k+1)/s.rounds.length); setTimeout(()=>{ if(!alive()) return; k++; if(k<s.rounds.length) draw(); else tjDone(root,s,next); },1400); })); };
+  kBind(root, ask, ()=>{}); draw(); tjHint(root, ()=>busy||k>=s.rounds.length?null:$(`.tjg[data-h="${tjHarOf(s.rounds[k])}"]`,root)); }
+
+/* 5.3 Эхо и 5.4 Лесенка — ребёнок читает и записывает себя. Все задания игры — одна запись, учитель отмечает ошибки по слогам */
+function tjRec(root, s, next){ const I=s.items, alive=tjAlive(root); let k=0, rec=null, stream=null, chunks=[], state='idle', noMic=false, url=null, t0=0; const lad=s.mode==='ladder';
+  const a0=s.say||(lad?'Прочитай на ступеньке и запиши себя':s.mode==='self'?'Нажми на кнопку и запиши своё чтение учителю':'Нажми на зелёную кнопку, прочитай и нажми ещё раз');
+  const word=i=>{ const P=tjSplit(I[i]); return P.length<2?tjL(I[i],'big'):P.map(p=>tjL(p)).join('<span>+</span>')+'<span>=</span>'+tjL(I[i],'big'); };
+  root.innerHTML=kAsk(a0)+`<div class="k-card tjx">${lad?`<div class="tjl"><div class="tjl-star">★</div>${I.map((x,i)=>`<b data-i="${i}" style="--i:${i}">${tjL(x)}</b>`).join('')}</div>`:'<div class="tjr-w"></div>'}<button class="tjr-mic" aria-label="Запись">${MIC_SVG}</button><p class="tjr-t">Нажми и читай</p>${lad?'':tjCnt(I.length,0)}</div><div id="tjf"></div>`; say(a0);
+  const mic=$('.tjr-mic',root), tx=$('.tjr-t',root), show=()=>{ if(lad) $$('.tjl b',root).forEach((b,i)=>{ b.classList.toggle('on',i===k); b.classList.toggle('ok',i<k); }); else { $$('.tj-cnt i',root).forEach((d,i)=>d.classList.toggle('on',i<k)); if(k<I.length) $('.tjr-w',root).innerHTML=word(k); } };
+  const off=()=>{ try{ stream&&stream.getTracks().forEach(t=>t.stop()); }catch(_){} }; const iv=setInterval(()=>{ if(!alive()){ clearInterval(iv); try{ rec&&rec.state!=='inactive'&&rec.stop(); }catch(_){} off(); } },1000);
+  const fin=()=>{ state='end'; mic.hidden=true; show(); stepProg(1); if(noMic||!rec){ tx.textContent='Прочитай ещё раз маме или учителю.'; return tjDone(root,s,next); }
+    tx.textContent='Сохраняем…'; rec.onstop=async()=>{ off(); clearInterval(iv); const blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'}); url=URL.createObjectURL(blob);
+      const again=`<button class="btn btn-soft" data-hear>${ICON.play} Послушать себя</button>`;
+      const send=async()=>{ if(!LIVE||adminPrev()||S.viewAs){ tx.innerHTML=again+'<br>'+(LIVE?'Пробный просмотр: запись не отправлена.':'В демо запись не отправляется.'); return true; }
+        const me=actor(), lv=curLevel(), ext=/mp4/.test(blob.type)?'m4a':/ogg/.test(blob.type)?'ogg':'webm', path=`${me.id}/${lv.id}-${Date.now()}.${ext}`;
+        try{ await SB.upload('recordings',path,blob); await SB.req('/rest/v1/recordings',{method:'POST',body:{student_id:me.id,level_id:lv.id,class_id:me.classId,items:I,path},headers:{Prefer:'return=minimal'}}); tx.innerHTML=again+'<br>Запись у учителя.'; return true; }
+        catch(e){ tx.innerHTML=again+' <button class="btn btn-primary" data-resend>Отправить ещё раз</button><br>Не получилось отправить. Проверьте интернет.'; return false; } };
+      root._tjs=send; if(await send() && alive()) tjDone(root,s,next); else if(alive()) tjDone(root,Object.assign({},s,{auto:false}),next); };
+    try{ rec.stop(); }catch(_){ off(); tjDone(root,s,next); } };
+  const tap=async()=>{ if(state==='end'||state==='wait') return; if(state==='rec'){ if(Date.now()-t0<350) return; mic.classList.remove('rec'); if(rec&&rec.state==='recording') try{ rec.pause(); }catch(_){} k++; stepProg(k/I.length*.95); state='idle'; if(k>=I.length) return fin(); tx.textContent='Нажми и читай дальше'; return show(); }
+    if(!rec && !noMic){ state='wait'; if(navigator.mediaDevices&&window.MediaRecorder){ try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); if(!alive()) return off(); const type=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(t=>{ try{ return MediaRecorder.isTypeSupported(t); }catch(_){ return false; } })||''; rec=new MediaRecorder(stream,type?{mimeType:type}:undefined); rec.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); }; }catch(_){ noMic=true; rec=null; off(); } } else noMic=true; }
+    state='rec'; t0=Date.now(); hideHand(); mic.classList.add('rec'); tx.textContent=noMic?'Микрофон недоступен: прочитай вслух и нажми ещё раз':'Читай! Прочитаешь — нажми ещё раз'; if(rec) try{ rec.state==='paused'?rec.resume():rec.state==='inactive'&&rec.start(); }catch(_){} };
+  mic.addEventListener('click', tap); kBind(root, ()=>a0, e=>{ if(e.target.closest('[data-hear]')&&url){ try{ new Audio(url).play(); }catch(_){} } const r=e.target.closest('[data-resend]'); if(r&&root._tjs){ r.disabled=true; root._tjs(); } });
+  show(); tjHint(root, ()=>state==='idle'?mic:null); }
+
+/* 5.9 Одна буква — три наряда */
+function tjForms3(root, s, next){ const alive=tjAlive(root); const WH=['в начале слова','в середине слова','в конце слова']; const F=l=>[l+'ـ','ـ'+l+'ـ','ـ'+l]; const Q=s.letters.flatMap((l,li)=>shuffle([0,1,2]).map((w,j)=>({l,w,show:j===0}))); let k=0, wrong=0, busy=false, ph=0;
+  const ask=()=>{ const q=Q[Math.min(k,Q.length-1)]; return ph?'Смотри: у буквы '+q.l+' три наряда':'Найди букву '+q.l+', которая стоит '+WH[q.w]; };
+  const draw=()=>{ const q=Q[k]; busy=false; wrong=0; if(q.show && !q.seen){ q.seen=ph=1; tjHead(root, ask(), ['', `<div class="tjx-row" dir="rtl">${F(q.l).map((f,i)=>`<span class="tj3" data-i="${i}">${tjL(f)}<small>${WH[i]}</small></span>`).join('')}</div>`], Q.length, k); say(ask());
+      let i=0; const hl=()=>{ if(!alive()) return; $$('.tj3',root).forEach((e,j)=>e.classList.toggle('hl',j===i)); if(i++<3) setTimeout(hl,1500); else { ph=0; draw(); } }; return setTimeout(hl,500); }
+    const o=s.letters.find(x=>x!==q.l)||'م'; const opts=shuffle([...F(q.l).map((f,i)=>({f,ok:i===q.w})),{f:F(o)[q.w],ok:false}]); tjHead(root, ask(), ['', `<div class="tjx-row" dir="rtl">${opts.map(x=>`<button class="tj3" data-ok="${x.ok?1:0}">${tjL(x.f)}</button>`).join('')}</div>`], Q.length, k); say(ask()); };
+  kBind(root, ask, e=>{ const b=e.target.closest('button.tj3'); if(!b||busy) return; if(b.dataset.ok!=='1'){ wrong++; return tjBad(root,b,wrong,'.tj3[data-ok="1"]'); } busy=true; b.classList.add('ok'); say(TJ_OK()); stepProg((k+1)/Q.length); setTimeout(()=>{ if(!alive()) return; k++; k<Q.length?draw():tjDone(root,s,next); },1200); });
+  draw(); tjHint(root, ()=>ph||busy?null:$('.tj3[data-ok="1"]',root)); }
+
+const TJ_LOC = `<div class="tjt-loc"><svg viewBox="0 0 112 100" aria-hidden="true"><defs><linearGradient id="lcA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB27D"/><stop offset="1" stop-color="#F08552"/></linearGradient></defs><g transform="translate(112 0) scale(-1 1)"><circle cx="90" cy="12" r="9" fill="#fff" opacity=".9"/><circle cx="102" cy="6" r="6" fill="#fff" opacity=".8"/><rect x="76" y="20" width="16" height="22" rx="4" fill="#8A63D2"/><rect x="10" y="10" width="44" height="66" rx="10" fill="url(#lcA)"/><rect x="18" y="20" width="27" height="24" rx="7" fill="#DDF1FF"/><rect x="4" y="4" width="56" height="12" rx="6" fill="#E0527A"/><rect x="46" y="38" width="58" height="38" rx="16" fill="url(#lcA)"/><path d="M56 46h34" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/><g fill="#FFE39A" stroke="#7A6A9A" stroke-width="5"><circle cx="26" cy="84" r="12"/><circle cx="60" cy="86" r="10"/><circle cx="88" cy="86" r="10"/></g></g></svg></div>`;
+/* 5.5 Поезд слогов: trains:[[слово,слово,слово]…] */
+function tjTrain(root, s, next){ let t=0, w=0, i=0, ph='show', done=0; const alive=tjAlive(root), tot=s.trains.flat().length; const ask=()=>ph==='show'?'Смотри на вагончики и читай':ph==='word'?'Что получилось? Прочитай: '+s.trains[t][w]:'Нажимай на вагончики справа налево и читай';
+  const set=()=>{ $('.k-ask p',root).innerHTML=mix(ask()); say(ask()); };
+  const draw=()=>{ tjHead(root, ask(), ['clip', `<div class="tjt">${s.trains[t].map((x,j)=>`<div class="tjt-g" data-g="${j}">${j===0?TJ_LOC:''}${tjParts(x).map((p,n)=>`<button class="tjt-v" data-n="${n}">${tjL(p)}</button>`).join('')}</div>`).join('')}</div><div class="tjx-wd"></div>`], tot, done); run(); };
+  const V=()=>$$(`.tjt-g[data-g="${w}"] .tjt-v`,root);
+  const run=()=>{ ph='show'; i=0; set(); $$('.tjt-g',root).forEach((g,j)=>{ g.classList.toggle('cur',j===w); g.classList.toggle('ok',j<w); }); $('.tjx-wd',root).innerHTML=''; let q=0; const hl=()=>{ if(!alive()) return; V().forEach((v,j)=>v.classList.toggle('hl',j===q)); if(q++<V().length) return setTimeout(hl,1000); ph='word'; set(); $('.tjx-wd',root).innerHTML=tjL(s.trains[t][w],'pop'); setTimeout(()=>{ if(!alive()) return; ph='tap'; set(); },2200); }; setTimeout(hl,700); };
+  kBind(root, ask, e=>{ const v=e.target.closest('.tjt-v'); if(!v||ph!=='tap'||!v.closest('.tjt-g.cur')) return; const vs=V(); if(v!==vs[i]){ if(!v.classList.contains('ok')) tjBad(root,v,1); return; } v.classList.add('ok','hl'); setTimeout(()=>v.classList.remove('hl'),400); i++; if(i<vs.length) return;
+    ph='x'; done++; $$('.tj-cnt i',root).forEach((d,n)=>d.classList.toggle('on',n<done)); stepProg(done/tot); say(TJ_OK()); setTimeout(()=>{ if(!alive()) return; w++; if(w<s.trains[t].length) return run(); $('.tjt',root).classList.add('go'); setTimeout(()=>{ if(!alive()) return; t++; w=0; if(t<s.trains.length) draw(); else { t--; w=0; ph='show'; tjDone(root,s,next); } },1600); },900); });
+  draw(); tjHint(root, ()=>ph==='tap'?V()[i]:null); }
+
+/* 5.6 Вагончики · 5.7 Собери слово · 5.8 Бусы: ставим слоги справа налево. words, hs — какие огласовки уже прошли */
+function tjOrder(root, s, next){ let k=0, i=0, wrong=0, busy=false; const alive=tjAlive(root), sk=s.skin||'word'; const ask=()=>{ const w=s.words[Math.min(k,s.words.length-1)]; return sk==='cars'?'Прицепи вагончики по порядку: '+w:sk==='beads'?'Собери бусы: '+w:'Собери это слово из карточек'; };
+  const cards=w=>{ const P=tjSplit(w); if(sk==='word'){ const R=tjParts(w), all=[]; P.forEach((p,n)=>{ const l=p[0], hs=n===P.length-1&&/[ٌٍ]/.test(p)?[TD,TK,HD]:s.hs; const fm=TJ_NOJOIN.has(l)?[['',''],['ـ','']]:[['','ـ'],['ـ','ـ'],['ـ','']]; fm.forEach(f=>hs.forEach(h=>all.push(f[0]+l+h+f[1]))); }); return [R, shuffle([...R, ...shuffle(tjUniq(all).filter(x=>!R.includes(x))).slice(0,5)])]; }
+    const ex=tjUniq(P.flatMap(p=>s.hs.map(h=>p[0]+h)).concat(s.words.flatMap(tjSplit))).filter(x=>!P.includes(x)); return [P, shuffle([...P, ...shuffle(ex).slice(0,sk==='beads'?3:2)])]; };
+  const draw=()=>{ const w=s.words[k]; i=0; wrong=0; busy=false; const [R,C]=cards(w); const cls=sk==='beads'?'bead':''; const slots=R.map((_,n)=>sk==='cars'?`<span class="tjt-v" data-n="${n}"></span>`:`<span class="tj-slot" data-n="${n}"></span>`).join('');
+    tjHead(root, ask(), ['clip', `${sk==='word'?`<div class="tjx-wd">${tjL(w)}</div>`:''}<div class="tjdz ${sk==='cars'?'tjt':sk==='beads'?'tjbd':'tjx-row'}" ${sk==='word'?'dir="rtl"':''}>${sk==='cars'?`<div class="tjt-g cur">${TJ_LOC}${slots}</div>`:slots}</div><div class="tjx-row">${C.map(c=>`<button class="tjg ${cls}" data-l="${c}">${tjL(c)}</button>`).join('')}</div>`], s.words.length, k); say(ask());
+    if(sk==='word') setTimeout(()=>{ const x=$('.tjx-wd',root); x&&k<s.words.length&&x.classList.add('pale'); },2200); const cur=()=>$$('.tjdz [data-n]',root).forEach((x,n)=>x.classList.toggle('cur',n===i)); cur();
+    $$('.tjg',root).forEach(el=>tjGrab(el,(u,mv)=>{ if(busy||i>=R.length) return; if(mv&&!(u&&u.closest&&u.closest('.tjdz'))) return; if(el.dataset.l!==R[i]){ wrong++; return tjBad(root,el,wrong,()=>$$('.tjg:not(.gone)',root).find(x=>x.dataset.l===R[i])); }
+      wrong=0; el.classList.add('gone'); const sl=$(`.tjdz [data-n="${i}"]`,root); sl.innerHTML=tjL(R[i],'pop'); sl.classList.add('ok'); i++; cur(); if(i<R.length) return; busy=true; say(TJ_OK()); stepProg((k+1)/s.words.length);
+      const fin=()=>{ if(!alive()) return; k++; k<s.words.length?draw():tjDone(root,s,next); }; const wd=$('.tjx-wd',root); if(wd) wd.classList.remove('pale'); if(sk==='cars') $('.tjt',root).classList.add('go'); else if(sk==='beads') setTimeout(()=>{ const d=$('.tjdz',root); if(d) d.outerHTML='<div class="tjx-end">'+tjL(w)+'</div>'; },600); setTimeout(fin, 1700); }, ()=>!el.classList.contains('gone'))); root._tjn=()=>busy?null:$$('.tjg:not(.gone)',root).find(x=>x.dataset.l===R[i]); };
+  kBind(root, ask, ()=>{}); draw(); tjHint(root, ()=>root._tjn&&root._tjn()); }
+
+/* 5.10 Охота за буквой. boards:[{a, words}] */
+function tjHunt(root, s, next){ let b=0, all=0, wrong=0; const alive=tjAlive(root), cnt=B=>B.words.reduce((n,w)=>n+tjSplit(w).filter(p=>p[0]===B.a).length,0), tot=s.boards.reduce((n,B)=>n+cnt(B),0); const ask=()=>'Найди все буквы '+s.boards[Math.min(b,s.boards.length-1)].a+' в этих словах';
+  const draw=()=>{ const B=s.boards[b]; wrong=0; tjHead(root, ask(), ['', `<div class="tjh">${B.words.map(w=>`<span class="tjh-w" lang="ar">${tjParts(w).map(p=>`<button class="tjh-b" data-l="${baseLet(p)}">${p}</button>`).join('')}</span>`).join('')}</div>`], tot, all); say(ask()); };
+  kBind(root, ask, e=>{ const x=e.target.closest('.tjh-b'); if(!x||x.classList.contains('ok')) return; const a=s.boards[b].a; if(x.dataset.l!==a){ wrong++; return tjBad(root,x,wrong,`.tjh-b[data-l="${a}"]:not(.ok)`); } x.classList.add('ok'); all++; $$('.tj-cnt i',root).forEach((d,n)=>d.classList.toggle('on',n<all)); stepProg(all/tot); say(TJ_OK());
+    if(!$(`.tjh-b[data-l="${a}"]:not(.ok)`,root)) setTimeout(()=>{ if(!alive()) return; b++; b<s.boards.length?draw():tjDone(root,s,next); },1300); });
+  draw(); tjHint(root, ()=>b<s.boards.length?$(`.tjh-b[data-l="${s.boards[b].a}"]:not(.ok)`,root):null); }
+
+/* 5.11 Соедини одинаковые. boards:[[слоги или слова]] */
+function tjMatch(root, s, next){ let b=0, all=0; const alive=tjAlive(root), tot=s.boards.flat().length, a0='Соедини одинаковые: проведи пальчиком линию';
+  const draw=()=>{ const B=s.boards[b], R=shuffle(B); let sel=null, put=0, wrong=0, line=null; tjHead(root, a0, ['', `<div class="tjc2"><svg class="ln"></svg>${B.map((x,n)=>`<button data-s="a" data-l="${x}">${tjSpl(x)}</button><button data-s="b" data-l="${R[n]}">${tjL(R[n])}</button>`).join('')}</div>`], tot, all); say(a0);
+    const G=$('.tjc2',root), sv=$('.ln',root); const P=(el,side)=>{ const g=G.getBoundingClientRect(), r=el.getBoundingClientRect(); return [side==='a'?r.right-g.left-6:r.left-g.left+6, r.top-g.top+r.height/2]; }; const mk=()=>{ const l=document.createElementNS('http://www.w3.org/2000/svg','line'); l.setAttribute('stroke-width','7'); l.setAttribute('stroke-linecap','round'); l.setAttribute('stroke','#7FB4EE'); sv.appendChild(l); return l; }; const set=(l,p,q)=>['x1','y1','x2','y2'].forEach((a,i)=>l.setAttribute(a,[...p,...q][i]));
+    const link=(x,y)=>{ if(x.dataset.l!==y.dataset.l){ wrong++; tjBad(root,y,wrong,`[data-s="b"][data-l="${x.dataset.l}"]`); return; } const l=mk(); l.setAttribute('stroke','#6CCB8E'); set(l,P(x,'a'),P(y,'b')); x.classList.add('ok'); y.classList.add('ok'); put++; all++; $$('.tj-cnt i',root).forEach((d,n)=>d.classList.toggle('on',n<all)); stepProg(all/tot); say(TJ_OK()); if(put===B.length) setTimeout(()=>{ if(!alive()) return; b++; b<s.boards.length?draw():tjDone(root,s,next); },1100); };
+    G.addEventListener('pointerdown',e=>{ const x=e.target.closest('button'); if(!x||x.classList.contains('ok')) return; if(sel&&sel.dataset.s!==x.dataset.s){ const a=sel.dataset.s==='a'?sel:x, c=a===sel?x:sel; sel.classList.remove('sel'); sel=null; link(a,c); return; } $$('.sel',G).forEach(q=>q.classList.remove('sel')); sel=x; x.classList.add('sel'); line=mk(); line._p=P(x,x.dataset.s); set(line,line._p,line._p); try{ G.setPointerCapture(e.pointerId); }catch(_){} });
+    G.addEventListener('pointermove',e=>{ if(!line) return; const g=G.getBoundingClientRect(); set(line,line._p,[e.clientX-g.left,e.clientY-g.top]); });
+    const up=e=>{ if(!line) return; line.remove(); line=null; const u=e.type==='pointerup'?document.elementFromPoint(e.clientX,e.clientY):null, y=u&&u.closest&&u.closest('.tjc2 button'); if(sel&&y&&y!==sel&&y.dataset.s!==sel.dataset.s&&!y.classList.contains('ok')){ const x=sel; sel.classList.remove('sel'); sel=null; x.dataset.s==='a'?link(x,y):link(y,x); } }; G.addEventListener('pointerup',up); G.addEventListener('pointercancel',up);
+    root._tjn=()=>sel?$$(`.tjc2 button[data-l="${sel.dataset.l}"]`,root).find(q=>q!==sel):$('.tjc2 [data-s="a"]:not(.ok)',root); };
+  kBind(root, ()=>a0, ()=>{}); draw(); tjHint(root, ()=>root._tjn()); }
+
+/* 5.12 Исправь огласовку. rounds:[{w, i}] */
+function tjFix(root, s, next){ let k=0, wrong=0, busy=false; const alive=tjAlive(root); const ask=()=>'Какой огласовки не хватает? Сделай слово '+s.rounds[Math.min(k,s.rounds.length-1)].w;
+  const draw=()=>{ const r=s.rounds[k], P=tjParts(r.w); busy=false; wrong=0; tjHead(root, ask(), ['', `<div class="tjx-row tjdz" dir="rtl">${P.map((p,n)=>n===r.i?`<span class="tj-slot cur" style="padding:8px">${tjL(p.replace(/[ً-ْ]/g,''))}</span>`:tjL(p)).join('')}</div><div class="tjx-row">${s.hs.map(h=>`<button class="tjg" data-h="${h}">${tjHarCard(h)}</button>`).join('')}</div>`], s.rounds.length, k); say(ask()); const h=tjHarOf(tjSplit(r.w)[r.i]); root._tjn=()=>busy?null:$(`.tjg[data-h="${h}"]`,root);
+    $$('.tjg',root).forEach(el=>tjGrab(el,(u,mv)=>{ if(busy||(mv&&!(u&&u.closest&&u.closest('.tjdz')))) return; if(el.dataset.h!==h){ wrong++; return tjBad(root,el,wrong,root._tjn); } busy=true; el.classList.add('gone'); const sl=$('.tj-slot',root); sl.innerHTML=tjL(P[r.i],'pop'); sl.classList.remove('cur'); sl.classList.add('ok'); say(TJ_OK()); stepProg((k+1)/s.rounds.length);
+      setTimeout(()=>{ const d=$('.tjdz',root); if(d&&alive()) d.innerHTML=`<span class="tjx-end">${tjL(r.w)}</span>`; },800); setTimeout(()=>{ if(!alive()) return; k++; k<s.rounds.length?draw():tjDone(root,s,next); },2100); })); };
+  kBind(root, ask, ()=>{}); draw(); tjHint(root, ()=>root._tjn()); }
+
+/* 5.13 Ручеёк: верный ответ — вода течёт дальше к саду */
+function tjBrook(root, s, next){ let k=0, wrong=0, busy=false; const alive=tjAlive(root), n=s.rounds.length; const ask=()=>{ const a=s.rounds[Math.min(k,n-1)].a; return (arBase(a)>1?'Найди слово ':'Найди слог ')+a; }; const D='M10 60C90 20 130 120 210 92S330 40 400 84s110 60 150 46';
+  const fl=(x,y,c)=>`<g class="fl" transform="translate(${x} ${y})"><path d="M0 34V4" stroke="#6BB07C" stroke-width="6" stroke-linecap="round"/><path d="M0 22q12-12 18-4-4 10-18 8" fill="#8CCB98"/><ellipse cx="0" cy="0" rx="7" ry="10" fill="${c}"/><g class="op">${[0,60,120,180,240,300].map(a=>`<ellipse cx="0" cy="-13" rx="8" ry="12" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="8" fill="#FFE39A"/></g></g>`;
+  root.innerHTML=kAsk(ask())+`<div class="k-card tjx"><div class="tjb2"><svg viewBox="0 0 640 170"><path d="M0 110q160-50 320-10t320-10v80H0z" fill="#CDE9BE"/><path d="${D}" fill="none" stroke="#E7D3AE" stroke-width="34" stroke-linecap="round"/><path class="wt" d="${D}" fill="none" stroke="#7CC4F0" stroke-width="24" stroke-linecap="round" pathLength="100" stroke-dasharray="100 200" stroke-dashoffset="100"/>${fl(566,78,'#F58FA8')+fl(600,104,'#A98BEA')+fl(624,70,'#F7B95C')+fl(580,128,'#F58FA8')}</svg></div><div class="tjx-row" id="tjo"></div>${tjCnt(n,0)}</div><div id="tjf"></div>`;
+  const draw=()=>{ busy=false; wrong=0; $('.k-ask p',root).innerHTML=mix(ask()); say(ask()); $('#tjo',root).innerHTML=shuffle(s.rounds[k].opts).map(l=>`<button class="tjn" data-l="${l}">${tjL(l)}</button>`).join(''); };
+  kBind(root, ask, e=>{ const x=e.target.closest('.tjn'); if(!x||busy) return; const a=s.rounds[k].a; if(x.dataset.l!==a){ wrong++; return tjBad(root,x,wrong,`.tjn[data-l="${a}"]`); } busy=true; x.classList.add('ok'); k++; $('.wt',root).style.strokeDashoffset=100-100*k/n; $$('.tj-cnt i',root).forEach((d,i)=>d.classList.toggle('on',i<k)); stepProg(k/n); say(TJ_OK()); setTimeout(()=>{ if(!alive()) return; if(k<n) return draw(); $('#tjo',root).innerHTML=''; $('.tjb2',root).classList.add('done'); setTimeout(()=>alive()&&tjDone(root,s,next),1500); },1300); });
+  draw(); tjHint(root, ()=>busy||k>=n?null:$(`.tjn[data-l="${s.rounds[k].a}"]`,root)); }
+
+/* 5.14 Спрятанный Нун */
+function tjNun(root, s, next){ let b=0, all=0, wrong=0; const T=x=>/[ً-ٍ]/.test(x), alive=tjAlive(root), tot=s.boards.flat().filter(T).length; const a0='Найди все карточки с танвином. Там спрятался ن';
+  const draw=()=>{ wrong=0; tjHead(root, a0, ['', `<div class="tjx-row">${shuffle(s.boards[b]).map(l=>`<button class="tjn" data-t="${T(l)?1:0}">${tjL(l)}</button>`).join('')}</div>`], tot, all); say(a0); };
+  kBind(root, ()=>a0, e=>{ const x=e.target.closest('.tjn'); if(!x||x.classList.contains('ok')) return; if(x.dataset.t!=='1'){ wrong++; return tjBad(root,x,wrong,'.tjn[data-t="1"]:not(.ok)'); } x.classList.add('ok'); all++; $$('.tj-cnt i',root).forEach((d,n)=>d.classList.toggle('on',n<all)); stepProg(all/tot); say(TJ_OK()); if(!$('.tjn[data-t="1"]:not(.ok)',root)) setTimeout(()=>{ if(!alive()) return; b++; b<s.boards.length?draw():tjDone(root,s,next); },1100); });
+  draw(); tjHint(root, '.tjn[data-t="1"]:not(.ok)'); }
+
+/* 4.24 Сундук — карта остановок, 5.15 Экзамен. stops:[[задание,задание]…] */
+function tjMap(root, s, next){ let k=0, j=0; const n=s.stops.length, alive=tjAlive(root); const a0=s.say||'Пройди все остановки до сундука'; const X=i=>60+i*(480/(n-.2)), Y=i=>i%2?58:132;
+  const map=()=>{ const pts=Array.from({length:n},(_,i)=>[X(i),Y(i)]).concat([[575,86]]); const d=pts.map((p,i)=>i?`Q${(pts[i-1][0]+p[0])/2} ${pts[i-1][1]} ${p[0]} ${p[1]}`:`M${p[0]} ${p[1]}`).join('');
+    root.innerHTML=kAsk(a0)+`<div class="k-card tjx"><div class="tjmp"><svg viewBox="0 0 640 190"><rect width="640" height="190" rx="26" fill="#E6F4DC"/><path d="M0 150q160-40 320-6t320-14v60H0z" fill="#CDE9BE"/><path d="${d}" fill="none" stroke="#FFF7E2" stroke-width="20" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#E7C88E" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round"/>
+      ${pts.slice(0,n).map((p,i)=>`<g class="nd ${i===k?'cur':''}"><circle cx="${p[0]}" cy="${p[1]+4}" r="27" fill="#000" opacity=".1"/><circle class="bg" cx="${p[0]}" cy="${p[1]}" r="27" fill="${i<k?'#8FD6A4':i===k?'#FFD866':'#fff'}" stroke="#fff" stroke-width="4"/><text x="${p[0]}" y="${p[1]+9}" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="26" fill="${i<k?'#fff':'#7A5A20'}">${i<k?'★':i+1}</text></g>`).join('')}
+      <g transform="translate(575 86)"><rect x="-38" y="-8" width="76" height="42" rx="8" fill="#B9783F"/><path d="M-38-8q0-30 38-30T38-8z" fill="#D29A5E" ${k>=n?'transform="translate(0 -12) rotate(-12)"':''}/><rect x="-38" y="-10" width="76" height="8" fill="#F2C24A"/><rect x="-8" y="-12" width="16" height="18" rx="4" fill="#F2C24A"/>${k>=n?'<text y="-18" text-anchor="middle" font-size="30" fill="#F2C037">★★★</text>':''}</g></svg></div></div><div id="tjf"></div>`; say(a0); };
+  const go=()=>{ if(!alive()) return; if(k>=n){ map(); return tjDone(root,s,next); } map(); $('#tjf',root).innerHTML=kNext(k?'Дальше':'Начать'); kGoHint(root); j=0; root.onclick=e=>{ if(e.target.closest('[data-go]')){ root.onclick=null; task(); } }; };
+  const task=()=>{ if(!alive()) return; const T=s.stops[k]; if(j>=T.length){ k++; stepProg(k/n); return go(); } const t=T[j]; root.innerHTML=`<div class="tjm-top">${T.map((_,i)=>`<i class="${i<j?'on':i===j?'cur':''}"></i>`).join('')}</div>`; const sub=document.createElement('div'); root.appendChild(sub); try{ root.style.setProperty('--sk-h', JSON.stringify(TJ_TASK_NAME(t)||STEP_LABEL[t.t]||'')); }catch(_){}
+    STEPS[t.t](sub, Object.assign({auto:true,done:'Ма ша Аллах!'},t), ()=>{ j++; setTimeout(task,300); }); };
+  go(); }
+
+Object.assign(STEPS, { tjsort:tjSort, tjmaze:tjMaze, tjbuild:tjBuild, tjmiss:tjMiss, tjmem:tjMem, tjharintro:tjHarIntro, tjhar:tjHar, tjrec:tjRec, tjforms3:tjForms3, tjtrain:tjTrain, tjorder:tjOrder, tjhunt:tjHunt, tjmatch:tjMatch, tjfix:tjFix, tjbrook:tjBrook, tjnun:tjNun, tjmap:tjMap });
+Object.assign(STEP_LABEL, { tjsort:'Домики', tjmaze:'Лабиринт', tjbuild:'Строим дом', tjmiss:'Чего не хватает?', tjmem:'Найди пару', tjharintro:'Знакомство с огласовкой', tjhar:'Шапочка, коврик, крючок', tjrec:'Эхо', tjforms3:'Одна буква — три наряда', tjtrain:'Поезд слогов', tjorder:'Собери слово', tjhunt:'Охота за буквой', tjmatch:'Соедини одинаковые', tjfix:'Исправь огласовку', tjbrook:'Ручеёк', tjnun:'Спрятанный ن', tjmap:'Сундук' });
+
+/* ---------- СОДЕРЖАНИЕ: 2–5 четверть — по плану устазы (разделы 6 и 7), слова — из сценариев видеоуроков 17–40 ---------- */
+Object.assign(TJP, {
+  21:'То, и Даль, и Та — три брата,\nСад у них — большой, богатый!\nДаль им финики срывал,\nТа до ста их сосчитал!',
+  23:'Сод пыхтит, как самовар,\nСин подул на тёплый пар,\nЗай принёс душистый мёд:\n«Бисмиллях!» — и в рот, и в рот!',
+  24:'Жарко! Зо в тенёк зовёт,\nЗаль подстилку стелет вот,\nСа водички налила:\n«Пейте сидя!» — подала.',
+  25:'Фа на одуванчик: «Фу!» —\nПух летит на траву.\nВетер-Вав: «У-у!» — подул,\nПух под облако вспорхнул.',
+  26:'Ба и Мим — дружок с дружком —\nСтроят вместе новый дом.' });
+const TJA21=['ء','ه','ع','ح','غ','خ','ق','ك','ض','ل','ن','ر','ج','ش','ي','ط','د','ت'], TJA28=TJA21.concat(['ص','س','ز','ظ','ذ','ث','ف','و','ب','م']);
+const tjP = (skin, as, pool, n, x) => Object.assign({ t:'tjpick', skin, rounds:tjRounds(as,pool,n) }, x||{});
+/* слова по урокам 17–40 */
+const TJW = { 17:'دَرَسَ رَسَمَ سَمَحَ مَحَلَ حَلَمَ لَمَظَ', 18:'زَرَعَ رَعَدَ عَدَلَ نَصَرَ صَرَفَ رَفَعَ', 19:'كَتَبَ ذَهَبَ فَتَحَ سَجَدَ جَدَلَ دَلَكَ', 20:'أَكَلَ دَخَلَ خَرَجَ رَجَعَ طَلَبَ حَمَلَ',
+  21:'سَمِعَ فَهِمَ شَهِدَ', 22:'شَرِبَ عَمِلَ رَكِبَ حَمِدَ', 23:'فَرِحَ حَفِظَ تَعِبَ عَلِمَ', 24:'صَعِدَ نَزَلَ لَبِسَ سَلِمَ جَلَسَ',
+  25:'فَتَحَ نَصَرَ ظَلَمَ عَلِمَ شَرِبَ سَلِمَ', 26:'كَرُمَ حَسُنَ كَبُرَ', 27:'شَرُفَ قَرُبَ بَعُدَ صَغُرَ', 28:'كُتِبَ فُتِحَ ذُكِرَ نُصِرَ', 29:'خُلِقَ جُعِلَ حُمِلَ عَظُمَ', 30:'رُسُلُ سُبُلُ صُحُفُ كُتُبُ', 31:'كَتَبَ تَبِعَ بَعُدَ شَرِبَ رَبِحَ بَحَثَ', 32:'جَلَسَ سَمِعَ حَسُنَ ذُكِرَ كَبُرَ',
+  33:'صَدَقَ وَعَدَ وَجَدَ فَرِحَ حَزِنَ', 34:'قَرَأَ سَأَلَ عَمِلَ خَرَجَ نَظَرَ صَبَرَ', 35:'نَظَرَ ظَرُفَ رَفَعَ فَعَلَ عَلِمَ لَمَسَ', 36:'حَفِظَ دَرَسَ كَتَبَ ذَكَرَ سَجَدَ قَرَأَ', 37:'وَلَدٌ قَمَرٌ قَلَمٌ جَبَلٍ', 38:'جَمَلٌ سَمَكٌ بَقَرٌ بَلَدٍ شَجَرٍ', 39:'كُتُبٌ رُسُلٌ عَمَلٍ نَهَرٌ ذَهَبٌ', 40:'دَرَسَ عَلِمَ كَرُمَ كُتِبَ قَلَمٌ جَبَلٍ' };
+Object.keys(TJW).forEach(k=>{ TJW[k]=TJW[k].split(' '); });
+/* слова урока, а если мало — из предыдущих уроков (повторение) */
+const tjWs = (u,n,f) => { let a=TJW[u].slice(), v=u-1; while(a.length<n && v>=17){ a=tjUniq(a.concat(TJW[v])); v--; } if(f) a=a.filter(f); return a.slice(0,n); };
+/* слоги из слов урока с нужной огласовкой */
+const tjSy = (u,n,hs) => { let o=[], v=u; while(o.length<n && v>=17){ o=tjUniq(o.concat(TJW[v].flatMap(tjSplit).filter(p=>!hs||hs.includes(tjHarOf(p))))); v--; } return o.slice(0,n); };
+const tjKind = t => arBase(t)>1?'слово':HARAKAT_RE.test(t)?'слог':'букву';
+const TJ_ASK = { stream:a=>'Наступи на камушек, где написано '+a, cards:a=>'Найди '+tjKind(a)+' '+a, balloons:a=>'Лопни шарик, на котором '+a, lanterns:a=>'Зажги фонарик, в котором '+a, windows:a=>'Нажми на '+tjKind(a)+' '+a+', когда он выглянет' };
+const tjG = (skin, as, pool, n) => ({ t:'tjpick', skin, rounds:as.map(a=>({ a, opts:tjOpts(a, pool||as, n||3), say:HARAKAT_RE.test(a)?TJ_ASK[skin](a).replace('слово '+a+', когда он выглянет','слово '+a+', когда оно выглянет'):undefined })) });
+const tjLamps = as => Object.assign(tjG('lanterns', as, as, 1), { lamps:shuffle(as) });
+const tjArc = (as, pool, n) => ({ t:'archery', rounds:as.map(a=>({ a, say:'Попади в '+tjKind(a)+' '+a, opts:tjOpts(a,pool||as,n||3) })) });
+const tjYn = a => ({ t:'tjpick', skin:'yn', rounds:a.map(([x,y])=>({a:x,show:y})) });
+const tjStep = (label, st) => Object.assign({ label }, st);
+const tjI = (N, poem, rev) => ({ t:'tjintro', letters:N, poem:TJP[poem], review:rev, done:'Ма ша Аллах! Мы познакомились.' });
+/* после игр по плану — короткая смесь: обведи, закрась, пазл, шарики (чтобы новые буквы закрепились разными способами) */
+const tjMore = (N, O, F) => ({ t:'tjmix', label:'Ещё игры', tasks:[ { t:'tjtrace', items:N }, tjG('balloons', N.concat(O[0]), N.concat(O), 4), { t:'tjpuzzle', items:N.slice(0,2) }, ...(F||[]) ], done:'Ма ша Аллах! Урок пройден.' });
+const D_ = (r,l,d) => tjDot(r,l,d, d==='0'?'Сделай '+l+'. Нужна ли ей точка?':null);
+
+CONTENT['s1-tajweed-2'] = { title:'Буквы: 2 четверть', ar:'الْحُرُوفُ', levels:[
+  { id:'TJ2L1', tag:'Урок 1', icon:'%ط', name:'Буквы ط، د، ت', bg:'meadow', scene:'garden', steps:[ tjI(['ط','د','ت'],21,['ج','ش','ي']),
+    tjStep('Закрась букву', { t:'tjpaint', mode:'fill', items:['ط','د','ت','ج','ش','ي'] }),
+    tjStep('Послушай и выбери', { t:'tjpick', skin:'cards', rounds:[['ط','ت'],['ت','ط'],['د','ط','ت'],['ت','د','ط'],['ط','د','ت'],['ق','ك'],['ه','ء'],['ح','ع']].map(o=>({a:o[0],opts:o})) }),
+    tjMore(['ط','د','ت'],['ي','ش']) ]},
+  { id:'TJ2L2', tag:'Урок 2', icon:'@star2', name:'Закрепляем буквы', bg:'water', scene:'stars', steps:[
+    tjStep('Прятки', { t:'tjhide', letters:['ط','ه','ش','ق','ن','ع','د','ك'], asks:[2,0,5,7,3,1,6,4] }),
+    tjStep('Верно — неверно', tjYn([['ء','ء'],['ط','ت'],['ك','ك'],['ح','خ'],['ن','ن'],['د','ر'],['ض','ض'],['ج','ح'],['ي','ي'],['ل','ل'],['غ','ع'],['ه','ه']])),
+    tjStep('Сундук', { t:'tjmap', stops:[ [tjG('balloons',['ط','ل'],TJA21,4), { t:'tjpuzzle', items:['ش'] }], [{ t:'dots', opts:['0','1u','1d','2u','2d','3u'], rounds:[D_('ٮ','ت','2u'),D_('ح','ج','1d')] }, tjG('cards',['خ','د'],TJA21,3)], [{ t:'tjshadow', rounds:[{a:'ق',set:['ق','ك','ه','ي']},{a:'غ',set:['غ','ض','ر','ت']}] }, tjG('stream',['ن','ع'],TJA21,3)], [tjLamps(['ض','ر','ج','ء','ط','ك'])] ] }) ]},
+  { id:'TJ2L3', tag:'Урок 3', icon:'%س', name:'Буквы ص، س، ز', bg:'gift', scene:'jug', steps:[ tjI(['ص','س','ز'],23,['ط','د','ت']),
+    tjStep('Домики', { t:'tjsort', boards:[['ص','س'],['ز','ر'],['ط','ق'],['ت','ك']].map(([a,b],i)=>({ h:[{r:a,k:a},{r:b,k:b}], c:i<2?[[a,a],[b,b],[a,a],[b,b]]:[[a,a],[b,b]] })) }),
+    tjStep('Стрела', tjArc(['ص','ط','س','د','ز','ش','ص','ج'], ['ص','س','ز','ط','د','ت','ج','ش'])),
+    tjMore(['ص','س','ز'],['د','ت'],[{ t:'tjpaint', mode:'fill', items:['س'] }]) ]},
+  { id:'TJ2L4', tag:'Урок 4', icon:'%ث', name:'Буквы ظ، ذ، ث', bg:'sky', scene:'desert', steps:[ tjI(['ظ','ذ','ث'],24,['ص','س','ز']),
+    tjStep('Точки', { t:'dots', opts:['0','1u','2u','3u','1d'], rounds:[D_('ط','ظ','1u'),D_('د','ذ','1u'),D_('ٮ','ث','3u'),D_('ط','ط','0'),D_('ٮ','ت','2u'),D_('س','ش','3u'),D_('ر','ز','1u'),D_('ص','ض','1u'),D_('ع','غ','1u')] }),
+    tjStep('Найди пару', { t:'tjmem', say:'Ищи братьев: буква без точки и буква с точками', boards:[[['ط','ظ'],['د','ذ'],['ت','ث'],['س','ش']],[['ع','غ'],['ر','ز'],['ص','ض'],['ح','خ']]] }),
+    tjMore(['ظ','ذ','ث'],['ص','ز'],[{ t:'tjpaint', mode:'fill', items:['ظ'] }]) ]},
+  { id:'TJ2L5', tag:'Урок 5', icon:'%ف', name:'Буквы ف и و', bg:'meadow', scene:'sky', steps:[ tjI(['ف','و'],25,['ظ','ذ','ث']),
+    tjStep('Лабиринт', { t:'tjmaze', rounds:[{a:'ف',others:['ق','غ','ظ','و']},{a:'و',others:['ر','ف','ز','د']},{a:'ق',others:['ف','و','ث','ك']}] }),
+    tjStep('Тень', { t:'tjshadow', rounds:[{a:'ف',set:['ف','و','ق','ص']},{a:'و',set:['و','ر','د','ظ']},{a:'ق',set:['ق','ف','ط','د']},{a:'ف',set:['ف','ظ','ر','ص']},{a:'ر',set:['ر','و','د','ف']},{a:'و',set:['و','ق','ف','ص']},{a:'ص',set:['ص','ظ','و','ق']},{a:'ظ',set:['ظ','ص','ف','ر']}] }),
+    tjMore(['ف','و'],['ث','ذ'],[{ t:'tjpaint', mode:'fill', items:['ف','و'] }]) ]},
+  { id:'TJ2L6', tag:'Урок 6', icon:'%م', name:'Буквы ب и م', bg:'gift', scene:'home', steps:[ tjI(['ب','م'],26,['ف','و']),
+    tjStep('Строим дом', { t:'tjbuild', seq:['ب','ب','ب','م','م','م','ف','و','ن'], pool:['ب','م','ف','و','ن','ت','ه','ل'] }),
+    tjStep('Точки', { t:'dots', opts:['1d','2d','1u','2u','3u'], rounds:[D_('ٮ','ب','1d'),D_('ٮ','ت','2u'),D_('ٮ','ث','3u'),D_('ں','ن','1u'),D_('ى','ي','2d'),D_('ٮ','ب','1d'),D_('ح','ج','1d'),D_('ٮ','ت','2u')] }),
+    tjMore(['ب','م'],['ف','ن'],[{ t:'tjpaint', mode:'fill', items:['ب','م'] }]) ]},
+  { id:'TJ2L7', tag:'Урок 7', icon:'@star2', name:'Повторяем все буквы', bg:'sky', scene:'stars', steps:[
+    tjStep('Звёздное небо', { t:'tjstars', boards:[['ء','ه','ع','ض','ق'],['ج','ش','ل','ر','ي']] }),
+    tjStep('Быстрые ручки', tjG('windows',['ط','ح','ص','ك','ب','ن','ظ','غ','و','ث'],TJA28,6)),
+    tjStep('Чего не хватает?', { t:'tjmiss', rounds:[['ب','م','ف'],['س','ص','ز'],['ت','د','ط','ل'],['ع','غ','ح','خ'],['ذ','ظ','ث','و'],['ق','ك','ه','ء'],['ج','ش','ي','ض'],['ن','ر','م','س']].map((row,n)=>{ const i=[1,0,2,3,1,2,0,3][n]; return { row, i, opts:tjOpts(row[i], TJA28.filter(x=>!row.includes(x)), 3) }; }) }) ]},
+  { id:'TJ2L8', tag:'Урок 8', icon:'@star2', name:'Повторяем все буквы', bg:'final', scene:'sea', steps:[
+    tjStep('Карта', { t:'tjmap', stops:[ [tjG('balloons',['ب','ص'],TJA28,4), { t:'tjpuzzle', items:['ظ'] }], [{ t:'dots', opts:['1d','2d','1u','2u','3u'], rounds:[D_('ٮ','ث','3u'),D_('ى','ي','2d')] }, tjG('cards',['ذ','ف'],TJA28,3)], [{ t:'tjshadow', rounds:[{a:'م',set:['م','و','ه','ق']}] }, { t:'tjsort', boards:[{h:[{r:'ح',k:'ح'},{r:'ه',k:'ه'}],c:[['ح','ح'],['ه','ه'],['ح','ح'],['ه','ه']]}] }], [{ t:'tjmem', boards:[[['ط','ظ'],['د','ذ'],['س','ش']]] }, tjArc(['ك','ز'],TJA28)], [tjLamps(['غ','ل','ت','و','ن','ع'])] ] }),
+    tjStep('Переход через ручей', tjG('stream',['ء','خ','ض','ر','ج','د','س','ث','م','ب'],TJA28,3)),
+    tjStep('Эхо', { t:'tjrec', items:['ء','ه','ع','ح','غ','خ','ق','ك','ض','ل'], say:'Назови букву: нажми на кнопку, скажи её имя и нажми ещё раз' }), { t:'tjchest' } ]}
+]};
+
+const FK=[HF,HK], F3=[HF,HK,HD]; const flipH=(t,hs)=>{ const h=tjHarOf(t); return t.replace(h, pick(hs.filter(x=>x!==h))); };
+const tjBrookR = (as, f) => ({ t:'tjbrook', rounds:as.map(a=>({ a, opts:[a, ...f(a)] })) });
+const tjOthers = (a, pool) => shuffle(pool.filter(x=>x!==a)).slice(0,2);
+const tjFixR = (ws, hs) => ({ t:'tjfix', hs, rounds:ws.map((w,n)=>({ w, i:n%3 })) });
+/* слово с одной «чужой» огласовкой — для «Верно — неверно» */
+const tjMis = (w,i,hs) => { const P=tjSplit(w); P[i]=flipH(P[i],hs); return P.join(''); };
+const S17=['دَ','رَ','سَ','مَ','حَ','لَ','ظَ','بَ'];
+CONTENT['s1-tajweed-3'] = { title:'Фатха и кясра', ar:'الْفَتْحَةُ وَالْكَسْرَةُ', levels:[
+  { id:'TJ3L1', tag:'Урок 1', icon:'%بَ', name:'Фатха: знакомство', bg:'sky', scene:'sky', steps:[ tjStep('Знакомство с фатхой',{ t:'tjharintro', h:HF, syl:S17 }), tjStep('Шапочка',{ t:'tjhar', hs:[HF], rounds:['دَ','رَ','سَ','مَ','حَ','لَ','ظَ','كَ'] }), tjStep('Эхо',{ t:'tjrec', items:S17 }) ]},
+  { id:'TJ3L2', tag:'Урок 2', icon:'%عَ', name:'Фатха: читаем слоги', bg:'meadow', scene:'garden', steps:[ tjStep('Послушай и выбери', tjG('cards',tjSy(18,9),tjSy(18,12),3)), tjStep('Стрела', tjArc(['زَ','رَ','عَ','نَ','صَ','فَ','دَ','لَ'],tjSy(18,12))), tjStep('Звёздное небо',{ t:'tjstars', say:'Нажимай на звёздочки и ищи одинаковые слоги', boards:[['زَ','رَ','عَ','نَ'],['صَ','فَ','سَ','مَ']] }) ]},
+  { id:'TJ3L3', tag:'Урок 3', icon:'%كَتَبَ', name:'Буквы в слове', bg:'water', scene:'sea', steps:[ tjStep('Одна буква — три наряда',{ t:'tjforms3', letters:['ب','ت','ه'] }), tjStep('Собери слово',{ t:'tjorder', skin:'word', hs:FK.slice(0,1), words:tjWs(19,8) }), tjStep('Эхо',{ t:'tjrec', items:['كَتَ','ذَهَ','فَتَ','سَجَ'].concat(TJW[19].slice(0,4)) }) ]},
+  { id:'TJ3L4', tag:'Урок 4', icon:'%أَكَلَ', name:'Читаем слова с фатхой', bg:'gift', scene:'home', steps:[ tjStep('Поезд слогов',{ t:'tjtrain', trains:[TJW[20].slice(0,3),TJW[20].slice(3,6),TJW[19].slice(0,3)] }), tjStep('Лесенка',{ t:'tjrec', mode:'ladder', items:['أَ','دَ','خَ','طَ'].concat(TJW[20].slice(0,4)) }), tjStep('Ручеёк', tjBrookR(['خَ','طَ'].concat(TJW[20]), a=>arBase(a)>1?tjOthers(a,TJW[20].concat(TJW[19])):tjOthers(a,tjSy(20,9)))) ]},
+  { id:'TJ3L5', tag:'Урок 5', icon:'%بِ', name:'Кясра: знакомство', bg:'sky', scene:'jug', steps:[ tjStep('Знакомство с кясрой',{ t:'tjharintro', h:HK, syl:['بِ','تِ','سِ','مِ','هِ','لِ','فِ','دِ'] }), tjStep('Коврик',{ t:'tjhar', hs:[HK], rounds:['بِ','تِ','سِ','مِ','هِ','فِ','شِ','عِ'] }), tjStep('Эхо',{ t:'tjrec', items:['بِ','تِ','سِ','مِ','هِ','لِ','فِ','دِ'] }) ]},
+  { id:'TJ3L6', tag:'Урок 6', icon:'%شِ', name:'Кясра или фатха?', bg:'meadow', scene:'rain', steps:[ tjStep('Домики',{ t:'tjsort', say:'Отнеси каждый слог в его домик', boards:[['لَ','لِ','شَ','شِ','مِ'],['رَ','كِ','حَ','مَ','بِ']].map(c=>({ h:[{r:tjHarSvg(HF),k:HF,n:'Фатха'},{r:tjHarSvg(HK),k:HK,n:'Кясра'}], c:c.map(x=>[x,tjHarOf(x)]) })) }),
+    tjStep('Дождик',{ t:'tjfall', skin:'rain', seq:['شِ','لِ','مِ','كِ'].map(a=>({ a, n:2, say:'Лови в кувшин капли, на которых '+a, others:[a[0]+HF,'بَ','رَ'] })) }), tjStep('Верно — неверно', tjYn([['لِ','لِ'],['شَ','شِ'],['مِ','مِ'],['كِ','كَ'],['رَ','رَ'],['بِ','بَ'],['حَ','حَ'],['دَ','دِ'],['عَ','عَ'],['بَ','بِ']])) ]},
+  { id:'TJ3L7', tag:'Урок 7', icon:'%فِ', name:'Шапочка или коврик', bg:'water', scene:'garden', steps:[ tjStep('Шапочка или коврик',{ t:'tjhar', hs:FK, rounds:['فِ','فَ','رِ','حَ','ظَ','عِ','لِ','تَ'] }), tjStep('Соедини одинаковые',{ t:'tjmatch', boards:[['فِ','رِ','حَ','فَ'],['عِ','لِ','تَ','ظَ']] }), tjStep('Стрела', { t:'archery', rounds:['فِ','بَ','رِ','حَ','عِ','بِ','لَ','فَ'].map((a,i)=>({ a, say:'Попади в слог '+a, opts:[a, flipH(a,FK)].concat(i%2?[]:['مَ']) })) }) ]},
+  { id:'TJ3L8', tag:'Урок 8', icon:'@star2', name:'Фатха и кясра: итог', bg:'final', scene:'stars', steps:[ tjStep('Собери слово',{ t:'tjorder', skin:'word', hs:FK, words:tjWs(24,8) }), tjStep('Поезд слогов',{ t:'tjtrain', trains:[TJW[24].slice(0,3),TJW[24].slice(3).concat('عَلِمَ'),['شَرِبَ','فَرِحَ','حَمِدَ']] }),
+    tjStep('Сундук',{ t:'tjmap', stops:[ [tjG('balloons',['صِ','نَ'],['صِ','صَ','نَ','نِ','لِ'],4), tjG('cards',['لِ','بِ'],['لِ','لَ','بِ','بَ'],3)], [{ t:'tjhar', hs:FK, rounds:['سِ','جَ'] }, tjLamps(['سَ','سِ','مَ','مِ'])], [{ t:'tjsort', say:'Отнеси каждый слог в его домик', boards:[{h:[{r:tjHarSvg(HF),k:HF,n:'Фатха'},{r:tjHarSvg(HK),k:HK,n:'Кясра'}],c:['زَ','زِ','عِ','عَ'].map(x=>[x,tjHarOf(x)])}] }], [tjG('stream',['صَعِدَ','جَلَسَ','سَلِمَ'],TJW[24],3)] ] }), { t:'tjchest' } ]}
+]};
+CONTENT['s1-tajweed-4'] = { title:'Дамма и чтение', ar:'الضَّمَّةُ', levels:[
+  { id:'TJ4L1', tag:'Урок 1', icon:'%كِ', name:'Фатха и кясра: повторяем', bg:'sky', scene:'sky', steps:[ tjStep('Исправь огласовку', tjFixR(tjWs(25,8),FK)), tjStep('Бусы из слогов',{ t:'tjorder', skin:'beads', hs:FK, words:tjWs(25,8) }), tjStep('Переход через ручей', tjG('stream',['كَ','كِ','عَ','عِ','تَ','لِ','رِ','صَ'],['كَ','كِ','عَ','عِ','تَ','تِ','لَ','لِ','رِ','رَ','صَ'],3)) ]},
+  { id:'TJ4L2', tag:'Урок 2', icon:'%بُ', name:'Дамма: знакомство', bg:'meadow', scene:'garden', steps:[ tjStep('Знакомство с даммой',{ t:'tjharintro', h:HD, syl:['كُ','بُ','رُ','نُ','سُ','مُ','حُ','لُ'] }), tjStep('Крючок',{ t:'tjhar', hs:[HD], rounds:['كُ','بُ','رُ','نُ','سُ','مُ','حُ','دُ'] }), tjStep('Эхо',{ t:'tjrec', items:['كُ','بُ','رُ','نُ','سُ','مُ','حُ','لُ'] }) ]},
+  { id:'TJ4L3', tag:'Урок 3', icon:'%شُ', name:'Дамма: читаем слоги', bg:'water', scene:'desert', steps:[ tjStep('Стрела',{ t:'archery', rounds:['شَ','شِ','شُ','بُ','بَ','بِ','رُ','عُ'].map(a=>({ a, say:'Попади в слог '+a, opts:F3.map(h=>a[0]+h) })) }), tjStep('Послушай и выбери',{ t:'tjpick', skin:'cards', rounds:['بُ','شُ','غُ','قَ','رُ','عُ','صَ','بِ'].map(a=>({ a, say:'Найди слог '+a, opts:F3.map(h=>a[0]+h) })) }), tjStep('Фонарики', tjLamps(['شُ','رُ','عُ','غُ','بُ','قُ','دُ','فُ'])) ]},
+  { id:'TJ4L4', tag:'Урок 4', icon:'%نُ', name:'Три огласовки', bg:'gift', scene:'home', steps:[ tjStep('Домики',{ t:'tjsort', say:'Отнеси каждый слог в его домик', boards:[['نَ','نِ','نُ','كُ','تِ'],['ذُ','فُ','حَ','صِ','بَ']].map(c=>({ h:[[HF,'Фатха'],[HK,'Кясра'],[HD,'Дамма']].map(([h,n])=>({r:tjHarSvg(h),k:h,n})), c:c.map(x=>[x,tjHarOf(x)]) })) }),
+    tjStep('Охота за буквой',{ t:'tjhunt', boards:[{a:'ت',words:['كُتِبَ','فُتِحَ','تَعِبَ']},{a:'ر',words:['ذُكِرَ','نُصِرَ','شَرُفَ']},{a:'ك',words:['كُتِبَ','ذُكِرَ','كَرُمَ']}] }), tjStep('Найди пару',{ t:'tjmem', say:'Ищи пару: слог и такой же слог по частям', boards:[['كُ','تِ','بَ','نُ'],['فُ','ذُ','صِ','رَ']].map(b=>b.map(x=>[x,x,'spl'])) }) ]},
+  { id:'TJ4L5', tag:'Урок 5', icon:'%جُ', name:'Быстро узнаём слоги', bg:'sky', scene:'rain', steps:[ tjStep('Быстрые ручки', tjG('windows',['بُ','جُ','خُ','حُ','ظُ','بِ','جَ','خُ','جُ','حُ'],['بَ','بِ','بُ','جَ','جِ','جُ','خَ','خِ','خُ','حُ','ظُ'],6)), tjStep('Одна буква — три наряда',{ t:'tjforms3', letters:['ج','خ','ع'] }), tjStep('Лесенка',{ t:'tjrec', mode:'ladder', items:['خُ','جُ','حُ','ظُ'].concat(TJW[29]) }) ]},
+  { id:'TJ4L6', tag:'Урок 6', icon:'%رُسُلُ', name:'Слова с тремя огласовками', bg:'meadow', scene:'sea', steps:[ tjStep('Собери слово',{ t:'tjorder', skin:'word', hs:F3, words:tjWs(30,8) }), tjStep('Исправь огласовку', tjFixR(['رُسُلُ','سَلِمَ','صُحُفُ','كُتِبَ','كَرُمَ','سُبُلُ','خُلِقَ','كُتُبُ'],F3)), tjStep('Ручеёк', tjBrookR(tjWs(30,8), a=>[tjMis(a,0,F3), tjOthers(a,TJW[30].concat(TJW[29]))[0]])) ]},
+  { id:'TJ4L7', tag:'Урок 7', icon:'@book', name:'Читаем слова', bg:'water', scene:'garden', steps:[ tjStep('Поезд слогов',{ t:'tjtrain', trains:[TJW[31].slice(0,3),TJW[31].slice(3,6),TJW[28].slice(0,3)] }), tjStep('Эхо: читаю сам',{ t:'tjrec', mode:'self', items:tjWs(31,8) }), tjStep('Бусы из слогов',{ t:'tjorder', skin:'beads', hs:F3, words:tjWs(31,8) }) ]},
+  { id:'TJ4L8', tag:'Урок 8', icon:'@star2', name:'Читаем слова: итог', bg:'final', scene:'stars', steps:[ tjStep('Расставь вагончики',{ t:'tjorder', skin:'cars', hs:F3, words:tjWs(32,8) }), tjStep('Верно — неверно',{ t:'tjpick', skin:'yn', rounds:tjWs(32,10).map((w,n)=>({ a:w, show:n%2?tjMis(w,n%3,F3):w, say:'По слогам: '+tjSplit(w).join(' ')+'. Слово написано верно?' })) }),
+    tjStep('Сундук',{ t:'tjmap', stops:[ [tjG('balloons',['ذُ','كِ'],['ذُ','ذَ','كِ','كُ','كَ'],4), { t:'tjhar', hs:F3, rounds:['سُ','مِ','بَ'] }], [tjG('cards',['حُ','رَ'],['حُ','حَ','حِ','رَ','رُ'],3), tjLamps(['جَ','جِ','جُ','سَ','سِ','سُ'])], [{ t:'tjmatch', boards:[['كُ','بِ','رَ']] }], [tjG('stream',['ذُكِرَ','حَسُنَ','سَمِعَ'],TJW[32],3)] ] }), { t:'tjchest' } ]}
+]};
+const tjTan = t => /[ً-ٍ]/.test(t);
+CONTENT['s1-tajweed-5'] = { title:'Чтение и танвин', ar:'التَّنْوِينُ', levels:[
+  { id:'TJ5L1', tag:'Урок 1', icon:'@book', name:'Читаем слова', bg:'sky', scene:'sky', steps:[ tjStep('Лесенка',{ t:'tjrec', mode:'ladder', items:['وَ','وِ','وُ'].concat(TJW[33]) }), tjStep('Собери слово',{ t:'tjorder', skin:'word', hs:F3, words:tjWs(33,8) }), tjStep('Соедини одинаковые',{ t:'tjmatch', boards:[TJW[33].slice(0,4),['حَزِنَ','جَلَسَ','ذُكِرَ','كَبُرَ']] }) ]},
+  { id:'TJ5L2', tag:'Урок 2', icon:'%قَرَأَ', name:'Какой слог пропал?', bg:'meadow', scene:'garden', steps:[ tjStep('Чего не хватает?',{ t:'tjmiss', word:1, rounds:tjWs(34,8).map((w,n)=>{ const row=tjParts(w), i=n%3, p=row[i]; return { row, i, opts:[p, flipH(p,F3), p.replace(/[ء-غف-ي]/, TJ_NOJOIN.has(baseLet(p))?(baseLet(p)==='ر'?'د':'ر'):(baseLet(p)==='ل'?'ن':'ل'))] }; }) }), tjStep('Ручеёк', tjBrookR(tjWs(34,8), a=>tjOthers(a,TJW[34].concat(TJW[33])))), tjStep('Эхо: читаю сам',{ t:'tjrec', mode:'self', items:tjWs(34,8) }) ]},
+  { id:'TJ5L3', tag:'Урок 3', icon:'%ظَرُفَ', name:'Читаем цепочку слов', bg:'water', scene:'sea', steps:[ tjStep('Поезд слогов',{ t:'tjtrain', trains:[TJW[35].slice(0,3),TJW[35].slice(3,6),TJW[34].slice(0,3)] }), tjStep('Переход через ручей', tjG('stream',tjWs(35,8),tjWs(35,10),3)), tjStep('Охота за буквой',{ t:'tjhunt', boards:[{a:'ظ',words:['نَظَرَ','ظَرُفَ','حَفِظَ']},{a:'ف',words:['رَفَعَ','فَعَلَ','ظَرُفَ']},{a:'ل',words:['عَلِمَ','لَمَسَ','فَعَلَ']}] }) ]},
+  { id:'TJ5L4', tag:'Урок 4', icon:'%ذَكَرَ', name:'Читаем разные слова', bg:'gift', scene:'home', steps:[ tjStep('Стрела', tjArc(tjWs(36,8),tjWs(36,10))), tjStep('Лабиринт',{ t:'tjmaze', rounds:[{a:'حُ',others:['حَ','حِ','خُ','جُ']},{a:'ذِ',others:['ذَ','ذُ','دِ','زِ']},{a:'حَ',others:['حُ','حِ','جَ','عَ']}] }), tjStep('Расставь вагончики',{ t:'tjorder', skin:'cars', hs:F3, words:tjWs(36,8) }) ]},
+  { id:'TJ5L5', tag:'Урок 5', icon:'%بٌ', name:'Танвин: знакомство', bg:'sky', scene:'jug', steps:[ tjStep('Знакомство с танвином',{ t:'tjharintro', h:TD, syl:['بٌ','بٍ','دٌ','رٌ','مٌ','لٍ','كٍ','نٌ'] }), tjStep('Послушай и выбери',{ t:'tjpick', skin:'cards', rounds:['بٌ','بُ','بٍ','دٌ','رٌ','مٍ','لِ','كٍ'].map(a=>({ a, say:'Найди слог '+a, opts:[a, a[0]+({[HD]:TD,[TD]:HD,[HK]:TK,[TK]:HK})[tjHarOf(a)]] })) }), tjStep('Найди пару',{ t:'tjmem', say:'Ищи пару: одна огласовка и такая же двойная', boards:[[['بُ','بٌ'],['بِ','بٍ'],['دُ','دٌ'],['لِ','لٍ']],[['رُ','رٌ'],['مُ','مٌ'],['كِ','كٍ'],['نِ','نٍ']]] }) ]},
+  { id:'TJ5L6', tag:'Урок 6', icon:'%جَمَلٌ', name:'Танвин в словах', bg:'meadow', scene:'garden', steps:[ tjStep('Спрятанный ن',{ t:'tjnun', boards:[['كٌ','كُ','كٍ','رٌ','رِ','رُ'],['بٌ','بُ','مٍ','مِ','رٍ','دُ'],['جَمَلٌ','ذَكَرَ','بَلَدٍ','وَعَدَ','بَقَرٌ','كَتَبَ']] }), tjStep('Собери слово',{ t:'tjorder', skin:'word', hs:F3, words:tjWs(38,8) }), tjStep('Домики',{ t:'tjsort', say:'Отнеси каждое слово в его домик', boards:[['جَمَلٌ','قَرَأَ','شَجَرٍ','سَجَدَ'],['سَمَكٌ','وَجَدَ','بَلَدٍ','صَبَرَ']].map(c=>({ h:[{r:tjHarSvg(TD),k:'1',n:'С танвином'},{r:tjHarSvg(HD),k:'0',n:'Без танвина'}], c:c.map(x=>[x,tjTan(x)?'1':'0']) })) }) ]},
+  { id:'TJ5L7', tag:'Урок 7', icon:'@star2', name:'Закрепление', bg:'water', scene:'stars', steps:[ tjStep('Сундук',{ t:'tjmap', stops:[ [tjG('balloons',['ظ','ح'],TJA28,4), { t:'dots', opts:['0','1u','1d','2u','3u'], rounds:[D_('ٮ','ب','1d'),D_('س','ش','3u')] }], [{ t:'tjhar', hs:F3, rounds:['عُ','قِ','جَ'] }, tjG('cards',['ضُ','طِ'],['ضُ','ضَ','طِ','طَ','طُ'],3)], [tjG('cards',['نَهَرٌ','كُتُبٌ'],TJW[39],3), tjLamps(['بٌ','بُ','بٍ','بِ'])], [{ t:'tjnun', boards:[['رُسُلٌ','رُسُلُ','عَمَلٍ','عَمِلَ']] }] ] }), tjStep('Быстрые ручки', tjG('windows',['بٌ','كِ','رُ','لٍ','مَ','دٌ','نُ','بٍ'],['بٌ','بُ','بٍ','كِ','كٍ','رُ','رٌ','لٍ','لِ','مَ','دٌ','نُ'],6)), tjStep('Эхо: читаю сам',{ t:'tjrec', mode:'self', items:tjWs(39,9) }) ]},
+  { id:'TJ5L8', tag:'Урок 8', icon:'@star2', name:'Экзамен', bg:'final', scene:'sky', steps:[ tjStep('Карта путешествия',{ t:'tjmap', say:'Перед тобой карта пути. Пройди её до конца', stops:[ [tjG('cards',['ع','ص','ذ'],TJA28,3), tjG('balloons',['ق','ه'],TJA28,4)], [{ t:'dots', opts:['0','1u','1d','2u','2d','3u'], rounds:[D_('ٮ','ث','3u'),D_('ح','ج','1d')] }, { t:'tjmem', boards:[[['ط','ظ'],['ع','غ'],['ر','ز']]] }], [{ t:'tjhar', hs:F3, rounds:['مَ','سِ','كُ'] }, tjFixR(['عَلِمَ','كَرُمَ','كُتِبَ'],F3)], [{ t:'tjorder', skin:'word', hs:F3, words:['دَرَسَ','كُتِبَ'] }, { t:'tjrec', mode:'self', items:['دَ','سِ','كُ','دَرَسَ','عَلِمَ','كَرُمَ'] }], [{ t:'tjpick', skin:'cards', rounds:['مٌ','لٍ'].map(a=>({ a, say:'Найди слог '+a, opts:[a, a[0]+(tjHarOf(a)===TD?HD:HK)] })) }, { t:'tjnun', boards:[['قَلَمٌ','عَلِمَ','جَبَلٍ','دَرَسَ']] }] ], done:'Ма ша Аллах! Ты прошёл весь первый год таджвида.' }), { t:'tjchest' } ]}
+]};
+[2,3,4,5].forEach(q=>CONTENT['s1-tajweed-'+q].levels.forEach(lv=>lv.steps.forEach(st=>{ st.label = st.label || TJ_LABEL(st) || STEP_LABEL[st.t]; })));
 
 
 /* --- Войско Аллаха: общая сцена (небо, облака, песок) --- */
@@ -16104,7 +16011,7 @@ document.addEventListener('submit', e=>{
     DB.journal[k]=DB.journal[k]||{}; DB.journal[k][sid]={a:a||undefined, hw:hw||null}; closeModal(); render(); toast(S.viewAs?'Пробная отметка: не сохраняется':'Отметка сохранена'); return; }
   if(!guardAdmin()) return;
   if(t==='student'){
-    const name=$('#s-name').value.trim(), email=$('#s-email').value.trim().toLowerCase(), cid=$('#s-cls').value, id=f.dataset.id;
+    const name=$('#s-name').value.trim(), email=cleanEmail($('#s-email').value), cid=$('#s-cls').value, id=f.dataset.id;
     if(name.length<2) return err.textContent='Введите имя ученицы.';
     if(!EMAIL_RE.test(email)) return err.textContent='Проверьте почту: похоже, в ней ошибка.';
     if(emailTaken(email,id)) return err.textContent='Эта почта уже есть в журнале.';
@@ -16116,13 +16023,13 @@ document.addEventListener('submit', e=>{
     const cid=$('#b-cls').value; const lines=$('#b-text').value.split('\n').map(l=>l.trim()).filter(Boolean);
     if(!lines.length) return err.textContent='Вставьте хотя бы одну строку.';
     const bad=[]; const add=[];
-    lines.forEach((l,i)=>{ const [n,m]=l.split(/[;\t,]/).map(x=>(x||'').trim()); const em=(m||'').toLowerCase();
+    lines.forEach((l,i)=>{ const [n,m]=l.split(/[;\t,]/).map(x=>(x||'').trim()); const em=cleanEmail(m);
       if(!n||!EMAIL_RE.test(em)||emailTaken(em)||add.some(x=>x.email===em)) bad.push(i+1); else add.push({id:uid('u'),role:'student',name:n,email:em,classId:cid,active:true,last:null}); });
     if(bad.length) return err.textContent=`Проверьте строки: ${bad.join(', ')}. В них нет почты, ошибка в почте или такая почта уже есть.`;
     DB.users.push(...add); closeModal(); render(); toast(`Добавлено: ${add.length}`);
   }
   if(t==='teacher'){
-    const name=$('#t-name').value.trim(), email=$('#t-email').value.trim().toLowerCase(), id=f.dataset.id;
+    const name=$('#t-name').value.trim(), email=cleanEmail($('#t-email').value), id=f.dataset.id;
     if(name.length<2) return err.textContent='Введите имя учителя.';
     if(!EMAIL_RE.test(email)) return err.textContent='Проверьте почту: похоже, в ней ошибка.';
     if(emailTaken(email,id)) return err.textContent='Эта почта уже есть в журнале.';
@@ -16149,7 +16056,7 @@ document.addEventListener('submit', e=>{
     DB.subjects.push({id:uid('sb'),name:n}); render(); toast('Предмет добавлен'); return; }
   if(t==='admin'){
     if(realMe().role!=='owner') return;
-    const name=$('#ad-name').value.trim(), email=$('#ad-email').value.trim().toLowerCase();
+    const name=$('#ad-name').value.trim(), email=cleanEmail($('#ad-email').value);
     if(name.length<2) return err.textContent='Введите имя.';
     if(!EMAIL_RE.test(email)) return err.textContent='Проверьте почту: похоже, в ней ошибка.';
     if(emailTaken(email)) return err.textContent='Эта почта уже есть в журнале.';
@@ -16338,6 +16245,7 @@ async function liveSendCode(email, again){
     S.busy = false; const t = (e.message||'') + ' ' + JSON.stringify(e.data||'');
     const msg = /saving new user|not_in_school|signups not allowed|not allowed/i.test(t) ? NO_ACCESS
       : (e.status===429 || /security purposes|rate limit/i.test(t)) ? 'Код уже отправлен недавно. Подождите минуту и попробуйте снова.'
+      : /validate email|invalid format|email_address_invalid/i.test(t) ? 'Проверьте почту: в ней лишний знак. Сотрите и наберите её заново.'
       : /sending|smtp|email/i.test(t) ? 'Не получилось отправить письмо. Сообщите администратору: ошибка отправки почты.'
       : 'Не получилось отправить код. Проверьте интернет и попробуйте ещё раз.';
     console.warn('otp error', e.status, t);
