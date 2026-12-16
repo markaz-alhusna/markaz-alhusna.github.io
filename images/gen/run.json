@@ -1,16 +1,49 @@
 {
- "try": 13,
+ "try": 14,
  "jobs": [
   {
-   "name": "smz-map3",
+   "name": "tj-garden",
+   "aspect": "16:9",
    "models": [
     "google/gemini-2.5-flash-image"
    ],
    "ref": [
-    "images/gen/refsmz/maplayout2.png",
-    "images/gen/refsmz/mapstyle.png"
+    "images/gen/reftj/style.png"
    ],
-   "prompt": "Two reference images. IMAGE 1 is an exact physical-geography layout seen from above: teal = sea (the Red Sea), light beige = flat sandy desert, brown bands = mountain ranges, olive green area = green highlands, two small bright green dots = the only two palm oases, white = empty background. IMAGE 2 is ONLY a style reference (realistic miniature 3D relief diorama, floating piece with thick rough rocky edges, warm soft light). Redraw IMAGE 1 in the style of IMAGE 2 while KEEPING THE GEOGRAPHY OF IMAGE 1 EXACTLY: same coastline, same sea shape and width, same outline of the whole piece, same framing and aspect ratio. Put rocky brown mountain ridges ONLY where the brown bands are, flat sand desert everywhere that is light beige (no vegetation there at all), green forested highlands only in the olive area, and a small cluster of date palms ONLY at each of the two bright green dots. Turquoise sea water with gentle ripples. Background around the piece PURE PLAIN WHITE. Strictly NO text, NO labels, NO letters, NO map pins, NO markers, NO rivers, NO lakes, NO people, NO animals, NO buildings."
+   "prompt": "The reference image is ONLY a style sample (do not copy its objects): soft matte clay-like 3D icons for a children's app, puffy rounded shapes, pastel pink, cream, warm yellow, lilac, sage green, smooth gentle studio light. Create a NEW picture in exactly this style: a wide cozy garden scene filling the whole frame edge to edge: soft rolling sage-green hills, pale blue sky with two puffy clouds, on the far LEFT a round grapevine bush with purple grape clusters, on the far RIGHT a fig tree with purple figs, small pink and yellow flowers at the bottom. The whole CENTER of the picture is calm and empty (only sky and soft hill), because a big letter will be placed there. Strictly NO people, NO animals, NO birds, NO insects, NO faces, NO text, NO letters, NO hearts, NO rainbow."
+  },
+  {
+   "name": "tj-lantern",
+   "aspect": "3:4",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style sample (do not copy its objects): soft matte clay-like 3D icons for a children's app, puffy rounded shapes, pastel pink, cream, warm yellow, lilac, sage green, smooth gentle studio light. Create a NEW picture in exactly this style: a beautiful festive hanging lantern, LIT with warm golden glow: domed golden top with a ring, rounded puffy golden frame, one LARGE smooth empty cream-yellow glowing glass panel in front facing the viewer straight on (completely blank, a letter will be placed on it), small golden base. Friendly and cute, strictly front view, symmetrical. One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background with no shadow on the ground. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO hearts, NO rainbow, NO crescents, NO extra objects."
+  },
+  {
+   "name": "tj-loco",
+   "aspect": "1:1",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style sample (do not copy its objects): soft matte clay-like 3D icons for a children's app, puffy rounded shapes, pastel pink, cream, warm yellow, lilac, sage green, smooth gentle studio light. Create a NEW picture in exactly this style: a cute toy steam locomotive, strictly side view, facing RIGHT: puffy rounded pink body, cream cabin with a pale blue window, lilac chimney, warm yellow round wheels, small golden details. No smoke. One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background with no shadow on the ground. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO hearts, NO rainbow, NO crescents, NO extra objects."
+  },
+  {
+   "name": "tj-house",
+   "aspect": "1:1",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ],
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style sample (do not copy its objects): soft matte clay-like 3D icons for a children's app, puffy rounded shapes, pastel pink, cream, warm yellow, lilac, sage green, smooth gentle studio light. Create a NEW picture in exactly this style: a cute toy house, strictly front view, symmetrical: big puffy pink roof with an EMPTY smooth area for a sign, wide cream wall completely blank and smooth without windows (letters will be placed on it), small rounded sage-green door at the bottom center. One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background with no shadow on the ground. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO hearts, NO rainbow, NO crescents, NO extra objects."
   }
  ]
 }

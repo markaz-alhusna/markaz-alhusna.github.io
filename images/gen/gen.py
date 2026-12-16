@@ -20,6 +20,7 @@ for job in cfg['jobs']:
                 content.append({'type': 'image_url', 'image_url': {'url': f'data:{mt};base64,{b}'}})
         body = {'model': model, 'modalities': ['image', 'text'],
                 'messages': [{'role': 'user', 'content': content}]}
+        if job.get('aspect'): body['image_config'] = {'aspect_ratio': job['aspect']}
         req = urllib.request.Request('https://openrouter.ai/api/v1/chat/completions', data=json.dumps(body).encode(),
                                      headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
         name = job['name'] + '__' + model.replace('/', '_')
