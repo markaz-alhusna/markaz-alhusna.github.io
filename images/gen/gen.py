@@ -9,7 +9,7 @@ try:
     print('баланс:', r.read().decode()[:300])
 except Exception as e:
     print('баланс: ошибка', e)
-for job in cfg['jobs']:
+def run(job):
     for model in job.get('models', [cfg.get('model')]):
         content = job['prompt']
         if job.get('ref'):
@@ -38,3 +38,5 @@ for job in cfg['jobs']:
             if url.startswith('data:'):
                 ext = 'png' if 'png' in url[:30] else 'jpg'
                 open(f'images/gen/out/{name}_{i+1}.{ext}', 'wb').write(base64.b64decode(url.split(',', 1)[1]))
+from concurrent.futures import ThreadPoolExecutor
+with ThreadPoolExecutor(6) as ex: list(ex.map(run, cfg['jobs']))

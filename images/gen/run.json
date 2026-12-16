@@ -1,49 +1,561 @@
 {
- "try": 14,
+ "try": 15,
  "jobs": [
   {
-   "name": "tj-garden",
+   "name": "t-bg-sky",
    "aspect": "16:9",
+   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. The main objects stand on the far LEFT and far RIGHT sides and along the bottom edge; the CENTER stays calm and open, because a big letter card will be placed there. Strictly NO people, NO animals, NO birds, NO fish, NO insects, NO faces, NO eyes, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: early morning high in the sky: big fluffy sunlit clouds, on the left a blossoming apple branch full of delicate white-pink flowers and fresh leaves, on the right another blossoming branch with a little empty woven nest, far below soft misty green hills and a winding river.",
    "models": [
     "google/gemini-2.5-flash-image"
-   ],
-   "ref": [
-    "images/gen/reftj/style.png"
-   ],
-   "prompt": "The reference image is ONLY a style sample (do not copy its objects): soft matte clay-like 3D icons for a children's app, puffy rounded shapes, pastel pink, cream, warm yellow, lilac, sage green, smooth gentle studio light. Create a NEW picture in exactly this style: a wide cozy garden scene filling the whole frame edge to edge: soft rolling sage-green hills, pale blue sky with two puffy clouds, on the far LEFT a round grapevine bush with purple grape clusters, on the far RIGHT a fig tree with purple figs, small pink and yellow flowers at the bottom. The whole CENTER of the picture is calm and empty (only sky and soft hill), because a big letter will be placed there. Strictly NO people, NO animals, NO birds, NO insects, NO faces, NO text, NO letters, NO hearts, NO rainbow."
+   ]
   },
   {
-   "name": "tj-lantern",
+   "name": "t-bg-garden",
+   "aspect": "16:9",
+   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. The main objects stand on the far LEFT and far RIGHT sides and along the bottom edge; the CENTER stays calm and open, because a big letter card will be placed there. Strictly NO people, NO animals, NO birds, NO fish, NO insects, NO faces, NO eyes, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: a lush orchard: on the left an old carved wooden pergola covered with a real grapevine, broad detailed vine leaves and heavy translucent purple grape clusters, on the right a beautiful fig tree with a thick twisted trunk, large lobed dark-green leaves and ripe purple figs, a woven basket full of figs and grapes beneath it, a stone path, wild flowers, sunbeams through the foliage.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-bg-rain",
+   "aspect": "16:9",
+   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. The main objects stand on the far LEFT and far RIGHT sides and along the bottom edge; the CENTER stays calm and open, because a big letter card will be placed there. Strictly NO people, NO animals, NO birds, NO fish, NO insects, NO faces, NO eyes, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: gentle summer rain over a flower meadow: a big soft grey-blue cloud at the top with sparkling raindrops falling, on both sides lush tall flowers (poppies, daisies, bluebells) with dew drops on the petals, small shining puddles with ripples, sun rays breaking through.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-bg-jug",
+   "aspect": "16:9",
+   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. The main objects stand on the far LEFT and far RIGHT sides and along the bottom edge; the CENTER stays calm and open, because a big letter card will be placed there. Strictly NO people, NO animals, NO birds, NO fish, NO insects, NO faces, NO eyes, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: a sunny mediterranean courtyard: on the left an elegant painted ceramic water jug pouring into a small mosaic fountain, on the right a gnarled old olive tree with silvery leaves and a woven basket full of green olives beneath it, warm stone wall, climbing flowers.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-bg-desert",
+   "aspect": "16:9",
+   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. The main objects stand on the far LEFT and far RIGHT sides and along the bottom edge; the CENTER stays calm and open, because a big letter card will be placed there. Strictly NO people, NO animals, NO birds, NO fish, NO insects, NO faces, NO eyes, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: a golden desert oasis at sunset: silky wavy dunes with fine ripples, on the left tall detailed date palms with clusters of dates above a small turquoise pool, on the right a decorated bedouin tent with patterned carpet and cushions, warm peach sky with first tiny stars.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-bg-sea",
+   "aspect": "16:9",
+   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. The main objects stand on the far LEFT and far RIGHT sides and along the bottom edge; the CENTER stays calm and open, because a big letter card will be placed there. Strictly NO people, NO animals, NO birds, NO fish, NO insects, NO faces, NO eyes, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: a calm turquoise sea with translucent rolling waves and sparkling foam: on the left a beautiful wooden sailing boat with a cream sail and an oar, on the right a rocky green little island with a white lighthouse, soft clouds, glitter of the sun on the water.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-bg-home",
+   "aspect": "16:9",
+   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. The main objects stand on the far LEFT and far RIGHT sides and along the bottom edge; the CENTER stays calm and open, because a big letter card will be placed there. Strictly NO people, NO animals, NO birds, NO fish, NO insects, NO faces, NO eyes, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: a cozy family home garden in the evening: on the left a charming cottage with glowing warm windows, flower boxes and a tiled roof, on the right a round wooden table with a teapot, cups and a plate of dates under a blooming tree with string lights, a garden path.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-bg-dates",
+   "aspect": "16:9",
+   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. The main objects stand on the far LEFT and far RIGHT sides and along the bottom edge; the CENTER stays calm and open, because a big letter card will be placed there. Strictly NO people, NO animals, NO birds, NO fish, NO insects, NO faces, NO eyes, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: a generous date palm garden: on the left and right several tall detailed date palms with textured trunks, big feathery leaves and heavy golden-brown clusters of dates, woven baskets overflowing with shiny dates, a small irrigation stream between them, warm morning sun.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-bg-tea",
+   "aspect": "16:9",
+   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. The main objects stand on the far LEFT and far RIGHT sides and along the bottom edge; the CENTER stays calm and open, because a big letter card will be placed there. Strictly NO people, NO animals, NO birds, NO fish, NO insects, NO faces, NO eyes, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: a cozy festive tea table by a window: on the left a shining golden samovar with gentle steam and a painted teapot, on the right a glass jar of glowing amber honey with a wooden dipper, honeycomb, cups of tea and a plate of cookies, lace tablecloth, soft sunny curtains in the background.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-bg-shade",
+   "aspect": "16:9",
+   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. The main objects stand on the far LEFT and far RIGHT sides and along the bottom edge; the CENTER stays calm and open, because a big letter card will be placed there. Strictly NO people, NO animals, NO birds, NO fish, NO insects, NO faces, NO eyes, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: a hot sunny day: on the left a huge spreading shady tree with dense detailed foliage, under it a soft patterned rug with cushions, on the right a low wooden table with a clay jug and glasses of cool water with condensation drops, sunflowers and a glowing sunny meadow beyond.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-bg-dandelion",
+   "aspect": "16:9",
+   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. The main objects stand on the far LEFT and far RIGHT sides and along the bottom edge; the CENTER stays calm and open, because a big letter card will be placed there. Strictly NO people, NO animals, NO birds, NO fish, NO insects, NO faces, NO eyes, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: a magical dandelion meadow in the wind: big detailed fluffy white dandelions on the left and right in the foreground, many tiny seeds with little parachutes flying through the air toward soft clouds, golden backlight, waving grass.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-bg-build",
+   "aspect": "16:9",
+   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. The main objects stand on the far LEFT and far RIGHT sides and along the bottom edge; the CENTER stays calm and open, because a big letter card will be placed there. Strictly NO people, NO animals, NO birds, NO fish, NO insects, NO faces, NO eyes, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: a cheerful little building site in a green valley: on the left a half-built cozy house of warm bricks with wooden scaffolding and a ladder, on the right neat stacks of bricks, wooden planks, a wheelbarrow with sand, a bucket and a trowel, trees with rich foliage behind, sunny sky.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-lantern1",
    "aspect": "3:4",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
    "ref": [
     "images/gen/reftj/style.png"
    ],
-   "prompt": "The reference image is ONLY a style sample (do not copy its objects): soft matte clay-like 3D icons for a children's app, puffy rounded shapes, pastel pink, cream, warm yellow, lilac, sage green, smooth gentle studio light. Create a NEW picture in exactly this style: a beautiful festive hanging lantern, LIT with warm golden glow: domed golden top with a ring, rounded puffy golden frame, one LARGE smooth empty cream-yellow glowing glass panel in front facing the viewer straight on (completely blank, a letter will be placed on it), small golden base. Friendly and cute, strictly front view, symmetrical. One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background with no shadow on the ground. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO hearts, NO rainbow, NO crescents, NO extra objects."
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: a truly beautiful, elegant oriental festive lantern, LIT: slender graceful silhouette, pointed onion dome with delicate engraved gold pattern and a small hanging ring, fine golden frame with thin twisted columns, one LARGE tall blank front glass panel with a pointed arch top glowing warm ivory light (completely empty and smooth), small hexagonal engraved base with a tiny silk tassel at the bottom. Refined jewellery-like ornament. NO round curls, NO spirals, NO swirls, NO balls on the sides. Strict front view, symmetrical. One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
   },
   {
-   "name": "tj-loco",
-   "aspect": "1:1",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
+   "name": "t-lantern2",
+   "aspect": "3:4",
    "ref": [
     "images/gen/reftj/style.png"
    ],
-   "prompt": "The reference image is ONLY a style sample (do not copy its objects): soft matte clay-like 3D icons for a children's app, puffy rounded shapes, pastel pink, cream, warm yellow, lilac, sage green, smooth gentle studio light. Create a NEW picture in exactly this style: a cute toy steam locomotive, strictly side view, facing RIGHT: puffy rounded pink body, cream cabin with a pale blue window, lilac chimney, warm yellow round wheels, small golden details. No smoke. One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background with no shadow on the ground. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO hearts, NO rainbow, NO crescents, NO extra objects."
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: a luxurious hanging lantern like a precious jewel, LIT: turquoise and gold enamel, arched pointed dome with fine filigree lattice, one LARGE blank smooth front window in the shape of a pointed arch glowing soft golden-ivory (completely empty), narrow side panels of tiny stained glass in turquoise, peach and amber, elegant tapered base. NO round curls, NO spirals, NO swirls. Strict front view, symmetrical. One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
   },
   {
-   "name": "tj-house",
+   "name": "t-cup",
    "aspect": "1:1",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
    "ref": [
     "images/gen/reftj/style.png"
    ],
-   "prompt": "The reference image is ONLY a style sample (do not copy its objects): soft matte clay-like 3D icons for a children's app, puffy rounded shapes, pastel pink, cream, warm yellow, lilac, sage green, smooth gentle studio light. Create a NEW picture in exactly this style: a cute toy house, strictly front view, symmetrical: big puffy pink roof with an EMPTY smooth area for a sign, wide cream wall completely blank and smooth without windows (letters will be placed on it), small rounded sage-green door at the bottom center. One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background with no shadow on the ground. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO hearts, NO rainbow, NO crescents, NO extra objects."
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: a cream mug with a peach stripe and a comfortable handle One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-pillow",
+   "aspect": "1:1",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: a plump soft lilac pillow with stitched edges and small tassels One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-boot",
+   "aspect": "1:1",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: one cute turquoise rubber rain boot, side view One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-wardrobe",
+   "aspect": "1:1",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: a closed cream wooden wardrobe with two carved doors and golden round knobs, front view One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-basket",
+   "aspect": "1:1",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: an empty woven wicker basket with a handle and a peach ribbon One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-box",
+   "aspect": "1:1",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: a closed gift box in warm yellow with a turquoise ribbon and bow One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-kettle",
+   "aspect": "1:1",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: a rounded sage-green kettle with a golden lid knob, side view One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-bucket",
+   "aspect": "1:1",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: a sky-blue metal bucket with a thin handle One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-bag",
+   "aspect": "1:1",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: a peach fabric backpack with a yellow pocket, front view One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-loco-b",
+   "aspect": "1:1",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: a cute toy steam locomotive, strictly side view, facing LEFT: puffy rounded turquoise body, cream cabin with pale window and orange roof, sage-green chimney, warm yellow wheels, small golden details. No smoke. One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-wagon-y",
+   "aspect": "1:1",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: a toy train wagon, strictly side view, warm yellow rounded frame with a LARGE completely blank smooth cream square panel taking almost the whole side (a letter will be placed there), two golden wheels below, small hooks on both sides One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-wagon-t",
+   "aspect": "1:1",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: a toy train wagon, strictly side view, turquoise rounded frame with a LARGE completely blank smooth cream square panel taking almost the whole side (a letter will be placed there), two golden wheels below, small hooks on both sides One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-wagon-l",
+   "aspect": "1:1",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: a toy train wagon, strictly side view, lilac rounded frame with a LARGE completely blank smooth cream square panel taking almost the whole side (a letter will be placed there), two golden wheels below, small hooks on both sides One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-house-p",
+   "aspect": "1:1",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: a charming little storybook house, strict front view, symmetrical: a tall pink tiled roof with a LARGE completely blank cream oval sign on it (a letter will be placed there), short cream wall with a small arched wooden door in the middle and one tiny round window with flower box on each side of the door One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-house-o",
+   "aspect": "1:1",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: a charming little storybook house, strict front view, symmetrical: a tall orange tiled roof with a LARGE completely blank cream oval sign on it (a letter will be placed there), short cream wall with a small arched wooden door in the middle and one tiny round window with flower box on each side of the door One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-house-t",
+   "aspect": "1:1",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: a charming little storybook house, strict front view, symmetrical: a tall turquoise tiled roof with a LARGE completely blank cream oval sign on it (a letter will be placed there), short cream wall with a small arched wooden door in the middle and one tiny round window with flower box on each side of the door One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-house-g",
+   "aspect": "1:1",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: a charming little storybook house, strict front view, symmetrical: a tall sage-green tiled roof with a LARGE completely blank cream oval sign on it (a letter will be placed there), short cream wall with a small arched wooden door in the middle and one tiny round window with flower box on each side of the door One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-win-p",
+   "aspect": "4:5",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: a tall storybook house, strict front view, perfectly symmetrical: pink tiled gable roof at the top taking one quarter of the height, below it a wide flat cream facade with EXACTLY SIX identical large square blank pale-blue windows with white frames in a regular grid of 2 rows and 3 columns, evenly spaced, nothing else on the facade, NO door One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-win-o",
+   "aspect": "4:5",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: a tall storybook house, strict front view, perfectly symmetrical: orange tiled gable roof at the top taking one quarter of the height, below it a wide flat cream facade with EXACTLY SIX identical large square blank pale-blue windows with white frames in a regular grid of 2 rows and 3 columns, evenly spaced, nothing else on the facade, NO door One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-roof-p",
+   "aspect": "16:9",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: only a wide triangular gable ROOF of a toy house without any house below it, strict front view, symmetrical, pink rounded roof tiles, cream edge board, a small round blank window in the middle One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-roof-o",
+   "aspect": "16:9",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: only a wide triangular gable ROOF of a toy house without any house below it, strict front view, symmetrical, orange rounded roof tiles, cream edge board, a small round blank window in the middle One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-brick",
+   "aspect": "16:9",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: one single toy building brick, strict front view, a perfectly flat blank peach-terracotta rectangular face with softly rounded corners and slight bevel, proportions 3 to 2 One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-door",
+   "aspect": "3:4",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: one arched wooden toy door in a cream stone frame, closed, strict front view, sage-green with golden knob One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-balloon-r",
+   "aspect": "3:4",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: one glossy translucent coral pink party balloon, perfectly oval, big smooth blank front, small knot and a short thin curly string, soft highlight at the top left One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-balloon-y",
+   "aspect": "3:4",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: one glossy translucent warm yellow party balloon, perfectly oval, big smooth blank front, small knot and a short thin curly string, soft highlight at the top left One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-balloon-t",
+   "aspect": "3:4",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: one glossy translucent turquoise party balloon, perfectly oval, big smooth blank front, small knot and a short thin curly string, soft highlight at the top left One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-balloon-l",
+   "aspect": "3:4",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: one glossy translucent lilac party balloon, perfectly oval, big smooth blank front, small knot and a short thin curly string, soft highlight at the top left One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-stone",
+   "aspect": "4:3",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: one big flat smooth river stepping stone seen slightly from above, light warm grey-cream with a completely blank flat top, tiny green moss at the edge One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-chest0",
+   "aspect": "1:1",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: a closed wooden treasure chest with golden bands and a golden lock, front view slightly from above One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-chest1",
+   "aspect": "1:1",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: an open wooden treasure chest with golden bands, lid raised, full of shining golden five-pointed stars, warm glow from inside, front view slightly from above One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-target",
+   "aspect": "1:1",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: one round archery target board, strict front view, thick peach outer ring, cream ring, turquoise thin ring and a VERY LARGE blank cream center One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-arrow",
+   "aspect": "16:9",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: one wooden toy arrow lying strictly horizontally, pointing to the right, golden tip, turquoise feathers One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-jug",
+   "aspect": "1:1",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: one elegant wide-mouthed clay water jug with two small handles and a thin turquoise painted band, front view, empty One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-cloud",
+   "aspect": "16:9",
+   "ref": [
+    "images/gen/reftj/style.png"
+   ],
+   "prompt": "The reference image is ONLY a style and quality sample (do not copy its objects): soft matte 3D icon, puffy rounded shapes, smooth studio light. Create a NEW picture in this style: one big fluffy soft grey-blue rain cloud, front view One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-river",
+   "aspect": "16:9",
+   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. Strictly NO people, NO animals, NO birds, NO fish, NO insects, NO faces, NO eyes, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: top-down view at a gentle angle of a wide calm turquoise river flowing across the picture from top to bottom, flowery green banks only as narrow strips at the far left and far right, clear shining water with soft ripples taking 80% of the width, NO stones in the water.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-brook0",
+   "aspect": "16:9",
+   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. Strictly NO people, NO animals, NO birds, NO fish, NO insects, NO faces, NO eyes, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: a DRY empty sandy winding stream bed going from the left edge through a meadow to a garden on the right; the garden has closed flower buds and slightly pale grass, cloudy soft light.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-brook1",
+   "aspect": "16:9",
+   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. Strictly NO people, NO animals, NO birds, NO fish, NO insects, NO faces, NO eyes, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: a sparkling turquoise winding stream flowing from the left edge through a lush green meadow to a garden on the right with many big open colorful flowers, sunny joyful light.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-map1",
+   "aspect": "16:9",
+   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. Strictly NO people, NO animals, NO birds, NO fish, NO insects, NO faces, NO eyes, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: a storybook adventure landscape seen from above at an angle: rolling green hills, small trees, a little bridge over a stream, tents and flower fields, soft and light, low contrast, lots of calm empty space, NO road, NO path, NO buildings in the center.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-map2",
+   "aspect": "16:9",
+   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. Strictly NO people, NO animals, NO birds, NO fish, NO insects, NO faces, NO eyes, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: a magical travel landscape seen from above at an angle: turquoise sea bay with a sailing boat, golden dunes with palms, green valleys and soft snowy mountains far away, light and airy, low contrast, lots of calm empty space, NO road, NO path.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-night",
+   "aspect": "4:3",
+   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. Strictly NO people, NO animals, NO birds, NO fish, NO insects, NO faces, NO eyes, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: a beautiful calm starry night sky over soft dark-blue hills, deep blue and violet gradient, many tiny soft stars, a few thin glowing clouds, NO moon, calm empty center.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-maze",
+   "aspect": "1:1",
+   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. Strictly NO people, NO animals, NO birds, NO fish, NO insects, NO faces, NO eyes, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: a neat square garden frame seen strictly from above: lush clipped green hedge with small colorful flowers only as a border along the four edges, the whole inside is an empty flat light sandy courtyard.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
+  },
+  {
+   "name": "t-stairs",
+   "aspect": "3:4",
+   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. Strictly NO people, NO animals, NO birds, NO fish, NO insects, NO faces, NO eyes, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: a tall gentle green hill going up to the sky with fluffy clouds on both sides, light and airy, the center is calm and empty, a soft golden glow at the top.",
+   "models": [
+    "google/gemini-2.5-flash-image"
+   ]
   }
  ]
 }
