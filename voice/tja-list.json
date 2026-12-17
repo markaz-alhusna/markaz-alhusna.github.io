@@ -8,67 +8,7 @@
  },
  "items": [
   {
-   "id": "P1",
-   "text": "[warmly] Хамза с Ха — сестрички-птички,\nДве весёлые синички.\n«Бисмиллях!» — сказали дружно\nИ летят туда, где нужно.",
-   "voice": "GN4wbsbejSnGSa1AzjH5",
-   "model": "eleven_v3",
-   "settings": {
-    "stability": 0.5,
-    "similarity_boost": 0.8
-   }
-  },
-  {
-   "id": "P2",
-   "text": "[warmly] Айн нашла в саду виноград,\nХа — инжир, и каждый рад.\nРазделили попола́м —\nХватит им и хватит нам!",
-   "voice": "GN4wbsbejSnGSa1AzjH5",
-   "model": "eleven_v3",
-   "settings": {
-    "stability": 0.5,
-    "similarity_boost": 0.8
-   }
-  },
-  {
-   "id": "P3",
-   "text": "[warmly] Гойн и Хо смотрели в небо:\nОблако — сгустились в небе!\nКап-кап-кап — бежит водица,\nЧтоб цвето́чкам все́м напиться.",
-   "voice": "GN4wbsbejSnGSa1AzjH5",
-   "model": "eleven_v3",
-   "settings": {
-    "stability": 0.5,
-    "similarity_boost": 0.8
-   }
-  },
-  {
-   "id": "P4",
-   "text": "[warmly] Коф несёт с водой кувшин,\nКяф — корзину для масли́н.",
-   "voice": "GN4wbsbejSnGSa1AzjH5",
-   "model": "eleven_v3",
-   "settings": {
-    "stability": 0.5,
-    "similarity_boost": 0.8
-   }
-  },
-  {
-   "id": "P5",
-   "text": "[warmly] Дод — особенная, вот:\nЛишь в арабском он живёт!",
-   "voice": "GN4wbsbejSnGSa1AzjH5",
-   "model": "eleven_v3",
-   "settings": {
-    "stability": 0.5,
-    "similarity_boost": 0.8
-   }
-  },
-  {
-   "id": "P7",
-   "text": "[warmly] Лям, и Нун, и с ними Ро\nСели в лодку, взяв весло.\nРо воскликнул: «Субханаллах!\nСколько рыбок в волна́х!»",
-   "voice": "GN4wbsbejSnGSa1AzjH5",
-   "model": "eleven_v3",
-   "settings": {
-    "stability": 0.5,
-    "similarity_boost": 0.8
-   }
-  },
-  {
-   "id": "P8",
+   "id": "P8b",
    "text": "[warmly] Джим, и Шин, и с ними Йа —\nВот весёлая семья!",
    "voice": "GN4wbsbejSnGSa1AzjH5",
    "model": "eleven_v3",
@@ -78,48 +18,8 @@
    }
   },
   {
-   "id": "P21",
-   "text": "[warmly] То, и Даль, и Та — три брата,\nСад у них — большой, богатый!\nДаль им финики срывал,\nТа до ста́ их сосчитал!",
-   "voice": "GN4wbsbejSnGSa1AzjH5",
-   "model": "eleven_v3",
-   "settings": {
-    "stability": 0.5,
-    "similarity_boost": 0.8
-   }
-  },
-  {
-   "id": "P23",
-   "text": "[warmly] Сод пыхтит, как самовар,\nСин подул на тёплый пар,\nЗай принёс души́стый мёд:\n«Бисмиллях!» — и в рот, и в рот!",
-   "voice": "GN4wbsbejSnGSa1AzjH5",
-   "model": "eleven_v3",
-   "settings": {
-    "stability": 0.5,
-    "similarity_boost": 0.8
-   }
-  },
-  {
-   "id": "P24",
-   "text": "[warmly] Жарко! Зо в тенёк зовёт,\nЗаль подстилку стелет вот,\nСа водички налила:\n«Пейте сидя!» — подала́.",
-   "voice": "GN4wbsbejSnGSa1AzjH5",
-   "model": "eleven_v3",
-   "settings": {
-    "stability": 0.5,
-    "similarity_boost": 0.8
-   }
-  },
-  {
-   "id": "P25",
-   "text": "[warmly] Фа на одуванчик: «Фу!» —\nПух летит на траву.\nВетер-Вав: «У-у!» — подул,\nПух под облако вспорхнул.",
-   "voice": "GN4wbsbejSnGSa1AzjH5",
-   "model": "eleven_v3",
-   "settings": {
-    "stability": 0.5,
-    "similarity_boost": 0.8
-   }
-  },
-  {
-   "id": "P26",
-   "text": "[warmly] Ба и Мим — дружок с дружком —\nСтроят вместе новый дом.",
+   "id": "P8c",
+   "text": "[warmly] Джим, и Шинн, и с ними Йа —\nВот весёлая семья!",
    "voice": "GN4wbsbejSnGSa1AzjH5",
    "model": "eleven_v3",
    "settings": {
