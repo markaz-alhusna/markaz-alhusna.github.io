@@ -8228,6 +8228,7 @@ const RD_RAY = `<svg class="rn-ray" viewBox="0 0 50 50" aria-hidden="true"><g st
 const RD_CHV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /* картинки уроков-медальонов: img/les/<предмет>-<n>.webp; где своей ещё нет — прежняя картинка в кружке */
 const LES_PIC = { L1:'osn1-1', L2:'osn1-2', L3:'osn1-3', L4:'osn1-4', L5:'osn1-5' };
+'AD1L1 AD1L2 AD1L3 AD1L4 AD2L1 AD2L2 AD2L3 AD2L4 AD3L1 AD3L2 AD3L3 AD3L4 AD4L1 AD4L2 AD4L3 AD4L4 AD5L1 AD5L2 AD5L3 AD5L4 AR1L1 AR1L2 AR1L3 AR1L4 AR1L5 AR2L1 AR2L2 AR2L3 AR2L4 AR2L5 AR3L1 AR3L2 AR3L3 AR3L4 AR3L5 AR4L1 AR4L2 AR4L3 AR4L4 AR4L5 AR5L1 AR5L2 AR5L3 AR5L4 OB1L1 OB1L2 OB1L3 OB1L4 OB2L1 OB2L2 OB2L3 OB2L4 OB3L1 OB3L2 OB3L3 OB3L4 OB4L1 OB4L2 OB4L3 OB4L4 OB5L1 OB5L2 OB5L3 OB5L4 S2L1 S2L2 S2L3 S2L4 S2L5 S3L1 S3L2 S3L3 S3L4 S3L5 S4L1 S4L2 S4L3 S4L4 S4L5 S5L1 S5L2 S5L3 S5L4 S5L5'.split(' ').forEach(k=>{ LES_PIC[k]=k; });
 function rdRoads(){ $$('.rdw').forEach(w=>{ const draw=()=>{ const g=w.getBoundingClientRect(); if(!g.width) return; const P=$$('.rn-b,.mz-node-btn',w).map(b=>{ let x=0,y=0,e=b; while(e&&e!==w){ x+=e.offsetLeft; y+=e.offsetTop; e=e.offsetParent; } return [x+b.offsetWidth/2, y+b.offsetHeight/2, b.offsetWidth/2]; });
       const pic=w.classList.contains('rw-p'); let d=''; for(let i=1;i<P.length;i++){ const [x0,y0,r0]=P[i-1],[x1,y1]=P[i]; d+=`M${x0.toFixed(1)} ${y0.toFixed(1)}`;
         if(Math.abs(y1-y0)<r0*.6){ const m=pic?14*((i%2)?-1:1):0, q=(x1-x0)/3; d+=`C${(x0+q).toFixed(1)} ${(y0+m*1.6).toFixed(1)} ${(x1-q).toFixed(1)} ${(y1-m).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`; }
@@ -8903,10 +8904,84 @@ function arSplit(t){ if(typeof t!=='string' || t.startsWith('ar:') || !/[\u0600-
   const out=[]; t.split(/([\u0600-\u06FF\uFDFA][\u0600-\u06FF\uFDFA ]*)/).forEach(seg=>{ const x=seg.trim(); if(!x) return;
     if(/^[\u0600-\u06FF\uFDFA]/.test(x)) x.split(/\s+/).map(w=>w.replace(/[،؛؟.!]/g,'')).filter(Boolean).forEach(w=>out.push('ar:'+w)); else { const r=x.replace(/^[\s,.!?:—-]+|[\s,—-]+$/g,''); if(r && /[А-Яа-яЁё]/.test(r)) out.push(r); } });
   return out.length ? out : [t]; }
+/* 17.12 (Меля): русская озвучка таджвида — по одной короткой фразе на игру, без повторов; буквы добавятся, когда будет арабский голос.
+   Похвала и «Попробуй ещё раз» — готовые записи. */
+const TJ_VO = [[/^Знакомимся с буквами/, "Знакомимся с буквами!"],
+  [/^Смотри, как пишется/, "Смотри, как пишется буква."],
+  [/^Обведи/, "Обведи букву пальчиком."],
+  [/^Закрась/, "Закрась букву карандашом."],
+  [/^(Нажми на|Найди) букву §( |$|\.)(?!, которая)/, "Найди такую же букву."],
+  [/^Найди слог/, "Найди такой же слог."],
+  [/^Найди слово/, "Найди такое же слово."],
+  [/^Лопни/, "Лопни нужный шарик!"],
+  [/^Зажги/, "Зажги нужный фонарик!"],
+  [/^Наступи/, "Наступи на нужный камушек."],
+  [/^Нажми на букву §, когда/, "Нажми на букву, когда она выглянет."],
+  [/^Нажми на (слог|слово) §, когда/, "Нажми на слог, когда он выглянет."],
+  [/^Собери в корзину/, "Собери в корзину нужные буквы."],
+  [/^Лови в кувшин/, "Лови в кувшин нужные капли."],
+  [/^Сдела(ем букву|й §\.)/, "Нужны ли букве точки? Найди карточку и перетащи наверх."],
+  [/^Попади/, "Прицелься и попади в нужную мишень!"],
+  [/^Нажимай на звёздочки/, "Нажимай на звёздочки и ищи пары."],
+  [/^(Перетащи|Тяни) букву/, "Перетащи букву к её тени."],
+  [/^Собери букву/, "Собери букву из кусочков."],
+  [/^Поднимай предметы/, "Поднимай предметы и запоминай, где какая буква."],
+  [/^Где спряталась/, "Где спряталась буква?"],
+  [/^Посмотри и запомни/, "Посмотри и запомни."],
+  [/^Какой буквы не/, "Какой буквы не хватает?"],
+  [/^Какой слог пропал/, "Какой слог пропал?"],
+  [/^Какой огласовки/, "Какой огласовки не хватает?"],
+  [/^(Открывай по две|Ищи пару|Ищи братьев)/, "Открывай по две карточки и ищи пару."],
+  [/^Соедини/, "Соедини одинаковые: проведи пальчиком линию."],
+  [/^Отнеси каждую букву/, "Отнеси каждую букву в её домик."],
+  [/^Отнеси каждый слог/, "Отнеси каждый слог в его домик."],
+  [/^Отнеси каждое слово/, "Отнеси каждое слово в его домик."],
+  [/^Проведи шарик/, "Проведи шарик к выходу."],
+  [/^Клади в стену/, "Строим дом! Клади нужные кирпичики."],
+  [/^Это фатха/, "Это фатха. Она садится на букву сверху, как шапочка."],
+  [/^Это кясра/, "Это кясра. Она ложится под букву, как коврик."],
+  [/^Это дамма/, "Это дамма. Она садится на букву сверху, как крючок."],
+  [/^Это танвин/, "Это танвин: две одинаковые огласовки на одной букве."],
+  [/^Надень на букву/, "Надень на букву шапочку — фатху."],
+  [/^Подстели/, "Подстели под букву коврик — кясру."],
+  [/^Повесь/, "Повесь на букву крючок — дамму."],
+  [/^Сделай слог/, "Сделай такой же слог."],
+  [/^Это §/, "Это та же буква?"],
+  [/^По слогам/, "Слово написано верно?"],
+  [/^Смотри на вагончики/, "Смотри на вагончики и читай."],
+  [/^Нажимай на вагончики/, "Нажимай на вагончики справа налево и читай."],
+  [/^Что получилось/, "Что получилось? Прочитай!"],
+  [/^Прицепи/, "Прицепи вагончики по порядку."],
+  [/^Собери бусы/, "Собери бусы."],
+  [/^Собери это слово/, "Собери слово из карточек."],
+  [/^Прочитай на ступеньке/, "Прочитай на ступеньке и запиши себя."],
+  [/^Нажми на зелёную/, "Нажми на зелёную кнопку, прочитай и нажми ещё раз."],
+  [/^Нажми на кнопку и запиши/, "Нажми на кнопку и запиши своё чтение учителю."],
+  [/^Назови букву/, "Назови букву: нажми на кнопку, скажи её имя и нажми ещё раз."],
+  [/^Смотри: у буквы/, "Смотри: у буквы три наряда."],
+  [/начале слова/, "Найди букву, которая стоит в начале слова."],
+  [/середине слова/, "Найди букву, которая стоит в середине слова."],
+  [/конце слова/, "Найди букву, которая стоит в конце слова."],
+  [/^Найди все буквы/, "Найди эту букву во всех словах."],
+  [/^Найди все карточки/, "Найди все карточки с танвином."],
+  [/^Пройди все остановки/, "Пройди все остановки до сундука."],
+  [/^Перед тобой карта/, "Перед тобой карта пути. Пройди её до конца."],
+  [/^Открываем сундук/, "Открываем сундук четверти!"]];
+const TJ_VOS = { key:'', seen:new Set(), force:0, err:0 };
+document.addEventListener('click', e=>{ if(window.TJ_QUIET && e.target.closest && e.target.closest('[data-say]')) TJ_VOS.force=Date.now(); }, true);
+function tjVoice(list, cb){ const fin=()=>{ cb && setTimeout(cb,0); }; const forced=Date.now()-TJ_VOS.force<400; const parts=list.map(String);
+  const play=q=>{ q=q.filter(x=>VOICE.files[x]); if(!q.length) return fin(); stopSay(); const tok=sayTok; let i=0; const nx=()=>{ if(tok!==sayTok) return; if(i>=q.length){ cb && cb(); return; } try{ const a=new Audio(VOICE.files[q[i++]]); curAudio=a; a.onended=nx; a.onerror=nx; a.play().catch(nx); }catch(_){ nx(); } }; nx(); };
+  if(parts.some(x=>/^(Без ошибок|Хорошо! Пройди|Четверть пройдена)/.test(x))) return play(parts.filter(x=>!/^Баракаллаху|^Джазак/.test(x)));          /* конец урока */
+  const t=parts.join(' ').replace(/[\u0640]/g,'').replace(/[\u0600-\u06FF\uFDFA]+/g,'§').replace(/(§ ?)+/g,m=>/ $/.test(m)?'§ ':'§').replace(/§ ([.,?!])/g,'§$1').trim();
+  if(K_TRY.includes(t) || /^(Это не |Это другая|Это § .*А нужна|Посмотри ещё|Этот кусочек|Здесь §|Эта буква не|Подумай ещё)/.test(t)){ if(Date.now()-TJ_VOS.err<2500) return fin(); TJ_VOS.err=Date.now(); return play([K_TRY[TJ_VOS.n=((TJ_VOS.n||0)+1)%K_TRY.length]]); }
+  if(/^Ма ша Аллах! ?(Мы|Перв|Втор|Урок|Ты|Все|Ещё|$)/.test(t) && parts.length===1){ const L=document.getElementById('lbody'); return L && L.querySelector('[data-go]') ? play(['Ма ша Аллах!']) : fin(); }   /* похвала — только когда игра закончена */
+  const m=TJ_VO.find(x=>x[0].test(t)); if(!m) return fin();
+  const lb=document.getElementById('lbody'), key=((S.level||{}).i)+'|'+((S.level||{}).step)+'|'+(lb?lb.querySelector('.tjm-top .cur')?[...lb.querySelectorAll('.tjm-top i')].findIndex(x=>x.className==='cur')+'':'':''); if(key!==TJ_VOS.key){ TJ_VOS.key=key; TJ_VOS.seen.clear(); }
+  if(!forced && TJ_VOS.seen.has(m[1])) return fin(); TJ_VOS.seen.add(m[1]); play([m[1]]); }
 function say(text, onDone){
   if(!text) return;
   let list = (Array.isArray(text) ? text.flat(3) : [text]).filter(Boolean);
-  if(window.TJ_QUIET){ onDone && setTimeout(onDone,0); return; }   /* 10.12 (Меля): в 1 четверти садика — никаких фраз голосом */
+  if(window.TJ_QUIET) return tjVoice(list, onDone);
   list = okTrim(list);
   if(!list.length){ onDone && onDone(); return; }
   if(praiseOn){ praiseNext = { text:list, onDone }; return; }      // похвалу не обрываем: следующая фраза подождёт
@@ -12439,7 +12514,7 @@ function tjGrab(el, cb, can){ let st=null, mv=false, q=null;
   el.addEventListener('pointermove', e=>{ if(!st) return; const p=[e.clientX-st[0],e.clientY-st[1]]; if(Math.abs(p[0])+Math.abs(p[1])>8){ mv=true; el.classList.add('drag'); } if(!mv) return; const was=q; q=p; if(!was) requestAnimationFrame(()=>{ if(st&&q) el.style.transform=`translate3d(${q[0]}px,${q[1]}px,0)`; q=null; }); });
   const up=e=>{ if(!st) return; st=null; q=null; el.classList.remove('drag'); let u=null; if(mv && e.type==='pointerup'){ el.style.visibility='hidden'; u=document.elementFromPoint(e.clientX,e.clientY); el.style.visibility=''; } el.style.transform=''; if(e.type==='pointerup') cb(u, mv, e); };
   el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); }
-const tjBad = (root, el, n, sel) => { S.level.mistakes++; el && shakeEl(el); if(n>=3 && sel){ const t=typeof sel==='function'?sel():$(sel,root); if(t){ t.classList.add('tj-hint'); pointAt(t,300); } } };
+const tjBad = (root, el, n, sel) => { S.level.mistakes++; el && shakeEl(el); say('Попробуй ещё раз'); if(n>=3 && sel){ const t=typeof sel==='function'?sel():$(sel,root); if(t){ t.classList.add('tj-hint'); pointAt(t,300); } } };
 
 const TJ_HS = () => [tjBoy()?['house-o',49.6]:['house-p',45.4],['house-t',37.8],['house-g',39.6]];   /* картинка и высота таблички, % */
 /* 4.21 Сортировка по домикам. boards:[{h:[{r:'крыша',k}], c:[[текст,k]…]}] */
