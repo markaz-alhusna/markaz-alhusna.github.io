@@ -9,6 +9,10 @@ try:
     print('баланс:', r.read().decode()[:300])
 except Exception as e:
     print('баланс: ошибка', e)
+if cfg.get('models_audio'):  # СПИСОК моделей, которые слышат звук
+    ms=json.load(urllib.request.urlopen('https://openrouter.ai/api/v1/models', timeout=30))['data']
+    for m in ms:
+        if 'audio' in (m.get('architecture',{}).get('input_modalities') or []): print('audio', m['id'], m['pricing'].get('prompt'), m['pricing'].get('audio'))
 def run(job):
     for model in job.get('models', [cfg.get('model')]):
         content = job['prompt']
