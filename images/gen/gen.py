@@ -32,7 +32,13 @@ def run(job):
                                      headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
         name = job['name'] + '__' + model.replace('/', '_')
         try:
-            res = json.load(urllib.request.urlopen(req, timeout=240))
+            import time
+            for _try in range(40):
+                try:
+                    res = json.load(urllib.request.urlopen(req, timeout=240)); break
+                except urllib.error.HTTPError as e:
+                    if e.code in (402, 429) and job.get('audio') and _try < 39: time.sleep(6); continue
+                    raise
         except urllib.error.HTTPError as e:
             print(name, 'HTTP', e.code, e.read().decode()[:500]); continue
         except Exception as e:
