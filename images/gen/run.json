@@ -1,51 +1,38 @@
 {
- "try": 16,
+ "try": 17,
+ "model": "google/gemini-2.5-flash-image",
  "jobs": [
   {
-   "name": "t-bg-shade2",
-   "aspect": "16:9",
-   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. The main objects stand on the far LEFT and far RIGHT sides and along the bottom edge; the CENTER stays calm and open, just sky and soft distance. Strictly NO people, NO animals, NO birds, NO fish, NO insects, NO faces, NO eyes, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: a hot sunny day: on the left a huge spreading shady tree with dense detailed foliage, under it a soft patterned rug with cushions, on the right a low wooden table with a clay jug and glasses of cool water, tall sunflowers behind, glowing meadow. NO signs, NO boards, NO cards, NO rectangles in the air.",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ]
-  },
-  {
-   "name": "t-bg-build2",
-   "aspect": "16:9",
-   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. The main objects stand on the far LEFT and far RIGHT sides and along the bottom edge; the CENTER stays calm and open, just sky and soft distance. Strictly NO people, NO animals, NO birds, NO fish, NO insects, NO faces, NO eyes, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: All trees are realistic and rich: textured trunks, branching crowns, thousands of individual detailed leaves, NOT simple balls. a cheerful little building site in a blossoming orchard: on the left a half-built cozy brick house with wooden scaffolding and a ladder, on the right neat stacks of bricks, planks, a wheelbarrow, a bucket and a trowel beneath a blooming cherry tree, lush green valley, sunny sky. NO signs.",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ]
-  },
-  {
-   "name": "t-map1b",
-   "aspect": "16:9",
-   "prompt": "Premium 3D animated-film quality illustration for a children's app, soft rounded volumes, rich lovely details, warm cinematic light, gentle depth of field, harmonious pastel palette (cream, warm yellow, sage green, turquoise, peach, a little lilac). Wide scene filling the whole frame edge to edge. Strictly NO people, NO animals, NO birds, NO faces, NO text, NO letters, NO hearts, NO rainbow, NO crescent. Scene: All trees are realistic and rich: textured trunks, branching crowns, thousands of individual detailed leaves, NOT simple balls. a storybook valley seen from above at an angle: green hills, orchards in blossom, a little wooden bridge over a turquoise stream, lavender and flower fields, a small windmill far away, light and airy, low contrast, lots of calm open grass. NO road, NO path, NO tents, NO signs.",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ]
-  },
-  {
-   "name": "t-brook0b",
-   "aspect": "16:9",
-   "prompt": "Edit this image: keep EXACTLY the same composition, camera, hills and the same winding channel in the same place, but the stream is now completely DRY: bare cracked light-sand bed with no water at all. All the flowers on the right are closed small green buds. Grass slightly paler, soft cloudy light. Nothing else changes. NO text.",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
+   "name": "les-S3L4",
+   "aspect": "1:1",
    "ref": [
-    "images/gen/out/t-brook1__google_gemini-2.5-flash-image_1.png"
-   ]
+    "images/gen/reftj/med.png"
+   ],
+   "prompt": "A single round medallion icon, exactly like the style of the reference picture: handmade soft matte 3D clay / plasticine miniature, smooth rounded shapes, pastel cream, sage green, lilac, soft blue, pink, warm yellow. The medallion is a thick flat cream clay disc with a thin raised rim, perfectly round, seen straight from the front, centered, filling about 85 percent of the frame. Inside the disc sits the clay scene, big and simple, easy to recognise for a small child, it may slightly overlap the rim. Background outside the disc: completely plain flat light pink #F6DDE9, no shadow pattern, no other objects. Strictly NO people, NO hands, NO faces, NO eyes, NO animals with faces, NO birds, NO letters, NO text, NO numbers, NO hearts, NO rainbow, NO labels, NO ribbons with text. Do not copy the objects of the reference, only its style and framing. Scene inside the disc: an open wooden box with golden plain coins, a small sack of wheat and a basket of dates."
   },
   {
-   "name": "t-lantern3",
-   "aspect": "3:4",
-   "prompt": "Redraw this luxurious turquoise and gold lantern in the same style, LIT, strict front view, symmetrical, but make the body wider and the blank glowing arched front window MUCH LARGER: it takes about 70% of the lantern width and half of its height, completely empty and smooth warm ivory light. Keep the filigree dome, golden ornaments and narrow stained-glass side strips, add a small hanging ring on top. One single object, centered, whole, not cropped, filling about 80% of the frame, on a PURE PLAIN WHITE background without any ground shadow. Strictly NO faces, NO eyes, NO mouth, NO people, NO animals, NO text, NO letters, NO numbers, NO hearts, NO crescents, NO extra objects.",
-   "models": [
-    "google/gemini-2.5-flash-image"
-   ],
+   "name": "les-S4L2",
+   "aspect": "1:1",
    "ref": [
-    "images/gen/out/t-lantern2__google_gemini-2.5-flash-image_1.png"
-   ]
+    "images/gen/reftj/med.png"
+   ],
+   "prompt": "A single round medallion icon, exactly like the style of the reference picture: handmade soft matte 3D clay / plasticine miniature, smooth rounded shapes, pastel cream, sage green, lilac, soft blue, pink, warm yellow. The medallion is a thick flat cream clay disc with a thin raised rim, perfectly round, seen straight from the front, centered, filling about 85 percent of the frame. Inside the disc sits the clay scene, big and simple, easy to recognise for a small child, it may slightly overlap the rim. Background outside the disc: completely plain flat light pink #F6DDE9, no shadow pattern, no other objects. Strictly NO people, NO hands, NO faces, NO eyes, NO animals with faces, NO birds, NO letters, NO text, NO numbers, NO hearts, NO rainbow, NO labels, NO ribbons with text. Do not copy the objects of the reference, only its style and framing. Scene inside the disc: the Kaaba, a plain black cube with a plain golden band, standing on a white marble floor with soft cream arches behind."
+  },
+  {
+   "name": "les-OB2L4",
+   "aspect": "1:1",
+   "ref": [
+    "images/gen/reftj/med.png"
+   ],
+   "prompt": "A single round medallion icon, exactly like the style of the reference picture: handmade soft matte 3D clay / plasticine miniature, smooth rounded shapes, pastel cream, sage green, lilac, soft blue, pink, warm yellow. The medallion is a thick flat cream clay disc with a thin raised rim, perfectly round, seen straight from the front, centered, filling about 85 percent of the frame. Inside the disc sits the clay scene, big and simple, easy to recognise for a small child, it may slightly overlap the rim. Background outside the disc: completely plain flat light pink #F6DDE9, no shadow pattern, no other objects. Strictly NO people, NO hands, NO faces, NO eyes, NO animals with faces, NO birds, NO letters, NO text, NO numbers, NO hearts, NO rainbow, NO labels, NO ribbons with text. Do not copy the objects of the reference, only its style and framing. Scene inside the disc: a traffic light with red, yellow and green lights beside a zebra crossing on a small road."
+  },
+  {
+   "name": "les-AR1L1",
+   "aspect": "1:1",
+   "ref": [
+    "images/gen/reftj/med.png"
+   ],
+   "prompt": "A single round medallion icon, exactly like the style of the reference picture: handmade soft matte 3D clay / plasticine miniature, smooth rounded shapes, pastel cream, sage green, lilac, soft blue, pink, warm yellow. The medallion is a thick flat cream clay disc with a thin raised rim, perfectly round, seen straight from the front, centered, filling about 85 percent of the frame. Inside the disc sits the clay scene, big and simple, easy to recognise for a small child, it may slightly overlap the rim. Background outside the disc: completely plain flat light pink #F6DDE9, no shadow pattern, no other objects. Strictly NO people, NO hands, NO faces, NO eyes, NO animals with faces, NO birds, NO letters, NO text, NO numbers, NO hearts, NO rainbow, NO labels, NO ribbons with text. Do not copy the objects of the reference, only its style and framing. Scene inside the disc: a grey smooth clay elephant seen completely from behind walking away on golden sand, only its back, tail and ears visible, small desert hills in front."
   }
  ]
 }
