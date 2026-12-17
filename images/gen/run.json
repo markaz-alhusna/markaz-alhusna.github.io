@@ -1,141 +1,951 @@
 {
- "try": 24,
+ "try": 25,
  "model": "google/gemini-3.7-flash",
- "par": 5,
+ "par": 12,
  "jobs": [
   {
-   "name": "A-jml",
-   "audio": "images/gen/ear/A-jml.mp3",
+   "name": "s-0623064e",
+   "audio": "images/gen/ear/s-0623064e.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "A-ktb",
-   "audio": "images/gen/ear/A-ktb.mp3",
+   "name": "s-06230650",
+   "audio": "images/gen/ear/s-06230650.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "A-sed",
-   "audio": "images/gen/ear/A-sed.mp3",
+   "name": "s-0628064c",
+   "audio": "images/gen/ear/s-0628064c.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "B-jml",
-   "audio": "images/gen/ear/B-jml.mp3",
+   "name": "s-0628064d",
+   "audio": "images/gen/ear/s-0628064d.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "B-ktb",
-   "audio": "images/gen/ear/B-ktb.mp3",
+   "name": "s-0628064e",
+   "audio": "images/gen/ear/s-0628064e.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "B-sed",
-   "audio": "images/gen/ear/B-sed.mp3",
+   "name": "s-0628064f",
+   "audio": "images/gen/ear/s-0628064f.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "C-jml",
-   "audio": "images/gen/ear/C-jml.mp3",
+   "name": "s-06280650",
+   "audio": "images/gen/ear/s-06280650.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "C-ktb",
-   "audio": "images/gen/ear/C-ktb.mp3",
+   "name": "s-062a064e",
+   "audio": "images/gen/ear/s-062a064e.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "C-sed",
-   "audio": "images/gen/ear/C-sed.mp3",
+   "name": "s-062a064f",
+   "audio": "images/gen/ear/s-062a064f.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "S2-aa",
-   "audio": "images/gen/ear/S2-aa.mp3",
+   "name": "s-062a0650",
+   "audio": "images/gen/ear/s-062a0650.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "S2-ba",
-   "audio": "images/gen/ear/S2-ba.mp3",
+   "name": "s-062b064e",
+   "audio": "images/gen/ear/s-062b064e.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "S2-fatha",
-   "audio": "images/gen/ear/S2-fatha.mp3",
+   "name": "s-062c064e",
+   "audio": "images/gen/ear/s-062c064e.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "S2-mun",
-   "audio": "images/gen/ear/S2-mun.mp3",
+   "name": "s-062c064f",
+   "audio": "images/gen/ear/s-062c064f.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "S2-su",
-   "audio": "images/gen/ear/S2-su.mp3",
+   "name": "s-062c0650",
+   "audio": "images/gen/ear/s-062c0650.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "S2-ti",
-   "audio": "images/gen/ear/S2-ti.mp3",
+   "name": "s-062d064e",
+   "audio": "images/gen/ear/s-062d064e.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "S2-w1",
-   "audio": "images/gen/ear/S2-w1.mp3",
+   "name": "s-062d064f",
+   "audio": "images/gen/ear/s-062d064f.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "S2-w2",
-   "audio": "images/gen/ear/S2-w2.mp3",
+   "name": "s-062d0650",
+   "audio": "images/gen/ear/s-062d0650.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "S3-aa",
-   "audio": "images/gen/ear/S3-aa.mp3",
+   "name": "s-062e064e",
+   "audio": "images/gen/ear/s-062e064e.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "S3-ba",
-   "audio": "images/gen/ear/S3-ba.mp3",
+   "name": "s-062e064f",
+   "audio": "images/gen/ear/s-062e064f.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "S3-fatha",
-   "audio": "images/gen/ear/S3-fatha.mp3",
+   "name": "s-062e0650",
+   "audio": "images/gen/ear/s-062e0650.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "S3-mun",
-   "audio": "images/gen/ear/S3-mun.mp3",
+   "name": "s-062f064c",
+   "audio": "images/gen/ear/s-062f064c.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "S3-su",
-   "audio": "images/gen/ear/S3-su.mp3",
+   "name": "s-062f064d",
+   "audio": "images/gen/ear/s-062f064d.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "S3-ti",
-   "audio": "images/gen/ear/S3-ti.mp3",
+   "name": "s-062f064e",
+   "audio": "images/gen/ear/s-062f064e.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "S3-w1",
-   "audio": "images/gen/ear/S3-w1.mp3",
+   "name": "s-062f064f",
+   "audio": "images/gen/ear/s-062f064f.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "S3-w2",
-   "audio": "images/gen/ear/S3-w2.mp3",
+   "name": "s-062f0650",
+   "audio": "images/gen/ear/s-062f0650.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "alfavit",
-   "audio": "images/gen/ear/alfavit.mp3",
+   "name": "s-0630064e",
+   "audio": "images/gen/ear/s-0630064e.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   },
   {
-   "name": "uau",
-   "audio": "images/gen/ear/uau.mp3",
+   "name": "s-0630064f",
+   "audio": "images/gen/ear/s-0630064f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-06300650",
+   "audio": "images/gen/ear/s-06300650.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0631064c",
+   "audio": "images/gen/ear/s-0631064c.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0631064d",
+   "audio": "images/gen/ear/s-0631064d.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0631064e",
+   "audio": "images/gen/ear/s-0631064e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0631064f",
+   "audio": "images/gen/ear/s-0631064f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-06310650",
+   "audio": "images/gen/ear/s-06310650.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0632064e",
+   "audio": "images/gen/ear/s-0632064e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-06320650",
+   "audio": "images/gen/ear/s-06320650.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0633064e",
+   "audio": "images/gen/ear/s-0633064e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0633064f",
+   "audio": "images/gen/ear/s-0633064f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-06330650",
+   "audio": "images/gen/ear/s-06330650.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0634064e",
+   "audio": "images/gen/ear/s-0634064e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0634064f",
+   "audio": "images/gen/ear/s-0634064f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-06340650",
+   "audio": "images/gen/ear/s-06340650.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0635064e",
+   "audio": "images/gen/ear/s-0635064e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0635064f",
+   "audio": "images/gen/ear/s-0635064f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-06350650",
+   "audio": "images/gen/ear/s-06350650.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0636064e",
+   "audio": "images/gen/ear/s-0636064e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0636064f",
+   "audio": "images/gen/ear/s-0636064f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0637064e",
+   "audio": "images/gen/ear/s-0637064e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-06370650",
+   "audio": "images/gen/ear/s-06370650.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0638064e",
+   "audio": "images/gen/ear/s-0638064e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0638064f",
+   "audio": "images/gen/ear/s-0638064f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0639064e",
+   "audio": "images/gen/ear/s-0639064e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0639064f",
+   "audio": "images/gen/ear/s-0639064f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-06390650",
+   "audio": "images/gen/ear/s-06390650.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-063a064e",
+   "audio": "images/gen/ear/s-063a064e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-063a064f",
+   "audio": "images/gen/ear/s-063a064f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-063a0650",
+   "audio": "images/gen/ear/s-063a0650.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0641064e",
+   "audio": "images/gen/ear/s-0641064e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0641064f",
+   "audio": "images/gen/ear/s-0641064f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-06410650",
+   "audio": "images/gen/ear/s-06410650.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0642064e",
+   "audio": "images/gen/ear/s-0642064e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0642064f",
+   "audio": "images/gen/ear/s-0642064f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-06420650",
+   "audio": "images/gen/ear/s-06420650.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0643064c",
+   "audio": "images/gen/ear/s-0643064c.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0643064d",
+   "audio": "images/gen/ear/s-0643064d.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0643064e",
+   "audio": "images/gen/ear/s-0643064e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0643064f",
+   "audio": "images/gen/ear/s-0643064f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-06430650",
+   "audio": "images/gen/ear/s-06430650.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0644064c",
+   "audio": "images/gen/ear/s-0644064c.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0644064d",
+   "audio": "images/gen/ear/s-0644064d.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0644064e",
+   "audio": "images/gen/ear/s-0644064e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0644064f",
+   "audio": "images/gen/ear/s-0644064f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-06440650",
+   "audio": "images/gen/ear/s-06440650.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0645064c",
+   "audio": "images/gen/ear/s-0645064c.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0645064d",
+   "audio": "images/gen/ear/s-0645064d.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0645064e",
+   "audio": "images/gen/ear/s-0645064e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0645064f",
+   "audio": "images/gen/ear/s-0645064f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-06450650",
+   "audio": "images/gen/ear/s-06450650.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0646064c",
+   "audio": "images/gen/ear/s-0646064c.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0646064d",
+   "audio": "images/gen/ear/s-0646064d.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0646064e",
+   "audio": "images/gen/ear/s-0646064e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0646064f",
+   "audio": "images/gen/ear/s-0646064f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-06460650",
+   "audio": "images/gen/ear/s-06460650.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0647064e",
+   "audio": "images/gen/ear/s-0647064e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-06470650",
+   "audio": "images/gen/ear/s-06470650.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0648064e",
+   "audio": "images/gen/ear/s-0648064e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-0648064f",
+   "audio": "images/gen/ear/s-0648064f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "s-06480650",
+   "audio": "images/gen/ear/s-06480650.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w234e434e444e",
+   "audio": "images/gen/ear/w234e434e444e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w284e2d4e2b4e",
+   "audio": "images/gen/ear/w284e2d4e2b4e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w284e394f2f4e",
+   "audio": "images/gen/ear/w284e394f2f4e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w284e39502f4e",
+   "audio": "images/gen/ear/w284e39502f4e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w284e424e314c",
+   "audio": "images/gen/ear/w284e424e314c.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w284e444e2f4d",
+   "audio": "images/gen/ear/w284e444e2f4d.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w2a4e2850394e",
+   "audio": "images/gen/ear/w2a4e2850394e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w2a4e3950284e",
+   "audio": "images/gen/ear/w2a4e3950284e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w2c4e284e444d",
+   "audio": "images/gen/ear/w2c4e284e444d.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w2c4e2f4e444e",
+   "audio": "images/gen/ear/w2c4e2f4e444e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w2c4e444e334e",
+   "audio": "images/gen/ear/w2c4e444e334e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w2c4e454e444c",
+   "audio": "images/gen/ear/w2c4e454e444c.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w2c4f3950444e",
+   "audio": "images/gen/ear/w2c4f3950444e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w2c503950444e",
+   "audio": "images/gen/ear/w2c503950444e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w2d4e3250464e",
+   "audio": "images/gen/ear/w2d4e3250464e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w2d4e334f464e",
+   "audio": "images/gen/ear/w2d4e334f464e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w2d4e4150384e",
+   "audio": "images/gen/ear/w2d4e4150384e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w2d4e444e454e",
+   "audio": "images/gen/ear/w2d4e444e454e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w2d4e454e444e",
+   "audio": "images/gen/ear/w2d4e454e444e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w2d4e45502f4e",
+   "audio": "images/gen/ear/w2d4e45502f4e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w2d4f4550444e",
+   "audio": "images/gen/ear/w2d4f4550444e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w2d504550444e",
+   "audio": "images/gen/ear/w2d504550444e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w2e4e314e2c4e",
+   "audio": "images/gen/ear/w2e4e314e2c4e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w2e4e4450424e",
+   "audio": "images/gen/ear/w2e4e4450424e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w2e4f4450424e",
+   "audio": "images/gen/ear/w2e4f4450424e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w2f4e2e4e444e",
+   "audio": "images/gen/ear/w2f4e2e4e444e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w2f4e314e334e",
+   "audio": "images/gen/ear/w2f4e314e334e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w2f4e444e434e",
+   "audio": "images/gen/ear/w2f4e444e434e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w304e434e314e",
+   "audio": "images/gen/ear/w304e434e314e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w304e4350314e",
+   "audio": "images/gen/ear/w304e4350314e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w304e474e284c",
+   "audio": "images/gen/ear/w304e474e284c.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w304e474e284e",
+   "audio": "images/gen/ear/w304e474e284e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w304f4350314e",
+   "audio": "images/gen/ear/w304f4350314e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w314e28502d4e",
+   "audio": "images/gen/ear/w314e28502d4e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w314e2c4e394e",
+   "audio": "images/gen/ear/w314e2c4e394e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w314e334e454e",
+   "audio": "images/gen/ear/w314e334e454e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w314e334f444f",
+   "audio": "images/gen/ear/w314e334f444f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w314e394e2f4e",
+   "audio": "images/gen/ear/w314e394e2f4e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w314e414e394e",
+   "audio": "images/gen/ear/w314e414e394e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w314e4350284e",
+   "audio": "images/gen/ear/w314e4350284e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w314f28502d4e",
+   "audio": "images/gen/ear/w314f28502d4e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w314f334f444c",
+   "audio": "images/gen/ear/w314f334f444c.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w314f334f444f",
+   "audio": "images/gen/ear/w314f334f444f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w324e314e394e",
+   "audio": "images/gen/ear/w324e314e394e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w334e234e444e",
+   "audio": "images/gen/ear/w334e234e444e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w334e2c4e2f4e",
+   "audio": "images/gen/ear/w334e2c4e2f4e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w334e4450454e",
+   "audio": "images/gen/ear/w334e4450454e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w334e454e2d4e",
+   "audio": "images/gen/ear/w334e454e2d4e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w334e454e434c",
+   "audio": "images/gen/ear/w334e454e434c.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w334e454f394e",
+   "audio": "images/gen/ear/w334e454f394e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w334e4550394e",
+   "audio": "images/gen/ear/w334e4550394e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w334f284f444f",
+   "audio": "images/gen/ear/w334f284f444f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w3350284f444f",
+   "audio": "images/gen/ear/w3350284f444f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w344e2c4e314d",
+   "audio": "images/gen/ear/w344e2c4e314d.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w344e314f414e",
+   "audio": "images/gen/ear/w344e314f414e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w344e3150284e",
+   "audio": "images/gen/ear/w344e3150284e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w344e47502f4e",
+   "audio": "images/gen/ear/w344e47502f4e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w354e284e314e",
+   "audio": "images/gen/ear/w354e284e314e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w354e2d4f414f",
+   "audio": "images/gen/ear/w354e2d4f414f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w354e2f4e424e",
+   "audio": "images/gen/ear/w354e2f4e424e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w354e314e414e",
+   "audio": "images/gen/ear/w354e314e414e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w354e39502f4e",
+   "audio": "images/gen/ear/w354e39502f4e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w354e3a4f314e",
+   "audio": "images/gen/ear/w354e3a4f314e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w354f2d4f414f",
+   "audio": "images/gen/ear/w354f2d4f414f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w374e444e284e",
+   "audio": "images/gen/ear/w374e444e284e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w384e314f414e",
+   "audio": "images/gen/ear/w384e314f414e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w384e444e454e",
+   "audio": "images/gen/ear/w384e444e454e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w394e2f4e444e",
+   "audio": "images/gen/ear/w394e2f4e444e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w394e384f454e",
+   "audio": "images/gen/ear/w394e384f454e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w394e4450454e",
+   "audio": "images/gen/ear/w394e4450454e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w394e454e444d",
+   "audio": "images/gen/ear/w394e454e444d.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w394e4550444e",
+   "audio": "images/gen/ear/w394e4550444e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w3950384f454e",
+   "audio": "images/gen/ear/w3950384f454e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w414e2a4e2d4e",
+   "audio": "images/gen/ear/w414e2a4e2d4e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w414e31502d4e",
+   "audio": "images/gen/ear/w414e31502d4e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w414e394e444e",
+   "audio": "images/gen/ear/w414e394e444e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w414e4750454e",
+   "audio": "images/gen/ear/w414e4750454e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w414f2a502d4e",
+   "audio": "images/gen/ear/w414f2a502d4e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w424e314e234e",
+   "audio": "images/gen/ear/w424e314e234e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w424e314f284e",
+   "audio": "images/gen/ear/w424e314f284e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w424e444e454c",
+   "audio": "images/gen/ear/w424e444e454c.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w424e454e314c",
+   "audio": "images/gen/ear/w424e454e314c.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w434e284f314e",
+   "audio": "images/gen/ear/w434e284f314e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w434e2a4e284e",
+   "audio": "images/gen/ear/w434e2a4e284e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w434e2a4e2850",
+   "audio": "images/gen/ear/w434e2a4e2850.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w434e2a4f284f",
+   "audio": "images/gen/ear/w434e2a4f284f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w434e314f454e",
+   "audio": "images/gen/ear/w434e314f454e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w434f2a4f284c",
+   "audio": "images/gen/ear/w434f2a4f284c.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w434f2a4f284f",
+   "audio": "images/gen/ear/w434f2a4f284f.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w434f2a50284e",
+   "audio": "images/gen/ear/w434f2a50284e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w444e2850334e",
+   "audio": "images/gen/ear/w444e2850334e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w444e454e334e",
+   "audio": "images/gen/ear/w444e454e334e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w444e454e384e",
+   "audio": "images/gen/ear/w444e454e384e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w454e2d4e444e",
+   "audio": "images/gen/ear/w454e2d4e444e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w464e324e444e",
+   "audio": "images/gen/ear/w464e324e444e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w464e354e314e",
+   "audio": "images/gen/ear/w464e354e314e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w464e384e314e",
+   "audio": "images/gen/ear/w464e384e314e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w464e474e314c",
+   "audio": "images/gen/ear/w464e474e314c.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w464f3550314e",
+   "audio": "images/gen/ear/w464f3550314e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w484e2c4e2f4e",
+   "audio": "images/gen/ear/w484e2c4e2f4e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w484e394e2f4e",
+   "audio": "images/gen/ear/w484e394e2f4e.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "w484e444e2f4c",
+   "audio": "images/gen/ear/w484e444e2f4c.mp3",
    "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   }
  ]
