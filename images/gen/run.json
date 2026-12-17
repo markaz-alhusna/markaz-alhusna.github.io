@@ -1,12 +1,52 @@
 {
- "try": 33,
+ "try": 34,
  "model": "google/gemini-3.7-flash",
- "par": 1,
+ "par": 5,
  "jobs": [
   {
-   "name": "P3b",
-   "audio": "images/gen/ear/P3b.mp3",
-   "prompt": "Запиши дословно детский стишок, что звучит. Ударный гласный в каждом слове — ЗАГЛАВНОЙ. Особо: как звучит слово в начале второй строки — «Облако», «облакА»? Конец не обрезан?"
+   "name": "c0",
+   "audio": "images/gen/ear/c0.mp3",
+   "prompt": "Это запись для детей: арабское слово читают по буквам (имя буквы, огласовка, слог, затем слияние, в конце слово целиком). 1) Запиши латиницей точно, что слышишь, части через « | ». 2) Оцени от 1 до 10 чистоту и естественность произношения и склейки (10 — чистый диктор, 1 — сильно искажено). 3) Перечисли конкретно, какие части кривые: искажены, съедены, обрезаны, с щелчком, неверная буква или гласная. Будь строгим."
+  },
+  {
+   "name": "c1",
+   "audio": "images/gen/ear/c1.mp3",
+   "prompt": "Это запись для детей: арабское слово читают по буквам (имя буквы, огласовка, слог, затем слияние, в конце слово целиком). 1) Запиши латиницей точно, что слышишь, части через « | ». 2) Оцени от 1 до 10 чистоту и естественность произношения и склейки (10 — чистый диктор, 1 — сильно искажено). 3) Перечисли конкретно, какие части кривые: искажены, съедены, обрезаны, с щелчком, неверная буква или гласная. Будь строгим."
+  },
+  {
+   "name": "c2",
+   "audio": "images/gen/ear/c2.mp3",
+   "prompt": "Это запись для детей: арабское слово читают по буквам (имя буквы, огласовка, слог, затем слияние, в конце слово целиком). 1) Запиши латиницей точно, что слышишь, части через « | ». 2) Оцени от 1 до 10 чистоту и естественность произношения и склейки (10 — чистый диктор, 1 — сильно искажено). 3) Перечисли конкретно, какие части кривые: искажены, съедены, обрезаны, с щелчком, неверная буква или гласная. Будь строгим."
+  },
+  {
+   "name": "oldN",
+   "audio": "images/gen/ear/oldN.mp3",
+   "prompt": "Это запись для детей: арабское слово читают по буквам (имя буквы, огласовка, слог, затем слияние, в конце слово целиком). 1) Запиши латиницей точно, что слышишь, части через « | ». 2) Оцени от 1 до 10 чистоту и естественность произношения и склейки (10 — чистый диктор, 1 — сильно искажено). 3) Перечисли конкретно, какие части кривые: искажены, съедены, обрезаны, с щелчком, неверная буква или гласная. Будь строгим."
+  },
+  {
+   "name": "oldS",
+   "audio": "images/gen/ear/oldS.mp3",
+   "prompt": "Это запись для детей: арабское слово читают по буквам (имя буквы, огласовка, слог, затем слияние, в конце слово целиком). 1) Запиши латиницей точно, что слышишь, части через « | ». 2) Оцени от 1 до 10 чистоту и естественность произношения и склейки (10 — чистый диктор, 1 — сильно искажено). 3) Перечисли конкретно, какие части кривые: искажены, съедены, обрезаны, с щелчком, неверная буква или гласная. Будь строгим."
+  },
+  {
+   "name": "okS",
+   "audio": "images/gen/ear/okS.mp3",
+   "prompt": "Это запись для детей: арабское слово читают по буквам (имя буквы, огласовка, слог, затем слияние, в конце слово целиком). 1) Запиши латиницей точно, что слышишь, части через « | ». 2) Оцени от 1 до 10 чистоту и естественность произношения и склейки (10 — чистый диктор, 1 — сильно искажено). 3) Перечисли конкретно, какие части кривые: искажены, съедены, обрезаны, с щелчком, неверная буква или гласная. Будь строгим."
+  },
+  {
+   "name": "m1b",
+   "audio": "images/gen/ear/m1b.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "m1a",
+   "audio": "images/gen/ear/m1a.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+  },
+  {
+   "name": "ms",
+   "audio": "images/gen/ear/ms.mp3",
+   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
   }
  ]
 }
