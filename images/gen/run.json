@@ -1,22 +1,57 @@
 {
- "try": 39,
+ "try": 40,
  "model": "google/gemini-3.7-flash",
- "par": 3,
+ "par": 6,
  "jobs": [
   {
-   "name": "v0",
-   "audio": "images/gen/ear/v0.mp3",
-   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+   "name": "z0",
+   "audio": "images/gen/ear/z0.mp3",
+   "prompt": "Детская запись: арабское слово по буквам. Должно звучать: (имя буквы ') fatha 'a | (имя буквы) fatha ka | 'aka | (имя буквы) fatha la | 'akala. (H=ح, 3=ع, S=ص, D=ض, T=ط, Z=ظ, gh=غ, dh=ذ). 1) Запиши латиницей, что слышишь НА САМОМ ДЕЛЕ, части через « | ». 2) Ошибки: только реальные — неверная или съеденная буква/гласная, обрезано, щелчок, посторонний звук, другой голос; иначе «нет». Обычные паузы между именем буквы, огласовкой и слогом — норма. 3) Оценка 1–10. Кратко."
   },
   {
-   "name": "v1",
-   "audio": "images/gen/ear/v1.mp3",
-   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+   "name": "z2",
+   "audio": "images/gen/ear/z2.mp3",
+   "prompt": "Детская запись: арабское слово по буквам. Должно звучать: (имя буквы j) kasra ji | (имя буквы) kasra 3i | ji3i | (имя буквы) fatha la | ji3ila. (H=ح, 3=ع, S=ص, D=ض, T=ط, Z=ظ, gh=غ, dh=ذ). 1) Запиши латиницей, что слышишь НА САМОМ ДЕЛЕ, части через « | ». 2) Ошибки: только реальные — неверная или съеденная буква/гласная, обрезано, щелчок, посторонний звук, другой голос; иначе «нет». Обычные паузы между именем буквы, огласовкой и слогом — норма. 3) Оценка 1–10. Кратко."
   },
   {
-   "name": "v2",
-   "audio": "images/gen/ear/v2.mp3",
-   "prompt": "Listen to this Arabic recording made for teaching children to read (letter names, vowel-mark names, syllables, words). Write EXACTLY what you hear in Latin transliteration, separating by \" | \" at every pause. Be very careful: write a final short vowel only if it is actually pronounced (e.g. \"kataba\" versus \"katab\", \"ti\" versus \"t\"), mark emphatic letters as S D T Z, H for ح, 3 for ع, gh for غ, kh for خ, q for ق, ' for hamza. Do not correct mistakes, do not guess what it should be. Output only the transliteration line."
+   "name": "z5",
+   "audio": "images/gen/ear/z5.mp3",
+   "prompt": "Детская запись: арабское слово по буквам. Должно звучать: (имя буквы kh) fatha kha | (имя буквы) fatha ra | khara | (имя буквы) fatha ja | kharaja. (H=ح, 3=ع, S=ص, D=ض, T=ط, Z=ظ, gh=غ, dh=ذ). 1) Запиши латиницей, что слышишь НА САМОМ ДЕЛЕ, части через « | ». 2) Ошибки: только реальные — неверная или съеденная буква/гласная, обрезано, щелчок, посторонний звук, другой голос; иначе «нет». Обычные паузы между именем буквы, огласовкой и слогом — норма. 3) Оценка 1–10. Кратко."
+  },
+  {
+   "name": "z11",
+   "audio": "images/gen/ear/z11.mp3",
+   "prompt": "Детская запись: арабское слово по буквам. Должно звучать: (имя буквы S) damma Su | (имя буквы) damma Hu | SuHu | (имя буквы) damma fu | SuHufu. (H=ح, 3=ع, S=ص, D=ض, T=ط, Z=ظ, gh=غ, dh=ذ). 1) Запиши латиницей, что слышишь НА САМОМ ДЕЛЕ, части через « | ». 2) Ошибки: только реальные — неверная или съеденная буква/гласная, обрезано, щелчок, посторонний звук, другой голос; иначе «нет». Обычные паузы между именем буквы, огласовкой и слогом — норма. 3) Оценка 1–10. Кратко."
+  },
+  {
+   "name": "z14",
+   "audio": "images/gen/ear/z14.mp3",
+   "prompt": "Детская запись: арабское слово по буквам. Должно звучать: (имя буквы 3) fatha 3a | (имя буквы) fatha da | 3ada | (имя буквы) fatha la | 3adala. (H=ح, 3=ع, S=ص, D=ض, T=ط, Z=ظ, gh=غ, dh=ذ). 1) Запиши латиницей, что слышишь НА САМОМ ДЕЛЕ, части через « | ». 2) Ошибки: только реальные — неверная или съеденная буква/гласная, обрезано, щелчок, посторонний звук, другой голос; иначе «нет». Обычные паузы между именем буквы, огласовкой и слогом — норма. 3) Оценка 1–10. Кратко."
+  },
+  {
+   "name": "z15",
+   "audio": "images/gen/ear/z15.mp3",
+   "prompt": "Детская запись: арабское слово по буквам. Должно звучать: (имя буквы 3) fatha 3a | (имя буквы) fatha ma | 3ama | (имя буквы) kasratan lin | 3amalin. (H=ح, 3=ع, S=ص, D=ض, T=ط, Z=ظ, gh=غ, dh=ذ). 1) Запиши латиницей, что слышишь НА САМОМ ДЕЛЕ, части через « | ». 2) Ошибки: только реальные — неверная или съеденная буква/гласная, обрезано, щелчок, посторонний звук, другой голос; иначе «нет». Обычные паузы между именем буквы, огласовкой и слогом — норма. 3) Оценка 1–10. Кратко."
+  },
+  {
+   "name": "z17",
+   "audio": "images/gen/ear/z17.mp3",
+   "prompt": "Детская запись: арабское слово по буквам. Должно звучать: (имя буквы f) fatha fa | (имя буквы) fatha ta | fata | (имя буквы) fatha Ha | fataHa. (H=ح, 3=ع, S=ص, D=ض, T=ط, Z=ظ, gh=غ, dh=ذ). 1) Запиши латиницей, что слышишь НА САМОМ ДЕЛЕ, части через « | ». 2) Ошибки: только реальные — неверная или съеденная буква/гласная, обрезано, щелчок, посторонний звук, другой голос; иначе «нет». Обычные паузы между именем буквы, огласовкой и слогом — норма. 3) Оценка 1–10. Кратко."
+  },
+  {
+   "name": "z19",
+   "audio": "images/gen/ear/z19.mp3",
+   "prompt": "Детская запись: арабское слово по буквам. Должно звучать: (имя буквы k) fatha ka | (имя буквы) fatha ta | kata | (имя буквы) fatha ba | kataba. (H=ح, 3=ع, S=ص, D=ض, T=ط, Z=ظ, gh=غ, dh=ذ). 1) Запиши латиницей, что слышишь НА САМОМ ДЕЛЕ, части через « | ». 2) Ошибки: только реальные — неверная или съеденная буква/гласная, обрезано, щелчок, посторонний звук, другой голос; иначе «нет». Обычные паузы между именем буквы, огласовкой и слогом — норма. 3) Оценка 1–10. Кратко."
+  },
+  {
+   "name": "z21",
+   "audio": "images/gen/ear/z21.mp3",
+   "prompt": "Детская запись: арабское слово по буквам. Должно звучать: (имя буквы n) fatha na | (имя буквы) fatha ha | naha | (имя буквы) dammatan run | naharun. (H=ح, 3=ع, S=ص, D=ض, T=ط, Z=ظ, gh=غ, dh=ذ). 1) Запиши латиницей, что слышишь НА САМОМ ДЕЛЕ, части через « | ». 2) Ошибки: только реальные — неверная или съеденная буква/гласная, обрезано, щелчок, посторонний звук, другой голос; иначе «нет». Обычные паузы между именем буквы, огласовкой и слогом — норма. 3) Оценка 1–10. Кратко."
+  },
+  {
+   "name": "z22",
+   "audio": "images/gen/ear/z22.mp3",
+   "prompt": "Детская запись: арабское слово по буквам. Должно звучать: (имя буквы n) damma nu | (имя буквы) kasra Si | nuSi | (имя буквы) fatha ra | nuSira. (H=ح, 3=ع, S=ص, D=ض, T=ط, Z=ظ, gh=غ, dh=ذ). 1) Запиши латиницей, что слышишь НА САМОМ ДЕЛЕ, части через « | ». 2) Ошибки: только реальные — неверная или съеденная буква/гласная, обрезано, щелчок, посторонний звук, другой голос; иначе «нет». Обычные паузы между именем буквы, огласовкой и слогом — норма. 3) Оценка 1–10. Кратко."
   }
  ]
 }
