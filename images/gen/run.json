@@ -1,22 +1,132 @@
 {
- "try": 44,
+ "try": 45,
  "model": "google/gemini-3.7-flash",
  "par": 6,
  "jobs": [
   {
-   "name": "z4",
-   "audio": "images/gen/ear/z4.mp3",
-   "prompt": "Детская запись: арабское слово по буквам. Должно звучать: (имя буквы H) damma Hu | (имя буквы) kasra mi | Humi | (имя буквы) fatha la | Humila. (H=ح, 3=ع, S=ص, D=ض, T=ط, Z=ظ, gh=غ, dh=ذ). 1) Запиши латиницей, что слышишь НА САМОМ ДЕЛЕ, части через « | ». 2) Ошибки: только реальные — неверная или съеденная буква/гласная, обрезано, щелчок, посторонний звук, другой голос; иначе «нет». Обычные паузы между именем буквы, огласовкой и слогом — норма. 3) Оценка 1–10. Кратко."
+   "name": "hf0",
+   "audio": "images/gen/ear/hf0.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
   },
   {
-   "name": "z20",
-   "audio": "images/gen/ear/z20.mp3",
-   "prompt": "Детская запись: арабское слово по буквам. Должно звучать: (имя буквы l) fatha la | (имя буквы) fatha ma | lama | (имя буквы) fatha Za | lamaZa. (H=ح, 3=ع, S=ص, D=ض, T=ط, Z=ظ, gh=غ, dh=ذ). 1) Запиши латиницей, что слышишь НА САМОМ ДЕЛЕ, части через « | ». 2) Ошибки: только реальные — неверная или съеденная буква/гласная, обрезано, щелчок, посторонний звук, другой голос; иначе «нет». Обычные паузы между именем буквы, огласовкой и слогом — норма. 3) Оценка 1–10. Кратко."
+   "name": "hf1",
+   "audio": "images/gen/ear/hf1.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
   },
   {
-   "name": "z22",
-   "audio": "images/gen/ear/z22.mp3",
-   "prompt": "Детская запись: арабское слово по буквам. Должно звучать: (имя буквы n) damma nu | (имя буквы) kasra Si | nuSi | (имя буквы) fatha ra | nuSira. (H=ح, 3=ع, S=ص, D=ض, T=ط, Z=ظ, gh=غ, dh=ذ). 1) Запиши латиницей, что слышишь НА САМОМ ДЕЛЕ, части через « | ». 2) Ошибки: только реальные — неверная или съеденная буква/гласная, обрезано, щелчок, посторонний звук, другой голос; иначе «нет». Обычные паузы между именем буквы, огласовкой и слогом — норма. 3) Оценка 1–10. Кратко."
+   "name": "hf2",
+   "audio": "images/gen/ear/hf2.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
+  },
+  {
+   "name": "hf3",
+   "audio": "images/gen/ear/hf3.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
+  },
+  {
+   "name": "hf4",
+   "audio": "images/gen/ear/hf4.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
+  },
+  {
+   "name": "hd0",
+   "audio": "images/gen/ear/hd0.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
+  },
+  {
+   "name": "hd1",
+   "audio": "images/gen/ear/hd1.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
+  },
+  {
+   "name": "hd2",
+   "audio": "images/gen/ear/hd2.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
+  },
+  {
+   "name": "hd3",
+   "audio": "images/gen/ear/hd3.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
+  },
+  {
+   "name": "hd4",
+   "audio": "images/gen/ear/hd4.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
+  },
+  {
+   "name": "hd5",
+   "audio": "images/gen/ear/hd5.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
+  },
+  {
+   "name": "hd6",
+   "audio": "images/gen/ear/hd6.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
+  },
+  {
+   "name": "hd7",
+   "audio": "images/gen/ear/hd7.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
+  },
+  {
+   "name": "hk0",
+   "audio": "images/gen/ear/hk0.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
+  },
+  {
+   "name": "hk1",
+   "audio": "images/gen/ear/hk1.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
+  },
+  {
+   "name": "hk2",
+   "audio": "images/gen/ear/hk2.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
+  },
+  {
+   "name": "hk3",
+   "audio": "images/gen/ear/hk3.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
+  },
+  {
+   "name": "hk4",
+   "audio": "images/gen/ear/hk4.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
+  },
+  {
+   "name": "hdd0",
+   "audio": "images/gen/ear/hdd0.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
+  },
+  {
+   "name": "hdd1",
+   "audio": "images/gen/ear/hdd1.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
+  },
+  {
+   "name": "hdd2",
+   "audio": "images/gen/ear/hdd2.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
+  },
+  {
+   "name": "hdd3",
+   "audio": "images/gen/ear/hdd3.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
+  },
+  {
+   "name": "hdd4",
+   "audio": "images/gen/ear/hdd4.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
+  },
+  {
+   "name": "hkk0",
+   "audio": "images/gen/ear/hkk0.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
+  },
+  {
+   "name": "hkk1",
+   "audio": "images/gen/ear/hkk1.mp3",
+   "prompt": "Название арабской огласовки. Запиши латиницей точно, что слышно, включая конец: fatha / fathah / fathatu / fathata, kasra…, damma / dammata / dammatu, dammatan / dammatani, kasratan / kasratani. Через «;» — чистота и чёткость 1–10, не обрезано ли начало или конец."
   }
  ]
 }
