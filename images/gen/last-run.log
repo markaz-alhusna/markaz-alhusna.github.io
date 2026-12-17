@@ -1,11 +1,10 @@
 ключ есть
-баланс: {"data":{"total_credits":20,"total_usage":17.1156948}}
-ear s0 0.0013245
-ear s4 0.00191175
-ear s1 0.00125475
-ear s3 0.00154875
-ear s2 0.001308
-ear s5 0.0016335
-ear s7 0.001839
-ear s6 0.0018495
-ear s8 0.00171525
+баланс: {"data":{"total_credits":20,"total_usage":17.1300798}}
+ear fr1 0.00053775
+ear yw2 0.00121425
+ear yw1 0.00174825
+ear fr4 0.001332
+ear fr3 0.0013455
+ear fr2 0.001158
+ear fr6 0.00096
+ear fr5 0.00103575
