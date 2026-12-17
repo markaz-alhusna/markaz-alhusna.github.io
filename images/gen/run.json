@@ -1,5 +1,5 @@
 {
- "try": 64,
+ "try": 65,
  "model": "google/gemini-3.7-flash",
  "par": 6,
  "jobs": [
