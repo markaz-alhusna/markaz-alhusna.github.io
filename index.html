@@ -5457,26 +5457,28 @@ html[data-cab="rd2-g"] .rdh,html[data-cab^="rd3"] .rdh{--rdt:var(--sk-title)}htm
 }
 
 /* ===== 17.12: MADARIJ — знаки отделов и цвет всех плашек по кабинету ===== */
-.br-t{display:block;aspect-ratio:1/1;height:auto!important;object-fit:cover;border-radius:27%;opacity:1!important;filter:none;box-shadow:0 6px 14px -8px rgba(30,34,14,.55)}
-.r2-logo.br-t{width:48px}.r3-mlogo.br-t{width:46px!important}.r4-logo.br-t{width:52px}.rd-logo.br-t{width:60px}.rd-mbrand .br-t{width:40px!important}
-.r3-rlogo .br-t{width:46px!important;flex:none}.r3-klogo .br-t,.kid-top .r3-klogo .br-t{width:48px}.pp-brand .br-t{width:44px!important}.r2-sc-ic.br-t{width:72px}
+/* только сам знак отдела, без фона; тонкая тень, чтобы светлый знак читался и на светлых кабинетах */
+.br-t,.br-t.cab-logo{display:block;height:auto!important;aspect-ratio:auto!important;object-fit:contain;opacity:1!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-height:0!important;filter:brightness(.9) saturate(1.7) contrast(1.12) drop-shadow(0 0 .5px rgba(74,50,14,1)) drop-shadow(0 1px 1.2px rgba(74,50,14,.6))}
+.boot-logo .br-t,.r2-sc-ic.br-t{filter:brightness(.95) saturate(1.35) contrast(1.06) drop-shadow(0 0 .8px rgba(74,50,14,.8)) drop-shadow(0 4px 6px rgba(74,50,14,.28))}
+.panel.cab .br-t,.cab-hub .br-t,.smz .br-t,html[data-cab="rd3-b"] .boot .br-t,html[data-cab="rd2-g"] .r3-rail .br-t,html[data-cab="mz"] .br-t,html[data-cab="smz"] .br-t{filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.r2-logo.br-t{width:60px}.r3-mlogo.br-t{width:56px!important}.r4-logo.br-t{width:68px}.rd-logo.br-t{width:78px}.rd-mbrand .br-t{width:48px!important}.rd-mbrand span{font-size:15px}
+.r3-rlogo .br-t{width:62px!important;flex:none}@media (min-width:761px){html.side-mini .r3-rail:not(:hover):not(:focus-within) .r3-rlogo .br-t{width:46px!important}html.side-mini .r3-rail:not(:hover):not(:focus-within) .r3-rlogo{padding-left:0!important;padding-right:0!important;justify-content:center!important;gap:0!important}html.side-mini .rd-side:not(:hover):not(:focus-within) .rd-brand{padding:0!important;justify-content:center;gap:0}html.side-mini .rd-side:not(:hover):not(:focus-within) .rd-logo.br-t{width:50px}}.r3-klogo .br-t,.kid-top .r3-klogo .br-t{width:64px}.pp-brand .br-t{width:58px!important}.r2-sc-ic.br-t{width:96px}
+.r3-rail .r3-rlogo .r3-rt small{display:block!important;font-size:11.5px;font-weight:700;line-height:1.25;opacity:.75}
+html[data-cab="rd2-b"] .r3-rail .r3-rlogo .br-t{filter:brightness(.88) saturate(1.8) contrast(1.15) drop-shadow(0 0 .6px rgba(74,50,14,1)) drop-shadow(0 1px 1.4px rgba(74,50,14,.65))!important}
 .mz-top .r3-klogo{display:flex;height:auto}
 .rd-brand b small{display:block;font-size:11.5px;font-weight:700;line-height:1.25;opacity:.75}
-.smz-logo{display:grid;justify-items:center;gap:2px;text-align:center}.smz-logo .br-t{width:84px;margin-bottom:8px}.smz-logo b{font:700 19px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.14em;color:#E6C98E;text-indent:.14em}.smz-logo small{color:#E6C98E;opacity:.8;font-size:12px}
+.smz-logo{display:grid;justify-items:center;gap:2px;text-align:center}.smz-logo .br-t{width:96px;margin-bottom:8px}.smz-logo b{font:700 19px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.14em;color:#E6C98E;text-indent:.14em}.smz-logo small{color:#E6C98E;opacity:.8;font-size:12px}
 .panel.cab.jm .side-brand span.jm-logo{width:124px;display:grid;justify-items:center;gap:8px;color:#EFE8DC;font-size:inherit;letter-spacing:0;text-transform:none}
-.jm-logo svg{width:100%;height:auto;display:block}.jm-logo b{font:600 22px/1 "Cormorant Garamond",Georgia,serif!important;letter-spacing:.2em;text-indent:.2em;color:#EFE8DC}
-html.side-mini .panel.cab.jm .side:not(:hover):not(:focus-within) .side-brand span.jm-logo{width:44px!important}html.side-mini .panel.cab.jm .side:not(:hover):not(:focus-within) .jm-logo b{display:none}
-.cab-logo.br-t{border-radius:24%;padding:0!important;background:none!important;min-height:0!important}.cab-arch .cab-logo.big.br-t{width:60%;filter:none}.cab-logo.sm.br-t{height:52px!important;width:52px}
+.jm-logo .br-t{width:100%}.jm-logo b{font:600 22px/1 "Cormorant Garamond",Georgia,serif!important;letter-spacing:.2em;text-indent:.2em;color:#EFE8DC}
+html.side-mini .panel.cab.jm .side:not(:hover):not(:focus-within) .side-brand span.jm-logo{width:46px!important;display:block!important;opacity:1!important;visibility:visible!important;height:auto!important;overflow:visible!important}html.side-mini .panel.cab.jm .side:not(:hover):not(:focus-within) .jm-logo b{display:none}
+.cab-arch .cab-logo.big.br-t{width:74%}.cab-logo.sm.br-t{width:64px}
 .mob-top .logo svg,.hub-top .logo svg{max-width:100%}.mob-top .logo{height:26px!important}
-.boot-logo{width:124px}.boot-logo .br-t{width:124px;border-radius:26%}.boot h2{letter-spacing:.16em;text-indent:.16em}
+.boot-logo{width:150px}.boot-logo .br-t{width:150px}.boot h2{letter-spacing:.16em;text-indent:.16em}
 .cv-logo{height:auto;width:64%;margin-top:22%;color:#31331B}.cv-logo svg{width:100%;height:auto}.login-brand .logo svg{max-width:100%}
 .login-art.cover{background:#E9E4D6!important}.cv-center h1{color:#31331B;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:.16em;text-indent:.16em;font-size:clamp(38px,4.6vw,60px)}.cv-center p{color:#5B5D3A}.cv-arch-bg path{stroke:#31331B}
-.site .sx-brand-mark{width:62px;height:auto;color:#EFE8DC;background:none;box-shadow:none}.site .sx-brand-mark svg{width:100%;height:auto;display:block}
+.site .sx-brand-mark{width:62px;height:auto;color:#EFE8DC;background:none;box-shadow:none}.site .sx-brand-mark .br-t{width:100%;filter:drop-shadow(0 2px 5px rgba(0,0,0,.4))}
 .site .sx-brand-name{letter-spacing:.08em}.site .sx-brand-name small{letter-spacing:.02em}
-.site .sx-dh-br .sx-wrap{position:relative;z-index:1}.site .sx-dlogo{width:min(100%,430px);border-radius:32px;box-shadow:0 30px 60px -34px rgba(40,44,18,.65)}
-@media (min-width:901px){.site .sx-dh-br .sx-wrap:has(.sx-dlogo){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr);gap:48px;align-items:center}.site .sx-dlogo{order:2;justify-self:end}}
-@media (max-width:900px){.site .sx-dlogo{margin:0 0 22px;max-width:320px}}
-@media (max-width:700px){.smz-logo b,.smz-logo small{display:none}.smz-logo .br-t{width:44px;margin:0}.site .sx-brand-mark{width:50px}.boot-logo,.boot-logo .br-t{width:104px}}
+@media (max-width:700px){.smz-logo b,.smz-logo small{display:none}.smz-logo .br-t{width:52px;margin:0}.site .sx-brand-mark{width:50px}.boot-logo,.boot-logo .br-t{width:132px}}
 /* загрузка: общий вид — оливковый MADARIJ, дальше у каждого кабинета свой */
 .boot{background:var(--boot-bg,linear-gradient(180deg,#3B3E22,#2B2D17));color:var(--boot-ink,#EFE8DC)}.boot h2{color:var(--boot-ink,#EFE8DC)}.boot-logo{color:var(--boot-acc,#EFE8DC)}.boot-dots b{background:var(--boot-acc,#E2BE8C)}
 html[data-cab="smz"] .boot{--boot-bg:radial-gradient(120% 80% at 50% 0,#1E4A38,#163A2C 55%,#0F2A20);--boot-ink:#F3E6D3;--boot-acc:#E6C98E}
@@ -16711,7 +16713,7 @@ const SI = {
   menu:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   quote:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#C9A27C" stroke-width="1.7" aria-hidden="true"><path d="M9 7H5v6h4v4H5M19 7h-4v6h4v4h-4"/></svg>'
 };
-const siteLogoMark = () => LOGO;
+const siteLogoMark = () => brandImg('z');
 function siteHeader(page){
   const cur = k => page===k || (k==='dirs' && ['sadik','madrasa','markaz'].includes(page)) || (k==='about' && page==='teachers');
   const b = (k,t) => `<button type="button" data-sp="${k}" class="${cur(k)?'sx-cur':''}" ${page===k?'aria-current="page"':''}>${t}</button>`;
@@ -17016,7 +17018,7 @@ function siteDep(k){
   const d = SITE.deps[k];
   const acc = (list, num) => list.map((it,i) => `<div class="sx-card sx-acc-item${num && i===0?' sx-open':''}" data-acc><button type="button" class="sx-acc-btn" aria-expanded="${num && i===0}"><span>${num?`<span class="sx-n">${String(i+1).padStart(2,'0')}</span>`:''}${it[0]}</span><span class="sx-pm" aria-hidden="true"></span></button><div class="sx-acc-panel"><div><p>${it[1]}</p></div></div></div>`).join('');
   const yr = S.siteYear||0;
-  return `<section class="sx-dhero sx-dh-br" style="background:${d.tint}"><span class="sx-ar" aria-hidden="true">${d.ar}</span><div class="sx-wrap">${k==='markaz'?'':`<img class="sx-dlogo" src="${brandSrc(k==='sadik'?'s':'m').replace(/(sadik|madrasa)\.webp$/,'$1-full.webp')}" alt="MADARIJ: ${k==='sadik'?'онлайн исламский садик':'онлайн-школа для детей от восьми лет'}">`}<div class="sx-stagger" style="display:flex;flex-direction:column;gap:20px;background:none">
+  return `<section class="sx-dhero" style="background:${d.tint}"><span class="sx-ar" aria-hidden="true">${d.ar}</span><div class="sx-wrap"><div class="sx-stagger" style="display:flex;flex-direction:column;gap:20px;background:none">
       <button type="button" class="sx-back" data-sp="home">${SI.back} На главную</button>
       <span class="sx-chip">${d.ageNote}</span>
       <h1 class="sx-disp">${d.h1}</h1>
@@ -17188,7 +17190,7 @@ const jmArrow = JI.arrow;
 function jmDecor(kind){ if(kind==='none') return ''; return `<div class="jm-decor ${kind==='pen'?'pen':''}" aria-hidden="true"><img src="${JM}${kind==='pen'?'pen-side':kind==='ribbon'?'book-ribbon':'book-corner'}.webp" alt=""></div>`; }
 function jmSide(title, nav, foot, decor){
   return `<aside class="side">
-      <div class="side-brand"><span class="jm-logo">${LOGO}<b>MADARIJ</b></span>${title?`<span>${title}</span>`:''}</div>
+      <div class="side-brand"><span class="jm-logo">${brandImg('z')}<b>MADARIJ</b></span>${title?`<span>${title}</span>`:''}</div>
       <nav class="nav" aria-label="Разделы">${nav}</nav>
       <div class="side-foot">${foot}</div>
       ${jmDecor(decor)}
