@@ -18,8 +18,11 @@ def run(job):
                 b = base64.b64encode(open(rp, 'rb').read()).decode()
                 mt = 'image/webp' if rp.endswith('.webp') else 'image/png'
                 content.append({'type': 'image_url', 'image_url': {'url': f'data:{mt};base64,{b}'}})
+        if job.get('audio'):
+            content = [{'type':'text','text':job['prompt']},{'type':'input_audio','input_audio':{'data':base64.b64encode(open(job['audio'],'rb').read()).decode(),'format':'mp3'}}]
         body = {'model': model, 'modalities': ['image', 'text'],
                 'messages': [{'role': 'user', 'content': content}]}
+        if job.get('audio'): body.pop('modalities'); body['temperature'] = 0
         if job.get('aspect'): body['image_config'] = {'aspect_ratio': job['aspect']}
         req = urllib.request.Request('https://openrouter.ai/api/v1/chat/completions', data=json.dumps(body).encode(),
                                      headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
@@ -31,6 +34,8 @@ def run(job):
         except Exception as e:
             print(name, 'ошибка', e); continue
         msg = (res.get('choices') or [{}])[0].get('message', {})
+        if job.get('audio'):
+            open('images/gen/out/ear-'+job['name']+'.txt','w').write(msg.get('content') or ''); print('ear', job['name'], res.get('usage',{}).get('cost')); continue
         imgs = msg.get('images') or []
         print(name, 'картинок:', len(imgs), '| стоимость:', json.dumps(res.get('usage', {}))[:200], '| текст:', (msg.get('content') or '')[:150])
         for i, im in enumerate(imgs):
@@ -39,4 +44,4 @@ def run(job):
                 ext = 'png' if 'png' in url[:30] else 'jpg'
                 open(f'images/gen/out/{name}_{i+1}.{ext}', 'wb').write(base64.b64decode(url.split(',', 1)[1]))
 from concurrent.futures import ThreadPoolExecutor
-with ThreadPoolExecutor(6) as ex: list(ex.map(run, cfg['jobs']))
+with ThreadPoolExecutor(cfg.get('par',6)) as ex: list(ex.map(run, cfg['jobs']))
