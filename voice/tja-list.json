@@ -8,18 +8,8 @@
  },
  "items": [
   {
-   "id": "P8b",
-   "text": "[warmly] Джим, и Шин, и с ними Йа —\nВот весёлая семья!",
-   "voice": "GN4wbsbejSnGSa1AzjH5",
-   "model": "eleven_v3",
-   "settings": {
-    "stability": 0.5,
-    "similarity_boost": 0.8
-   }
-  },
-  {
-   "id": "P8c",
-   "text": "[warmly] Джим, и Шинн, и с ними Йа —\nВот весёлая семья!",
+   "id": "P3b",
+   "text": "[warmly] Гойн и Хо смотрели в не́бо:\nОблака́ сгустились в не́бе!\nКап-кап-кап — бежит водица,\nЧтоб цвето́чкам все́м напиться.",
    "voice": "GN4wbsbejSnGSa1AzjH5",
    "model": "eleven_v3",
    "settings": {
