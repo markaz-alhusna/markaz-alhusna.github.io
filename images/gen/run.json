@@ -1,38 +1,14 @@
 {
- "try": 19,
+ "try": 20,
  "model": "google/gemini-2.5-flash-image",
  "jobs": [
-  {
-   "name": "les-AD1L1",
-   "aspect": "1:1",
-   "ref": [
-    "images/gen/reftj/med.png"
-   ],
-   "prompt": "A single round medallion icon, exactly like the style of the reference picture: handmade soft matte 3D clay / plasticine miniature, smooth rounded shapes, pastel cream, sage green, lilac, soft blue, pink, warm yellow. The medallion is a thick flat cream clay disc with a thin raised rim, perfectly round, seen straight from the front, centered, filling about 85 percent of the frame. Inside the disc sits the clay scene, big and simple, easy to recognise for a small child, it may slightly overlap the rim. Background outside the disc: completely plain flat light pink #F6DDE9, no shadow pattern, no other objects. Strictly NO people, NO hands, NO faces, NO eyes, NO animals with faces, NO birds, NO letters, NO text, NO numbers, NO hearts, NO rainbow, NO labels, NO ribbons with text. Do not copy the objects of the reference, only its style and framing. Scene inside the disc: a closed green book with a golden ornamental border on its cover, lying straight and level on top of an x-shaped wooden folding book stand, soft golden rays behind, small flowers at the bottom."
-  },
-  {
-   "name": "les-OB5L2",
-   "aspect": "1:1",
-   "ref": [
-    "images/gen/reftj/med.png"
-   ],
-   "prompt": "A single round medallion icon, exactly like the style of the reference picture: handmade soft matte 3D clay / plasticine miniature, smooth rounded shapes, pastel cream, sage green, lilac, soft blue, pink, warm yellow. The medallion is a thick flat cream clay disc with a thin raised rim, perfectly round, seen straight from the front, centered, filling about 85 percent of the frame. Inside the disc sits the clay scene, big and simple, easy to recognise for a small child, it may slightly overlap the rim. Background outside the disc: completely plain flat light pink #F6DDE9, no shadow pattern, no other objects. Strictly NO people, NO hands, NO faces, NO eyes, NO animals with faces, NO birds, NO letters, NO text, NO numbers, NO hearts, NO rainbow, NO labels, NO ribbons with text. Do not copy the objects of the reference, only its style and framing. Scene inside the disc: a toothbrush standing in a blue cup, a completely smooth plain green soap bar with nothing written on it, soap bubbles and a soft folded towel."
-  },
   {
    "name": "les-AR3L2",
    "aspect": "1:1",
    "ref": [
     "images/gen/reftj/med.png"
    ],
-   "prompt": "A single round medallion icon, exactly like the style of the reference picture: handmade soft matte 3D clay / plasticine miniature, smooth rounded shapes, pastel cream, sage green, lilac, soft blue, pink, warm yellow. The medallion is a thick flat cream clay disc with a thin raised rim, perfectly round, seen straight from the front, centered, filling about 85 percent of the frame. Inside the disc sits the clay scene, big and simple, easy to recognise for a small child, it may slightly overlap the rim. Background outside the disc: completely plain flat light pink #F6DDE9, no shadow pattern, no other objects. Strictly NO people, NO hands, NO faces, NO eyes, NO animals with faces, NO birds, NO letters, NO text, NO numbers, NO hearts, NO rainbow, NO labels, NO ribbons with text. Do not copy the objects of the reference, only its style and framing. Scene inside the disc: golden balance scales perfectly level and symmetric, both pans at exactly the same height, each pan holding an equal small heap of wheat grain."
-  },
-  {
-   "name": "les-AR4L1",
-   "aspect": "1:1",
-   "ref": [
-    "images/gen/reftj/med.png"
-   ],
-   "prompt": "A single round medallion icon, exactly like the style of the reference picture: handmade soft matte 3D clay / plasticine miniature, smooth rounded shapes, pastel cream, sage green, lilac, soft blue, pink, warm yellow. The medallion is a thick flat cream clay disc with a thin raised rim, perfectly round, seen straight from the front, centered, filling about 85 percent of the frame. Inside the disc sits the clay scene, big and simple, easy to recognise for a small child, it may slightly overlap the rim. Background outside the disc: completely plain flat light pink #F6DDE9, no shadow pattern, no other objects. Strictly NO people, NO hands, NO faces, NO eyes, NO animals with faces, NO birds, NO letters, NO text, NO numbers, NO hearts, NO rainbow, NO labels, NO ribbons with text. Do not copy the objects of the reference, only its style and framing. Scene inside the disc: one tall brown desert rock cliff with a single wide waterfall of clear blue water flowing from a crack in its middle into a round pool, sand around, a small palm on one side."
+   "prompt": "A single round medallion icon, exactly like the style of the reference picture: handmade soft matte 3D clay / plasticine miniature, smooth rounded shapes, pastel cream, sage green, lilac, soft blue, pink, warm yellow. The medallion is a thick flat cream clay disc with a thin raised rim, perfectly round, seen straight from the front, centered, filling about 85 percent of the frame. Inside the disc sits the clay scene, big and simple, easy to recognise for a small child, it may slightly overlap the rim. Background outside the disc: completely plain flat light pink #F6DDE9, no shadow pattern, no other objects. Strictly NO people, NO hands, NO faces, NO eyes, NO animals with faces, NO birds, NO letters, NO text, NO numbers, NO hearts, NO rainbow, NO labels, NO ribbons with text. Do not copy the objects of the reference, only its style and framing. Scene inside the disc: front view of a classic balance scale in perfect balance: the top beam is exactly HORIZONTAL like a letter T, left and right are mirror images, two identical pans hang at the same height at the same level, each with an identical heap of wheat."
   }
  ]
 }
