@@ -8871,7 +8871,7 @@ function pickAr(){ try{ const vs=speechSynthesis.getVoices(); arVoice = vs.find(
 /* Арабский звук: запись (VOICE.files['بَ']) или арабский голос устройства. Русским голосом арабское не читаем. */
 function hasAr(t){ return !!(t && VOICE.files[t]); }
 function sayAr(t){
-  if(window.TJ_QUIET) return true;
+  if(window.TJ_QUIET){ t && tjVoice([t]); return true; }
   stopSay(); if(!t) return false;
   const f=VOICE.files[t]; if(f){ try{ curAudio=new Audio(f); curAudio.play().catch(()=>{}); }catch(e){} return true; }
   if(NO_ROBOT){ console.warn('Нет записи:', t); return false; }
@@ -8904,80 +8904,107 @@ function arSplit(t){ if(typeof t!=='string' || t.startsWith('ar:') || !/[\u0600-
   const out=[]; t.split(/([\u0600-\u06FF\uFDFA][\u0600-\u06FF\uFDFA ]*)/).forEach(seg=>{ const x=seg.trim(); if(!x) return;
     if(/^[\u0600-\u06FF\uFDFA]/.test(x)) x.split(/\s+/).map(w=>w.replace(/[،؛؟.!]/g,'')).filter(Boolean).forEach(w=>out.push('ar:'+w)); else { const r=x.replace(/^[\s,.!?:—-]+|[\s,—-]+$/g,''); if(r && /[А-Яа-яЁё]/.test(r)) out.push(r); } });
   return out.length ? out : [t]; }
-/* 17.12 (Меля): русская озвучка таджвида — по одной короткой фразе на игру, без повторов; буквы добавятся, когда будет арабский голос.
-   Похвала и «Попробуй ещё раз» — готовые записи. */
-const TJ_VO = [[/^Знакомимся с буквами/, "Знакомимся с буквами!"],
-  [/^Смотри, как пишется/, "Смотри, как пишется буква."],
-  [/^Обведи/, "Обведи букву пальчиком."],
-  [/^Закрась/, "Закрась букву карандашом."],
-  [/^(Нажми на|Найди) букву §( |$|\.)(?!, которая)/, "Найди такую же букву."],
-  [/^Найди слог/, "Найди такой же слог."],
-  [/^Найди слово/, "Найди такое же слово."],
-  [/^Лопни/, "Лопни нужный шарик!"],
-  [/^Зажги/, "Зажги нужный фонарик!"],
-  [/^Наступи/, "Наступи на нужный камушек."],
-  [/^Нажми на букву §, когда/, "Нажми на букву, когда она выглянет."],
-  [/^Нажми на (слог|слово) §, когда/, "Нажми на слог, когда он выглянет."],
-  [/^Собери в корзину/, "Собери в корзину нужные буквы."],
-  [/^Лови в кувшин/, "Лови в кувшин нужные капли."],
-  [/^Сдела(ем букву|й §\.)/, "Нужны ли букве точки? Найди карточку и перетащи наверх."],
-  [/^Попади/, "Прицелься и попади в нужную мишень!"],
-  [/^Нажимай на звёздочки/, "Нажимай на звёздочки и ищи пары."],
-  [/^(Перетащи|Тяни) букву/, "Перетащи букву к её тени."],
-  [/^Собери букву/, "Собери букву из кусочков."],
-  [/^Поднимай предметы/, "Поднимай предметы и запоминай, где какая буква."],
-  [/^Где спряталась/, "Где спряталась буква?"],
-  [/^Посмотри и запомни/, "Посмотри и запомни."],
-  [/^Какой буквы не/, "Какой буквы не хватает?"],
-  [/^Какой слог пропал/, "Какой слог пропал?"],
-  [/^Какой огласовки/, "Какой огласовки не хватает?"],
-  [/^(Открывай по две|Ищи пару|Ищи братьев)/, "Открывай по две карточки и ищи пару."],
-  [/^Соедини/, "Соедини одинаковые: проведи пальчиком линию."],
-  [/^Отнеси каждую букву/, "Отнеси каждую букву в её домик."],
-  [/^Отнеси каждый слог/, "Отнеси каждый слог в его домик."],
-  [/^Отнеси каждое слово/, "Отнеси каждое слово в его домик."],
-  [/^Проведи шарик/, "Проведи шарик к выходу."],
-  [/^Клади в стену/, "Строим дом! Клади нужные кирпичики."],
-  [/^Это фатха/, "Это фатха. Она садится на букву сверху, как шапочка."],
-  [/^Это кясра/, "Это кясра. Она ложится под букву, как коврик."],
-  [/^Это дамма/, "Это дамма. Она садится на букву сверху, как крючок."],
-  [/^Это танвин/, "Это танвин: две одинаковые огласовки на одной букве."],
-  [/^Надень на букву/, "Надень на букву шапочку — фатху."],
-  [/^Подстели/, "Подстели под букву коврик — кясру."],
-  [/^Повесь/, "Повесь на букву крючок — дамму."],
-  [/^Сделай слог/, "Сделай такой же слог."],
-  [/^Это §/, "Это та же буква?"],
-  [/^По слогам/, "Слово написано верно?"],
-  [/^Смотри на вагончики/, "Смотри на вагончики и читай."],
-  [/^Нажимай на вагончики/, "Нажимай на вагончики справа налево и читай."],
-  [/^Что получилось/, "Что получилось? Прочитай!"],
-  [/^Прицепи/, "Прицепи вагончики по порядку."],
-  [/^Собери бусы/, "Собери бусы."],
-  [/^Собери это слово/, "Собери слово из карточек."],
-  [/^Прочитай на ступеньке/, "Прочитай на ступеньке и запиши себя."],
-  [/^Нажми на зелёную/, "Нажми на зелёную кнопку, прочитай и нажми ещё раз."],
-  [/^Нажми на кнопку и запиши/, "Нажми на кнопку и запиши своё чтение учителю."],
-  [/^Назови букву/, "Назови букву: нажми на кнопку, скажи её имя и нажми ещё раз."],
-  [/^Смотри: у буквы/, "Смотри: у буквы три наряда."],
-  [/начале слова/, "Найди букву, которая стоит в начале слова."],
-  [/середине слова/, "Найди букву, которая стоит в середине слова."],
-  [/конце слова/, "Найди букву, которая стоит в конце слова."],
-  [/^Найди все буквы/, "Найди эту букву во всех словах."],
-  [/^Найди все карточки/, "Найди все карточки с танвином."],
-  [/^Пройди все остановки/, "Пройди все остановки до сундука."],
-  [/^Перед тобой карта/, "Перед тобой карта пути. Пройди её до конца."],
-  [/^Открываем сундук/, "Открываем сундук четверти!"]];
-const TJ_VOS = { key:'', seen:new Set(), force:0, err:0 };
+/* 17.12 (Меля): голос таджвида садика. Задание звучит КАЖДЫЙ раз, даже если повторяется, и сразу с нужной буквой: русская фраза + арабский голос Areen.
+   Слова читаются с разбором: «кяф дамма ку, та кясра ти, кути, ба фатха ба, кутиба». Записи: voice/live.json, ключи «tja|ع», «tja|بَ», «tja|=بَ» (= — с разбором).
+   Ключи фраз: a — потом буква, r — слово с разбором, A — все буквы ряда, e: — фраза после. */
+const TJ_VO = [[/^Повторяй за мной/, "Повторяй за мной…", "a"],
+  [/^Помнишь меня/, "Помнишь меня? Я…", "a|e:Повтори!"],
+  [/^Смотри, как пишется/, "Смотри, как пишется буква…", "a"],
+  [/^Обведи/, "Обведи пальчиком букву…", "a"],
+  [/^Веди пальчик/, "Веди пальчиком от жёлтой точки. Буква…", "q"],
+  [/^Закрась/, "Закрась букву…", "a"],
+  [/^(Нажми на|Найди) букву §, когда|^Нажми на букву §, когда/, "Когда выглянет, нажми на букву…", "a"],
+  [/^Нажми на слог §, когда/, "Когда выглянет, нажми на слог…", "a"],
+  [/^Нажми на слово §, когда/, "Когда выглянет, нажми на слово…", "ar"],
+  [/начале слова/, "Найди в начале слова букву…", "a"],
+  [/середине слова/, "Найди в середине слова букву…", "a"],
+  [/конце слова/, "Найди в конце слова букву…", "a"],
+  [/^Найди все буквы/, "Найди во всех словах букву…", "a"],
+  [/^Найди все карточки/, "Найди все карточки с танвином. Там спрятался…", "a"],
+  [/^(Нажми на|Найди) букву/, "Найди букву…", "a"],
+  [/^(Нажми на|Найди) слог/, "Найди слог…", "a"],
+  [/^(Нажми на|Найди) слово/, "Найди слово…", "ar"],
+  [/^Лопни шарик с буквой/, "Лопни шарик с буквой…", "a"],
+  [/^Лопни/, "Лопни шарик, на котором…", "ar"],
+  [/^Зажги фонарик с буквой/, "Зажги фонарик с буквой…", "a"],
+  [/^Зажги/, "Зажги фонарик, в котором…", "ar"],
+  [/^Наступи на камушек с буквой/, "Наступи на камушек с буквой…", "a"],
+  [/^Наступи/, "Наступи на камушек, где написано…", "ar"],
+  [/^Собери в корзину/, "Собери в корзину все буквы…", "a"],
+  [/^Лови в кувшин капли с буквой/, "Лови в кувшин капли с буквой…", "a"],
+  [/^Лови в кувшин/, "Лови в кувшин капли, на которых…", "a"],
+  [/^Сделаем букву/, "Найди точки для буквы…", "a"],
+  [/^Сделай §\. Нужна/, "Нужна ли точка букве…", "a"],
+  [/^Попади в букву/, "Попади в букву…", "a"],
+  [/^Попади в слог/, "Попади в слог…", "a"],
+  [/^Попади в слово/, "Попади в слово…", "ar"],
+  [/^(Перетащи|Тяни) букву/, "Перетащи к её тени букву…", "q"],
+  [/^Собери букву/, "Собери букву…", "q"],
+  [/^Где спряталась/, "Где спряталась буква…", "q"],
+  [/иди только по букве|Иди только по букве/, "Проведи шарик к выходу только по букве…", "a"],
+  [/Иди только по слогу/, "Проведи шарик к выходу только по слогу…", "a"],
+  [/Иди только по слову/, "Проведи шарик к выходу только по слову…", "ar"],
+  [/^Клади в стену/, "Клади в стену кирпичики с буквой…", "a"],
+  [/^Сделай слог/, "Сделай слог…", "a"],
+  [/^Какой огласовки/, "Какой огласовки не хватает? Сделай слово…", "a"],
+  [/^Это §/, "Скажи, это…", "a"],
+  [/^По слогам/, "Послушай по слогам…", "ar|e:Слово написано верно?"],
+  [/^Смотри: у буквы/, "Смотри: три наряда у буквы…", "a"],
+  [/^Прицепи/, "Прицепи вагончики по порядку…", "ar"],
+  [/^Собери бусы/, "Собери бусы…", "ar"],
+  [/^Собери это слово/, "Собери слово…", "ar"],
+  [/^Что получилось/, "Что получилось?", "a"],
+  [/^Посмотри и запомни/, "Посмотри и запомни.", "A"],
+  [/^Знакомимся с буквами/, "Знакомимся с буквами!", ""],
+  [/^Нажимай на звёздочки/, "Нажимай на звёздочки и ищи пары.", ""],
+  [/^Поднимай предметы/, "Поднимай предметы и запоминай, где какая буква.", ""],
+  [/^Какой буквы не/, "Какой буквы не хватает?", ""],
+  [/^Какой слог пропал/, "Какой слог пропал?", ""],
+  [/^(Открывай по две|Ищи пару|Ищи братьев)/, "Открывай по две карточки и ищи пару.", ""],
+  [/^Соедини/, "Соедини одинаковые: проведи пальчиком линию.", ""],
+  [/^Отнеси каждую букву/, "Отнеси каждую букву в её домик.", ""],
+  [/^Отнеси каждый слог/, "Отнеси каждый слог в его домик.", ""],
+  [/^Отнеси каждое слово/, "Отнеси каждое слово в его домик.", ""],
+  [/^Это фатха/, "Это фатха. Она садится на букву сверху, как шапочка.", ""],
+  [/^Это кясра/, "Это кясра. Она ложится под букву, как коврик.", ""],
+  [/^Это дамма/, "Это дамма. Она садится на букву сверху, как крючок.", ""],
+  [/^Это танвин/, "Это танвин: две одинаковые огласовки на одной букве.", ""],
+  [/^Надень на букву/, "Надень на букву шапочку — фатху.", ""],
+  [/^Подстели/, "Подстели под букву коврик — кясру.", ""],
+  [/^Повесь/, "Повесь на букву крючок — дамму.", ""],
+  [/^Смотри на вагончики/, "Смотри на вагончики и читай.", ""],
+  [/^Нажимай на вагончики/, "Нажимай на вагончики справа налево и читай.", ""],
+  [/^Прочитай на ступеньке/, "Прочитай на ступеньке и запиши себя.", ""],
+  [/^Нажми на зелёную/, "Нажми на зелёную кнопку, прочитай и нажми ещё раз.", ""],
+  [/^Нажми на кнопку и запиши/, "Нажми на кнопку и запиши своё чтение учителю.", ""],
+  [/^Назови букву/, "Назови букву: нажми на кнопку, скажи её имя и нажми ещё раз.", ""],
+  [/^Пройди все остановки/, "Пройди все остановки до сундука.", ""],
+  [/^Перед тобой карта/, "Перед тобой карта пути. Пройди её до конца.", ""],
+  [/^Открываем сундук/, "Открываем сундук четверти!", ""]];
+/* начало каждой части разбора, с */
+const TJ_MK = {"أَكَلَ":[0.03,1.94,3.54,4.57,6.76],"بَحَثَ":[0.03,1.65,3.39,4.27,6.13],"بَعُدَ":[0.03,1.98,4.15,5.04,7.21],"بَعِدَ":[0.03,2.05,4.2,5.07,7.48],"بَقَرٌ":[0.03,2.1,4.19,5.19,7.89],"بَلَدٍ":[0.03,2.01,4.24,5.14,8.03],"تَبِعَ":[0.03,1.76,3.56,4.28,6.4],"تَعِبَ":[0.03,1.71,3.59,4.45,6.47],"جَبَلٍ":[0.03,1.83,3.66,4.52,7.14],"جَدَلَ":[0.03,2.05,4.15,5.02,7.21],"جَلَسَ":[0.03,2.01,4.13,5.16,7.48],"جَمَلٌ":[0.03,2.32,4.73,5.66,8.3],"جُعِلَ":[0.03,2.09,4.2,5.07,7.57],"جِعِلَ":[0.03,1.35,2.71,4.1,6.09],"حَزِنَ":[0.03,2.07,4.24,5.17,7.46],"حَسُنَ":[0.03,2.15,4.52,5.38,7.82],"حَفِظَ":[0.03,2.03,4.01,4.83,7.05],"حَلَمَ":[0.03,1.83,3.83,4.81,6.91],"حَمَلَ":[0.03,2.07,4.24,5.07,7.56],"حَمِدَ":[0.03,1.98,3.99,4.85,7.13],"حُمِلَ":[0.03,2.16,4.32,5.16,7.58],"حِمِلَ":[0.03,2.16,4.38,5.32,7.91],"خَرَجَ":[0.03,2.19,4.54,5.43,8.02],"خَلِقَ":[0.03,2.16,4.24,5.15,7.23],"خُلِقَ":[0.03,1.53,3.12,3.9,5.7],"دَخَلَ":[0.03,2.11,4.11,5.03,7.37],"دَرَسَ":[0.03,2.45,4.97,5.86,8.84],"دَلَكَ":[0.03,2.15,4.38,5.48,7.57],"ذَكَرَ":[0.03,2.67,5.12,6.07,8.62],"ذَكِرَ":[0.03,2.65,4.92,6.02,8.51],"ذَهَبٌ":[0.03,2.44,4.7,5.66,8.03],"ذَهَبَ":[0.03,2.56,4.94,5.95,8.68],"ذُكِرَ":[0.03,2.27,4.29,5.26,7.54],"رَبِحَ":[0.03,2.22,4.4,5.38,7.8],"رَجَعَ":[0.03,2.22,4.47,5.37,7.76],"رَسَمَ":[0.03,1.99,4.23,5.15,7.53],"رَسُلُ":[0.03,2.41,4.84,5.75,7.92],"رَعَدَ":[0.03,2.05,4.15,4.98,7.31],"رَفَعَ":[0.03,2.01,4.08,4.94,7.34],"رَكِبَ":[0.03,2.2,4.23,5.09,7.44],"رُبِحَ":[0.03,1.49,2.9,3.7,5.51],"رُسُلٌ":[0.03,1.77,3.41,4.35,6.48],"رُسُلُ":[0.03,1.9,3.93,4.84,6.95],"زَرَعَ":[0.03,2.07,4.05,4.87,7.17],"سَأَلَ":[0.03,2.49,4.63,5.54,8.07],"سَجَدَ":[0.03,1.77,3.52,4.39,6.41],"سَلِمَ":[0.03,2.23,4.53,5.39,7.8],"سَمَحَ":[0.03,2.29,4.52,5.33,7.8],"سَمَكٌ":[0.03,2.56,5.01,5.96,8.64],"سَمُعَ":[0.03,2.66,5.1,6.05,8.82],"سَمِعَ":[0.03,2.56,5.2,6.18,8.71],"سُبُلُ":[0.03,2.38,4.5,5.43,7.67],"سِبُلُ":[0.03,2.33,4.33,5.28,7.48],"شَجَرٍ":[0.03,2.24,4.48,5.39,8.04],"شَرُفَ":[0.03,2.43,4.11,4.97,6.92],"شَرِبَ":[0.03,2.26,3.76,4.71,6.95],"شَهِدَ":[0.03,2.54,4.94,5.93,8.54],"صَبَرَ":[0.03,1.72,3.55,4.59,6.39],"صَحُفُ":[0.03,2.24,4.3,5.18,7.39],"صَدَقَ":[0.03,2.54,5.18,6.14,8.72],"صَرَفَ":[0.03,1.37,2.76,3.54,5.03],"صَعِدَ":[0.03,2.28,4.49,5.4,7.87],"صَغُرَ":[0.03,2.41,4.84,5.88,8.27],"صُحُفُ":[0.03,2.45,5.01,6.02,8.57],"طَلَبَ":[0.03,2.02,4.45,5.21,7.61],"ظَرُفَ":[0.03,2.2,4.11,5.4,7.5],"ظَلَمَ":[0.03,2.43,4.61,5.79,8.26],"عَدَلَ":[0.03,1.37,2.97,3.69,5.38],"عَظُمَ":[0.03,1.99,4.31,5.2,7.33],"عَلِمَ":[0.03,1.91,3.78,4.68,6.79],"عَمَلٍ":[0.03,1.8,3.51,4.4,6.21],"عَمِلَ":[0.03,1.9,3.94,4.79,7.0],"عِظُمَ":[0.03,1.99,4.47,5.34,7.73],"فَتَحَ":[0.03,1.48,2.67,3.38,5.05],"فَرِحَ":[0.03,1.82,3.66,4.43,6.64],"فَعَلَ":[0.03,2.04,4.29,5.19,7.52],"فَهِمَ":[0.03,1.98,3.95,4.79,7.05],"فُتِحَ":[0.03,1.98,3.63,4.54,6.73],"قَرَأَ":[0.03,1.93,4.04,4.79,7.0],"قَرُبَ":[0.03,1.91,4.02,4.77,7.01],"قَلَمٌ":[0.03,2.09,4.44,5.22,8.11],"قَمَرٌ":[0.03,2.51,5.11,5.97,8.73],"كَبُرَ":[0.03,2.03,4.18,4.95,7.19],"كَتَبَ":[0.03,1.76,3.39,4.18,6.03],"كَتَبِ":[0.03,2.17,4.11,4.89,7.16],"كَتُبُ":[0.03,2.08,3.73,4.58,6.54],"كَرُمَ":[0.03,1.99,3.92,4.65,7.0],"كُتُبٌ":[0.03,2.12,3.97,4.82,6.79],"كُتُبُ":[0.03,1.87,3.73,4.6,6.72],"كُتِبَ":[0.03,1.93,3.82,4.64,6.77],"لَبِسَ":[0.03,1.98,4.0,4.87,7.16],"لَمَسَ":[0.03,2.38,4.79,5.8,8.51],"لَمَظَ":[0.03,2.21,4.45,5.54,8.01],"مَحَلَ":[0.03,1.89,3.9,4.78,7.27],"نَزَلَ":[0.03,3.01,6.23,7.08,10.47],"نَصَرَ":[0.03,1.9,3.98,5.01,7.29],"نَظَرَ":[0.03,2.29,4.54,5.47,7.74],"نَهَرٌ":[0.03,1.43,4.27,5.12,7.83],"نُصِرَ":[0.03,1.48,2.97,3.78,5.41],"وَجَدَ":[0.03,2.21,4.5,5.35,7.88],"وَعَدَ":[0.03,1.93,3.84,4.62,6.86],"وَلَدٌ":[0.03,1.9,3.65,5.05,7.32]};
+const TJ_VOS = { force:0, err:0, last:'', t:0 };
 document.addEventListener('click', e=>{ if(window.TJ_QUIET && e.target.closest && e.target.closest('[data-say]')) TJ_VOS.force=Date.now(); }, true);
-function tjVoice(list, cb){ const fin=()=>{ cb && setTimeout(cb,0); }; const forced=Date.now()-TJ_VOS.force<400; const parts=list.map(String);
-  const play=q=>{ q=q.filter(x=>VOICE.files[x]); if(!q.length) return fin(); stopSay(); const tok=sayTok; let i=0; const nx=()=>{ if(tok!==sayTok) return; if(i>=q.length){ cb && cb(); return; } try{ const a=new Audio(VOICE.files[q[i++]]); curAudio=a; a.onended=nx; a.onerror=nx; a.play().catch(nx); }catch(_){ nx(); } }; nx(); };
-  if(parts.some(x=>/^(Без ошибок|Хорошо! Пройди|Четверть пройдена)/.test(x))) return play(parts.filter(x=>!/^Баракаллаху|^Джазак/.test(x)));          /* конец урока */
-  const t=parts.join(' ').replace(/[\u0640]/g,'').replace(/[\u0600-\u06FF\uFDFA]+/g,'§').replace(/(§ ?)+/g,m=>/ $/.test(m)?'§ ':'§').replace(/§ ([.,?!])/g,'§$1').trim();
-  if(K_TRY.includes(t) || /^(Это не |Это другая|Это § .*А нужна|Посмотри ещё|Этот кусочек|Здесь §|Эта буква не|Подумай ещё)/.test(t)){ if(Date.now()-TJ_VOS.err<2500) return fin(); TJ_VOS.err=Date.now(); return play([K_TRY[TJ_VOS.n=((TJ_VOS.n||0)+1)%K_TRY.length]]); }
-  if(/^Ма ша Аллах! ?(Мы|Перв|Втор|Урок|Ты|Все|Ещё|$)/.test(t) && parts.length===1){ const L=document.getElementById('lbody'); return L && L.querySelector('[data-go]') ? play(['Ма ша Аллах!']) : fin(); }   /* похвала — только когда игра закончена */
-  const m=TJ_VO.find(x=>x[0].test(t)); if(!m) return fin();
-  const lb=document.getElementById('lbody'), key=((S.level||{}).i)+'|'+((S.level||{}).step)+'|'+(lb?lb.querySelector('.tjm-top .cur')?[...lb.querySelectorAll('.tjm-top i')].findIndex(x=>x.className==='cur')+'':'':''); if(key!==TJ_VOS.key){ TJ_VOS.key=key; TJ_VOS.seen.clear(); }
-  if(!forced && TJ_VOS.seen.has(m[1])) return fin(); TJ_VOS.seen.add(m[1]); play([m[1]]); }
+const tjAr = x => String(x).replace(/\u0640/g,'').match(/[\u0621-\u0652]+/g)||[];
+const tjHas = k => !!VOICE.files[k];
+/* запись буквы, слога или слова; spell — с разбором; если целого слова нет — по слогам */
+const tjU = (t, spell) => { t=tjAr(t)[0]||''; if(spell && tjHas('tja|='+t)) return ['tja|='+t]; if(tjHas('tja|'+t)) return ['tja|'+t]; return (t.match(/[ء-ي][ً-ْ]*/g)||[]).map(p=>'tja|'+p).filter(tjHas); };
+const tjBusyA = () => !!(curAudio && !curAudio.paused && !curAudio.ended);
+function tjPlay(q, cb, onStart){ q=q.filter(tjHas); if(!q.length){ cb && setTimeout(cb,0); return; } stopSay(); const tok=sayTok; let i=0; const P=q.map((k,n)=>{ const a=new Audio(VOICE.files[k]); try{ if(n) a.preload='auto'; }catch(_){} return a; });
+  const nx=()=>{ if(tok!==sayTok) return; if(i>=P.length){ cb && cb(); return; } const n=i++, a=P[n]; let went=false; const go=()=>{ if(went) return; went=true; nx(); }; curAudio=a; a.onended=go; a.onerror=go; try{ const p=a.play(); onStart && onStart(q[n], ()=>tok===sayTok); p && p.catch && p.catch(go); }catch(_){ go(); } }; nx(); }
+/* прочитать с разбором и пойти дальше: cb сработает один раз, даже если голос остановили или звук выключен */
+function tjRead(t, cb, onPart){ let d=false; const go=()=>{ if(d) return; d=true; cb && cb(); }; const w=tjAr(t)[0]||'', mk=TJ_MK[w]; const q=tjU(t,1); if(!q.length) return setTimeout(go,900);
+  tjPlay(q, go, (k,live)=>{ if(onPart && mk && k[4]==='=') mk.forEach((x,n)=>setTimeout(()=>{ if(live()) onPart(n); }, x*1000)); }); setTimeout(go, mk?12500:3600); }
+function tjVoice(list, cb){ const fin=()=>{ cb && setTimeout(cb,0); }; const now=Date.now(), forced=now-TJ_VOS.force<400; const parts=list.map(x=>String(x).replace(/^ar:/,'')), raw=parts.join(' ').replace(/\u0640/g,'');
+  if(!raw.trim()) return fin(); if(!forced && raw===TJ_VOS.last && now-TJ_VOS.t<350) return fin(); TJ_VOS.last=raw; TJ_VOS.t=now;
+  if(parts.some(x=>/^(Без ошибок|Хорошо! Пройди|Четверть пройдена)/.test(x))) return tjPlay(parts.filter(x=>!/^Баракаллаху|^Джазак/.test(x)), cb);          /* конец урока */
+  const ar=tjAr(raw).filter(x=>!/^[\u064B-\u0652]+$/.test(x)), one=x=>x?tjU(x):[]; const onScreen=()=>{ const p=document.querySelector('#lbody .k-ask p'); return p?tjAr(p.textContent):[]; };
+  if(!/[А-Яа-яЁё]/.test(raw)) return tjPlay(ar.flatMap(one), cb);                                             /* только буква */
+  const t=raw.replace(/ﷺ/g,'').replace(/[\u0600-\u06FF]+/g,'§').replace(/(§ ?)+/g,m=>/ $/.test(m)?'§ ':'§').replace(/§ ([.,?!])/g,'§$1').trim();
+  if(K_TRY.includes(t) || /^(Это не |Это другая|Это § .*А нужна|Это §\. Лови|Посмотри ещё|Этот кусочек|Здесь §|Эта буква не|Подумай ещё)/.test(t)){ if(now-TJ_VOS.err<1800) return fin(); TJ_VOS.err=now; return tjPlay([K_TRY[TJ_VOS.n=((TJ_VOS.n||0)+1)%K_TRY.length], ...one(ar.length?ar[ar.length-1]:onScreen()[0])], cb); }
+  if(PRAISE_SET.has(parts[0]) || /^Это буква §/.test(t) || /^Ма ша Аллах/.test(t)){ if(ar.length) return tjPlay(one(ar[ar.length-1]), cb); const L=document.getElementById('lbody'); return /^Ма ша Аллах/.test(t) && L && L.querySelector('[data-go]') ? tjPlay(['Ма ша Аллах!'], cb) : fin(); }
+  const m=TJ_VO.find(x=>x[0].test(t)); if(!m) return fin(); const [k,after]=m[2].split('|e:'); const q=[m[1]], Z=ar.length?ar:onScreen();
+  if(/a/.test(k) && Z[0]) q.push(...tjU(Z[0], /r/.test(k))); if(/q/.test(k) && Z[0]) q.push(...tjU(Z[0])); if(/A/.test(k)) ar.forEach(x=>q.push(...tjU(x,1))); if(after) q.push(after); tjPlay(q, cb); }
 function say(text, onDone){
   if(!text) return;
   let list = (Array.isArray(text) ? text.flat(3) : [text]).filter(Boolean);
@@ -12013,7 +12040,7 @@ function tjHint(root, sel){ const T=root._tjh=(root._tjh||{}); T.sel=sel; clearI
   if(T.wake) root.removeEventListener('pointerdown', T.wake, true); T.wake=wake; root.addEventListener('pointerdown', wake, true);
   T.iv=setInterval(()=>{ if(!document.body.contains(root)){ clearInterval(T.tv); return clearInterval(T.iv); } const dt=Date.now()-last;
     if(!n1){ if(dt<6000) return; last=Date.now(); const t=typeof T.sel==='function'?T.sel():$(T.sel,root); t && pointAt(t,0); return; }
-    const t=typeof T.sel==='function'?T.sel():$(T.sel,root); if(!t) return wake(); if(t!==tgt){ tgt=t; return wake(); }
+    if(tjBusyA()) return wake(); const t=typeof T.sel==='function'?T.sel():$(T.sel,root); if(!t) return wake(); if(t!==tgt){ tgt=t; return wake(); }
     const L=tjSibs(t); if(L.length){ if(!tour && dt>=TJ_T.look){ tour=true; tjTour(T,root,L); } else if(dt>=TJ_T.right){ wake(); pointAt(t,0); } } else if(dt>=TJ_T.one){ wake(); pointAt(t,0); } }, 500); }
 /* живая картинка над стихом — по смыслу стиха урока */
 const tjScn = () => { try{ return curLevel().scene||'sky'; }catch(_){ return 'sky'; } };
@@ -12053,7 +12080,7 @@ function tjIntro(root, s, next){
     if(x.wait) cap.classList.add('rep'); else cap.classList.remove('rep');
     tjSay(x.say, ()=>setTimeout(step, x.wait||400), 1200);
   };
-  kBind(root, ()=>cap.textContent||'', ()=>{}); setTimeout(step,400);
+  kBind(root, ()=>cap.textContent||($('.tji-big .tj-l',root)||{dataset:{}}).dataset.p3||'', ()=>{}); setTimeout(step,1500);
 }
 
 /* Стих урока — отдельный экран */
@@ -12149,19 +12176,19 @@ function tjTrace(root, s, next){
     let sm=null; const startMark=()=>{ if(!sm){ sm=document.createElement('i'); sm.className='tjc-pen'; cv.parentNode.appendChild(sm); } if(reached>=pts.length){ sm.remove(); return; } const p=pts[reached]; sm.style.left=(p.x/3)+'%'; sm.style.top=(p.y/3)+'%'; };
     const step=(i)=>{ const p=pts[i]; if(p.dot) blob(p); else if(i>0 && !pts[i-1].dot && pts[i-1].si===p.si) ink(pts[i-1],p); else blob({x:p.x,y:p.y}); };
     img.onload=()=>{ if(!reached) base(); }; base();
-    ready=true; startMark();
+    ready=true; startMark(); say('Веди пальчиком от жёлтой точки. Буква '+l);
     tjHint(root, ()=>{ if(!ready||done) return null; const p=pts[reached]; const r=cv.getBoundingClientRect(); let f=$('.tjc-tgt',root); if(!f){ f=document.createElement('i'); f.className='tjc-tgt'; cv.parentNode.appendChild(f); } f.style.left=(p.x/3)+'%'; f.style.top=(p.y/3)+'%'; return f; });
     const pos=e=>{ const r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*300, y:(e.clientY-r.top)/r.height*300}; };
     const move=e=>{ if(!on||done||!ready) return; e.preventDefault(); const q=pos(e);
       let adv=false; while(reached<pts.length){ const p=pts[reached]; if(Math.hypot(p.x-q.x,p.y-q.y)<(p.dot?22:24)){ step(reached); reached++; adv=true; } else break; }
       if(adv){ startMark(); $('#tjb',root).style.width=(reached/pts.length*100)+'%'; }
-      if(reached>=pts.length){ done=true; g.clearRect(0,0,300,300); g.save(); g.strokeStyle='#C9D7E8'; g.lineWidth=1.5; [40,260].forEach(y=>{ g.beginPath(); g.moveTo(8,y); g.lineTo(292,y); g.stroke(); }); g.restore(); { const t=document.createElement('canvas'); t.width=300; t.height=300; const tg=t.getContext('2d'); tg.drawImage(img,0,0,300,300); tg.globalCompositeOperation='source-in'; tg.fillStyle=col; tg.fillRect(0,0,300,300); for(let q=0;q<6;q++) g.drawImage(t,0,0); } cv.classList.add('done'); stepProg((k+1)/items.length);
+      if(reached>=pts.length){ done=true; g.clearRect(0,0,300,300); g.save(); g.strokeStyle='#C9D7E8'; g.lineWidth=1.5; [40,260].forEach(y=>{ g.beginPath(); g.moveTo(8,y); g.lineTo(292,y); g.stroke(); }); g.restore(); { const t=document.createElement('canvas'); t.width=300; t.height=300; const tg=t.getContext('2d'); tg.drawImage(img,0,0,300,300); tg.globalCompositeOperation='source-in'; tg.fillStyle=col; tg.fillRect(0,0,300,300); for(let q=0;q<6;q++) g.drawImage(t,0,0); } cv.classList.add('done'); say(l); stepProg((k+1)/items.length);
         setTimeout(()=>{ if(!alive()) return; k++; if(k>=items.length) tjDone(root, s, next); else draw(); }, 1400); } };
     const wrap=cv.parentNode;
     wrap.addEventListener('pointerdown', e=>{ on=true; try{ wrap.setPointerCapture(e.pointerId); }catch(_){} move(e); });
     wrap.addEventListener('pointermove', move); ['pointerup','pointercancel'].forEach(t=>wrap.addEventListener(t, ()=>{ on=false; }));
   };
-  kBind(root, ()=>'Веди пальчиком от жёлтой точки', ()=>{}); draw();
+  kBind(root, ()=>'Веди пальчиком от жёлтой точки. Буква '+items[Math.min(k,items.length-1)], ()=>{}); draw();
 }
 
 /* Как пишется буква: отдельно, в начале, в середине, в конце + найди нужное написание */
@@ -12354,8 +12381,8 @@ function tjFall(root, s, next){
     for(let i=items.length-1;i>=0;i--){ const it=items[i]; it.y+=dt*0.024; it.el.style.left=it.x+'%'; it.el.style.top=it.y+'%';
       if(it.y>78 && it.y<92 && Math.abs(it.x-bx)<11){ const g=seq[gi];
         if(it.l===g.a){ got++; all++; it.el.remove(); items.splice(i,1); const d=$$('.tj-cnt i',root)[all-1]; d && d.classList.add('on'); bk.classList.add('pop'); setTimeout(()=>bk.classList.remove('pop'),300);
-          const j=$('#tjj',root); if(j) j.style.height=(all/total*100)+'%'; say(TJ_OK()); stepProg(all/total);
-          if(got>=g.n){ gi++; got=0; if(gi>=seq.length){ done=true; items.forEach(x=>x.el.remove()); return tjDone(root, s, next); } setTimeout(()=>{ $('.k-ask p',root).textContent=ask(); say(ask()); }, 700); } }
+          const j=$('#tjj',root); if(j) j.style.height=(all/total*100)+'%'; say([TJ_OK(), tjN(g.a)].flat().filter(Boolean)); stepProg(all/total);
+          if(got>=g.n){ gi++; got=0; if(gi>=seq.length){ done=true; items.forEach(x=>x.el.remove()); return tjDone(root, s, next); } setTimeout(()=>{ if(!alive()) return; $('.k-ask p',root).textContent=ask(); say(ask()); }, 1100); } }
         else { it.y=70; it.x+= it.x<bx?-14:14; it.el.classList.add('bump'); S.level.mistakes++; say('Это '+tjN(it.l)+'. Лови '+tjN(seq[gi].a)+'.'); }
         continue; }
       if(it.y>100){ it.el.remove(); items.splice(i,1); } }
@@ -12526,7 +12553,7 @@ function tjSort(root, s, next){ let b=0, put=0, all=0, wrong=0, sel=null; const 
     $$('.tjo-h',root).forEach(h=>h.addEventListener('click',()=>{ if(sel) go(sel,h); }));
     tjHint(root, ()=>sel?$(`.tjo-h[data-k="${sel.dataset.k}"]`,root):$('.tjg:not(.gone)',root)); };
   const go=(el,h)=>{ if(el.classList.contains('gone')) return; if(el.dataset.k!==h.dataset.k){ wrong++; return tjBad(root, el, wrong, `.tjo-h[data-k="${el.dataset.k}"]`); }
-    wrong=0; sel=null; el.classList.add('gone'); el.classList.remove('sel'); $('.bd',h).insertAdjacentHTML('beforeend', tjL(el.dataset.t,'pop')); put++; all++; const d=$$('.tj-cnt i',root)[all-1]; d&&d.classList.add('on'); stepProg(all/tot); say(TJ_OK());
+    wrong=0; sel=null; el.classList.add('gone'); el.classList.remove('sel'); $('.bd',h).insertAdjacentHTML('beforeend', tjL(el.dataset.t,'pop')); put++; all++; const d=$$('.tj-cnt i',root)[all-1]; d&&d.classList.add('on'); stepProg(all/tot); say(el.dataset.t);
     if(put===s.boards[b].c.length) setTimeout(()=>{ if(!alive()) return; b++; b<s.boards.length?draw():tjDone(root,s,next); }, 1100); };
   kBind(root, ()=>say0, ()=>{}); draw(); }
 
@@ -12537,7 +12564,7 @@ function tjMaze(root, s, next){ let k=0; const N=5, alive=tjAlive(root); const a
     tjHead(root, ask(), ['', `<div class="tjz">${cells.join('')}</div>`], s.rounds.length, k); say(ask());
     const G=$('.tjz',root), ball=document.createElement('i'); ball.className='tjz-b'; const at=q=>$(`.tjz-c[data-q="${q}"]`,root); let i=0, on2=false, busy=false, lastBad='', wrong=0; at(path[0].join()).appendChild(ball);
     const tryQ=c=>{ if(busy||!c) return; const [cx,cy]=c.dataset.q.split(',').map(Number), [px,py]=path[i]; if(Math.abs(cx-px)+Math.abs(cy-py)!==1) return;
-      if(i+1<path.length && path[i+1].join()===c.dataset.q){ i++; lastBad=''; c.classList.add('on'); c.appendChild(ball); stepProg((k+i/path.length)/s.rounds.length); if(i===path.length-1){ busy=true; say(TJ_OK()); setTimeout(()=>{ if(!alive()) return; k++; if(k<s.rounds.length) draw(); else { k--; tjDone(root,s,next); } }, 1100); } }
+      if(i+1<path.length && path[i+1].join()===c.dataset.q){ i++; lastBad=''; c.classList.add('on'); c.appendChild(ball); stepProg((k+i/path.length)/s.rounds.length); if(i===path.length-1){ busy=true; say(r.a); setTimeout(()=>{ if(!alive()) return; k++; if(k<s.rounds.length) draw(); else { k--; tjDone(root,s,next); } }, 1100); } }
       else if(c.dataset.l==='0' && lastBad!==c.dataset.q){ lastBad=c.dataset.q; wrong++; tjBad(root, c, wrong, ()=>at(path[i+1].join())); } };
     const ev=e=>{ const u=document.elementFromPoint(e.clientX,e.clientY); tryQ(u&&u.closest&&u.closest('.tjz-c')); };
     G.addEventListener('pointerdown', e=>{ on2=true; ev(e); }); G.addEventListener('pointermove', e=>{ if(on2) ev(e); }); ['pointerup','pointercancel','pointerleave'].forEach(t=>G.addEventListener(t,()=>{ on2=false; }));
@@ -12550,44 +12577,44 @@ function tjBuild(root, s, next){ let k=0, wrong=0; const alive=tjAlive(root), n=
   root.innerHTML = kAsk(ask()) + `<div class="k-card tjx"><div class="tjd"><div class="tjd-rf">${tjImg(tjBoy()?'roof-o':'roof-p')}</div><div class="tjd-w">${Array.from({length:R*3},(_,i)=>`<div class="tjd-s" data-i="${i}"></div>`).join('')}</div><div class="tjd-door">${tjImg('door')}</div></div><div class="tjx-row" id="tjbr"></div></div><div id="tjf"></div>`;
   const pile=()=>{ const a=s.seq[k]; $('.k-ask p',root).innerHTML=mix(ask()); $$('.tjd-s',root).forEach(x=>x.classList.toggle('cur', +x.dataset.i===cellOf(k))); const o=shuffle([a,a,...shuffle(s.pool.filter(x=>x!==a)).slice(0,3)]);
     $('#tjbr',root).innerHTML=o.map(l=>`<button class="tjg tj-brick" data-l="${l}">${tjL(l,'','#FFF1D6')}</button>`).join(''); $$('.tjg',root).forEach(el=>tjGrab(el,(u,mv)=>{ if(mv && !(u&&u.closest&&u.closest('.tjd'))) return; put(el); })); };
-  const put=el=>{ if(k>=n) return; if(el.dataset.l!==s.seq[k]){ wrong++; return tjBad(root, el, wrong, `.tjg[data-l="${s.seq[k]}"]`); } wrong=0; const c=$(`.tjd-s[data-i="${cellOf(k)}"]`,root); c.className='tjd-s ok pop'; c.innerHTML=tjL(s.seq[k],'','#FFF1D6'); k++; stepProg(k/n); say(TJ_OK());
-    if(k<n) pile(); else { $('#tjbr',root).innerHTML=''; $('.tjd',root).classList.add('done'); setTimeout(()=>alive()&&tjDone(root,s,next), 1900); } };
+  const put=el=>{ if(k>=n) return; if(el.dataset.l!==s.seq[k]){ wrong++; return tjBad(root, el, wrong, `.tjg[data-l="${s.seq[k]}"]`); } wrong=0; const c=$(`.tjd-s[data-i="${cellOf(k)}"]`,root); c.className='tjd-s ok pop'; c.innerHTML=tjL(s.seq[k],'','#FFF1D6'); k++; stepProg(k/n); 
+    if(k<n){ pile(); say(ask()); } else { say(s.seq[n-1]); $('#tjbr',root).innerHTML=''; $('.tjd',root).classList.add('done'); setTimeout(()=>alive()&&tjDone(root,s,next), 1900); } };
   kBind(root, ask, ()=>{}); say(ask()); pile(); tjHint(root, ()=>k<n?$(`.tjg[data-l="${s.seq[k]}"]`,root):null); }
 
 /* 4.20 Чего не хватает? rounds:[{row:[…], i, opts}] или {word} — в слове пропал слог */
 function tjMiss(root, s, next){ let k=0, wrong=0, hid=false, busy=false; const alive=tjAlive(root); const ask=()=>!hid?'Посмотри и запомни':s.word?'Какой слог пропал?':'Какой буквы не хватает?';
   const draw=()=>{ const r=s.rounds[k]; hid=false; busy=false; wrong=0; const my=k; const paint=()=>tjHead(root, ask(), ['tj-miss', `<div class="tjx-row r1">${r.row.map((l,i)=>hid&&i===r.i?'<span class="q">?</span>':tjL(l)).join('')}</div><div class="tjx-row" style="min-height:96px">${hid?shuffle(r.opts).map(l=>`<button class="tjn" data-l="${l}">${tjL(l)}</button>`).join(''):''}</div>`], s.rounds.length, k);
-    const T=r.row.length*2500+2500; paint(); say(ask()); const hide=()=>{ if(!alive()||k!==my||hid) return; hid=true; paint(); say(ask()); }; const bx=$$('.tj-miss .tjx-row',root)[1]; if(bx){ bx.innerHTML=`<div class="tj-look" style="--t:${T}ms"><i></i><button type="button" data-mem>Готово</button></div>`; $('[data-mem]',root).onclick=hide; } setTimeout(hide, T); };
+    const T=r.row.length*2500+2500; paint(); say('Посмотри и запомни: '+r.row.join(s.word?'':' ')); const hide=()=>{ if(!alive()||k!==my||hid) return; hid=true; paint(); say(ask()); }; const bx=$$('.tj-miss .tjx-row',root)[1]; if(bx){ bx.innerHTML=`<div class="tj-look" style="--t:${T}ms"><i></i><button type="button" data-mem>Готово</button></div>`; $('[data-mem]',root).onclick=hide; } setTimeout(hide, T); };
   kBind(root, ask, e=>{ const b=e.target.closest('.tjn'); if(!b||busy||!hid) return; const r=s.rounds[k]; if(b.dataset.l!==r.row[r.i]){ wrong++; return tjBad(root,b,wrong,`.tjn[data-l="${r.row[r.i]}"]`); }
-    busy=true; b.classList.add('ok'); $('.q',root).outerHTML=tjL(r.row[r.i],'pop'); stepProg((k+1)/s.rounds.length); say(TJ_OK()); setTimeout(()=>{ if(!alive()) return; k++; if(k<s.rounds.length) draw(); else { k--; tjDone(root,s,next); } },1300); });
+    busy=true; b.classList.add('ok'); $('.q',root).outerHTML=tjL(r.row[r.i],'pop'); stepProg((k+1)/s.rounds.length); say(s.word?r.row.join(''):r.row[r.i]); setTimeout(()=>{ if(!alive()) return; k++; if(k<s.rounds.length) draw(); else { k--; tjDone(root,s,next); } },1300); });
   draw(); tjHint(root, ()=>hid&&!busy?$(`.tjn[data-l="${s.rounds[k].row[s.rounds[k].i]}"]`,root):null); }
 
 /* 4.6 Найди пару — карточки рубашкой вверх; пара может быть «братиком» или слогом в другом виде. boards:[[[a,b,вид]…]] */
 function tjMem(root, s, next){ let b=0, all=0; const alive=tjAlive(root), tot=s.boards.reduce((a,x)=>a+x.length,0); const a0=s.say||'Открывай по две карточки и ищи пару';
-  const draw=()=>{ let open=[], lock=false, f=0; const B=s.boards[b]; const C=shuffle(B.flatMap((p,i)=>[{i,h:tjL(p[0])},{i,h:p[2]==='spl'?tjSpl(p[1]):tjL(p[1])}]));
+  const draw=()=>{ let open=[], lock=false, f=0; const B=s.boards[b]; const C=shuffle(B.flatMap((p,i)=>[{i,t:p[0],h:tjL(p[0])},{i,t:p[1],h:p[2]==='spl'?tjSpl(p[1]):tjL(p[1])}]));
     tjHead(root, a0, ['', `<div class="tjm">${C.map((c,i)=>`<button class="tjm-c" data-n="${i}" aria-label="Карточка"><span>${c.h}</span></button>`).join('')}</div>`], tot, all); say(a0);
-    $$('.tjm-c',root).forEach(el=>el.addEventListener('click',()=>{ if(lock||el.classList.contains('on')) return; el.classList.add('on'); open.push(el); if(open.length<2) return; lock=true; const [x,y]=open; open=[];
-      if(C[x.dataset.n].i===C[y.dataset.n].i) setTimeout(()=>{ x.classList.add('ok'); y.classList.add('ok'); lock=false; f++; all++; const d=$$('.tj-cnt i',root)[all-1]; d&&d.classList.add('on'); stepProg(all/tot); say(TJ_OK()); if(f===B.length) setTimeout(()=>{ if(!alive()) return; b++; b<s.boards.length?draw():tjDone(root,s,next); },900); },350);
+    $$('.tjm-c',root).forEach(el=>el.addEventListener('click',()=>{ if(lock||el.classList.contains('on')) return; el.classList.add('on'); say(C[el.dataset.n].t); open.push(el); if(open.length<2) return; lock=true; const [x,y]=open; open=[];
+      if(C[x.dataset.n].i===C[y.dataset.n].i) setTimeout(()=>{ x.classList.add('ok'); y.classList.add('ok'); lock=false; f++; all++; const d=$$('.tj-cnt i',root)[all-1]; d&&d.classList.add('on'); stepProg(all/tot); if(f===B.length) setTimeout(()=>{ if(!alive()) return; b++; b<s.boards.length?draw():tjDone(root,s,next); },900); },350);
       else { S.level.mistakes+=.5; setTimeout(()=>{ x.classList.remove('on'); y.classList.remove('on'); lock=false; },2600); } })); };
   kBind(root, ()=>a0, ()=>{}); draw(); tjHint(root, '.tjm-c:not(.ok):not(.on)'); }
 
 /* 5.1 Знакомство с огласовкой: буква выходит вперёд, огласовка прилетает, слог готов */
 function tjHarIntro(root, s, next){ const alive=tjAlive(root); const nm=({[HF]:'Это фатха. Она садится на букву сверху, как шапочка',[HK]:'Это кясра. Она ложится под букву, как коврик',[HD]:'Это дамма. Она садится на букву сверху, как крючок'})[s.h]||'Это танвин: две одинаковые огласовки на одной букве';
-  const bot=h=>h===HK||h===TK; let k=0; root.innerHTML=kAsk(nm)+`<div class="k-card tjx"><div class="hi-stage"></div><div class="hi-eq"></div><p class="hi-rep"></p>${tjCnt(s.syl.length,0)}</div><div id="tjf"></div>`; say(nm);
+  const bot=h=>h===HK||h===TK; let k=0; root.innerHTML=kAsk(nm)+`<div class="k-card tjx"><div class="hi-stage"></div><div class="hi-eq"></div><p class="hi-rep"></p>${tjCnt(s.syl.length,0)}</div><div id="tjf"></div>`;
   const st=$('.hi-stage',root), eq=$('.hi-eq',root), rp=$('.hi-rep',root);
   const step=()=>{ if(!alive()) return; if(k>=s.syl.length) return tjDone(root,s,next); const t=s.syl[k], h=tjHarOf(t), tan=h===TD||h===TK, one=h===TD?HD:HK, base=tan?t[0]+one:t[0];
     $$('.tj-cnt i',root).forEach((d,i)=>d.classList.toggle('on',i<k)); st.innerHTML=`<div class="tji-big">${tjL(base)}</div>`; eq.innerHTML=''; rp.textContent='';
     setTimeout(()=>{ if(!alive()) return; st.insertAdjacentHTML('beforeend',`<i class="hi-fly ${bot(h)?'b':'t'}">${tjHarSvg(tan?one:h,1)}</i>`);
       setTimeout(()=>{ if(!alive()) return; st.innerHTML=`<div class="tji-big pulse">${tjL(t)}</div>`; eq.innerHTML=tjL(base)+'<span>+</span>'+tjHarSvg(tan?one:h)+'<span>=</span>'+tjL(t);
-        setTimeout(()=>{ if(!alive()) return; rp.textContent='Повторяй!'; k++; stepProg(k/s.syl.length); setTimeout(step, 2600); }, 900); }, 1500); }, 900); };
-  kBind(root, ()=>nm, ()=>{}); setTimeout(step, 1400); }
+        tjRead(t, ()=>{ if(!alive()) return; rp.textContent='Повторяй!'; k++; stepProg(k/s.syl.length); setTimeout(()=>alive()&&say(t), 400); setTimeout(step, 3000); }); }, 1500); }, 900); };
+  kBind(root, ()=>nm, ()=>{}); let went=false; const st0=()=>{ if(went||!alive()) return; went=true; step(); }; say(nm, ()=>setTimeout(st0,500)); setTimeout(st0, 8000); }
 
 /* 5.2 Шапочка, коврик, крючок. rounds:[слог], hs:[огласовки на выбор] */
 function tjHar(root, s, next){ let k=0, wrong=0, busy=false; const alive=tjAlive(root); const ask=()=>s.hs.length===1?({[HF]:'Надень на букву шапочку — фатху',[HK]:'Подстели под букву коврик — кясру',[HD]:'Повесь на букву крючок — дамму'})[s.hs[0]]:'Сделай слог '+s.rounds[Math.min(k,s.rounds.length-1)];
   const draw=()=>{ const t=s.rounds[k], h=tjHarOf(t); busy=false; wrong=0; const c1=s.hs.length===1?(h===HK?'one-bot':'one-top'):''; tjHead(root, ask(), ['', `<div class="hp ${c1}"><div class="sl t" data-p="t"></div>${tjL(t[0])}<div class="sl b" data-p="b"></div></div><div class="tjx-row">${shuffle(s.hs).map(x=>`<button class="tjg" data-h="${x}">${tjHarCard(x)}</button>`).join('')}</div>`], s.rounds.length, k); say(ask());
     $$('.tjg',root).forEach(el=>tjGrab(el,(u,mv)=>{ if(busy) return; const hp=u&&u.closest&&u.closest('.hp'); if(mv&&!hp) return; const sl=u&&u.closest&&u.closest('.sl'); const pos=x=>x===HK?'b':'t';
       if(el.dataset.h!==h || (mv&&sl&&sl.dataset.p!==pos(h))){ wrong++; return tjBad(root,el,wrong,`.tjg[data-h="${h}"]`); }
-      busy=true; el.classList.add('gone'); const H=$('.hp',root); H.classList.add('full'); $('.tj-l',H).outerHTML=tjL(t,'pop'); say(TJ_OK()); stepProg((k+1)/s.rounds.length); setTimeout(()=>{ if(!alive()) return; k++; if(k<s.rounds.length) draw(); else tjDone(root,s,next); },1400); })); };
+      busy=true; el.classList.add('gone'); const H=$('.hp',root); H.classList.add('full'); $('.tj-l',H).outerHTML=tjL(t,'pop'); stepProg((k+1)/s.rounds.length); tjRead(t, ()=>setTimeout(()=>{ if(!alive()) return; k++; if(k<s.rounds.length) draw(); else tjDone(root,s,next); },500)); })); };
   kBind(root, ask, ()=>{}); draw(); tjHint(root, ()=>busy||k>=s.rounds.length?null:$(`.tjg[data-h="${tjHarOf(s.rounds[k])}"]`,root)); }
 
 /* 17.12: на лесенке 6 ступенек — три слога и три слова (8 было мелко и тяжело читать) */
@@ -12598,7 +12625,7 @@ const TJ_LADP = [[2,80.4,55.2,16.6,'#C9124F'],[9,66.3,53.6,15.8,'#D96A00'],[17.8
 function tjRec(root, s, next){ const I=s.mode==='ladder'?tjLad6(s.items):s.items, alive=tjAlive(root); let k=0, rec=null, stream=null, chunks=[], state='idle', noMic=false, url=null, t0=0; const lad=s.mode==='ladder';
   const a0=s.say||(lad?'Прочитай на ступеньке и запиши себя':s.mode==='self'?'Нажми на кнопку и запиши своё чтение учителю':'Нажми на зелёную кнопку, прочитай и нажми ещё раз');
   const word=i=>{ const P=tjSplit(I[i]); return P.length<2?tjL(I[i],'big'):P.map(p=>tjL(p)).join('<span>+</span>')+'<span>=</span>'+tjL(I[i],'big'); };
-  root.innerHTML=kAsk(a0)+`<div class="k-card tjx${lad?' lad':''}">${lad?`<div class="tjlad" style="background-image:url('${tjPic('ladder')}')">${I.map((x,i)=>{ const P=TJ_LADP[i]; return `<b data-i="${i}" style="left:${P[0]}%;top:${P[1]}%;width:${P[2]}%;height:${P[3]}%">${tjL(x,'',P[4],'b')}<i>${ICON.check}</i></b>`; }).join('')}`:'<div class="tjr-w"></div>'}<button class="tjr-mic" aria-label="Запись">${MIC_SVG}</button>${lad?'</div>':''}<p class="tjr-t">Нажми и читай</p>${lad?'':tjCnt(I.length,0)}</div><div id="tjf"></div>`; say(a0);
+  root.innerHTML=kAsk(a0)+`<div class="k-card tjx${lad?' lad':''}">${lad?`<div class="tjlad" style="background-image:url('${tjPic('ladder')}')">${I.map((x,i)=>{ const P=TJ_LADP[i]; return `<b data-i="${i}" style="left:${P[0]}%;top:${P[1]}%;width:${P[2]}%;height:${P[3]}%">${tjL(x,'',P[4],'b')}<i>${ICON.check}</i></b>`; }).join('')}`:'<div class="tjr-w"></div>'}<button class="tjr-mic" aria-label="Запись">${MIC_SVG}</button>${lad?'</div>':''}<p class="tjr-t">Нажми и читай</p>${lad?'':tjCnt(I.length,0)}</div><div id="tjf"></div>`; const echo=!lad&&s.mode!=='self', model=()=>{ if(echo && alive() && state==='idle' && k<I.length) tjPlay(tjU(I[k],1)); }; say(a0, model);
   const mic=$('.tjr-mic',root), tx=$('.tjr-t',root), show=()=>{ if(lad) $$('.tjlad b',root).forEach((b,i)=>{ b.classList.toggle('on',i===k); b.classList.toggle('ok',i<k); }); else { $$('.tj-cnt i',root).forEach((d,i)=>d.classList.toggle('on',i<k)); if(k<I.length) $('.tjr-w',root).innerHTML=word(k); } };
   const off=()=>{ try{ stream&&stream.getTracks().forEach(t=>t.stop()); }catch(_){} }; const iv=setInterval(()=>{ if(!alive()){ clearInterval(iv); try{ rec&&rec.state!=='inactive'&&rec.stop(); }catch(_){} off(); } },1000);
   const fin=()=>{ state='end'; mic.hidden=true; show(); stepProg(1); if(noMic||!rec){ tx.textContent='Прочитай ещё раз маме или учителю.'; return tjDone(root,s,next); }
@@ -12610,9 +12637,9 @@ function tjRec(root, s, next){ const I=s.mode==='ladder'?tjLad6(s.items):s.items
         catch(e){ tx.innerHTML=again+' <button class="btn btn-primary" data-resend>Отправить ещё раз</button><br>Не получилось отправить. Проверьте интернет.'; return false; } };
       root._tjs=send; if(await send() && alive()) tjDone(root,s,next); else if(alive()) tjDone(root,Object.assign({},s,{auto:false}),next); };
     try{ rec.stop(); }catch(_){ off(); tjDone(root,s,next); } };
-  const tap=async()=>{ if(state==='end'||state==='wait') return; if(state==='rec'){ if(Date.now()-t0<350) return; mic.classList.remove('rec'); if(rec&&rec.state==='recording') try{ rec.pause(); }catch(_){} k++; stepProg(k/I.length*.95); state='idle'; if(k>=I.length) return fin(); tx.textContent='Нажми и читай дальше'; return show(); }
+  const tap=async()=>{ if(state==='end'||state==='wait') return; if(state==='rec'){ if(Date.now()-t0<350) return; mic.classList.remove('rec'); if(rec&&rec.state==='recording') try{ rec.pause(); }catch(_){} k++; stepProg(k/I.length*.95); state='idle'; if(k>=I.length) return fin(); tx.textContent='Нажми и читай дальше'; show(); return model(); }
     if(!rec && !noMic){ state='wait'; if(navigator.mediaDevices&&window.MediaRecorder){ try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); if(!alive()) return off(); const type=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(t=>{ try{ return MediaRecorder.isTypeSupported(t); }catch(_){ return false; } })||''; rec=new MediaRecorder(stream,type?{mimeType:type}:undefined); rec.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); }; }catch(_){ noMic=true; rec=null; off(); } } else noMic=true; }
-    state='rec'; t0=Date.now(); hideHand(); mic.classList.add('rec'); tx.textContent=noMic?'Микрофон недоступен: прочитай вслух и нажми ещё раз':'Читай! Прочитаешь — нажми ещё раз'; if(rec) try{ rec.state==='paused'?rec.resume():rec.state==='inactive'&&rec.start(); }catch(_){} };
+    stopSay(); state='rec'; t0=Date.now(); hideHand(); mic.classList.add('rec'); tx.textContent=noMic?'Микрофон недоступен: прочитай вслух и нажми ещё раз':'Читай! Прочитаешь — нажми ещё раз'; if(rec) try{ rec.state==='paused'?rec.resume():rec.state==='inactive'&&rec.start(); }catch(_){} };
   mic.addEventListener('click', tap); kBind(root, ()=>a0, e=>{ if(e.target.closest('[data-hear]')&&url){ try{ new Audio(url).play(); }catch(_){} } const r=e.target.closest('[data-resend]'); if(r&&root._tjs){ r.disabled=true; root._tjs(); } });
   show(); tjHint(root, ()=>state==='idle'?mic:null); }
 
@@ -12632,9 +12659,9 @@ function tjTrain(root, s, next){ let t=0, w=0, i=0, ph='show', done=0; const ali
   const set=()=>{ $('.k-ask p',root).innerHTML=mix(ask()); say(ask()); };
   const draw=()=>{ tjHead(root, ask(), ['clip', `<div class="tjt">${s.trains[t].map((x,j)=>`<div class="tjt-g" data-g="${j}" style="${TJ_WG(j)}">${j===0?TJ_LOC():''}${tjParts(x).map((p,n)=>`<button class="tjt-v" data-n="${n}">${tjL(p)}</button>`).join('')}</div>`).join('')}</div><div class="tjx-wd"></div>`], tot, done); run(); };
   const V=()=>$$(`.tjt-g[data-g="${w}"] .tjt-v`,root);
-  const run=()=>{ ph='show'; i=0; set(); $$('.tjt-g',root).forEach((g,j)=>{ g.classList.toggle('cur',j===w); g.classList.toggle('ok',j<w); }); $('.tjx-wd',root).innerHTML=''; let q=0; const hl=()=>{ if(!alive()) return; V().forEach((v,j)=>v.classList.toggle('hl',j===q)); if(q++<V().length) return setTimeout(hl,1500); ph='word'; set(); $('.tjx-wd',root).innerHTML=tjL(s.trains[t][w],'pop'); setTimeout(()=>{ if(!alive()) return; ph='tap'; set(); },3600); }; setTimeout(hl,700); };
-  kBind(root, ask, e=>{ const v=e.target.closest('.tjt-v'); if(!v||ph!=='tap'||!v.closest('.tjt-g.cur')) return; const vs=V(); if(v!==vs[i]){ if(!v.classList.contains('ok')) tjBad(root,v,1); return; } v.classList.add('ok','hl'); setTimeout(()=>v.classList.remove('hl'),400); i++; if(i<vs.length) return;
-    ph='x'; done++; $$('.tj-cnt i',root).forEach((d,n)=>d.classList.toggle('on',n<done)); stepProg(done/tot); say(TJ_OK()); setTimeout(()=>{ if(!alive()) return; w++; if(w<s.trains[t].length) return run(); $('.tjt',root).classList.add('go'); setTimeout(()=>{ if(!alive()) return; t++; w=0; if(t<s.trains.length) draw(); else { t--; w=0; ph='show'; tjDone(root,s,next); } },1600); },900); });
+  const run=()=>{ ph='show'; i=0; $('.k-ask p',root).innerHTML=mix(ask()); $$('.tjt-g',root).forEach((g,j)=>{ g.classList.toggle('cur',j===w); g.classList.toggle('ok',j<w); }); $('.tjx-wd',root).innerHTML=''; const W=s.trains[t][w], n=tjSplit(W).length, PT=[]; for(let a=0;a<n;a++){ PT.push([a,a]); if(a) PT.push([0,a]); } const my=w+'|'+t, ok=()=>alive()&&my===w+'|'+t; let st=0; const read=()=>{ if(st||!ok()) return; st=1; tjRead(W, ()=>{ if(!ok()) return; V().forEach(v=>v.classList.remove('hl')); ph='word'; $('.tjx-wd',root).innerHTML=tjL(W,'pop'); $('.k-ask p',root).innerHTML=mix(ask()); let g=0; const tap=()=>{ if(g||!ok()) return; g=1; ph='tap'; set(); }; say(ask(), ()=>setTimeout(tap,700)); setTimeout(tap,6000); }, x=>{ const p=PT[x]||[0,n-1]; if(ok()) V().forEach((v,j)=>v.classList.toggle('hl',j>=p[0]&&j<=p[1])); }); }; say(ask(), read); setTimeout(read,5000); };
+  kBind(root, ask, e=>{ const v=e.target.closest('.tjt-v'); if(!v||ph!=='tap'||!v.closest('.tjt-g.cur')) return; const vs=V(); if(v!==vs[i]){ if(!v.classList.contains('ok')) tjBad(root,v,1); return; } v.classList.add('ok','hl'); setTimeout(()=>v.classList.remove('hl'),400); say(tjSplit(s.trains[t][w])[i]); i++; if(i<vs.length) return;
+    ph='x'; done++; $$('.tj-cnt i',root).forEach((d,n)=>d.classList.toggle('on',n<done)); stepProg(done/tot); { const W=s.trains[t][w]; setTimeout(()=>alive()&&say(W),650); } setTimeout(()=>{ if(!alive()) return; w++; if(w<s.trains[t].length) return run(); $('.tjt',root).classList.add('go'); setTimeout(()=>{ if(!alive()) return; t++; w=0; if(t<s.trains.length) draw(); else { t--; w=0; ph='show'; tjDone(root,s,next); } },1600); },1900); });
   draw(); tjHint(root, ()=>ph==='tap'?V()[i]:null); }
 
 /* 5.6 Вагончики · 5.7 Собери слово · 5.8 Бусы: ставим слоги справа налево. words, hs — какие огласовки уже прошли */
@@ -12642,17 +12669,17 @@ function tjOrder(root, s, next){ let k=0, i=0, wrong=0, busy=false; const alive=
   const cards=w=>{ const P=tjSplit(w); if(sk==='word'){ const R=tjParts(w), all=[]; P.forEach((p,n)=>{ const l=p[0], hs=n===P.length-1&&/[ٌٍ]/.test(p)?[TD,TK,HD]:s.hs; const fm=TJ_NOJOIN.has(l)?[['',''],['ـ','']]:[['','ـ'],['ـ','ـ'],['ـ','']]; fm.forEach(f=>hs.forEach(h=>all.push(f[0]+l+h+f[1]))); }); return [R, shuffle([...R, ...shuffle(tjUniq(all).filter(x=>!R.includes(x))).slice(0,5)])]; }
     const ex=tjUniq(P.flatMap(p=>s.hs.map(h=>p[0]+h)).concat(s.words.flatMap(tjSplit))).filter(x=>!P.includes(x)); return [P, shuffle([...P, ...shuffle(ex).slice(0,sk==='beads'?3:2)])]; };
   const draw=()=>{ const w=s.words[k]; i=0; wrong=0; busy=false; const [R,C]=cards(w); const cls=sk==='beads'?'bead':''; const slots=R.map((_,n)=>sk==='cars'?`<span class="tjt-v" data-n="${n}"></span>`:`<span class="tj-slot" data-n="${n}"></span>`).join('');
-    tjHead(root, ask(), ['clip', `${sk==='word'?`<div class="tjx-wd">${tjL(w)}</div>`:''}<div class="tjdz ${sk==='cars'?'tjt':sk==='beads'?'tjbd':'tjx-row'}" ${sk==='word'?'dir="rtl"':''}>${sk==='cars'?`<div class="tjt-g cur" style="${TJ_WG(k)}">${TJ_LOC()}${slots}</div>`:slots}</div><div class="tjx-row">${C.map(c=>`<button class="tjg ${cls}" data-l="${c}">${tjL(c)}</button>`).join('')}</div>`], s.words.length, k); say(ask());
+    tjHead(root, ask(), ['clip', `${sk==='word'?`<div class="tjx-wd">${tjL(w)}</div>`:''}<div class="tjdz ${sk==='cars'?'tjt':sk==='beads'?'tjbd':'tjx-row'}" ${sk==='word'?'dir="rtl"':''}>${sk==='cars'?`<div class="tjt-g cur" style="${TJ_WG(k)}">${TJ_LOC()}${slots}</div>`:slots}</div><div class="tjx-row">${C.map(c=>`<button class="tjg ${cls}" data-l="${c}">${tjL(c)}</button>`).join('')}</div>`], s.words.length, k); say(ask()+(sk==='word'?' '+w:''));
     if(sk==='word') setTimeout(()=>{ const x=$('.tjx-wd',root); x&&k<s.words.length&&x.classList.add('pale'); },5000); const cur=()=>$$('.tjdz [data-n]',root).forEach((x,n)=>x.classList.toggle('cur',n===i)); cur();
     $$('.tjg',root).forEach(el=>tjGrab(el,(u,mv)=>{ if(busy||i>=R.length) return; if(mv&&!(u&&u.closest&&u.closest('.tjdz'))) return; if(el.dataset.l!==R[i]){ wrong++; return tjBad(root,el,wrong,()=>$$('.tjg:not(.gone)',root).find(x=>x.dataset.l===R[i])); }
-      wrong=0; el.classList.add('gone'); const sl=$(`.tjdz [data-n="${i}"]`,root); sl.innerHTML=tjL(R[i],'pop'); sl.classList.add('ok'); i++; cur(); if(i<R.length) return; busy=true; say(TJ_OK()); stepProg((k+1)/s.words.length);
-      const fin=()=>{ if(!alive()) return; k++; k<s.words.length?draw():tjDone(root,s,next); }; const wd=$('.tjx-wd',root); if(wd) wd.classList.remove('pale'); if(sk==='cars') $('.tjt',root).classList.add('go'); else if(sk==='beads') setTimeout(()=>{ const d=$('.tjdz',root); if(d) d.outerHTML='<div class="tjx-end">'+tjL(w)+'</div>'; },600); setTimeout(fin, 1700); }, ()=>!el.classList.contains('gone'))); root._tjn=()=>busy?null:$$('.tjg:not(.gone)',root).find(x=>x.dataset.l===R[i]); };
-  kBind(root, ask, ()=>{}); draw(); tjHint(root, ()=>root._tjn&&root._tjn()); }
+      wrong=0; el.classList.add('gone'); const sl=$(`.tjdz [data-n="${i}"]`,root); sl.innerHTML=tjL(R[i],'pop'); sl.classList.add('ok'); say(R[i]); i++; cur(); if(i<R.length) return; busy=true; setTimeout(()=>alive()&&say(w),650); stepProg((k+1)/s.words.length);
+      const fin=()=>{ if(!alive()) return; k++; k<s.words.length?draw():tjDone(root,s,next); }; const wd=$('.tjx-wd',root); if(wd) wd.classList.remove('pale'); if(sk==='cars') $('.tjt',root).classList.add('go'); else if(sk==='beads') setTimeout(()=>{ const d=$('.tjdz',root); if(d) d.outerHTML='<div class="tjx-end">'+tjL(w)+'</div>'; },600); setTimeout(fin, 2300); }, ()=>!el.classList.contains('gone'))); root._tjn=()=>busy?null:$$('.tjg:not(.gone)',root).find(x=>x.dataset.l===R[i]); };
+  kBind(root, ()=>ask()+(sk==='word'?' '+s.words[Math.min(k,s.words.length-1)]:''), ()=>{}); draw(); tjHint(root, ()=>root._tjn&&root._tjn()); }
 
 /* 5.10 Охота за буквой. boards:[{a, words}] */
 function tjHunt(root, s, next){ let b=0, all=0, wrong=0; const alive=tjAlive(root), cnt=B=>B.words.reduce((n,w)=>n+tjSplit(w).filter(p=>p[0]===B.a).length,0), tot=s.boards.reduce((n,B)=>n+cnt(B),0); const ask=()=>'Найди все буквы '+s.boards[Math.min(b,s.boards.length-1)].a+' в этих словах';
   const draw=()=>{ const B=s.boards[b]; wrong=0; tjHead(root, ask(), ['', `<div class="tjh">${B.words.map(w=>`<span class="tjh-w" lang="ar">${tjParts(w).map(p=>`<button class="tjh-b" data-l="${baseLet(p)}">${p}</button>`).join('')}</span>`).join('')}</div>`], tot, all); say(ask()); };
-  kBind(root, ask, e=>{ const x=e.target.closest('.tjh-b'); if(!x||x.classList.contains('ok')) return; const a=s.boards[b].a; if(x.dataset.l!==a){ wrong++; return tjBad(root,x,wrong,`.tjh-b[data-l="${a}"]:not(.ok)`); } x.classList.add('ok'); all++; $$('.tj-cnt i',root).forEach((d,n)=>d.classList.toggle('on',n<all)); stepProg(all/tot); say(TJ_OK());
+  kBind(root, ask, e=>{ const x=e.target.closest('.tjh-b'); if(!x||x.classList.contains('ok')) return; const a=s.boards[b].a; if(x.dataset.l!==a){ wrong++; return tjBad(root,x,wrong,`.tjh-b[data-l="${a}"]:not(.ok)`); } x.classList.add('ok'); all++; $$('.tj-cnt i',root).forEach((d,n)=>d.classList.toggle('on',n<all)); stepProg(all/tot); say(a);
     if(!$(`.tjh-b[data-l="${a}"]:not(.ok)`,root)) setTimeout(()=>{ if(!alive()) return; b++; b<s.boards.length?draw():tjDone(root,s,next); },1300); });
   draw(); tjHint(root, ()=>b<s.boards.length?$(`.tjh-b[data-l="${s.boards[b].a}"]:not(.ok)`,root):null); }
 
@@ -12660,7 +12687,7 @@ function tjHunt(root, s, next){ let b=0, all=0, wrong=0; const alive=tjAlive(roo
 function tjMatch(root, s, next){ let b=0, all=0; const alive=tjAlive(root), tot=s.boards.flat().length, a0='Соедини одинаковые: проведи пальчиком линию';
   const draw=()=>{ const B=s.boards[b], R=shuffle(B); let sel=null, put=0, wrong=0, line=null; tjHead(root, a0, ['', `<div class="tjc2"><svg class="ln"></svg>${B.map((x,n)=>`<button data-s="a" data-l="${x}">${tjSpl(x)}</button><button data-s="b" data-l="${R[n]}">${tjL(R[n])}</button>`).join('')}</div>`], tot, all); say(a0);
     const G=$('.tjc2',root), sv=$('.ln',root); const P=(el,side)=>{ const g=G.getBoundingClientRect(), r=el.getBoundingClientRect(); return [side==='a'?r.right-g.left-6:r.left-g.left+6, r.top-g.top+r.height/2]; }; const mk=()=>{ const l=document.createElementNS('http://www.w3.org/2000/svg','line'); l.setAttribute('stroke-width','7'); l.setAttribute('stroke-linecap','round'); l.setAttribute('stroke','#7FB4EE'); sv.appendChild(l); return l; }; const set=(l,p,q)=>['x1','y1','x2','y2'].forEach((a,i)=>l.setAttribute(a,[...p,...q][i]));
-    const link=(x,y)=>{ if(x.dataset.l!==y.dataset.l){ wrong++; tjBad(root,y,wrong,`[data-s="b"][data-l="${x.dataset.l}"]`); return; } const l=mk(); l.setAttribute('stroke','#6CCB8E'); set(l,P(x,'a'),P(y,'b')); x.classList.add('ok'); y.classList.add('ok'); put++; all++; $$('.tj-cnt i',root).forEach((d,n)=>d.classList.toggle('on',n<all)); stepProg(all/tot); say(TJ_OK()); if(put===B.length) setTimeout(()=>{ if(!alive()) return; b++; b<s.boards.length?draw():tjDone(root,s,next); },1100); };
+    const link=(x,y)=>{ if(x.dataset.l!==y.dataset.l){ wrong++; tjBad(root,y,wrong,`[data-s="b"][data-l="${x.dataset.l}"]`); return; } const l=mk(); l.setAttribute('stroke','#6CCB8E'); set(l,P(x,'a'),P(y,'b')); x.classList.add('ok'); y.classList.add('ok'); put++; all++; $$('.tj-cnt i',root).forEach((d,n)=>d.classList.toggle('on',n<all)); stepProg(all/tot); say(x.dataset.l); if(put===B.length) setTimeout(()=>{ if(!alive()) return; b++; b<s.boards.length?draw():tjDone(root,s,next); },1100); };
     G.addEventListener('pointerdown',e=>{ const x=e.target.closest('button'); if(!x||x.classList.contains('ok')) return; if(sel&&sel.dataset.s!==x.dataset.s){ const a=sel.dataset.s==='a'?sel:x, c=a===sel?x:sel; sel.classList.remove('sel'); sel=null; link(a,c); return; } $$('.sel',G).forEach(q=>q.classList.remove('sel')); sel=x; x.classList.add('sel'); line=mk(); line._p=P(x,x.dataset.s); set(line,line._p,line._p); try{ G.setPointerCapture(e.pointerId); }catch(_){} });
     G.addEventListener('pointermove',e=>{ if(!line) return; const g=G.getBoundingClientRect(); set(line,line._p,[e.clientX-g.left,e.clientY-g.top]); });
     const up=e=>{ if(!line) return; line.remove(); line=null; const u=e.type==='pointerup'?document.elementFromPoint(e.clientX,e.clientY):null, y=u&&u.closest&&u.closest('.tjc2 button'); if(sel&&y&&y!==sel&&y.dataset.s!==sel.dataset.s&&!y.classList.contains('ok')){ const x=sel; sel.classList.remove('sel'); sel=null; x.dataset.s==='a'?link(x,y):link(y,x); } }; G.addEventListener('pointerup',up); G.addEventListener('pointercancel',up);
@@ -12670,8 +12697,8 @@ function tjMatch(root, s, next){ let b=0, all=0; const alive=tjAlive(root), tot=
 /* 5.12 Исправь огласовку. rounds:[{w, i}] */
 function tjFix(root, s, next){ let k=0, wrong=0, busy=false; const alive=tjAlive(root); const ask=()=>'Какой огласовки не хватает? Сделай слово '+s.rounds[Math.min(k,s.rounds.length-1)].w;
   const draw=()=>{ const r=s.rounds[k], P=tjParts(r.w); busy=false; wrong=0; tjHead(root, ask(), ['', `<div class="tjx-row tjdz" dir="rtl">${P.map((p,n)=>n===r.i?`<span class="tj-slot cur" style="padding:8px">${tjL(p.replace(/[ً-ْ]/g,''))}</span>`:tjL(p)).join('')}</div><div class="tjx-row">${s.hs.map(h=>`<button class="tjg" data-h="${h}">${tjHarCard(h)}</button>`).join('')}</div>`], s.rounds.length, k); say(ask()); const h=tjHarOf(tjSplit(r.w)[r.i]); root._tjn=()=>busy?null:$(`.tjg[data-h="${h}"]`,root);
-    $$('.tjg',root).forEach(el=>tjGrab(el,(u,mv)=>{ if(busy||(mv&&!(u&&u.closest&&u.closest('.tjdz')))) return; if(el.dataset.h!==h){ wrong++; return tjBad(root,el,wrong,root._tjn); } busy=true; el.classList.add('gone'); const sl=$('.tj-slot',root); sl.innerHTML=tjL(P[r.i],'pop'); sl.classList.remove('cur'); sl.classList.add('ok'); say(TJ_OK()); stepProg((k+1)/s.rounds.length);
-      setTimeout(()=>{ const d=$('.tjdz',root); if(d&&alive()) d.innerHTML=`<span class="tjx-end">${tjL(r.w)}</span>`; },800); setTimeout(()=>{ if(!alive()) return; k++; k<s.rounds.length?draw():tjDone(root,s,next); },2100); })); };
+    $$('.tjg',root).forEach(el=>tjGrab(el,(u,mv)=>{ if(busy||(mv&&!(u&&u.closest&&u.closest('.tjdz')))) return; if(el.dataset.h!==h){ wrong++; return tjBad(root,el,wrong,root._tjn); } busy=true; el.classList.add('gone'); const sl=$('.tj-slot',root); sl.innerHTML=tjL(P[r.i],'pop'); sl.classList.remove('cur'); sl.classList.add('ok'); stepProg((k+1)/s.rounds.length);
+      tjRead(r.w, ()=>{ if(!alive()) return; const d=$('.tjdz',root); if(d) d.innerHTML=`<span class="tjx-end">${tjL(r.w)}</span>`; setTimeout(()=>{ if(!alive()) return; k++; k<s.rounds.length?draw():tjDone(root,s,next); },1100); }); })); };
   kBind(root, ask, ()=>{}); draw(); tjHint(root, ()=>root._tjn()); }
 
 /* 5.13 Ручеёк: верный ответ — вода течёт дальше к саду */
@@ -12679,13 +12706,13 @@ function tjBrook(root, s, next){ let k=0, wrong=0, busy=false; const alive=tjAli
   const fl=(x,y,c)=>`<g class="fl" transform="translate(${x} ${y})"><path d="M0 34V4" stroke="#6BB07C" stroke-width="6" stroke-linecap="round"/><path d="M0 22q12-12 18-4-4 10-18 8" fill="#8CCB98"/><ellipse cx="0" cy="0" rx="7" ry="10" fill="${c}"/><g class="op">${[0,60,120,180,240,300].map(a=>`<ellipse cx="0" cy="-13" rx="8" ry="12" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="8" fill="#FFE39A"/></g></g>`;
   root.innerHTML=kAsk(ask())+`<div class="k-card tjx"><div class="tjb3" style="--b0:url('${tjPic('brook0')}');--b1:url('${tjPic('brook1')}')"><i></i></div><div class="tjx-row" id="tjo"></div>${tjCnt(n,0)}</div><div id="tjf"></div>`;
   const draw=()=>{ busy=false; wrong=0; $('.k-ask p',root).innerHTML=mix(ask()); say(ask()); $('#tjo',root).innerHTML=shuffle(s.rounds[k].opts).map(l=>`<button class="tjn" data-l="${l}">${tjL(l)}</button>`).join(''); };
-  kBind(root, ask, e=>{ const x=e.target.closest('.tjn'); if(!x||busy) return; const a=s.rounds[k].a; if(x.dataset.l!==a){ wrong++; return tjBad(root,x,wrong,`.tjn[data-l="${a}"]`); } busy=true; x.classList.add('ok'); k++; $('.tjb3',root).style.setProperty('--p',100*k/n); $$('.tj-cnt i',root).forEach((d,i)=>d.classList.toggle('on',i<k)); stepProg(k/n); say(TJ_OK()); setTimeout(()=>{ if(!alive()) return; if(k<n) return draw(); $('#tjo',root).innerHTML=''; $('.tjb3',root).classList.add('done'); setTimeout(()=>alive()&&tjDone(root,s,next),1500); },1300); });
+  kBind(root, ask, e=>{ const x=e.target.closest('.tjn'); if(!x||busy) return; const a=s.rounds[k].a; if(x.dataset.l!==a){ wrong++; return tjBad(root,x,wrong,`.tjn[data-l="${a}"]`); } busy=true; x.classList.add('ok'); k++; $('.tjb3',root).style.setProperty('--p',100*k/n); $$('.tj-cnt i',root).forEach((d,i)=>d.classList.toggle('on',i<k)); stepProg(k/n); say(a); setTimeout(()=>{ if(!alive()) return; if(k<n) return draw(); $('#tjo',root).innerHTML=''; $('.tjb3',root).classList.add('done'); setTimeout(()=>alive()&&tjDone(root,s,next),1500); },1300); });
   draw(); tjHint(root, ()=>busy||k>=n?null:$(`.tjn[data-l="${s.rounds[k].a}"]`,root)); }
 
 /* 5.14 Спрятанный Нун */
 function tjNun(root, s, next){ let b=0, all=0, wrong=0; const T=x=>/[ً-ٍ]/.test(x), alive=tjAlive(root), tot=s.boards.flat().filter(T).length; const a0='Найди все карточки с танвином. Там спрятался ن';
   const draw=()=>{ wrong=0; tjHead(root, a0, ['', `<div class="tjx-row">${shuffle(s.boards[b]).map(l=>`<button class="tjn" data-t="${T(l)?1:0}">${tjL(l)}</button>`).join('')}</div>`], tot, all); say(a0); };
-  kBind(root, ()=>a0, e=>{ const x=e.target.closest('.tjn'); if(!x||x.classList.contains('ok')) return; if(x.dataset.t!=='1'){ wrong++; return tjBad(root,x,wrong,'.tjn[data-t="1"]:not(.ok)'); } x.classList.add('ok'); all++; $$('.tj-cnt i',root).forEach((d,n)=>d.classList.toggle('on',n<all)); stepProg(all/tot); say(TJ_OK()); if(!$('.tjn[data-t="1"]:not(.ok)',root)) setTimeout(()=>{ if(!alive()) return; b++; b<s.boards.length?draw():tjDone(root,s,next); },1100); });
+  kBind(root, ()=>a0, e=>{ const x=e.target.closest('.tjn'); if(!x||x.classList.contains('ok')) return; if(x.dataset.t!=='1'){ wrong++; return tjBad(root,x,wrong,'.tjn[data-t="1"]:not(.ok)'); } x.classList.add('ok'); all++; $$('.tj-cnt i',root).forEach((d,n)=>d.classList.toggle('on',n<all)); stepProg(all/tot); say($('.tj-l',x).dataset.p3); if(!$('.tjn[data-t="1"]:not(.ok)',root)) setTimeout(()=>{ if(!alive()) return; b++; b<s.boards.length?draw():tjDone(root,s,next); },1100); });
   draw(); tjHint(root, '.tjn[data-t="1"]:not(.ok)'); }
 
 /* 4.24 Сундук — карта остановок, 5.15 Экзамен. stops:[[задание,задание]…] */

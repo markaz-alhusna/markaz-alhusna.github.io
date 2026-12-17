@@ -1,0 +1,299 @@
+{
+ "voice": "s7VusoUfleDWGRQNqsF6",
+ "owner": "79c1fb41d07414bc4f323438d924b45e67ddd99d861f97b133465a38ea922e12",
+ "model": "eleven_v3",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8
+ },
+ "items": [
+  {
+   "id": "xw2d4f4550444ea",
+   "text": "حُمِلَ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 51
+  },
+  {
+   "id": "xw2d4f4550444eb",
+   "text": "حُمِلَ.",
+   "model": "eleven_v3",
+   "seed": 52
+  },
+  {
+   "id": "xw2d4f4550444ec",
+   "text": "حُمِلَ، حُمِلَ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 53
+  },
+  {
+   "id": "xw334e4450454ea",
+   "text": "سَلِمَ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 51
+  },
+  {
+   "id": "xw334e4450454eb",
+   "text": "سَلِمَ.",
+   "model": "eleven_v3",
+   "seed": 52
+  },
+  {
+   "id": "xw334e4450454ec",
+   "text": "سَلِمَ، سَلِمَ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 53
+  },
+  {
+   "id": "xw2f4e444e434ea",
+   "text": "دَلَكَ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 51
+  },
+  {
+   "id": "xw2f4e444e434eb",
+   "text": "دَلَكَ.",
+   "model": "eleven_v3",
+   "seed": 52
+  },
+  {
+   "id": "xw2f4e444e434ec",
+   "text": "دَلَكَ، دَلَكَ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 53
+  },
+  {
+   "id": "xw444e454e384ea",
+   "text": "لَمَظَ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 51
+  },
+  {
+   "id": "xw444e454e384eb",
+   "text": "لَمَظَ.",
+   "model": "eleven_v3",
+   "seed": 52
+  },
+  {
+   "id": "xw444e454e384ec",
+   "text": "لَمَظَ، لَمَظَ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 53
+  },
+  {
+   "id": "xw414e2a4e2d4ea",
+   "text": "فَتَحَ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 51
+  },
+  {
+   "id": "xw414e2a4e2d4eb",
+   "text": "فَتَحَ.",
+   "model": "eleven_v3",
+   "seed": 52
+  },
+  {
+   "id": "xw414e2a4e2d4ec",
+   "text": "فَتَحَ، فَتَحَ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 53
+  },
+  {
+   "id": "xw314f334f444ca",
+   "text": "رُسُلٌ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 51
+  },
+  {
+   "id": "xw314f334f444cb",
+   "text": "رُسُلٌ.",
+   "model": "eleven_v3",
+   "seed": 52
+  },
+  {
+   "id": "xw314f334f444cc",
+   "text": "رُسُلٌ، رُسُلٌ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 53
+  },
+  {
+   "id": "xw464e474e314ca",
+   "text": "نَهَرٌ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 51
+  },
+  {
+   "id": "xw464e474e314cb",
+   "text": "نَهَرٌ.",
+   "model": "eleven_v3",
+   "seed": 52
+  },
+  {
+   "id": "xw464e474e314cc",
+   "text": "نَهَرٌ، نَهَرٌ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 53
+  },
+  {
+   "id": "xw394e454e444da",
+   "text": "عَمَلٍ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 51
+  },
+  {
+   "id": "xw394e454e444db",
+   "text": "عَمَلٍ.",
+   "model": "eleven_v3",
+   "seed": 52
+  },
+  {
+   "id": "xw394e454e444dc",
+   "text": "عَمَلٍ، عَمَلٍ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 53
+  },
+  {
+   "id": "xw234e434e444ea",
+   "text": "أَكَلَ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 51
+  },
+  {
+   "id": "xw234e434e444eb",
+   "text": "أَكَلَ.",
+   "model": "eleven_v3",
+   "seed": 52
+  },
+  {
+   "id": "xw234e434e444ec",
+   "text": "أَكَلَ، أَكَلَ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 53
+  },
+  {
+   "id": "xw484e2c4e2f4ea",
+   "text": "وَجَدَ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 51
+  },
+  {
+   "id": "xw484e2c4e2f4eb",
+   "text": "وَجَدَ.",
+   "model": "eleven_v3",
+   "seed": 52
+  },
+  {
+   "id": "xw484e2c4e2f4ec",
+   "text": "وَجَدَ، وَجَدَ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 53
+  },
+  {
+   "id": "xw314f28502d4ea",
+   "text": "رُبِحَ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 51
+  },
+  {
+   "id": "xw314f28502d4eb",
+   "text": "رُبِحَ.",
+   "model": "eleven_v3",
+   "seed": 52
+  },
+  {
+   "id": "xw314f28502d4ec",
+   "text": "رُبِحَ، رُبِحَ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 53
+  },
+  {
+   "id": "xw2e4e4450424ea",
+   "text": "خَلِقَ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 51
+  },
+  {
+   "id": "xw2e4e4450424eb",
+   "text": "خَلِقَ.",
+   "model": "eleven_v3",
+   "seed": 52
+  },
+  {
+   "id": "xw2e4e4450424ec",
+   "text": "خَلِقَ، خَلِقَ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 53
+  },
+  {
+   "id": "xw354e2d4f414fa",
+   "text": "صَحُفُ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 51
+  },
+  {
+   "id": "xw354e2d4f414fb",
+   "text": "صَحُفُ.",
+   "model": "eleven_v3",
+   "seed": 52
+  },
+  {
+   "id": "xw354e2d4f414fc",
+   "text": "صَحُفُ، صَحُفُ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 53
+  },
+  {
+   "id": "xw3350284f444fa",
+   "text": "سِبُلُ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 51
+  },
+  {
+   "id": "xw3350284f444fb",
+   "text": "سِبُلُ.",
+   "model": "eleven_v3",
+   "seed": 52
+  },
+  {
+   "id": "xw3350284f444fc",
+   "text": "سِبُلُ، سِبُلُ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 53
+  },
+  {
+   "id": "xw2d504550444ea",
+   "text": "حِمِلَ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 51
+  },
+  {
+   "id": "xw2d504550444eb",
+   "text": "حِمِلَ.",
+   "model": "eleven_v3",
+   "seed": 52
+  },
+  {
+   "id": "xw2d504550444ec",
+   "text": "حِمِلَ، حِمِلَ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 53
+  },
+  {
+   "id": "xw2c503950444ea",
+   "text": "جِعِلَ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 51
+  },
+  {
+   "id": "xw2c503950444eb",
+   "text": "جِعِلَ.",
+   "model": "eleven_v3",
+   "seed": 52
+  },
+  {
+   "id": "xw2c503950444ec",
+   "text": "جِعِلَ، جِعِلَ.",
+   "model": "eleven_multilingual_v2",
+   "seed": 53
+  }
+ ]
+}

@@ -11,6 +11,9 @@ on:
       only:
         description: 'Переозвучить только эту строку (необязательно)'
         required: false
+      find:
+        description: 'Найти голос по имени (без трат)'
+        required: false
       recover:
         description: 'Восстановить из истории ElevenLabs (да — без новой озвучки)'
         required: false
@@ -33,9 +36,10 @@ jobs:
           LIMIT: ${{ github.event.inputs.limit }}
           ONLY: ${{ github.event.inputs.only }}
           STAGES: ${{ github.event.inputs.stages }}
+          FIND: ${{ github.event.inputs.find }}
         run: |
           set -o pipefail
-          if [ "${{ github.event.inputs.recover }}" = "да" ]; then node voice/recover.mjs 2>&1 | tee voice/last-run.log; else node voice/gen.mjs 2>&1 | tee voice/last-run.log; fi
+          if [ "$FIND" = "tja" ]; then node voice/tja.mjs 2>&1 | tee voice/last-run.log; elif [ -n "$FIND" ]; then node voice/find.mjs 2>&1 | tee voice/last-run.log; elif [ "${{ github.event.inputs.recover }}" = "да" ]; then node voice/recover.mjs 2>&1 | tee voice/last-run.log; else node voice/gen.mjs 2>&1 | tee voice/last-run.log; fi
       - name: Сохраняем
         if: always()
         run: |
