@@ -5425,7 +5425,7 @@ html[data-cab^="rd"] .lvl[data-skin] .level-body .k-card.tjx::before{margin:0 -1
 .rw-p .rn-b:not(.im){width:calc(var(--b)*.92);margin:calc(var(--b)*.03) 0 calc(var(--b)*.05);background:radial-gradient(circle at 40% 30%,#FFF7EA,#F9E7D2 72%);box-shadow:inset 0 0 0 7px #FDEBD3,inset 0 0 0 9px rgba(214,170,130,.35),inset 0 8px 16px 4px rgba(190,140,110,.18),0 9px 16px -7px rgba(120,70,80,.42)}
 .rw-p .rn-b:not(.im)>img,.rw-p .rn-b:not(.im)>.k-txt,.rw-p .rn-b:not(.im)>span{width:58%;height:58%;object-fit:contain;filter:drop-shadow(0 6px 5px rgba(90,50,50,.25))}
 .rw-p .rn-t{position:relative;z-index:2;margin-top:-30px;padding:5px 22px;border-radius:16px;background:linear-gradient(var(--rt1,#FBD3DE),var(--rt2,#F4B9C9));color:#4A1230;min-width:96px;font-size:clamp(15px,1.4vw,19px)}
-.rw-p .rn-b.im+.rn-t{margin-top:calc(var(--b)*-.222);min-width:calc(var(--b)*.56);box-sizing:border-box}html:not([data-cab="rd-g"]) .rw-p .rn-t{--rt1:color-mix(in srgb,var(--sk-h1,#FCD9A8) 70%,#fff);--rt2:var(--sk-h1,#FCD9A8)}
+.rw-p .rn-b.im.nb+.rn-t{margin-top:calc(var(--b)*-.13)}.rw-p .rn-b.im:not(.nb)+.rn-t{margin-top:calc(var(--b)*-.222)}.rw-p .rn-b.im+.rn-t{min-width:calc(var(--b)*.56);box-sizing:border-box}html:not([data-cab="rd-g"]) .rw-p .rn-t{--rt1:color-mix(in srgb,var(--sk-h1,#FCD9A8) 70%,#fff);--rt2:var(--sk-h1,#FCD9A8)}
 .rw-p .rn-n{font-weight:800;font-size:clamp(15px,1.4vw,18.5px);color:#33182E;max-width:min(100%,270px);min-width:min(100%,200px);background:linear-gradient(#FFFBF4,#FBF1E6);border-radius:20px;padding:15px 18px 12px;margin-top:-11px;box-shadow:0 7px 14px -7px rgba(120,70,90,.45),inset 0 1px 0 #fff}
 .rw-p .current .rn-b::before{content:"";position:absolute;inset:-7px;border-radius:50%;box-shadow:0 0 0 4px rgba(255,226,130,.9),0 0 24px 8px rgba(255,214,90,.6);z-index:-1;animation:rnGl 1.8s ease-in-out infinite}@keyframes rnGl{50%{opacity:.45}}
 .rw-p .locked .rn-b,.rw-l .locked .rn-b{filter:saturate(.9)}
@@ -8267,7 +8267,7 @@ function viewKid(){
       const ic=String(lv.icon||''), isL=lett&&/^%/.test(ic), med=LES_PIC[lv.id], col=({k0:'#6A2E1E',k1:'#0B6B57',k2:'#0C3FA8',k3:'#6A2E1E',k4:'#A80F3C',k5:'#0B6B57',k6:'#6A4310',k7:'#3A1577'})[DC[i%8]];
       const pic = lv.soon ? ICON.lock : lett ? (isL ? tjL(ic.slice(1),'',col,'b') : /^@book/.test(ic) ? RD_BOOK : kPic(ic||'@star2')) : med ? `<img class="med" src="${R4SRC('img/les/'+med+'.webp')}" alt="" draggable="false">` : ic ? kPic(ic) : `<span>${i+1}</span>`;
       return `<div class="rn ${state} ${DC[i%8]}" style="${rdSt(i,N)}">
-        <button class="rn-b${med&&!lett?' im':''}" ${state==='locked'?'disabled aria-disabled="true"':''} data-act="open-level" data-i="${i}" title="${esc(lv.name)}" aria-label="${esc(lv.tag||'Урок '+(i+1))}: ${esc(lv.name)}">${pic}${lett&&state==='current'?RD_RAY:''}${state==='locked'&&!lv.soon?`<i class="rn-lk">${ICON.lock}</i>`:''}</button>
+        <button class="rn-b${med&&!lett?(/^osn/.test(med)?' im':' im nb'):''}" ${state==='locked'?'disabled aria-disabled="true"':''} data-act="open-level" data-i="${i}" title="${esc(lv.name)}" aria-label="${esc(lv.tag||'Урок '+(i+1))}: ${esc(lv.name)}">${pic}${lett&&state==='current'?RD_RAY:''}${state==='locked'&&!lv.soon?`<i class="rn-lk">${ICON.lock}</i>`:''}</button>
         <span class="rn-t">${esc(lv.soon?'Скоро':(lv.tag||'Урок '+(i+1)))}</span>
         ${isL||/^TJ[1-5]L/.test(lv.id)?'':`<span class="rn-n">${esc(lv.name)}</span>`}<span class="node-stars">${stars}</span></div>`;
     }).join('');
@@ -12040,7 +12040,7 @@ function tjIntro(root, s, next){
   const seq=[]; L.forEach(l=>{ seq.push({show:l}, {say:l}, {say:l}, {say:'Повторяй за мной: '+l, wait:3000}); });
   if(s.poem) seq.push({poem:1});
   (s.review||[]).forEach(l=>seq.push({show:l, old:1}, {say:'Помнишь меня? Я — '+l+'! Повтори!', wait:3000}));
-  let k=0;
+  say('Знакомимся с буквами'); let k=0;
   const step=()=>{ if(!alive()) return; if(k>=seq.length) return tjDone(root, s, next);
     const x=seq[k++]; stepProg(k/seq.length);
     if(x.show){ stage.classList.remove('poem'); $$('#tjr span',root).forEach(e=>e.classList.toggle('on', e.dataset.l===x.show)); stage.innerHTML = `<div class="tji-big${x.old?' old':''}">${tjL(x.show,'xl')}</div>`; cap.textContent=''; pm.innerHTML=''; return setTimeout(step, 1200); }
