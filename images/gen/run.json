@@ -1,7 +1,7 @@
 {
- "try": 23,
- "model": "google/gemini-4-carbon",
- "par": 8,
+ "try": 24,
+ "model": "google/gemini-3.7-flash",
+ "par": 5,
  "jobs": [
   {
    "name": "A-jml",
