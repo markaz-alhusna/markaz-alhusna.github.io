@@ -8,8 +8,68 @@
  },
  "items": [
   {
-   "id": "P3b",
-   "text": "[warmly] Гойн и Хо смотрели в не́бо:\nОблака́ сгустились в не́бе!\nКап-кап-кап — бежит водица,\nЧтоб цвето́чкам все́м напиться.",
+   "id": "yw1",
+   "text": "نُصِرَ، نُصِرَ.",
+   "model": "eleven_multilingual_v2"
+  },
+  {
+   "id": "yw2",
+   "text": "صَغُرَ، صَغُرَ.",
+   "model": "eleven_multilingual_v2"
+  },
+  {
+   "id": "fr1",
+   "text": "[warmly] Повторя́й за мной.",
+   "voice": "GN4wbsbejSnGSa1AzjH5",
+   "model": "eleven_v3",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8
+   }
+  },
+  {
+   "id": "fr2",
+   "text": "[warmly] Помнишь меня? Это я!",
+   "voice": "GN4wbsbejSnGSa1AzjH5",
+   "model": "eleven_v3",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8
+   }
+  },
+  {
+   "id": "fr3",
+   "text": "[warmly] Перетащи к те́ни букву.",
+   "voice": "GN4wbsbejSnGSa1AzjH5",
+   "model": "eleven_v3",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8
+   }
+  },
+  {
+   "id": "fr4",
+   "text": "[warmly] Когда слово вы́глянет, нажми на него.",
+   "voice": "GN4wbsbejSnGSa1AzjH5",
+   "model": "eleven_v3",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8
+   }
+  },
+  {
+   "id": "fr5",
+   "text": "[warmly] Подстели под букву ко́врик, кя́сру.",
+   "voice": "GN4wbsbejSnGSa1AzjH5",
+   "model": "eleven_v3",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8
+   }
+  },
+  {
+   "id": "fr6",
+   "text": "[warmly] Найди букву в конце сло́ва.",
    "voice": "GN4wbsbejSnGSa1AzjH5",
    "model": "eleven_v3",
    "settings": {
