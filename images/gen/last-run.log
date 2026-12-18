@@ -1,165 +1,22 @@
 ключ есть
-баланс: {"data":{"total_credits":20,"total_usage":19.4931573}}
-ear u1 0.0009645
-ear u12 0.000756
-ear u2 0.00137025
-ear u14 0.00098925
-ear u15 0.00101475
-ear u16 0.00077775
-ear u17 0.00081075
-ear u18 0.001128
-ear u19 0.0018735
-ear u20 0.000906
-ear u21 0.0007845
-ear u22 0.00086325
-ear u23 0.0009945
-ear u24 0.000696
-ear u25 0.00095025
-ear u26 0.000954
-ear u27 0.00085125
-ear u28 0.00111375
-ear u29 0.0006825
-ear u30 0.000972
-ear u31 0.0009195
-ear u32 0.001056
-ear u33 0.00090075
-ear u13 0.00124125
-ear u35 0.000912
-ear u36 0.0007155
-ear u37 0.00084825
-ear u38 0.00084975
-ear u39 0.00115425
-ear u40 0.001293
-ear u41 0.00071925
-ear u42 0.0009465
-ear u43 0.000759
-ear u44 0.00132
-ear u6 0.0007815
-ear u46 0.00085275
-ear u47 0.000756
-ear u48 0.00073725
-ear u49 0.00107475
-ear u50 0.0008715
-ear u51 0.00086025
-ear u52 0.0010035
-ear u53 0.00094725
-ear u54 0.00095475
-ear u55 0.00081525
-ear u56 0.00081075
-ear u57 0.0007395
-ear u7 0.001314
-ear u59 0.0010395
-ear u60 0.00066675
-ear u61 0.00080625
-ear u62 0.00083625
-ear u63 0.00094125
-ear u64 0.00079125
-ear u65 0.00106275
-ear u66 0.000741
-ear u67 0.0013995
-ear u68 0.00072075
-ear u69 0.00089025
-ear u70 0.00070575
-ear u71 0.00077025
-ear u72 0.000729
-u0__google_gemini-3.7-flash HTTP 402 {"error":{"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.","code":402,"metadata":{"reason":"in_flight_budget_exhausted","limit_source":"openrouter_in_flight_budget","remedy_hint":"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.","headers":{"Retry-After":"120
-u9__google_gemini-3.7-flash HTTP 402 {"error":{"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.","code":402,"metadata":{"reason":"in_flight_budget_exhausted","limit_source":"openrouter_in_flight_budget","remedy_hint":"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.","headers":{"Retry-After":"120
-u10__google_gemini-3.7-flash HTTP 402 {"error":{"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.","code":402,"metadata":{"reason":"in_flight_budget_exhausted","limit_source":"openrouter_in_flight_budget","remedy_hint":"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.","headers":{"Retry-After":"120
-u3__google_gemini-3.7-flash HTTP 402 {"error":{"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.","code":402,"metadata":{"reason":"in_flight_budget_exhausted","limit_source":"openrouter_in_flight_budget","remedy_hint":"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.","headers":{"Retry-After":"120
-u11__google_gemini-3.7-flash HTTP 402 {"error":{"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.","code":402,"metadata":{"reason":"in_flight_budget_exhausted","limit_source":"openrouter_in_flight_budget","remedy_hint":"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.","headers":{"Retry-After":"120
-u8__google_gemini-3.7-flash HTTP 402 {"error":{"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.","code":402,"metadata":{"reason":"in_flight_budget_exhausted","limit_source":"openrouter_in_flight_budget","remedy_hint":"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.","headers":{"Retry-After":"120
-u4__google_gemini-3.7-flash HTTP 402 {"error":{"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.","code":402,"metadata":{"reason":"in_flight_budget_exhausted","limit_source":"openrouter_in_flight_budget","remedy_hint":"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.","headers":{"Retry-After":"120
-ear u5 0.00123675
-ear u81 0.001002
-ear u82 0.0009795
-ear u76 0.0014595
-ear u84 0.0009
-ear u85 0.00159
-ear u86 0.0010605
-ear u87 0.000828
-ear u45 0.0010515
-ear u89 0.00085575
-ear u90 0.0014865
-ear u80 0.00111075
-ear u34 0.0011895
-ear u93 0.00139275
-ear u94 0.00103575
-ear u95 0.000828
-ear u96 0.00080175
-ear u97 0.00105675
-ear u98 0.00196875
-ear u99 0.000825
-ear u100 0.000816
-ear u78 0.0007815
-ear u102 0.00066375
-ear u103 0.00137625
-ear u104 0.0011505
-ear u105 0.0007725
-ear u106 0.00149625
-ear u107 0.00081
-ear u108 0.00074625
-ear u109 0.0006975
-ear u110 0.00087
-ear u111 0.0008985
-ear u112 0.00083325
-ear u113 0.0009795
-ear u114 0.0014445
-ear u115 0.00118575
-ear u116 0.000948
-ear u117 0.00104625
-ear u58 0.00068925
-ear u119 0.0010395
-ear u120 0.00057825
-ear u121 0.00224175
-ear u122 0.001101
-ear u123 0.00091275
-ear u124 0.0014835
-ear u125 0.001224
-ear u126 0.00114225
-ear u75 0.001002
-ear u128 0.000783
-ear u129 0.0007545
-ear u130 0.000984
-ear u131 0.00180075
-ear u132 0.00111675
-ear u133 0.00075525
-ear u134 0.000822
-ear u135 0.00099975
-ear u77 0.00095775
-ear u137 0.0009255
-ear u138 0.00092175
-u73__google_gemini-3.7-flash HTTP 402 {"error":{"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.","code":402,"metadata":{"reason":"in_flight_budget_exhausted","limit_source":"openrouter_in_flight_budget","remedy_hint":"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.","headers":{"Retry-After":"120
-u74__google_gemini-3.7-flash HTTP 402 {"error":{"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.","code":402,"metadata":{"reason":"in_flight_budget_exhausted","limit_source":"openrouter_in_flight_budget","remedy_hint":"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.","headers":{"Retry-After":"120
-u79__google_gemini-3.7-flash HTTP 402 {"error":{"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.","code":402,"metadata":{"reason":"in_flight_budget_exhausted","limit_source":"openrouter_in_flight_budget","remedy_hint":"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.","headers":{"Retry-After":"120
-ear u139 0.000879
-ear u143 0.0007515
-ear u144 0.00099825
-u83__google_gemini-3.7-flash HTTP 402 {"error":{"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.","code":402,"metadata":{"reason":"in_flight_budget_exhausted","limit_source":"openrouter_in_flight_budget","remedy_hint":"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.","headers":{"Retry-After":"120
-ear u145 0.0009135
-ear u147 0.0006645
-ear u148 0.00084975
-ear u149 0.00149325
-u88__google_gemini-3.7-flash HTTP 402 {"error":{"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.","code":402,"metadata":{"reason":"in_flight_budget_exhausted","limit_source":"openrouter_in_flight_budget","remedy_hint":"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.","headers":{"Retry-After":"120
-ear u150 0.001257
-ear u152 0.0010785
-ear u153 0.00096825
-u91__google_gemini-3.7-flash HTTP 402 {"error":{"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.","code":402,"metadata":{"reason":"in_flight_budget_exhausted","limit_source":"openrouter_in_flight_budget","remedy_hint":"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.","headers":{"Retry-After":"120
-ear u154 0.00094125
-ear u156 0.0007725
-u92__google_gemini-3.7-flash HTTP 402 {"error":{"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.","code":402,"metadata":{"reason":"in_flight_budget_exhausted","limit_source":"openrouter_in_flight_budget","remedy_hint":"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.","headers":{"Retry-After":"120
-ear u157 0.00072375
-ear u159 0.00104925
-ear u160 0.00081825
-ear u161 0.00086175
-ear u162 0.00103875
-ear u151 0.00098325
-ear u136 0.00103725
-u101__google_gemini-3.7-flash HTTP 402 {"error":{"message":"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.","code":402,"metadata":{"reason":"in_flight_budget_exhausted","limit_source":"openrouter_in_flight_budget","remedy_hint":"Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling.","headers":{"Retry-After":"120
-ear u118 0.00075225
-ear u141 0.001002
-ear u158 0.00124425
-ear u140 0.000777
-ear u127 0.00063675
-ear u146 0.00093675
-ear u155 0.00077925
-ear u142 0.001527
+баланс: {"data":{"total_credits":20,"total_usage":19.6390098}}
+ear u10 0.00128475
+ear u12 0.00091575
+ear u13 0.001152
+ear u14 0.000621
+ear u15 0.0007035
+ear u16 0.00076725
+ear u17 0.00082725
+ear u18 0.00147825
+ear u19 0.001221
+ear u8 0.00107025
+ear u11 0.0007425
+ear u9 0.0012015
+ear u4 0.0013215
+ear u6 0.0010545
+ear u5 0.001029
+ear u2 0.00121725
+ear u7 0.00109125
+ear u1 0.00088425
+ear u0 0.00083925
+ear u3 0.001419
