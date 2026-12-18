@@ -8961,7 +8961,7 @@ function arSplit(t){ if(typeof t!=='string' || t.startsWith('ar:') || !/[\u0600-
   return out.length ? out : [t]; }
 /* 17.12 (Меля): голос таджвида садика. Задание звучит КАЖДЫЙ раз, даже если повторяется, и сразу с нужной буквой: русская фраза + арабский голос Areen.
    Слова читаются с разбором: «кяф дамма ку, та кясра ти, кути, ба фатха ба, кутиба». Записи: voice/live.json, ключи «tja|ع», «tja|بَ», «tja|=بَ» (= — с разбором).
-   Ключи фраз: a — потом буква, r — слово с разбором, A — все буквы ряда, e: — фраза после. */
+   Ключи фраз: a — потом буква или слово целиком, r — слово с разбором (только где собирают по слогам), A — все буквы ряда, e: — фраза после. */
 const TJ_VO = [[/^Повторяй за мной/, "Повторяй за мной…", "a"],
   [/^Помнишь меня/, "Помнишь меня? Я…", "a|e:Повтори!"],
   [/^Смотри, как пишется/, "Смотри, как пишется буква…", "a"],
@@ -8970,7 +8970,7 @@ const TJ_VO = [[/^Повторяй за мной/, "Повторяй за мно
   [/^Закрась/, "Закрась букву…", "a"],
   [/^(Нажми на|Найди) букву §, когда|^Нажми на букву §, когда/, "Когда выглянет, нажми на букву…", "a"],
   [/^Нажми на слог §, когда/, "Когда выглянет, нажми на слог…", "a"],
-  [/^Нажми на слово §, когда/, "Когда выглянет, нажми на слово…", "ar"],
+  [/^Нажми на слово §, когда/, "Когда выглянет, нажми на слово…", "a"],
   [/начале слова/, "Найди в начале слова букву…", "a"],
   [/середине слова/, "Найди в середине слова букву…", "a"],
   [/конце слова/, "Найди в конце слова букву…", "a"],
@@ -8978,13 +8978,13 @@ const TJ_VO = [[/^Повторяй за мной/, "Повторяй за мно
   [/^Найди все карточки/, "Найди все карточки с танвином. Там спрятался…", "a"],
   [/^(Нажми на|Найди) букву/, "Найди букву…", "a"],
   [/^(Нажми на|Найди) слог/, "Найди слог…", "a"],
-  [/^(Нажми на|Найди) слово/, "Найди слово…", "ar"],
+  [/^(Нажми на|Найди) слово/, "Найди слово…", "a"],
   [/^Лопни шарик с буквой/, "Лопни шарик с буквой…", "a"],
-  [/^Лопни/, "Лопни шарик, на котором…", "ar"],
+  [/^Лопни/, "Лопни шарик, на котором…", "a"],
   [/^Зажги фонарик с буквой/, "Зажги фонарик с буквой…", "a"],
-  [/^Зажги/, "Зажги фонарик, в котором…", "ar"],
+  [/^Зажги/, "Зажги фонарик, в котором…", "a"],
   [/^Наступи на камушек с буквой/, "Наступи на камушек с буквой…", "a"],
-  [/^Наступи/, "Наступи на камушек, где написано…", "ar"],
+  [/^Наступи/, "Наступи на камушек, где написано…", "a"],
   [/^Собери в корзину/, "Собери в корзину все буквы…", "a"],
   [/^Лови в кувшин капли с буквой/, "Лови в кувшин капли с буквой…", "a"],
   [/^Лови в кувшин/, "Лови в кувшин капли, на которых…", "a"],
@@ -8992,13 +8992,13 @@ const TJ_VO = [[/^Повторяй за мной/, "Повторяй за мно
   [/^Сделай §\. Нужна/, "Нужна ли точка букве…", "a"],
   [/^Попади в букву/, "Попади в букву…", "a"],
   [/^Попади в слог/, "Попади в слог…", "a"],
-  [/^Попади в слово/, "Попади в слово…", "ar"],
+  [/^Попади в слово/, "Попади в слово…", "a"],
   [/^(Перетащи|Тяни) букву/, "Перетащи к её тени букву…", "q"],
   [/^Собери букву/, "Собери букву…", "q"],
   [/^Где спряталась/, "Где спряталась буква…", "q"],
   [/иди только по букве|Иди только по букве/, "Проведи шарик к выходу только по букве…", "a"],
   [/Иди только по слогу/, "Проведи шарик к выходу только по слогу…", "a"],
-  [/Иди только по слову/, "Проведи шарик к выходу только по слову…", "ar"],
+  [/Иди только по слову/, "Проведи шарик к выходу только по слову…", "a"],
   [/^Клади в стену/, "Клади в стену кирпичики с буквой…", "a"],
   [/^Сделай слог/, "Сделай слог…", "a"],
   [/^Какой огласовки/, "Какой огласовки не хватает? Сделай слово…", "a"],
@@ -9039,7 +9039,7 @@ const TJ_VO = [[/^Повторяй за мной/, "Повторяй за мно
   [/^Перед тобой карта/, "Перед тобой карта пути. Пройди её до конца.", ""],
   [/^Открываем сундук/, "Открываем сундук четверти!", ""]];
 /* начало каждой части разбора, с */
-const TJ_MK = {"أَكَلَ":[0.03,2.92,5.48,6.54,9.89],"بَحَثَ":[0.03,1.9,4.12,5.49,7.93],"بَعُدَ":[0.03,2.26,6.07,7.44,10.23],"بَعِدَ":[0.03,2.45,5.21,6.57,9.66],"بَقَرٌ":[0.03,2.5,5.24,6.73,9.98],"بَلَدٍ":[0.03,2.37,5.2,6.59,10.15],"تَبِعَ":[0.03,2.06,4.37,5.58,8.3],"تَعِبَ":[0.03,2.05,4.5,5.85,8.47],"جَبَلٍ":[0.03,2.48,4.94,6.29,10.3],"جَدَلَ":[0.03,2.48,5.25,6.61,9.51],"جَلَسَ":[0.03,2.41,5.17,6.51,9.54],"جَمَلٌ":[0.03,2.81,5.91,7.33,9.7],"جُعِلَ":[0.03,3.1,5.85,7.21,10.41],"جِعِلَ":[0.03,2.55,5.49,6.9,10.16],"حَزِنَ":[0.03,2.46,5.27,6.03,9.04],"حَسُنَ":[0.03,2.51,6.11,7.46,10.59],"حَفِظَ":[0.03,2.29,4.78,6.09,8.88],"حَلَمَ":[0.03,2.51,5.58,7.05,10.11],"حَمَلَ":[0.03,2.55,5.45,6.77,10.03],"حَمِدَ":[0.03,2.36,4.97,6.32,9.25],"حُمِلَ":[0.03,3.08,5.84,6.56,9.65],"حِمِلَ":[0.03,2.47,5.29,6.72,9.98],"خَرَجَ":[0.03,2.68,5.72,7.1,10.43],"خَلِقَ":[0.03,2.53,5.24,6.64,9.47],"خُلِقَ":[0.03,3.0,5.58,6.96,9.77],"دَخَلَ":[0.03,2.58,5.32,6.73,9.88],"دَرَسَ":[0.03,2.94,6.2,7.58,11.38],"دَلَكَ":[0.03,2.55,5.44,6.89,9.73],"ذَكَرَ":[0.03,3.07,6.21,7.65,10.94],"ذَكِرَ":[0.03,3.14,6.12,7.71,11.02],"ذَهَبٌ":[0.03,2.93,5.93,7.38,11.48],"ذَهَبَ":[0.03,3.05,6.17,7.67,11.22],"ذُكِرَ":[0.03,3.19,5.87,7.33,10.34],"رَبِحَ":[0.03,2.59,5.43,6.74,9.91],"رَجَعَ":[0.03,2.62,5.54,6.93,10.01],"رَسَمَ":[0.03,2.34,5.18,5.85,8.91],"رَسُلُ":[0.03,2.76,6.4,7.8,11.53],"رَعَدَ":[0.03,2.4,5.14,6.46,9.47],"رَفَعَ":[0.03,2.44,5.15,6.5,9.6],"رَكِبَ":[0.03,2.54,5.17,6.52,9.5],"رُبِحَ":[0.03,3.44,5.83,7.16,9.94],"رُسُلٌ":[0.03,3.44,7.04,8.2,10.57],"رُسُلُ":[0.03,3.44,7.04,8.44,12.17],"زَرَعَ":[0.03,2.51,5.21,6.52,9.57],"سَأَلَ":[0.03,2.93,5.81,7.21,10.5],"سَجَدَ":[0.03,2.05,4.3,5.66,8.24],"سَلِمَ":[0.03,2.66,5.65,7.0,10.09],"سَمَحَ":[0.03,2.66,5.44,6.74,9.49],"سَمَكٌ":[0.03,2.66,5.44,6.88,10.91],"سَمُعَ":[0.03,3.15,6.86,8.3,11.89],"سَمِعَ":[0.03,3.05,6.4,7.87,11.22],"سُبُلُ":[0.03,3.28,6.94,8.36,12.08],"سِبُلُ":[0.03,2.58,6.23,7.62,11.34],"شَجَرٍ":[0.03,2.62,5.5,6.9,10.12],"شَرُفَ":[0.03,2.92,6.32,7.67,10.31],"شَرِبَ":[0.03,2.62,5.05,6.49,9.42],"شَهِدَ":[0.03,3.02,6.09,7.57,10.91],"صَبَرَ":[0.03,2.71,5.17,6.24,9.54],"صَحُفُ":[0.03,2.69,6.07,7.44,10.92],"صَدَقَ":[0.03,3.03,6.4,7.85,11.25],"صَرَفَ":[0.03,2.71,5.73,6.99,9.98],"صَعِدَ":[0.03,2.71,5.61,7.01,10.24],"صَغُرَ":[0.03,2.88,6.64,8.17,11.35],"صُحُفُ":[0.03,4.0,7.05,7.88,11.35],"طَلَبَ":[0.03,2.41,5.49,6.74,9.83],"ظَرُفَ":[0.03,2.96,6.36,7.68,10.67],"ظَلَمَ":[0.03,2.85,5.59,6.94,10.08],"عَدَلَ":[0.03,2.2,5.0,6.39,9.41],"عَظُمَ":[0.03,2.36,6.18,7.57,10.39],"عَلِمَ":[0.03,2.27,4.76,6.15,8.95],"عَمَلٍ":[0.03,2.58,5.36,6.28,10.29],"عَمِلَ":[0.03,2.25,4.9,5.57,8.48],"عِظُمَ":[0.03,2.34,6.16,7.52,10.61],"فَتَحَ":[0.03,1.8,3.46,4.57,7.37],"فَرِحَ":[0.03,2.23,4.66,5.92,8.81],"فَعَلَ":[0.03,2.4,5.27,6.66,9.68],"فَهِمَ":[0.03,2.34,4.92,6.25,9.21],"فُتِحَ":[0.03,2.96,5.21,6.61,9.48],"قَرَأَ":[0.03,2.31,5.0,6.24,9.14],"قَرُبَ":[0.03,2.34,5.74,6.98,9.95],"قَلَمٌ":[0.03,2.47,5.36,6.61,10.64],"قَمَرٌ":[0.03,2.87,6.12,7.47,10.82],"كَبُرَ":[0.03,2.45,6.1,7.36,10.3],"كَتَبَ":[0.03,1.99,4.12,5.4,7.8],"كَتَبِ":[0.03,2.63,5.27,6.54,9.54],"كَتُبُ":[0.03,2.44,5.86,7.2,11.13],"كَرُمَ":[0.03,2.52,5.92,7.14,10.23],"كُتُبٌ":[0.03,3.46,6.88,8.22,12.32],"كُتُبُ":[0.03,3.46,6.88,8.24,12.17],"كُتِبَ":[0.03,3.26,5.8,7.11,9.93],"لَبِسَ":[0.03,2.39,5.09,6.45,9.44],"لَمَسَ":[0.03,2.75,5.79,7.29,10.69],"لَمَظَ":[0.03,2.56,5.4,6.12,9.32],"مَحَلَ":[0.03,2.21,4.8,6.17,9.31],"نَزَلَ":[0.03,2.75,5.8,7.23,10.4],"نَصَرَ":[0.03,2.26,4.96,6.26,9.24],"نَظَرَ":[0.03,2.72,5.65,7.02,10.0],"نَهَرٌ":[0.03,2.75,5.87,7.43,10.77],"نُصِرَ":[0.03,2.93,5.56,6.24,8.96],"وَجَدَ":[0.03,2.52,5.34,6.61,9.79],"وَعَدَ":[0.03,2.34,4.88,6.15,9.07],"وَلَدٌ":[0.03,2.34,5.41,6.84,10.74]};
+const TJ_MK = {"أَكَلَ":[0.03,3.02,6.09,7.49,10.74],"بَحَثَ":[0.03,3.1,6.18,7.37,10.53],"بَعُدَ":[0.03,3.1,6.65,7.84,11.1],"بَعِدَ":[0.03,3.1,6.23,7.4,10.66],"بَقَرٌ":[0.03,3.1,6.22,7.49,10.97],"بَلَدٍ":[0.03,3.1,6.17,7.36,10.86],"تَبِعَ":[0.03,2.95,6.04,7.04,10.31],"تَعِبَ":[0.03,2.95,6.08,7.22,10.5],"جَبَلٍ":[0.03,3.12,6.22,7.37,10.88],"جَدَلَ":[0.03,3.12,6.2,7.36,10.61],"جَلَسَ":[0.03,3.12,6.19,7.27,10.54],"جَمَلٌ":[0.03,3.12,6.21,7.43,10.9],"جُعِلَ":[0.03,3.06,6.19,7.35,10.6],"جِعِلَ":[0.03,3.12,6.25,8.02,11.27],"حَزِنَ":[0.03,3.08,6.1,7.22,10.47],"حَسُنَ":[0.03,3.08,6.14,7.3,10.55],"حَفِظَ":[0.03,3.08,6.1,7.22,10.51],"حَلَمَ":[0.03,3.08,6.15,7.37,10.64],"حَمَلَ":[0.03,3.08,6.17,7.31,10.56],"حَمِدَ":[0.03,3.08,6.18,7.32,10.58],"حُمِلَ":[0.03,3.01,6.11,7.19,10.44],"حِمِلَ":[0.03,3.07,6.17,7.42,10.67],"خَرَجَ":[0.03,3.15,6.23,7.42,10.72],"خَلِقَ":[0.03,3.15,6.23,7.43,10.73],"خُلِقَ":[0.03,3.05,6.13,7.31,10.61],"دَخَلَ":[0.03,3.08,6.23,7.47,10.72],"دَرَسَ":[0.03,3.08,6.16,7.33,10.6],"دَلَكَ":[0.03,3.08,6.15,7.34,10.59],"ذَكَرَ":[0.03,3.15,6.22,7.47,10.73],"ذَكِرَ":[0.03,3.15,6.24,7.58,10.84],"ذَهَبٌ":[0.03,3.15,6.21,7.48,11.0],"ذَهَبَ":[0.03,3.15,6.21,7.48,10.76],"ذُكِرَ":[0.03,3.08,6.17,7.42,10.68],"رَبِحَ":[0.03,3.08,6.17,7.22,10.48],"رَجَعَ":[0.03,3.08,6.2,7.39,10.66],"رَسَمَ":[0.03,3.08,6.17,7.18,10.45],"رَسُلُ":[0.03,3.08,6.14,7.33,10.5],"رَعَدَ":[0.03,3.08,6.17,7.28,10.54],"رَفَعَ":[0.03,3.08,6.11,7.25,10.52],"رَكِبَ":[0.03,3.08,6.17,7.33,10.61],"رُبِحَ":[0.03,3.04,6.13,7.2,10.46],"رُسُلٌ":[0.03,3.04,6.1,7.62,11.09],"رُسُلُ":[0.03,3.04,6.1,7.3,10.47],"زَرَعَ":[0.03,3.03,6.11,7.21,10.48],"سَأَلَ":[0.03,3.09,6.11,7.31,10.56],"سَجَدَ":[0.03,3.09,6.21,7.37,10.63],"سَلِمَ":[0.03,3.09,6.17,7.3,10.57],"سَمَحَ":[0.03,3.09,6.18,7.27,10.53],"سَمَكٌ":[0.03,3.09,6.18,7.43,10.93],"سَمُعَ":[0.03,3.09,6.15,7.39,10.66],"سَمِعَ":[0.03,3.09,6.19,7.45,10.72],"سُبُلُ":[0.03,3.06,6.14,7.38,10.55],"سِبُلُ":[0.03,3.28,6.36,7.62,10.79],"شَجَرٍ":[0.03,3.11,6.23,7.44,10.92],"شَرُفَ":[0.03,3.11,6.15,7.27,10.48],"شَرِبَ":[0.03,3.11,6.07,7.33,10.61],"شَهِدَ":[0.03,3.11,6.09,7.36,10.62],"صَبَرَ":[0.03,3.09,6.19,7.6,10.86],"صَحُفُ":[0.03,3.09,6.1,7.28,10.48],"صَدَقَ":[0.03,3.09,6.17,7.43,10.73],"صَرَفَ":[0.03,3.09,6.17,7.77,10.98],"صَعِدَ":[0.03,3.09,6.22,7.41,10.67],"صَغُرَ":[0.03,3.09,6.27,7.56,10.82],"صُحُفُ":[0.03,3.05,6.06,7.24,10.44],"طَلَبَ":[0.03,2.97,6.04,7.06,10.34],"ظَرُفَ":[0.03,3.11,6.15,7.81,11.02],"ظَلَمَ":[0.03,3.11,6.18,7.26,10.53],"عَدَلَ":[0.03,3.09,6.17,7.35,10.6],"عَظُمَ":[0.03,3.09,6.16,7.34,10.61],"عَلِمَ":[0.03,3.09,6.17,7.35,10.62],"عَمَلٍ":[0.03,3.09,6.18,7.46,10.97],"عَمِلَ":[0.03,3.09,6.19,7.26,10.51],"عِظُمَ":[0.03,3.13,6.2,7.35,10.62],"فَتَحَ":[0.03,3.03,5.98,7.44,10.7],"فَرِحَ":[0.03,3.03,5.99,7.04,10.3],"فَعَلَ":[0.03,3.03,6.12,7.33,10.58],"فَهِمَ":[0.03,3.03,6.01,7.14,10.41],"فُتِحَ":[0.03,3.02,5.91,7.13,10.39],"قَرَأَ":[0.03,3.12,6.2,7.21,10.41],"قَرُبَ":[0.03,3.12,6.16,7.18,10.46],"قَلَمٌ":[0.03,3.12,6.19,7.25,10.94],"قَمَرٌ":[0.03,3.12,6.21,7.36,10.84],"كَبُرَ":[0.03,3.07,6.15,7.21,10.47],"كَتَبَ":[0.03,3.07,6.02,7.11,10.39],"كَتَبِ":[0.03,3.07,6.02,7.1,10.37],"كَتُبُ":[0.03,3.07,6.04,7.2,10.46],"كَرُمَ":[0.03,3.07,6.11,7.11,10.38],"كُتُبٌ":[0.03,2.95,5.92,7.05,10.57],"كُتُبُ":[0.03,2.95,5.92,7.1,10.36],"كُتِبَ":[0.03,2.95,5.84,6.95,10.23],"لَبِسَ":[0.03,3.07,6.16,7.32,10.59],"لَمَسَ":[0.03,3.07,6.16,7.42,10.69],"لَمَظَ":[0.03,3.07,6.16,7.26,10.55],"مَحَلَ":[0.03,3.09,6.17,7.35,10.6],"نَزَلَ":[0.03,3.07,6.1,7.33,10.58],"نَصَرَ":[0.03,3.07,6.16,7.23,10.49],"نَظَرَ":[0.03,3.07,6.18,7.4,10.66],"نَهَرٌ":[0.03,3.07,6.13,8.01,11.49],"نُصِرَ":[0.03,3.07,6.13,7.11,10.37],"وَجَدَ":[0.03,3.0,6.12,7.25,10.51],"وَعَدَ":[0.03,3.0,6.09,7.15,10.41],"وَلَدٌ":[0.03,3.0,6.07,7.84,11.29]};
 /* стихи уроков: начало каждой строки, с (ключ — первая строка) */
 const TJ_PM = {"Хамза с Ха — сестрички-птички,": [0.0, 2.4, 4.28, 6.84], "Айн нашла в саду виноград,": [0.0, 2.22, 4.74, 6.78], "Гойн и Хо смотрели в небо:": [0.0, 2.61, 4.72, 7.44], "Коф несёт с водой кувшин,": [0.0, 2.18], "Дод — особенная, вот:": [0.0, 2.83], "Лям, и Нун, и с ними Ро": [0.0, 2.72, 4.8, 7.43], "Джим, и Шин, и с ними Йа —": [0.0, 2.96], "То, и Даль, и Та — три брата,": [0.0, 3.3, 5.7, 7.51], "Сод пыхтит, как самовар,": [0.0, 2.3, 4.3, 6.22], "Жарко! Зо в тенёк зовёт,": [0.0, 2.74, 4.66, 6.18], "Фа на одуванчик: «Фу!» —": [0.0, 2.36, 3.96, 7.6], "Ба и Мим — дружок с дружком —": [0.0, 2.6]};
 const TJ_VOS = { force:0, err:0, last:'', t:0 };
@@ -9069,7 +9069,7 @@ function tjVoice(list, cb){ const fin=()=>{ cb && setTimeout(cb,0); }; const now
   if(K_TRY.includes(t) || /^(Это не |Это другая|Это § .*А нужна|Это §\. Лови|Посмотри ещё|Этот кусочек|Здесь §|Эта буква не|Подумай ещё)/.test(t)){ if(now-TJ_VOS.err<1800) return fin(); TJ_VOS.err=now; return tjPlay([K_TRY[TJ_VOS.n=((TJ_VOS.n||0)+1)%K_TRY.length], ...one(ar.length?ar[ar.length-1]:onScreen()[0])], cb); }
   if(PRAISE_SET.has(parts[0]) || /^Это буква §/.test(t) || /^Ма ша Аллах/.test(t)){ if(ar.length) return tjPlay([...(PRAISE_SET.has(parts[0])?tjPr(parts[0]):[]), ...one(ar[ar.length-1])], cb); if(PRAISE_SET.has(parts[0])) return tjPlay(tjPr(parts[0]), cb); const L=document.getElementById('lbody'); return /^Ма ша Аллах/.test(t) && L && L.querySelector('[data-go]') ? tjPlay(['Ма ша Аллах!'], cb) : fin(); }
   const m=TJ_VO.find(x=>x[0].test(t)); if(!m) return fin(); const [k,after]=m[2].split('|e:'); const q=[m[1]], Z=ar.length?ar:onScreen();
-  if(/a/.test(k) && Z[0]) q.push(...tjU(Z[0], /r/.test(k))); if(/q/.test(k) && Z[0]) q.push(...tjU(Z[0])); if(/A/.test(k)) ar.forEach(x=>q.push(...tjU(x,1))); if(after) q.push(after); tjPlay(q, cb); }
+  if(/a/.test(k) && Z[0]) q.push(...tjU(Z[0], /r/.test(k))); if(/q/.test(k) && Z[0]) q.push(...tjU(Z[0])); if(/A/.test(k)) ar.forEach(x=>q.push(...tjU(x))); if(after) q.push(after); tjPlay(q, cb); }
 function say(text, onDone){
   if(!text) return;
   let list = (Array.isArray(text) ? text.flat(3) : [text]).filter(Boolean);
@@ -9128,7 +9128,11 @@ const kTry = () => K_TRY[Math.floor(Math.random()*K_TRY.length)];
 const HAND_SVG = `<svg viewBox="0 0 64 72" aria-hidden="true"><path d="M24 4c3.3 0 6 2.7 6 6v20l2.2-1c2.6-1.2 5.8.2 6.4 3 2.4-1.2 5.6 0 6.2 2.8 2.6-1.1 5.8.5 6.2 3.4V52c0 9-7.2 16-16 16h-4.6c-5.6 0-10.4-2.6-13.4-7L5.6 47.4c-1.8-2.6-1-6 1.8-7.4 2.2-1.2 5-.6 6.6 1.4L18 46V10c0-3.3 2.7-6 6-6z" fill="#FFFDF7" stroke="#14315C" stroke-width="3.2" stroke-linejoin="round"/><path d="M30 30v12M38.6 32v10M45 34.8V43" stroke="#14315C" stroke-width="2.6" stroke-linecap="round"/></svg>`;
 let handTimer=null;
 function hideHand(){ clearTimeout(handTimer); $$('.k-hand').forEach(h=>h.remove()); }
-function pointBoth(a, b, delay=0){
+/* 18.12 (Меля): в садике рука появляется сразу, вместе с вопросом, — во всех предметах */
+const kinderNow=()=>{ try{ const a=actor(); return !!a && (cls(a.classId)||{}).dep==='s'; }catch(_){ return false; } };
+const kSoon=ms=>kinderNow()?Math.min(ms,700):ms;
+function pointXY(x,y){ hideHand(); const h=document.createElement('div'); h.className='k-hand'; h.innerHTML=HAND_SVG; h.style.left=(x+window.scrollX)+'px'; h.style.top=(y+window.scrollY)+'px'; document.body.appendChild(h); }
+function pointBoth(a, b, delay=0){ delay=kSoon(delay);
   clearTimeout(handTimer);
   handTimer = setTimeout(()=>{
     hideHand(); if(!a || !b || !document.body.contains(a)) return;
@@ -9139,7 +9143,7 @@ function pointBoth(a, b, delay=0){
     document.body.appendChild(h);
   }, delay);
 }
-function pointAt(el, delay=0, sweep=false){
+function pointAt(el, delay=0, sweep=false){ delay=kSoon(delay);
   clearTimeout(handTimer);
   handTimer = setTimeout(()=>{
     hideHand(); if(!el || !document.body.contains(el)) return;
@@ -9387,7 +9391,7 @@ function kTrace(root, s, next){
   svg.addEventListener('pointerdown', e=>{ if(done) return; drawing=true; hideHand(); try{ svg.setPointerCapture(e.pointerId); }catch(_){} const q=toSvg(e); line.push(q.x.toFixed(1)+','+q.y.toFixed(1)); mark(q); });
   svg.addEventListener('pointermove', e=>{ if(!drawing||done) return; const q=toSvg(e); line.push(q.x.toFixed(1)+','+q.y.toFixed(1)); if(line.length>600) line.shift(); $('.tr-ink',root).setAttribute('points',line.join(' ')); mark(q); });
   const up=()=>{ drawing=false; }; svg.addEventListener('pointerup',up); svg.addEventListener('pointercancel',up);
-  say(s.say); setTimeout(()=>pointAt($('.tp[data-i="0"]',root), 0), 2600);
+  say(s.say); setTimeout(()=>pointAt($('.tp[data-i="0"]',root), 0), kSoon(2600));
   kBind(root, ()=>s.say, e=>{ if(e.target.closest('[data-go]')) next(); });
 }
 
@@ -9682,9 +9686,9 @@ function kCatch(root, s, next){
   setB(50);
   const spawn = () => { const isT=Math.random()<.5; const l=isT?s.target:s.others[Math.floor(Math.random()*s.others.length)];
     const el=document.createElement('div'); el.className='ct-it'; el.innerHTML=letTile(l); f.appendChild(el);
-    items.push({el, l, x:8+Math.random()*84, y:-12, v:16+Math.random()*7}); };
+    items.push({el, l, x:8+Math.random()*84, y:-12, v:(16+Math.random()*7)*(kinderNow()?.6:1)}); };
   const loop = t => { if(!alive() || done) return; const dt=Math.min(.05,(t-(last||t))/1000); last=t;
-    spawnT-=dt; if(spawnT<=0){ spawn(); spawnT=1.25; }
+    spawnT-=dt; if(spawnT<=0){ spawn(); spawnT=kinderNow()?2.1:1.25; }
     for(let i=items.length-1;i>=0;i--){ const it=items[i]; it.y+=it.v*dt; it.el.style.left=it.x+'%'; it.el.style.top=it.y+'%';
       if(it.y>=74 && it.y<=86 && Math.abs(it.x-bx)<11){ items.splice(i,1); it.el.remove();
         if(it.l===s.target){ $(`.bl-count i[data-c="${got}"]`,root).classList.add('on'); got++; stepProg(got/need); bk.classList.remove('pop'); void bk.offsetWidth; bk.classList.add('pop'); say(kPraise());
@@ -9835,7 +9839,7 @@ function kArch(root, s, next){
         } else { S.level.mistakes++; g.classList.add('miss'); say(kWrongAr(s.rounds[k].a, tg[hit].l, s.rounds[k].no || 'Это другая буква. Попробуй ещё!')); setTimeout(()=>{ g.classList.remove('miss'); ar.setAttribute('transform',`translate(${BOW.x} ${BOW.y})`); $('#bow',root).setAttribute('transform',`translate(${BOW.x} ${BOW.y})`); busy=false; },700); }
       }; requestAnimationFrame(fly); };
     svg.addEventListener('pointerup', shoot); svg.addEventListener('pointercancel', ()=>{ pull=null; });
-    say(r.say); setTimeout(()=>pointAt($('#bow',root), 0), 2400);
+    say(r.say); setTimeout(()=>pointAt($('#bow',root), 0), kSoon(2400));
   };
   draw();
   kBind(root, ()=>s.rounds[Math.min(k,s.rounds.length-1)].say, e=>{ if(e.target.closest('[data-go]')){ cancelAnimationFrame(raf); next(); } });
@@ -12097,16 +12101,21 @@ const tjCnt = (n,k) => `<div class="tj-cnt">${Array.from({length:n},(_,i)=>`<i c
 /* 17.12 (устаза): рука сначала по очереди показывает ВСЕ варианты, даёт время подумать и только потом — верный ответ. Время считаем с появления вариантов, а не с начала игры */
 const TJ_T = { look:6000, right:17000, one:9000 };
 function tjSibs(t){ const p=t.parentElement; if(!p) return []; const L=(t.classList.contains('k-yes')||t.classList.contains('k-no'))?[...p.children]:[...p.children].filter(x=>x.tagName===t.tagName && x.classList[0]===t.classList[0] && !x.disabled && !/\b(gone|ok|lit|on)\b/.test(x.className)); return L.length>1&&L.length<=9?L:[]; }
-function tjTour(T, root, L){ let i=0; clearInterval(T.tv); hideHand(); const h=document.createElement('div'); h.className='k-hand tour'; h.innerHTML=HAND_SVG;
-  const put=()=>{ if(!document.body.contains(root)||!h.isConnected||i>=L.length||!L[i].isConnected){ clearInterval(T.tv); h.remove(); return; } const r=L[i].getBoundingClientRect(); h.style.left=(r.left+window.scrollX+r.width*.5)+'px'; h.style.top=(r.top+window.scrollY+r.height*.55)+'px'; i++; };
+function tjTour(T, root, L){ let i=0, lap=0; clearInterval(T.tv); hideHand(); const h=document.createElement('div'); h.className='k-hand tour'; h.innerHTML=HAND_SVG;
+  const put=()=>{ if(!document.body.contains(root)||!h.isConnected||i>=L.length||!L[i].isConnected){ clearInterval(T.tv); h.remove(); return; } const r=L[i].getBoundingClientRect(); h.style.left=(r.left+window.scrollX+r.width*.5)+'px'; h.style.top=(r.top+window.scrollY+r.height*.55)+'px'; if(++i>=L.length && ++lap<3) i=0; };
   document.body.appendChild(h); put(); T.tv=setInterval(put,1000); }
-function tjHint(root, sel){ const T=root._tjh=(root._tjh||{}); T.sel=sel; clearInterval(T.iv); clearInterval(T.tv); const n1=tjN1(); let last=Date.now(), tgt=null, tour=false;
+function tjHint(root, sel){ const T=root._tjh=(root._tjh||{}); T.sel=sel; T.card=null; clearInterval(T.iv); clearInterval(T.tv); const n1=tjN1(), kd=kinderNow(); let last=Date.now(), tgt=null, tour=false, nul=false;
+  const pickT=()=>typeof T.sel==='function'?T.sel():$(T.sel,root);
   const wake=()=>{ last=Date.now(); tour=false; clearInterval(T.tv); };
+  /* новое задание на экране: рука сразу проходит по всем вариантам (или показывает, где нажать) */
+  const first=()=>{ const W=$$('.tj-win',root), t=pickT(); if(document.querySelector('.k-hand')) return; if(W.length) return tjTour(T,root,W); if(!t) return; const H=t.closest('.tjh'); if(H) return pointAt(H,0,true); if(t.id==='ctb'){ pointAt(t.parentElement,0,true); return setTimeout(()=>{ const h=document.querySelector('.k-hand.sweep'), r=t.getBoundingClientRect(); if(h) h.style.top=(r.top+window.scrollY+r.height*.45)+'px'; },30); } const L=tjSibs(t); L.length?tjTour(T,root,L):pointAt(t,0); };
   if(T.wake) root.removeEventListener('pointerdown', T.wake, true); T.wake=wake; root.addEventListener('pointerdown', wake, true);
-  T.iv=setInterval(()=>{ if(!document.body.contains(root)){ clearInterval(T.tv); return clearInterval(T.iv); } const dt=Date.now()-last;
-    if(!n1){ if(dt<6000) return; last=Date.now(); const t=typeof T.sel==='function'?T.sel():$(T.sel,root); t && pointAt(t,0); return; }
-    if(tjBusyA()) return wake(); const t=typeof T.sel==='function'?T.sel():$(T.sel,root); if(!t) return wake(); if(t!==tgt){ tgt=t; return wake(); }
-    const L=tjSibs(t); if(L.length){ if(!tour && dt>=TJ_T.look){ tour=true; tjTour(T,root,L); } else if(dt>=TJ_T.right){ wake(); pointAt(t,0); } } else if(dt>=TJ_T.one){ wake(); pointAt(t,0); } }, 500); }
+  T.iv=setInterval(()=>{ if(!document.body.contains(root)){ clearInterval(T.tv); return clearInterval(T.iv); }
+    if(kd){ const c=$('.k-card',root), was=nul, W=!!$('.tj-win',root); nul=!W && !pickT(); if(c && (c!==T.card || (was&&!nul)) && (pickT()||$('.tj-win',c))){ T.card=c; last=Date.now(); tour=false; tgt=pickT(); setTimeout(()=>{ if(document.body.contains(c)) first(); },150); return; } }
+    const dt=Date.now()-last;
+    if(!n1){ if(dt<6000) return; last=Date.now(); const t=pickT(); t && pointAt(t,0); return; }
+    if(tjBusyA()){ last=Date.now(); tour=false; return; } const t=pickT(); if(!t) return wake(); if(t!==tgt){ tgt=t; last=Date.now(); tour=false; return; }
+    const L=tjSibs(t); if(L.length){ if(!tour && dt>=TJ_T.look){ tour=true; if(!document.querySelector('.k-hand')) tjTour(T,root,L); } else if(dt>=TJ_T.right){ wake(); pointAt(t,0); } } else if(dt>=TJ_T.one){ wake(); pointAt(t,0); } }, 400); }
 /* живая картинка над стихом — по смыслу стиха урока */
 const tjScn = () => { try{ return curLevel().scene||'sky'; }catch(_){ return 'sky'; } };
 const tjScnBg = () => tjN1() && TJ_BG[tjScn()] ? `background-image:url('${tjPic(TJ_BG[tjScn()])}')` : (typeof TJ_SCENE!=='undefined' && TJ_SCENE[tjScn()]) ? `background-image:url('data:image/svg+xml;utf8,${encodeURIComponent(TJ_SCENE[tjScn()]).replace(/'/g,'%27')}')` : '';
@@ -12186,8 +12195,8 @@ function tjPaint(root, s, next){
         if(f<1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
     if(first){ say('Смотри, как пишется буква '+tjN(l));
       tjNext(()=>{ if(!alive()) return; demo.classList.add('off'); ready=true; $('.k-ask p',root).textContent=verb+tjN(l)+'. Теперь ты!'; say(verb+tjN(l)+'. Теперь ты!');
-        setTimeout(()=>{ if(alive() && !got) pointAt(cv,0); }, 6000); }, 3900); }
-    else { demo.classList.add('off'); ready=true; say(verb+tjN(l)); setTimeout(()=>{ if(alive() && !got) pointAt(cv,0); }, 6000); }
+        setTimeout(()=>{ if(alive() && !got) pointAt(cv,0); }, 300); }, 3900); }
+    else { demo.classList.add('off'); ready=true; say(verb+tjN(l)); setTimeout(()=>{ if(alive() && !got) pointAt(cv,0); }, 300); }
     const R = s.mode==='fill' ? 18 : 12, need = s.mode==='fill' ? .85 : .82;
     if(s.mode==='fill'){ const pn=document.createElement('i'); pn.className='tjc-pencil'; pn.style.setProperty('--pc',c[1]); pn.style.left='72%'; pn.style.top='28%'; cv.parentNode.appendChild(pn); }
     /* «Закрась» — как цветной карандаш: косые штрихи, видны только внутри буквы */
@@ -12444,8 +12453,8 @@ function tjFall(root, s, next){
   f.addEventListener('pointerdown', e=>{ const r=f.getBoundingClientRect(); setB((e.clientX-r.left)/r.width*100); });
   const spawn=()=>{ const g=seq[gi]; const isT=Math.random()<.5; const l=isT?g.a:g.others[Math.floor(Math.random()*g.others.length)];
     const el=document.createElement('span'); el.className='tjf-it'+(s.skin==='rain'?' drop':''); el.innerHTML=tjL(l); f.appendChild(el); items.push({el,l,x:8+Math.random()*84,y:-12}); };
-  const loop=t=>{ if(!alive()||done) return cancelAnimationFrame(raf); const dt=Math.min(50,t-(last||t)); last=t; spawnT-=dt; if(spawnT<=0){ spawn(); spawnT=1600; }
-    for(let i=items.length-1;i>=0;i--){ const it=items[i]; it.y+=dt*0.024; it.el.style.left=it.x+'%'; it.el.style.top=it.y+'%';
+  const loop=t=>{ if(!alive()||done) return cancelAnimationFrame(raf); const dt=Math.min(50,t-(last||t)); last=t; spawnT-=dt; if(spawnT<=0){ spawn(); spawnT=2600; }
+    for(let i=items.length-1;i>=0;i--){ const it=items[i]; it.y+=dt*0.0125; it.el.style.left=it.x+'%'; it.el.style.top=it.y+'%';
       if(it.y>78 && it.y<92 && Math.abs(it.x-bx)<11){ const g=seq[gi];
         if(it.l===g.a){ got++; all++; it.el.remove(); items.splice(i,1); const d=$$('.tj-cnt i',root)[all-1]; d && d.classList.add('on'); bk.classList.add('pop'); setTimeout(()=>bk.classList.remove('pop'),300);
           const j=$('#tjj',root); if(j) j.style.height=(all/total*100)+'%'; say([TJ_OK(), tjN(g.a)].flat().filter(Boolean)); stepProg(all/total);
@@ -12507,7 +12516,7 @@ function tjChest(root, s, next){
   const me=actor(); const P=(DB.progress[me.id]||{}); const lv=curContent().levels; const stars=lv.reduce((a,l)=>a+(P[l.id]||0),0)+(S.level.mistakes<=1?3:2);
   root.innerHTML = kAsk('Открываем сундук четверти!') + `<div class="k-card tj-chest"><div class="${tjN1()?'tjcx':'tjc-box'}" id="tjx">${tjN1()?tjImg('chest0')+tjImg('chest1'):'<div class="tjc-lid"></div><div class="tjc-body"></div>'}<div class="tjc-stars">${tjN1()?'':'<i>★</i>'.repeat(Math.min(24,stars))}</div></div>
     <p class="k-why">В сундуке ${stars} ${plural(stars,'звезда','звезды','звёзд')} за четверть. Ма ша Аллах!</p></div>`+kNext();
-  say('Открываем сундук четверти! Ма ша Аллах!'); setTimeout(()=>{ const x=$('#tjx',root); x && x.classList.add('open'); }, 900);
+  say('Открываем сундук четверти! Ма ша Аллах!'); kinderNow() && setTimeout(()=>kGoHint(root),1600); setTimeout(()=>{ const x=$('#tjx',root); x && x.classList.add('open'); }, 900);
   kBind(root, ()=>'Открываем сундук четверти!', e=>{ if(e.target.closest('[data-go]')){ stopSay(); next(); } });
 }
 Object.assign(STEPS, { tjbasket:tjBasket, tjchest:tjChest }); Object.assign(STEP_LABEL, { tjbasket:'Корзина букв', tjchest:'Сундук четверти' });
@@ -12950,7 +12959,7 @@ function kFlock(root, s, next){
     sky.insertAdjacentHTML('beforeend', `<button class="fl-bird" style="top:${y}%;animation-duration:${dur}ms" aria-label="Птичка">${kImg('vo-bird')}</button>`);
     const bd=sky.lastElementChild; setTimeout(()=>bd.remove(), dur+100);
     timer=setTimeout(spawn, 900+Math.random()*700); };
-  spawn(); setTimeout(()=>{ const bd=$('.fl-bird',root); bd && pointAt(bd,0); }, 1600);
+  spawn(); setTimeout(()=>{ const bd=$('.fl-bird',root); bd && pointAt(bd,0); }, kSoon(1600));
   kBind(root, ()=>s.say, e=>{
     if(e.target.closest('[data-go]')) return next();
     const bd=e.target.closest('.fl-bird'); if(!bd || bd.classList.contains('hit') || done) return;
@@ -13289,7 +13298,7 @@ function kScales(root, s, next){
   const draw=()=>{ const L=R[r];
     root.innerHTML = kAsk(L.say) + `<div class="k-card k-scales">${voScene(`<div class="sc-bal" id="scb"><div class="sc-post"></div><div class="sc-beam" id="scm"><div class="sc-pan l"><div class="sc-load">${Array.from({length:L.left},()=>kImg('wheat')).join('')}</div></div><div class="sc-pan r"><div class="sc-load" id="scr"></div></div></div></div>`)}
       <div class="sc-btns"><button class="sc-b" data-w="-1" aria-label="Убрать гирьку">−</button><span class="sc-n" id="scn">0</span><button class="sc-b plus" data-w="1"><i class="sc-wt"></i>+ гирька</button></div></div><div id="kf"></div>`;
-    w=0; upd(); say(L.say); };
+    w=0; upd(); say(L.say); pointAt($('.sc-b.plus',root),2600); };
   const upd=()=>{ const L=R[r]; $('#scr',root).innerHTML=Array.from({length:w},()=>'<i class="sc-wt"></i>').join(''); $('#scn',root).textContent=w;
     const d=Math.max(-3,Math.min(3,w-L.left)); $('#scm',root).style.transform=`rotate(${d*4}deg)`; };
   draw();
@@ -18487,36 +18496,37 @@ function s3Run(root, s, next){
     BOT.innerHTML=kNext('Дальше'); kGoHint(root); }
   const optTile = (o,i) => `<button class="k-tile" data-ci="${i}">${o[0].startsWith('^')?`<span class="sc-txt">${esc(o[0].slice(1))}</span>`:`<span class="sc-pic">${scPic(o[0])}</span>`}${o[1]?`<small>${esc(o[1])}</small>`:''}</button>`;
   const optWords = o => o[0].startsWith('^') ? o[0].slice(1).replace(/[«»]/g,'') : (o[1]||'');
+  const hand3 = (t,id) => setTimeout(()=>{ if(cur!==t || busy || !alive) return; const o=id&&O[id]; if(!o){ pointAt(ST,0,true); return; } const p=toScreen(centerOf(o)), r=ST.getBoundingClientRect(); if(p.x<4||p.x>96||p.y<4||p.y>96) return pointAt(ST,0,true); pointXY(r.left+r.width*p.x/100, r.top+r.height*p.y/100); }, 1100);
   const RUN = {
     say(t){ if(t.glow) [].concat(t.glow).forEach(k=>glow(O[k],true)); BOT.innerHTML=skipBtn(); const my=++tok; sayThen(t.say, t.pause||600, ()=>{ if(my===tok && cur===t && alive) nextBeat(); }); },
     choose(t){ const order=t.keep ? t.opts.map((o,i)=>({o,i})) : shuffle(t.opts.map((o,i)=>({o,i})));
       BOT.innerHTML=`<div class="k-grid n${t.opts.length} sc-opts">${order.map(({o,i})=>optTile(o,i)).join('')}</div>`;
       const tiles=$$('[data-ci]',BOT);
-      sayChain([t.say].concat(order.map(({o})=>optWords(o)).filter(Boolean)), k=>{ tiles.forEach(x=>x.classList.remove('reading')); if(k>=0 && tiles[k]) tiles[k].classList.add('reading'); }, ()=>pointAt($('.sc-opts',BOT),600,true)); },
-    tap(t){ say(t.say); setTimeout(()=>{ if(cur===t && !busy){ glow(O[t.obj],true); ensureView(); } }, t.hint||3000); },
-    spot(t){ say(t.say); t._left=t.objs.slice(); setTimeout(()=>{ if(cur===t && !busy){ t._left.forEach(id=>glow(O[id],true)); ensureView(); } }, t.hint||6000); },
-    pick(t){ say(t.say); setTimeout(()=>{ if(cur===t && !busy){ t.ok.forEach(id=>glow(O[id],true)); ensureView(); } }, t.hint||9000); },
-    drag(t){ say(t.say); glow(O[t.obj],true); t._picked=false; },
-    look(t){ say(t.say); t._turn=true; BOT.innerHTML=`<div class="s3-turnhint">⟵ поворачивайся пальцем ⟶</div>`; },
-    flash(t){ say(t.say); t._left=t.objs.slice(); DARK.hidden=false; DARK.style.setProperty('--fx','50%'); DARK.style.setProperty('--fy','50%'); },
+      sayChain([t.say].concat(order.map(({o})=>optWords(o)).filter(Boolean)), k=>{ tiles.forEach(x=>x.classList.remove('reading')); if(k>=0 && tiles[k]) tiles[k].classList.add('reading'); }, null); pointAt($('.sc-opts',BOT),700,true); },
+    tap(t){ say(t.say); hand3(t,t.obj); setTimeout(()=>{ if(cur===t && !busy){ glow(O[t.obj],true); ensureView(); } }, t.hint||3000); },
+    spot(t){ say(t.say); hand3(t); t._left=t.objs.slice(); setTimeout(()=>{ if(cur===t && !busy){ t._left.forEach(id=>glow(O[id],true)); ensureView(); } }, t.hint||6000); },
+    pick(t){ say(t.say); hand3(t); setTimeout(()=>{ if(cur===t && !busy){ t.ok.forEach(id=>glow(O[id],true)); ensureView(); } }, t.hint||9000); },
+    drag(t){ say(t.say); hand3(t,t.obj); glow(O[t.obj],true); t._picked=false; },
+    look(t){ say(t.say); hand3(t); t._turn=true; BOT.innerHTML=`<div class="s3-turnhint">⟵ поворачивайся пальцем ⟶</div>`; },
+    flash(t){ say(t.say); hand3(t); t._left=t.objs.slice(); DARK.hidden=false; DARK.style.setProperty('--fx','50%'); DARK.style.setProperty('--fy','50%'); },
     hold(t){ say(t.say); BOT.innerHTML=`<div class="s3-holdwrap"><button class="k-go s3-hold" id="s3hold"><span>${esc(t.btn||'Держи')}</span><i class="s3-holdbar"><b></b></i></button></div>`;
-      const b=$('#s3hold',BOT), bar=$('.s3-holdbar b',b); let t0=0, raf=0; const need=t.ms||1500;
+      pointAt($('#s3hold',BOT),700); const b=$('#s3hold',BOT), bar=$('.s3-holdbar b',b); let t0=0, raf=0; const need=t.ms||1500;
       const tickH=()=>{ const u=Math.min(1,(performance.now()-t0)/need); bar.style.width=u*100+'%'; act(t.during && u>0 ? t.during : null); if(u>=1){ b.disabled=true; success(t,{x:50,y:60}); return; } raf=requestAnimationFrame(tickH); };
       const st=e=>{ e.preventDefault(); if(b.disabled) return; t0=performance.now(); b.classList.add('on'); act(t.press); tickH(); }, en=()=>{ cancelAnimationFrame(raf); b.classList.remove('on'); if(!b.disabled){ bar.style.width='0'; act(t.release); } };
       b.addEventListener('pointerdown',st); b.addEventListener('pointerup',en); b.addEventListener('pointerleave',en); b.addEventListener('pointercancel',en); },
-    scrub(t){ say(t.say); t._p=0; BOT.innerHTML=`<div class="s3-scrubbar"><i><b></b></i><span>${esc(t.btn||'Три пальцем по картинке!')}</span></div>`; },
+    scrub(t){ say(t.say); hand3(t); t._p=0; BOT.innerHTML=`<div class="s3-scrubbar"><i><b></b></i><span>${esc(t.btn||'Три пальцем по картинке!')}</span></div>`; },
     wait(t){ say(t.say); BOT.innerHTML=`<div class="s3-holdwrap"><button class="k-go s3-waitbtn" id="s3wait">${ICON.play}<span>${esc(t.btn||'Идём!')}</span></button></div>`; t._ready=false;
-      const tm=setTimeout(()=>{ if(cur!==t) return; t._ready=true; act(t.ready); say(t.readySay||'Теперь можно!'); $('#s3wait',BOT)?.classList.add('ready'); }, t.ms||4500); stop2=()=>clearTimeout(tm); },
+      const tm=setTimeout(()=>{ if(cur!==t) return; t._ready=true; act(t.ready); say(t.readySay||'Теперь можно!'); $('#s3wait',BOT)?.classList.add('ready'); pointAt($('#s3wait',BOT),0); }, t.ms||4500); stop2=()=>clearTimeout(tm); },
     swipe(t){ say(t.say); t._k=0; t._order=t.cards.slice(); const draw=()=>{ const c=t._order[t._k]; if(!c){ success(t,{x:50,y:50}); return; }
         BOT.innerHTML=`<div class="s3-swipe"><button class="s3-sw no" data-sw="0" aria-label="Нельзя">✕<small>Нельзя</small></button><div class="s3-card" id="s3card">${c[2]?`<span class="sc-pic">${scPic(c[2])}</span>`:''}<b>${esc(c[0])}</b><small>${t._k+1} из ${t._order.length}</small></div><button class="s3-sw yes" data-sw="1" aria-label="Можно">✓<small>Можно</small></button></div>`;
-        tok++; say(c[0]); const card=$('#s3card',BOT); let sx=null; card.addEventListener('pointerdown',e=>{ sx=e.clientX; card.setPointerCapture&&card.setPointerCapture(e.pointerId); }); card.addEventListener('pointermove',e=>{ if(sx!==null) card.style.transform=`translateX(${e.clientX-sx}px) rotate(${(e.clientX-sx)/12}deg)`; });
+        tok++; say(c[0]); pointBoth($('.s3-sw.no',BOT),$('.s3-sw.yes',BOT),700); const card=$('#s3card',BOT); let sx=null; card.addEventListener('pointerdown',e=>{ sx=e.clientX; card.setPointerCapture&&card.setPointerCapture(e.pointerId); }); card.addEventListener('pointermove',e=>{ if(sx!==null) card.style.transform=`translateX(${e.clientX-sx}px) rotate(${(e.clientX-sx)/12}deg)`; });
         card.addEventListener('pointerup',e=>{ if(sx===null) return; const dx=e.clientX-sx; sx=null; card.style.transform=''; if(Math.abs(dx)>70) answer(dx>0); }); };
       const answer=yes=>{ const c=t._order[t._k]; const card=$('#s3card',BOT); if(yes===!!c[1]){ card.classList.add(yes?'okY':'okN'); tok++; say(c[3]||(yes?'Можно!':'Нельзя!')); setTimeout(()=>{ t._k++; stepProg((lit+t._k/t._order.length)/active); draw(); }, 1100); } else { miss(card, c[3] || (c[1]?'Это можно!':'Это нельзя! Это опасно.')); } };
       t._answer=answer; draw(); },
     voice(t){ say(t.say); const alt=()=>{ t.k='choose'; t.opts=t.alt.map(o=> typeof o[1]==='boolean' ? [o[0],'',o[1],o[2]] : o); RUN.choose(t); };
       if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ alt(); return; }
       BOT.innerHTML=`<div class="sc-mic"><div class="sc-mic-bar"><i id="s3vbar"></i></div><p class="sc-mic-ph">«${esc(t.phrase||'')}»</p><div class="sc-mic-row"><button class="k-go" id="s3mic">${ICON.spk}<span>Сказать</span></button><button class="sc-link" id="s3nomic">без микрофона</button></div></div>`;
-      $('#s3nomic',BOT).onclick=()=>{ scStop(); alt(); };
+      pointAt($('#s3mic',BOT),700); $('#s3nomic',BOT).onclick=()=>{ scStop(); alt(); };
       $('#s3mic',BOT).onclick=async()=>{ let acc=0; const need=t.need||1.0; stopSay();
         try{ SC_STOP = await scMic((lv,dt)=>{ if(cur!==t||busy) return; const good = t.mode==='loud' ? lv>.12 : (lv>.012 && lv<.2); if(good) acc+=dt; $('#s3vbar',BOT).style.width=Math.min(100,acc/need*100)+'%'; if(acc>=need){ scStop(); success(t,{x:50,y:45}); } }); }catch(e){ alt(); } }; },
   };
@@ -19535,21 +19545,22 @@ function pbRun(root, s, next){
   const hintLater = (t, ids, ms) => setTimeout(()=>{ if(cur===t && !busy) ids().forEach(id=>glow(id)); }, ms);
   let picked=null, drag=null;
 
+  const handB = (t,id) => setTimeout(()=>{ if(cur!==t || busy || !alive) return; const o=id&&O(id); o ? pointAt(o,0) : pointAt(SC,0,true); }, 700);
   const RUN = {
     say(t){ BOT.innerHTML=skipBtn(); const my=++tok; sayThen(t.say, t.pause||600, ()=>{ if(my===tok && cur===t && alive) nextBeat(); }); },
     choose(t){ const order=t.keep ? t.opts.map((o,i)=>({o,i})) : shuffle(t.opts.map((o,i)=>({o,i})));
       BOT.innerHTML=`<div class="pb-flaps n${t.opts.length}">${order.map(({o,i})=>`<button class="pb-flap" data-ci="${i}"><span class="pb-ff">${optFront(o)}</span><span class="pb-fb ${o[2]?'ok':'no'}">${o[2]?'✓':'✗'}</span></button>`).join('')}</div>`;
       const tiles=$$('[data-ci]',BOT);
-      sayChain([t.say].concat(order.map(({o})=>optWords(o)).filter(Boolean)), k=>{ tiles.forEach(x=>x.classList.remove('reading')); if(k>=0 && tiles[k]) tiles[k].classList.add('reading'); }, ()=>pointAt($('.pb-flaps',BOT),600,true)); },
-    tap(t){ say(t.say); hintLater(t, ()=>[t.obj], t.hint||3500); },
-    spot(t){ say(t.say); t._left=t.objs.slice(); hintLater(t, ()=>t._left, t.hint||6000); },
-    pick(t){ say(t.say); hintLater(t, ()=>t.ok, t.hint||9000); },
-    drag(t){ say(t.say); glow(t.obj); },
-    pull(t){ say(t.say); t._p=0; TAB.hidden=false; TAB.querySelector('b').textContent=t.btn||'Тяни'; TAB.style.setProperty('--p',0); TAB.classList.remove('hint'); setTimeout(()=>{ if(cur===t && !busy) TAB.classList.add('hint'); }, 2500); },
+      sayChain([t.say].concat(order.map(({o})=>optWords(o)).filter(Boolean)), k=>{ tiles.forEach(x=>x.classList.remove('reading')); if(k>=0 && tiles[k]) tiles[k].classList.add('reading'); }, null); pointAt($('.pb-flaps',BOT),700,true); },
+    tap(t){ say(t.say); handB(t,t.obj); hintLater(t, ()=>[t.obj], t.hint||3500); },
+    spot(t){ say(t.say); handB(t); t._left=t.objs.slice(); hintLater(t, ()=>t._left, t.hint||6000); },
+    pick(t){ say(t.say); handB(t); hintLater(t, ()=>t.ok, t.hint||9000); },
+    drag(t){ say(t.say); handB(t,t.obj); glow(t.obj); },
+    pull(t){ say(t.say); t._p=0; TAB.hidden=false; TAB.querySelector('b').textContent=t.btn||'Тяни'; TAB.style.setProperty('--p',0); pointAt(TAB,700); TAB.classList.remove('hint'); setTimeout(()=>{ if(cur===t && !busy) TAB.classList.add('hint'); }, 2500); },
     voice(t){ say(t.say); const alt=()=>{ t.k='choose'; t.opts=t.alt.map(o=> typeof o[1]==='boolean' ? [o[0],'',o[1],o[2]] : o); RUN.choose(t); };
       if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ alt(); return; }
       BOT.innerHTML=`<div class="sc-mic"><div class="sc-mic-bar"><i id="pbvbar"></i></div><p class="sc-mic-ph">«${esc(t.phrase||'')}»</p><div class="sc-mic-row"><button class="k-go" id="pbmic">${ICON.spk}<span>Сказать</span></button><button class="sc-link" id="pbnomic">без микрофона</button></div></div>`;
-      $('#pbnomic',BOT).onclick=()=>{ scStop(); alt(); };
+      pointAt($('#pbmic',BOT),700); $('#pbnomic',BOT).onclick=()=>{ scStop(); alt(); };
       $('#pbmic',BOT).onclick=async()=>{ let acc=0; const need=t.need||1.0; stopSay();
         try{ SC_STOP = await scMic((lv,dt)=>{ if(cur!==t||busy) return; const good = t.mode==='loud' ? lv>.12 : (lv>.012 && lv<.2); if(good) acc+=dt; $('#pbvbar',BOT).style.width=Math.min(100,acc/need*100)+'%'; if(acc>=need){ scStop(); success(t,{x:50,y:45}); } }); }catch(e){ alt(); } }; },
   };
