@@ -1,15 +1,15 @@
 {
   "appId": "com.alhusna.school",
-  "appName": "AL-HUSNA",
+  "appName": "MADARIJ",
   "webDir": "www",
-  "backgroundColor": "#14315C",
+  "backgroundColor": "#31331B",
   "server": {
-    "url": "https://markaz-alhusna.github.io/",
+    "url": "https://madarij-center.github.io/",
     "errorPath": "offline.html"
   },
   "ios": {
     "contentInset": "never",
-    "backgroundColor": "#14315C",
+    "backgroundColor": "#31331B",
     "limitsNavigationsToAppBoundDomains": false
   }
 }

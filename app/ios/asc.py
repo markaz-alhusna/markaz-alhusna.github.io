@@ -80,8 +80,8 @@ def prepare():
     # 1. ключ и запрос на сертификат
     pk = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     csr = (x509.CertificateSigningRequestBuilder()
-           .subject_name(x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, 'AL-HUSNA GitHub'),
-                                    x509.NameAttribute(NameOID.EMAIL_ADDRESS, 'alhusna0001@gmail.com')]))
+           .subject_name(x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, 'MADARIJ GitHub'),
+                                    x509.NameAttribute(NameOID.EMAIL_ADDRESS, 'info.madarij.center@gmail.com')]))
            .sign(pk, hashes.SHA256()))
     csr_pem = csr.public_bytes(serialization.Encoding.PEM).decode()
     st, d = call('POST', '/certificates', {'data': {'type': 'certificates', 'attributes': {
@@ -99,10 +99,10 @@ def prepare():
     # связка ключей macOS понимает только старое шифрование p12 (SHA1 + 3DES)
     enc = (serialization.PrivateFormat.PKCS12.encryption_builder().kdf_rounds(50000)
            .key_cert_algorithm(pkcs12.PBES.PBESv1SHA1And3KeyTripleDESCBC).hmac_hash(hashes.SHA1()).build(b'temp-pass'))
-    p12 = pkcs12.serialize_key_and_certificates(b'al-husna', pk, cert, None, enc)
+    p12 = pkcs12.serialize_key_and_certificates(b'madarij', pk, cert, None, enc)
     open(os.path.join(OUT, 'dist.p12'), 'wb').write(p12)
     # 2. профиль App Store
-    name = f"AL-HUSNA App Store {int(time.time())}"
+    name = f"MADARIJ App Store {int(time.time())}"
     st, d = call('POST', '/profiles', {'data': {'type': 'profiles', 'attributes': {'name': name, 'profileType': 'IOS_APP_STORE'},
         'relationships': {'bundleId': {'data': {'type': 'bundleIds', 'id': b['id']}},
                           'certificates': {'data': [{'type': 'certificates', 'id': cert_id}]}}}})
