@@ -1,4 +1,4 @@
-"""Madrasa Sira lesson graphics, native 1920x1080, olive + blue palette."""
+"""Madrasa Sira lesson graphics, native 1920x1080, olive + gold palette (MADARIJ)."""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
 
@@ -14,7 +14,7 @@ ARAB = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 
 CREAM = (250, 246, 236, 255)
 BEIGE = (232, 220, 194, 255)
-BLUE = (160, 194, 230, 255)
+BLUE = (222, 186, 112, 255)   # warm gold from the MADARIJ madrasa logo (was light blue)
 SAGE = (178, 190, 136, 255)
 OLIVE_DK = (24, 30, 18)
 OLIVE = (62, 74, 42)
@@ -120,34 +120,38 @@ def ornament(d, cx, y, half=110, col=BLUE):
 
 
 def logo_mark(h):
-    m = Image.open(f"{HERE}/logo_mark_hd_light.png")
+    m = Image.open(f"{HERE}/logo_madarij_madrasa.png")
     return m.resize((int(m.width * h / m.height), h), Image.LANCZOS)
 
 
 def badge(path):
+    """Corner mark during the film: the school name in Latin letters."""
     img = canvas()
-    m = logo_mark(118)
-    x, y = W - 70 - m.width, H - 60 - m.height
-    blob = Image.new("RGBA", m.size, (8, 12, 6, 255)); blob.putalpha(m.split()[3])
-    sh = canvas(); sh.alpha_composite(blob, (x + 2, y + 3)); sh = sh.filter(ImageFilter.GaussianBlur(7))
-    img.alpha_composite(sh)
-    a = m.split()[3].point(lambda v: int(v * 0.9)); m.putalpha(a)
-    img.alpha_composite(m, (x, y))
+    d = ImageDraw.Draw(img)
+    f = F(PRATA, 38); text = "MADARIJ"; tr = 10
+    w = sum(d.textlength(ch, font=f) for ch in text) + tr * (len(text) - 1)
+    x, y = W - 72 - w, H - 92
+    sh = canvas(); ds = ImageDraw.Draw(sh)
+    tracked(ds, x + 2, y + 3, text, f, (8, 12, 6, 200), tr)
+    sh = sh.filter(ImageFilter.GaussianBlur(5)); img.alpha_composite(sh)
+    d = ImageDraw.Draw(img)
+    tracked(d, x, y, text, f, CREAM + (225,) if len(CREAM) == 3 else CREAM, tr)
+    dy = y + 52; d.line((x + w - 64, dy, x + w, dy), fill=BLUE, width=2)
     img.save(path)
 
 
 # ---------------- cards ----------------
-def title_card(path, label, title, sub):
-    img = canvas(); veil(img, OLIVE_DK, 40, 235, 0.15)
-    m = logo_mark(170); img.alpha_composite(m, ((W - m.width) // 2, 330))
+def title_card(path, label, title, sub=None):
+    """Opening screen: MADARIJ madrasa logo on top, lesson label and topic underneath (no blue)."""
+    img = canvas(); veil(img, OLIVE_DK, 80, 250, 0.0)
+    m = logo_mark(300); img.alpha_composite(m, ((W - m.width) // 2, 175))
     d = ImageDraw.Draw(img)
-    tracked(d, 0, 545, label, F(INTER_SB, 30), BEIGE, 9, W)
-    ft = F(PRATA, 118); tw = d.textlength(title, font=ft)
-    draw_lines(img, [[("t", title, tw)]], ft, 118, (W - tw) / 2, 590, 0, CREAM)
-    d = ImageDraw.Draw(img)
-    ornament(d, W // 2, 770)
-    fs = F(MARCK, 50); sw = d.textlength(sub, font=fs)
-    d.text(((W - sw) / 2, 800), sub, font=fs, fill=BLUE)
+    tracked(d, 0, 540, label, F(INTER_SB, 30), BLUE, 10, W)
+    ft = F(PRATA, 92); tw = d.textlength(title, font=ft)
+    sh = canvas(); ImageDraw.Draw(sh).text(((W - tw) / 2 + 3, 593), title, font=ft, fill=(8, 12, 6, 170))
+    img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)))
+    d = ImageDraw.Draw(img); d.text(((W - tw) / 2, 590), title, font=ft, fill=CREAM)
+    ornament(d, W // 2, 740)
     img.save(path)
 
 
@@ -211,7 +215,7 @@ def term_card(path, word, definition):
 def question_card(path, text, n=None):
     img = Image.new("RGBA", (W, H), OLIVE_DK + (150,))
     panel = canvas(); pd = ImageDraw.Draw(panel)
-    pd.rounded_rectangle((200, 280, 1720, 800), 40, fill=(56, 66, 38, 228), outline=(160, 194, 230, 200), width=3)
+    pd.rounded_rectangle((200, 280, 1720, 800), 40, fill=(56, 66, 38, 228), outline=(222, 186, 112, 170), width=3)
     img.alpha_composite(panel); d = ImageDraw.Draw(img)
     d.ellipse((275, 450, 455, 630), outline=BLUE, width=4)
     fq = F(PRATA, 120); qw = d.textlength("?", font=fq); d.text((365 - qw / 2, 452), "?", font=fq, fill=BLUE)
@@ -251,7 +255,7 @@ def list_card(path, label, items):
 
 def end_card(path, label, next_title, salam):
     img = canvas(); veil(img, OLIVE_DK, 30, 230, 0.2)
-    m = logo_mark(130); img.alpha_composite(m, ((W - m.width) // 2, 360))
+    m = logo_mark(170); img.alpha_composite(m, ((W - m.width) // 2, 340))
     d = ImageDraw.Draw(img)
     tracked(d, 0, 540, label, F(INTER_SB, 28), BEIGE, 9, W)
     fl = F(PRATA, 76); w = d.textlength(next_title, font=fl)

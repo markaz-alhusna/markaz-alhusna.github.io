@@ -97,9 +97,13 @@ starts, t0 = [], 0.0
 for s in T: starts.append(t0); t0 += s["d"]
 TOTAL = t0
 segs = []
+ONLY = [int(x) for x in os.environ.get("ONLY", "").split(",") if x]
+OUT_SEG = f"{OUT}/patch" if ONLY else OUT
+if ONLY: os.makedirs(OUT_SEG, exist_ok=True)
 for i, s in enumerate(T):
+    if ONLY and i not in ONLY: continue
     L = s["d"] + (X if i < len(T) - 1 else 0)
-    out = f"{OUT}/seg{i:02d}.mp4"; ins, fc = [], []
+    out = f"{OUT_SEG}/seg{i:02d}.mp4"; ins, fc = [], []
     if os.path.exists(out) and os.path.exists(f"{A}/amb{i:02d}.wav") and dur(out) > L - 0.2:
         segs.append(out); continue
     if s["kind"] in ("clip", "card"):
@@ -157,6 +161,7 @@ for i, s in enumerate(T):
     sounds.make(s["snd"], L, f"{A}/amb{i:02d}.wav")
     segs.append(out); print(i, s["kind"], s.get("n") or s.get("bg"), round(L, 1), flush=True)
 
+if ONLY: sys.exit(0)
 json.dump({"starts": starts, "durs": [s["d"] for s in T], "total": TOTAL}, open(f"{OUT}/timeline.json", "w"))
 # ---- video join in chunks (memory-safe) ----
 CH = 6
