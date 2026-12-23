@@ -258,8 +258,10 @@ def end_card(path, label, next_title, salam):
     m = logo_mark(170); img.alpha_composite(m, ((W - m.width) // 2, 340))
     d = ImageDraw.Draw(img)
     tracked(d, 0, 540, label, F(INTER_SB, 28), BEIGE, 9, W)
-    fl = F(PRATA, 76); w = d.textlength(next_title, font=fl)
-    draw_lines(img, [[("t", next_title, w)]], fl, 76, (W - w) / 2, 585, 0, CREAM)
+    fl = F(PRATA, 76)
+    lines = layout(next_title, fl, 1700, 76)          # handles ﷺ as a small Arabic salawat
+    w = sum(t[2] for t in lines[0])
+    draw_lines(img, lines[:1], fl, 76, (W - w) / 2, 585, 0, CREAM)
     d = ImageDraw.Draw(img); ornament(d, W // 2, 712)
     fs = F(MARCK, 46); sw = d.textlength(salam, font=fs)
     d.text(((W - sw) / 2, 740), salam, font=fs, fill=BLUE)
