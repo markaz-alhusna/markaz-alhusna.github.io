@@ -147,10 +147,12 @@ def title_card(path, label, title, sub=None):
     m = logo_mark(300); img.alpha_composite(m, ((W - m.width) // 2, 175))
     d = ImageDraw.Draw(img)
     tracked(d, 0, 540, label, F(INTER_SB, 30), BLUE, 10, W)
-    ft = F(PRATA, 92); tw = d.textlength(title, font=ft)
-    sh = canvas(); ImageDraw.Draw(sh).text(((W - tw) / 2 + 3, 593), title, font=ft, fill=(8, 12, 6, 170))
-    img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8)))
-    d = ImageDraw.Draw(img); d.text(((W - tw) / 2, 590), title, font=ft, fill=CREAM)
+    for fs in range(92, 58, -4):                      # shrink long titles so the line (with ﷺ) fits
+        ft = F(PRATA, fs); ss = int(fs * 0.62)
+        lines = layout(title, ft, 9999, ss); tw = sum(t[2] for t in lines[0])
+        if tw <= 1500: break
+    draw_lines(img, lines[:1], ft, ss, (W - tw) / 2, 590 + (92 - fs) * 0.4, 0, CREAM)
+    d = ImageDraw.Draw(img)
     ornament(d, W // 2, 740)
     img.save(path)
 
