@@ -34,6 +34,11 @@ jobs:
               code=$(curl -s -o $f -w '%{http_code}' -X POST "https://api.elevenlabs.io/v1/speech-to-speech/$VID?output_format=mp3_44100_128" -H "xi-api-key: $KEY" -F "audio=@$src" -F "model_id=eleven_multilingual_sts_v2" -F "remove_background_noise=true")
               echo "sts $id $code"; [ "$code" = 200 ] || { cat $f; rm -f $f; exit 1; }
             done
+            for a in $(jq -r '(.stt // [])[]' $F); do
+              o=${a%.*}.stt.json; [ -f $o ] && continue
+              curl -s -X POST https://api.elevenlabs.io/v1/speech-to-text -H "xi-api-key: $KEY" -F "file=@$a" -F "model_id=scribe_v1" > $o
+              echo "STT $a: $(jq -r '.text' $o | head -c 300)"
+            done
           done
           curl -s -H "xi-api-key: $KEY" https://api.elevenlabs.io/v1/user/subscription | jq '{character_count, character_limit}'
       - name: Сохраняем

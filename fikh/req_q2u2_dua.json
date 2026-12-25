@@ -1,0 +1,17 @@
+{
+ "out": "fikh/out/q2u2_boys",
+ "voice_id": "RjY1wx8VeYo2R2WFDXfX",
+ "model": "eleven_v3",
+ "max_chars": 0,
+ "parts": [],
+ "sts": [
+  {
+   "id": "dua_all",
+   "audio": "fikh/in/dua_rec.wav"
+  }
+ ],
+ "stt": [
+  "fikh/in/dua_rec.wav",
+  "fikh/out/q2u2_boys/dua_all.mp3"
+ ]
+}
