@@ -36,6 +36,26 @@ if VER == "girls":
         o = f"{OUT}/vs/{os.path.basename(f)}"
         if not os.path.exists(o): ff("-i", f, "-af", "atempo=1.12", "-c:a", "libmp3lame", "-b:a", "192k", o)
         VFILE[i] = o
+
+# ---- 25.12: spoken «Итоги урока.» before the summary; sura as-Saffat 37:100–107 after para 5 ----
+def _cat(parts, out):
+    if os.path.exists(out): return out
+    ins, fc, labs = [], [], []
+    for j, p in enumerate(parts):
+        if isinstance(p, float): ins += ["-f", "lavfi", "-t", f"{p}", "-i", "anullsrc=r=44100:cl=mono"]
+        else: ins += ["-i", p]
+        fc.append(f"[{j}:a]aresample=44100,aformat=channel_layouts=mono[c{j}]"); labs.append(f"[c{j}]")
+    ff(*ins, "-filter_complex", ";".join(fc) + ";" + "".join(labs) + f"concat=n={len(parts)}:v=0:a=1", "-c:a", "libmp3lame", "-b:a", "192k", out)
+    return out
+_FX = "/home/claude/markaz-alhusna.github.io/sira/assets/fix/hajar"
+_ito = f"{_FX}/{VER[0]}_itogi.mp3"
+if VER == "girls":
+    _o = f"{OUT}/vs/itogi.mp3"
+    if not os.path.exists(_o): ff("-i", _ito, "-af", "atempo=1.12", "-c:a", "libmp3lame", "-b:a", "192k", _o)
+    _ito = _o
+VFILE[24] = _cat([_ito, 0.45, VFILE[24]], f"{OUT}/cat_itogi.mp3")
+_Q = "/home/claude/markaz-alhusna.github.io/sira/assets/quran"
+VFILE[5] = _cat([VFILE[5], 0.7] + [f"{_Q}/037{100 + n}.mp3" for n in range(8)], f"{OUT}/cat_saffat.mp3")
 HOLD = {k: v * SC for k, v in {0: 2.0, 7: 1.0, 10: 1.0, 15: 6.0, 18: 0.8, 20: 0.8, 21: 0.8, 23: 6.0, 26: 1.0, 27: 1.0, 29: 7.0}.items()}
 GAP = 0.6 * SC
 def vd(i): return dur(VFILE[i]) if i in VFILE else 0.8
@@ -68,7 +88,7 @@ add(LEAD + span(0, 1), "clip", n="U6_08", title=("СИРА · УРОК 6", "Же
 add(pdur(2), "clip", n="B13", snd="wind:0.3")
 add(pdur(3), "clip", n="B16", section=("ЧАСТЬ 1", "Жертвоприношение"), snd="wind:0.35")
 add(pdur(4), "clip", n="U6_01", snd="night:0.35")
-add(pdur(5), "clip", n="B22", snd="room:0.35")
+add(pdur(5), "card", bg="B26", card=("quote", "СУРА «СТОЯЩИЕ В РЯДЫ», 100–107", "И Мы обрадовали его вестью о кротком мальчике… И Мы выкупили его великой жертвой.", None), snd="wind:0.12")
 add(pdur(6), "clip", n="U6_01", reverse=True, snd="night:0.3")
 add(pdur(7), "card", bg="B18", card=("quote", "СЛОВА ИСМАИЛА", "О мой отец, сделай то, что тебе велено. Если пожелает Аллах, ты найдёшь меня среди терпеливых.", None), snd="night:0.2")
 add(pdur(8), "clip", n="B26", snd="wind:0.3")
