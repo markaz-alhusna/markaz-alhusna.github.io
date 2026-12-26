@@ -1,0 +1,21 @@
+{
+ "out": "fikh/out/q1_common",
+ "voice_id": "RjY1wx8VeYo2R2WFDXfX",
+ "model": "eleven_v3",
+ "max_chars": 0,
+ "parts": [],
+ "sts": [
+  {
+   "id": "dua_end",
+   "audio": "fikh/in/dua_end_rec.wav"
+  }
+ ],
+ "stt": [
+  "fikh/in/q1u1_girls.mp3",
+  "fikh/in/q1u2_girls.mp3",
+  "fikh/in/q1u3_girls.mp3",
+  "fikh/in/q1u4_girls.mp3",
+  "fikh/in/dua_end_rec.wav",
+  "fikh/out/q1_common/dua_end.mp3"
+ ]
+}
