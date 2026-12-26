@@ -138,7 +138,7 @@
   },
   {
    "id": "t35",
-   "text": "Второ́й вид —"
+   "text": "Второ́й вид:"
   },
   {
    "id": "t36",
@@ -282,5 +282,10 @@
    "id": "s01",
    "audio": "fikh/in/q1u2_s01.wav"
   }
+ ],
+ "rev": 1,
+ "stt": [
+  "fikh/out/q1u2_boys/t31.mp3",
+  "fikh/out/q1u2_boys/t35.mp3"
  ]
 }

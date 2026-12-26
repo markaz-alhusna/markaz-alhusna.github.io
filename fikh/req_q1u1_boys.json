@@ -178,5 +178,9 @@
    "id": "s03",
    "audio": "fikh/in/q1u1_s03.wav"
   }
+ ],
+ "rev": 1,
+ "stt": [
+  "fikh/out/q1u1_boys/t16.mp3"
  ]
 }
