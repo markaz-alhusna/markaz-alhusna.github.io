@@ -9,18 +9,23 @@ concurrency: { group: fikh-voice, cancel-in-progress: false }
 jobs:
   voice:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Озвучка и смена голоса
         env: { KEY: '${{ secrets.ELEVENLABS_API_KEY }}' }
         run: |
-          curl -s -H "xi-api-key: $KEY" https://api.elevenlabs.io/v1/user/subscription | jq '{character_count, character_limit}'
+          mkdir -p fikh/out
+          curl -s -H "xi-api-key: $KEY" https://api.elevenlabs.io/v1/user/subscription | jq '{character_count, character_limit, next_character_count_reset_unix}' > fikh/out/_balance_before.json
+          cat fikh/out/_balance_before.json
+          LEFT=$(jq '.character_limit - .character_count' fikh/out/_balance_before.json)
           for F in fikh/req_*.json; do
             OUT=$(jq -r '.out' $F); mkdir -p $OUT
             VID=$(jq -r '.voice_id' $F); MODEL=$(jq -r '.model' $F)
             MAX=$(jq -r '.max_chars' $F); TOT=$(jq '[(.parts // [])[].text|length]|add // 0' $F)
-            echo "$F: символов $TOT, потолок $MAX"; [ "$TOT" -le "$MAX" ] || { echo "больше потолка — стоп"; exit 1; }
+            echo "$F: символов $TOT, потолок $MAX, остаток $LEFT"; [ "$TOT" -le "$MAX" ] || { echo "больше потолка — стоп"; exit 1; }
+            NEED=$(python3 -c "import json,os;d=json.load(open('$F'));o=d['out'];print(sum(len(p['text']) for p in d.get('parts',[]) if not os.path.exists(o+'/'+p['id']+'.mp3')))")
+            [ "$NEED" -le "$LEFT" ] || { echo "{\"stop\": \"не хватает кредитов\", \"need\": $NEED, \"left\": $LEFT}" > fikh/out/_balance_stop.json; echo "мало кредитов"; exit 1; }
             n=$(jq '(.parts // [])|length' $F)
             for i in $(seq 0 $((n-1))); do
               id=$(jq -r ".parts[$i].id" $F); f=$OUT/$id.mp3; [ -f $f ] && continue
@@ -40,7 +45,7 @@ jobs:
               echo "STT $a: $(jq -r '.text' $o | head -c 300)"
             done
           done
-          curl -s -H "xi-api-key: $KEY" https://api.elevenlabs.io/v1/user/subscription | jq '{character_count, character_limit}'
+          curl -s -H "xi-api-key: $KEY" https://api.elevenlabs.io/v1/user/subscription | jq '{character_count, character_limit}' > fikh/out/_balance_after.json
       - name: Сохраняем
         if: always()
         run: |
